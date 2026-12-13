@@ -25,6 +25,7 @@ def test_context_menu_checks_one_source_and_uses_transport_zone():
 def test_zone_refresh_is_atomic_and_partial():
     s=Path('app/main.py').read_text()
     assert 'def _update_metronome_zone_locked' in s
-    assert 'output.writeframesraw(pcm.tobytes())' in s
+    assert 'output.write(pcm)' in s
+    assert 'source.seek(hi)' in s
     assert 'os.replace(temp,original)' in s
     assert 'refresh_scope":"zone_atomic' in s

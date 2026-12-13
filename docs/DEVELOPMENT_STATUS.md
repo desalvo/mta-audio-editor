@@ -1,3 +1,27 @@
+# 13 dicembre 2026 — metronomo audio mono, Default e Cowbell
+
+In 0.3.0-r210 il metronomo standard, a zone e adattivo usa Default oppure
+Cowbell. La conversione diretta conserva la griglia già renderizzata, i tagli,
+il pre-roll, lo shift e il mixer. Per le registrazioni importate di soli click
+MTA stima colpi e accenti e conserva la sorgente. Il metronomo e la sua
+esportazione singola WAV, FLAC o MP3 sono mono, anche da un input stereo.
+I profili dei contenitori MTA e i preset MIDI restano invariati.
+
+## Mono metronome sound
+
+Select Default or Cowbell when creating an audio metronome or convert a
+click track from its menu. Rendered pulses keep their sample positions.
+Imported isolated hits use onset and accent estimates. Source recordings
+are preserved. The two recorded mono hits ship with the application.
+Both sound choices produce mono stems at all supported project rates.
+
+Local verification passed 338 functional tests and 61 source review tests,
+including 21 cowbell and mono cases. See docs/validation/r210/cowbell/result.json.
+The previous GPU cache fix passed full CI 43336092192 on 6e12eb0. This
+change keeps the release prefix on the frontend cache key. PRE-RC 34/42.
+
+## Cronologia precedente
+
 # Stato corrente — 13 novembre 2026, correzione CI cache GPU
 
 La full CI 43328653496 su f1c23c4 fallisce un solo controllo: il prefisso

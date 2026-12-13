@@ -34,5 +34,7 @@ def test_manual_meter_recalc_chooses_tempo_octave_nearest_existing_bpm(tmp_path,
 
 
 def test_compound_meter_accents_remain_supported():
-    source = Path("app/audio_engine.py").read_text(encoding="utf-8")
-    assert "denominator == 8 and numerator in {6, 9, 12}" in source
+    from app.metronome_sounds import pulse_index
+    for numerator in (6, 9, 12):
+        assert [pulse_index(i, numerator, 8) for i in range(numerator)] == [0, 2, 2] + [1, 2, 2] * (numerator // 3 - 1)
+        assert pulse_index(3, numerator, 4) == 2

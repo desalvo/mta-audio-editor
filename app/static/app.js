@@ -792,14 +792,44 @@ async function createChordsTrack(){
   }catch(e){toast(e.message)}finally{chordsTrackCreatePending=false}
 }
 
+function isAudioMetronome(t){return t?.kind!=='midi'&&t?.type==='click'}
+function metronomeSoundLabel(t){
+  if(!t.metronome_sound&&!t.filename?.startsWith('metronome-'))return tr('Imported','Importato');
+  return t.metronome_sound==='cowbell'?'Cowbell':'Default';
+}
+function metronomeSoundMenu(t){
+  if(!isAudioMetronome(t))return '';
+  const known=t.metronome_sound||t.filename?.startsWith('metronome-');
+  const options=known?[t.metronome_sound==='cowbell'?'default':'cowbell']:['default','cowbell'];
+  return options.map(sound=>`<button type="button" onclick="closeTrackContextMenu();changeMetronomeSound('${t.id}','${sound}')">♩ <span>${tr('Convert metronome to','Converti metronomo in')} ${sound==='cowbell'?'Cowbell':'Default'}</span></button>`).join('');
+}
+async function changeMetronomeSound(id,sound){
+  if(!isAudioMetronome(trackById(id))||metronomeCreatePending)return;
+  metronomeCreatePending=true;
+  try{
+    stopPlayback();
+    showMediaProgress(tr('Metronome','Metronomo'),-1,tr('Changing sound…','Cambio sonorità…'));
+    const result=await metronomeProjectRequest(`/api/projects/${current.id}/tracks/${encodeURIComponent(id)}/metronome-sound?sound=${encodeURIComponent(sound)}`,{method:'POST'});
+    timingAudioChanged([id]);
+    render();
+    await syncNativeProjectFile(current.id,true);
+    toast(tr('Metronome','Metronomo')+' · '+metronomeSoundLabel(result.track));
+  }catch(e){toast(e.message)}
+  finally{metronomeCreatePending=false;closeUtilityModal()}
+}
 function openMetronomeSettings(insertionMs=null){
   if(!current)return toast('Apri prima un progetto');
   if(current.target==='MIDI')return openMidiMetronome(insertionMs);
   const mode=current.metronome_mode||'fixed', sensitivity=Number(current.metronome_sensitivity??0.35);
-  showUtilityModal('Impostazioni metronomo',`<div class="workflow-grid"><label class="workflow-field"><span>Tipo di metronomo</span><select id="metronomeMode" onchange="metronomeModeFieldsChanged()"><option value="fixed" ${mode==='fixed'?'selected':''}>Standard · intero progetto</option><option value="zones" ${mode==='zones'?'selected':''}>A zone · tra marker</option><option value="adaptive" ${mode==='adaptive'?'selected':''}>Adattivo · analisi ritmica</option></select></label>${metronomeGridFields('insertGrid',mode==='adaptive')}<label class="workflow-field"><span>${tr('Insertion position (ms)','Posizione di inserimento (ms)')}</span><input id="metronomeStartMs" type="number" min="0" step="1" value="${Math.round(insertionMs??current.metronome_insertion_ms??current.metronome_start_ms??0)}"></label><label class="workflow-field"><span>Stop (ms) · ${tr('blank = end of project','vuoto = fine progetto')}</span><input id="metronomeStopMs" type="number" min="0" step="1" placeholder="${tr('End of project','Fine progetto')}" value="${current.metronome_stop_ms==null?'':Number(current.metronome_stop_ms)}"></label><label class="workflow-field"><span>${tr('Pre-roll (bars) · extends the project when needed','Pre-roll (battute) · estende il progetto se necessario')}</span><input id="metronomePreRollBars" type="number" min="0" max="64" step="1" value="${current.metronome_pre_roll_bars||0}"></label><label class="workflow-field"><span>Sensibilità adattiva (0 stabile – 1 reattiva)</span><input id="metronomeSensitivity" type="range" min="0" max="1" step="0.05" value="${sensitivity}"></label></div><p class="muted">I marker attivi delimitano le zone; la griglia riparte a ogni marker. Le opzioni sono salvate nel progetto.</p><div class="modal-actions metronome-modal-actions"><button type="button" onclick="closeUtilityModal()">Annulla</button><button type="button" class="primary metronome-generate-button" onclick="applyMetronomeSettings()">Genera metronomo</button></div>`);
+  const click=current.tracks?.find(isAudioMetronome);
+  const sound=click?.metronome_sound||current.metronome_sound||'default';
+  const soundField=`<label class="workflow-field"><span>${tr('Sound','Sonorità')}</span><select id="metronomeSound"><option value="default" ${sound==='default'?'selected':''}>Default</option><option value="cowbell" ${sound==='cowbell'?'selected':''}>Cowbell</option></select></label>`;
+  const convert=click?`<button type="button" onclick="changeMetronomeSound('${click.id}',document.getElementById('metronomeSound').value)">${tr('Change sound only','Cambia solo sonorità')}</button>`:'';
+  showUtilityModal('Impostazioni metronomo',`<div class="workflow-grid"><label class="workflow-field"><span>Tipo di metronomo</span><select id="metronomeMode" onchange="metronomeModeFieldsChanged()"><option value="fixed" ${mode==='fixed'?'selected':''}>Standard · intero progetto</option><option value="zones" ${mode==='zones'?'selected':''}>A zone · tra marker</option><option value="adaptive" ${mode==='adaptive'?'selected':''}>Adattivo · analisi ritmica</option></select></label>${soundField}${metronomeGridFields('insertGrid',mode==='adaptive')}<label class="workflow-field"><span>${tr('Insertion position (ms)','Posizione di inserimento (ms)')}</span><input id="metronomeStartMs" type="number" min="0" step="1" value="${Math.round(insertionMs??current.metronome_insertion_ms??current.metronome_start_ms??0)}"></label><label class="workflow-field"><span>Stop (ms) · ${tr('blank = end of project','vuoto = fine progetto')}</span><input id="metronomeStopMs" type="number" min="0" step="1" placeholder="${tr('End of project','Fine progetto')}" value="${current.metronome_stop_ms==null?'':Number(current.metronome_stop_ms)}"></label><label class="workflow-field"><span>${tr('Pre-roll (bars) · extends the project when needed','Pre-roll (battute) · estende il progetto se necessario')}</span><input id="metronomePreRollBars" type="number" min="0" max="64" step="1" value="${current.metronome_pre_roll_bars||0}"></label><label class="workflow-field"><span>Sensibilità adattiva (0 stabile – 1 reattiva)</span><input id="metronomeSensitivity" type="range" min="0" max="1" step="0.05" value="${sensitivity}"></label></div><p class="muted">I marker attivi delimitano le zone; la griglia riparte a ogni marker. Le opzioni sono salvate nel progetto.</p><div class="modal-actions metronome-modal-actions"><button type="button" onclick="closeUtilityModal()">Annulla</button>${convert}<button type="button" class="primary metronome-generate-button" onclick="applyMetronomeSettings()">Genera metronomo</button></div>`);
 }
 async function applyMetronomeSettings(){
   if(!current)return;
+  const sound=$('#metronomeSound')?.value||'default';
   const mode=$('#metronomeMode')?.value||'fixed';
   const sensitivity=Number($('#metronomeSensitivity')?.value||0.35);
   const start=Number($('#metronomeStartMs')?.value||0);
@@ -811,7 +841,7 @@ async function applyMetronomeSettings(){
   current.metronome_mode=mode;current.metronome_sensitivity=sensitivity;
   const bars=Number($('#metronomePreRollBars')?.value||0);if(!Number.isInteger(bars)||bars<0||bars>64)return toast(tr('Invalid pre-roll','Pre-roll non valido'));
   try{markDirty();showMediaProgress(tr('Metronome','Metronomo'),-1,tr('Generating…','Generazione…'));
-    const result=await metronomeProjectRequest(`/api/projects/${current.id}/metronome-insert`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({start_ms:start,pre_roll_bars:bars})});
+    const result=await metronomeProjectRequest(`/api/projects/${current.id}/metronome-insert`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({start_ms:start,pre_roll_bars:bars,sound})});
     current=result.project;await syncNativeProjectFile(current.id,true);selectedTrackId=result.track.id;invalidateTrackAudioCache(result.track.id);clearPlaybackWarmCache();render();closeUtilityModal();
     timingAudioChanged(current.tracks.map(t=>t.id));
   }catch(e){closeUtilityModal();toast(e.message)}
@@ -1143,9 +1173,10 @@ function effectiveProjectKey(){const key=String(current?.key||'');const m=key.ma
 function metronomeTrackModeLabel(t){
   if(t?.type!=='click')return '';
   const mode=String(current?.metronome_mode||'fixed').toLowerCase();
-  if(mode==='adaptive')return tr('Adaptive metronome','Metronomo adattivo');
-  if(mode==='zones')return tr('Zone metronome','Metronomo a zone');
-  return tr('Standard metronome','Metronomo standard');
+  const sound=isAudioMetronome(t)?' · '+metronomeSoundLabel(t):'';
+  if(mode==='adaptive')return tr('Adaptive metronome','Metronomo adattivo')+sound;
+  if(mode==='zones')return tr('Zone metronome','Metronomo a zone')+sound;
+  return tr('Standard metronome','Metronomo standard')+sound;
 }
 function trackHead(t,i){
   const color=t.color||TRACK_COLORS[i%TRACK_COLORS.length],anySolo=current.tracks.some(x=>x.solo),inaudible=t.mute||(anySolo&&!t.solo);
@@ -1240,6 +1271,7 @@ function openTrackContextMenuAt(id,clientX,clientY,fromTimeline=false){
   menu.setAttribute('role','menu');
   menu.tabIndex=-1;
   menu.innerHTML=`<details class="context-category" open><summary>${tr('Track','Traccia')}</summary><div role="group">
+    ${metronomeSoundMenu(track)}
     ${timelineCreationMenu(id)}
     ${track.kind!=='midi'?`<button type="button" onclick="closeTrackContextMenu();openInsertProjectFileDialog('${id}')">＋ ${tr('Insert project file in this track…','Inserisci file del progetto nella traccia…')}</button><button type="button" ${timelineClipboard?.parts?.length?'':'disabled'} onclick="closeTrackContextMenu();pasteTimelineSelection('${id}')">${tr('Paste segments here','Incolla segmenti qui')}</button>`:''}
     <button type="button" aria-keyshortcuts="Control+A Meta+A" onclick="closeTrackContextMenu();${fromTimeline?'selectAllTimelineSegments()':'selectAllTracks()'}">☑ <span>${fromTimeline?tr('Select all timeline segments','Seleziona tutti i segmenti della timeline'):tr('Select all tracks','Seleziona tutte le tracce')}</span><kbd class="context-shortcut">Ctrl/⌘ A</kbd></button>

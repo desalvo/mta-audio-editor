@@ -1,0 +1,63 @@
+{
+  "schema": "mta-mono-cowbell-1",
+  "date": "2026-12-13",
+  "parent": "6e12eb0ad11f48ec2bba58af70ce1db324b9ea71",
+  "tests_passed": {
+    "functional": 338,
+    "review": 61
+  },
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "new_tests": 21,
+  "assets": {
+    "app/static/metronome/cowbell-accent.wav": "23fc301e17c57f279c20c483a0c425eda21a557926f5ca6215179546b11e1794",
+    "app/static/metronome/cowbell-beat.wav": "0c1b41bd26b7de2ff5d92db4ba90ddee27d19137e2f1278814f399718b63561f"
+  },
+  "source_example": {
+    "sha256": "8673bd482fbd894df94affabfbf14f968fad8b46997f1028dd35f2401ae9ad73",
+    "sample_rate": 48000,
+    "input_channels": 2,
+    "output_channels": 1,
+    "input_and_output_frames": 347093,
+    "pulses": 16,
+    "accents_one_based": [
+      1,
+      5,
+      9,
+      13
+    ],
+    "extraction": "Average L and R, start at frames 2207 and 24806, 3840 frames per hit, common gain 0.96, linear fade over final 480 frames, PCM16 mono."
+  },
+  "sample_rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "single_track_mono_exports": [
+    "wav",
+    "flac",
+    "mp3"
+  ],
+  "source_review": {
+    "raw_severity": {
+      "HIGH": 0,
+      "LOW": 170,
+      "MEDIUM": 21
+    },
+    "release_candidate": false,
+    "reviewed_findings": 191,
+    "scan_review_passed": true,
+    "source_files": 331,
+    "transition_enabled": false
+  },
+  "gates_passed": [
+    "Ruff",
+    "node --check app/static/app.js",
+    "Bandit high severity/high confidence",
+    "AI execution inventory",
+    "Service admission inventory",
+    "Remote transport inventory"
+  ],
+  "limits": "Isolated click detection on imports is estimated. MIDI instruments and the stereo MTA device container profiles are unchanged. No hardware qualification."
+}

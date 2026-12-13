@@ -2610,7 +2610,7 @@ def project_put(pid: str, project: Project, request: Request):
     # while keeping the old WAV. Keep marker-identity-based manual overrides.
     def marker_grid(value):
         return sorted((m.id, m.time_ms) for m in value.markers if not m.deleted and not m.disabled)
-    if project.metronome_mode == "zones" and any(t.type == "click" for t in project.tracks) and marker_grid(current) != marker_grid(project):
+    if project.metronome_mode == "zones" and any(t.kind == "audio" and t.type == "click" for t in project.tracks) and marker_grid(current) != marker_grid(project):
         try:
             with METRONOME_TRACK_LOCK:
                 result = _create_metronome_track_locked(pid, request, mode="zones", track_id=project.metronome_reference_track_id if any(t.id == project.metronome_reference_track_id and t.type != "click" and t.filename for t in project.tracks) else "", sensitivity=project.metronome_sensitivity)
@@ -6231,17 +6231,100 @@ def _limit_metronome_wav(path: Path, start_ms: int, stop_ms: int | None) -> None
             replacement.unlink(missing_ok=True)
 
 
+def _metronome_sound(value):
+    if value not in ("default", "cowbell"):
+        raise HTTPException(400, "Sonorità metronomo non valida")
+    return value
+
+
+def _stage_metronome_container(staged: Path, target: Path):
+    """Existing FLAC projects must retain the actual container on regeneration."""
+    if target.suffix.lower() != ".flac":
+        return
+    import soundfile as sf
+    encoded = staged.with_suffix(".flac")
+    try:
+        with sf.SoundFile(staged) as source, sf.SoundFile(
+            encoded, "w", samplerate=source.samplerate, channels=1, subtype="PCM_16"
+        ) as output:
+            for block in source.blocks(blocksize=65536, dtype="int16"):
+                output.write(block)
+        os.replace(encoded, staged)
+    finally:
+        encoded.unlink(missing_ok=True)
+
+
+@app.post("/api/projects/{pid}/tracks/{track_id}/metronome-sound")
+@_serialized_project_mutation
+def change_metronome_sound(pid: str, track_id: str, request: Request, sound: str):
+    """Swap clicks without changing clips, the mixer, timing maps or project length."""
+    from .metronome_sounds import convert_metronome_audio
+    with METRONOME_TRACK_LOCK:
+        project = _project_for_actor(request, pid).model_copy(deep=True)
+        sound = _metronome_sound(sound)
+        track = next((t for t in project.tracks if t.id == track_id), None)
+        if track is None:
+            raise HTTPException(404, "Traccia non trovata")
+        if track.kind != "audio" or track.type != "click":
+            raise HTTPException(400, "Selezionare una traccia metronomo audio")
+        previous = track.filename
+        source = audio_path(pid, previous)
+        if not source.is_file():
+            raise HTTPException(409, "Audio metronomo non trovato")
+        rendered = track.metronome_sound is not None or previous.startswith("metronome-")
+        if (track.metronome_sound or "default") == sound and rendered and track.channels == 1:
+            return {"project": project, "track": track, "reused": True}
+        if not rendered:
+            _register_track_source_in_library(project, track)
+        suffix = ".flac" if project.audio_storage_mode == "flac" or source.suffix.lower() == ".flac" else ".wav"
+        target = audio_path(pid, f"metronome-{uuid.uuid4().hex}{suffix}")
+        try:
+            # Write a fresh media object. Neither shared sources nor the previous
+            # project JSON depend on this object until the atomic project save.
+            try:
+                track.sample_rate = convert_metronome_audio(
+                    source, target, sound, project.metronome_stop_ms,
+                    rendered=rendered, signature=project.metronome_time_signature or project.time_signature,
+                    start_ms=project.metronome_start_ms, source_sound=track.metronome_sound or "default",
+                )
+            except (ValueError, RuntimeError) as exc:
+                raise HTTPException(409, "Impossibile riconoscere i colpi del metronomo") from exc
+            track.filename = target.name
+            track.channels, track.channel_layout = 1, "mono"
+            track.waveform_peaks = waveform_peaks(target)
+            track.waveform_revision = _track_waveform_revision(track, target) if track.waveform_peaks else ""
+            track.metronome_sound = project.metronome_sound = sound
+            shared = any(t.filename == previous for t in [*project.tracks, *project.archived_tracks])
+            asset = next((a for a in project.clip_library if a.id == track.source_clip_id and a.filename == previous), None)
+            if asset and not shared and previous.startswith("metronome-"):
+                asset.filename = track.filename
+                asset.channels, asset.channel_layout = 1, "mono"
+                _refresh_project_clip_metadata(project, asset, force=True)
+            else:
+                track.source_clip_id = None
+                _register_track_source_in_library(project, track)
+            save_project(project)
+        except Exception:
+            target.unlink(missing_ok=True)
+            raise
+        if rendered and not shared:
+            schedule_project_gc(pid, {previous})
+        return {"project": project, "track": track, "reused": True}
+
+
 @app.post("/api/projects/{pid}/metronome-track")
 @_serialized_project_mutation
-def create_metronome_track(pid: str, request: Request, mode: str = "fixed", track_id: str = "", sensitivity: float = 0.35):
+def create_metronome_track(pid: str, request: Request, mode: str = "fixed", track_id: str = "", sensitivity: float = 0.35, sound: str | None = None):
     with METRONOME_TRACK_LOCK:
-        return _create_metronome_track_locked(pid, request, mode=mode, track_id=track_id, sensitivity=sensitivity)
+        return _create_metronome_track_locked(pid, request, mode=mode, track_id=track_id, sensitivity=sensitivity, sound=sound)
 
 
-def _create_metronome_track_locked(pid: str, request: Request, mode: str = "fixed", track_id: str = "", sensitivity: float = 0.35):
+def _create_metronome_track_locked(pid: str, request: Request, mode: str = "fixed", track_id: str = "", sensitivity: float = 0.35, sound: str | None = None):
     project = _project_for_actor(request, pid)
     from .project_kinds import require_kind
     require_kind(project, "audio")
+    if sound is not None:
+        project.metronome_sound = _metronome_sound(sound)
     from .metronome_grid import grid_settings, zone_signature
     duration_ms = project_duration_ms(project)
     if duration_ms <= 0:
@@ -6249,7 +6332,7 @@ def _create_metronome_track_locked(pid: str, request: Request, mode: str = "fixe
 
     def is_metronome_track(item: Track) -> bool:
         name = str(getattr(item, "name", "") or "").lower()
-        return str(getattr(item, "type", "") or "").lower() == "click" or "metronom" in name
+        return item.kind == "audio" and (item.type == "click" or "metronom" in name)
 
     existing = [item for item in project.tracks if is_metronome_track(item)]
     track = existing[0] if existing else None
@@ -6438,8 +6521,10 @@ def _create_metronome_track_locked(pid: str, request: Request, mode: str = "fixe
                 timeline_start_ms=0,
             )
         ]
+    track.metronome_sound = project.metronome_sound
     # Never overwrite the previously valid WAV with a partial render.
     try:
+        _stage_metronome_container(out, target_out)
         with out.open("r+b") as handle:
             os.fsync(handle.fileno())
         os.replace(out, target_out)
@@ -6471,6 +6556,8 @@ def _metronome_manual_for_zone(project: Project, left: str, right: str):
 def _update_metronome_zone_locked(pid: str, request: Request, time_ms: int, track_id: str):
     """Analyze one marker zone, replace only its PCM and envelope bins atomically."""
     import numpy as np
+    import soundfile as sf
+    from .metronome_sounds import metronome_clicks, pulse_index
     project = _project_for_actor(request, pid)
     from .metronome_grid import grid_settings, zone_signature
     grid_bpm, _ = grid_settings(project)
@@ -6488,7 +6575,7 @@ def _update_metronome_zone_locked(pid: str, request: Request, time_ms: int, trac
     zone_index = boundaries.index(start)
     left_id, right_id = keyed_boundaries[zone_index][1], keyed_boundaries[zone_index+1][1]
     manual_bpm = _metronome_manual_for_zone(project, left_id, right_id)
-    click_track = next((t for t in project.tracks if t.type == "click"), None)
+    click_track = next((t for t in project.tracks if t.kind == "audio" and t.type == "click"), None)
     if click_track is None:
         raise HTTPException(400, "Traccia metronomo assente")
     reference_id = track_id or project.metronome_reference_track_id
@@ -6514,46 +6601,39 @@ def _update_metronome_zone_locked(pid: str, request: Request, time_ms: int, trac
     original=audio_path(pid,click_track.filename)
     if not original.exists():
         raise HTTPException(409,"Audio metronomo non trovato")
-    temp=original.with_name(f".{original.stem}.{uuid.uuid4().hex}.tmp.wav")
+    temp=original.with_name(f".{original.stem}.{uuid.uuid4().hex}.tmp{original.suffix}")
     try:
-        with wave.open(str(original), "rb") as source:
-            if source.getnchannels()!=1 or source.getsampwidth()!=2 or source.getcomptype()!="NONE":
+        with sf.SoundFile(original) as source:
+            if source.channels != 1 or source.subtype != "PCM_16":
                 raise HTTPException(409,"Metronomo non compatibile con refresh parziale")
-            rate=source.getframerate(); frames=source.getnframes()
+            rate, frames = source.samplerate, source.frames
             lo=max(0,min(frames,round(start*rate/1000))); hi=max(lo,min(frames,round(end*rate/1000)))
             length=hi-lo
             pcm=np.zeros(length,dtype=np.int16)
-            click_len=max(1,round(.045*rate))
-            tone_t=np.arange(click_len,dtype=np.float64)/rate
+            clicks = metronome_clicks(click_track.metronome_sound or project.metronome_sound, rate)
             signature=zone_signature(project, left_id, right_id)
             tick_num, tick_den=map(int, signature.split("/"))
             from .timeline_editing import preroll_beats
             zone_tempos = {**project.metronome_zone_bpms, str(start): bpm}
             beats = preroll_beats(project, zoned_metronome_beats(project, duration, zone_tempos))
             for index, beat in enumerate(b for b in beats if start <= b < end):
-                local=round((beat-start)*rate/1000)
-                if local>=length:break
-                pos=index%tick_num
-                freq=1320.0 if pos==0 else (1100.0 if tick_den==8 and tick_num in {6,9,12} and pos%3==0 else 880.0)
-                tone=np.sin(2*np.pi*freq*tone_t)*np.exp(-tone_t*55.0)
-                peak=float(np.max(np.abs(tone)))
-                if peak: tone/=peak
-                count=min(click_len,length-local)
-                pcm[local:local+count]=np.asarray(np.clip(tone[:count],-1,1)*32767,dtype=np.int16)
-            audible_lo=max(0,min(length,round((project.metronome_start_ms-start)*rate/1000)))
-            audible_hi=length if project.metronome_stop_ms is None else max(0,min(length,round((project.metronome_stop_ms-start)*rate/1000)))
-            pcm[:audible_lo]=0; pcm[audible_hi:]=0
-            with wave.open(str(temp),"wb") as output:
-                output.setparams(source.getparams())
-                source.setpos(0)
-                remaining=lo
-                while remaining:
-                    chunk=min(65536,remaining);output.writeframesraw(source.readframes(chunk));remaining-=chunk
-                output.writeframesraw(pcm.tobytes())
-                source.setpos(hi);remaining=frames-hi
-                while remaining:
-                    chunk=min(65536,remaining);output.writeframesraw(source.readframes(chunk));remaining-=chunk
-                output.writeframes(b"")
+                local = round(beat * rate / 1000) - lo
+                if local >= length:
+                    break
+                tone = clicks[pulse_index(index % tick_num, tick_num, tick_den)]
+                count = min(len(tone), length - local)
+                pcm[local:local + count] = tone[:count]
+            audible_lo = max(0, round(project.metronome_start_ms * rate / 1000) - lo)
+            audible_hi = length if project.metronome_stop_ms is None else max(0, round(project.metronome_stop_ms * rate / 1000) - lo)
+            pcm[:audible_lo] = 0
+            pcm[audible_hi:] = 0
+            with sf.SoundFile(temp, "w", samplerate=rate, channels=1, subtype="PCM_16") as output:
+                for block in source.blocks(blocksize=65536, frames=lo, dtype="int16"):
+                    output.write(block)
+                output.write(pcm)
+                source.seek(hi)
+                for block in source.blocks(blocksize=65536, dtype="int16"):
+                    output.write(block)
         # Build metadata before atomic replacement; preserve old WAV on any failure.
         new_peaks=waveform_peaks(temp)
         with temp.open('r+b') as fd:os.fsync(fd.fileno())
@@ -6653,18 +6733,23 @@ def shift_adaptive_metronome(pid: str, request: Request, value: float = 0.0, uni
     project.metronome_shift_ms = max(-3600000, min(3600000, int(round(shift_ms))))
     beat_times = [max(0, int(p.time_ms) + project.metronome_shift_ms) for p in project.adaptive_tempo_map]
     beat_times = sorted(set(beat_times))
-    track = next((t for t in project.tracks if str(getattr(t,"type","")).lower()=="click" or "metronom" in str(getattr(t,"name","")).lower()), None)
+    track = next((t for t in project.tracks if t.kind == "audio" and (t.type == "click" or "metronom" in t.name.lower())), None)
     if track is None or not track.filename:
         raise HTTPException(400, "Traccia metronomo non trovata")
+    project.metronome_sound = track.metronome_sound or project.metronome_sound
+    track.metronome_sound = project.metronome_sound
     out = audio_path(pid, track.filename)
     staged = out.with_name(f".{out.stem}.{uuid.uuid4().hex}.tmp.wav")
     try:
         duration_ms = generate_adaptive_metronome_wav(project, staged, beat_times)
+        _limit_metronome_wav(staged, project.metronome_start_ms, project.metronome_stop_ms)
         peaks = waveform_peaks(staged)
+        _stage_metronome_container(staged, out)
         os.replace(staged, out)
     finally:
         staged.unlink(missing_ok=True)
     track.duration_ms = duration_ms
+    track.channels, track.channel_layout = 1, "mono"
     track.waveform_peaks = peaks
     track.waveform_revision = _track_waveform_revision(track, out) if track.waveform_peaks else ""
     track.clips = [Clip(id=(track.clips[0].id if track.clips else uuid.uuid4().hex[:10]), source_start_ms=0, source_end_ms=duration_ms, timeline_start_ms=0)]
@@ -8218,6 +8303,8 @@ def metronome_insert(pid: str, payload: dict, request: Request):
         project, extra = prepare_metronome_insert(original, payload.get("start_ms", 0), payload.get("pre_roll_bars", 0))
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
+    if "sound" in payload:
+        project.metronome_sound = _metronome_sound(payload["sound"])
     save_project(project)
     try:
         with METRONOME_TRACK_LOCK:
@@ -8243,7 +8330,7 @@ def configure_metronome_grid(pid: str, payload: dict, request: Request):
     project.metronome_bpm, project.metronome_time_signature = float(bpm), signature
     project.metronome_zone_bpms = {}
     save_project(project)
-    if not any(t.type == "click" for t in project.tracks):
+    if not any(t.kind == "audio" and t.type == "click" for t in project.tracks):
         return {"project": project, "track": None, "grid_only": True}
     try:
         with METRONOME_TRACK_LOCK:

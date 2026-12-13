@@ -209,6 +209,7 @@ class Track(BaseModel):
     music_part_id: str = Field(default='', max_length=64)
     music_source_model: str = Field(default='', max_length=160)
     music_generation: dict = Field(default_factory=dict, max_length=32)
+    metronome_sound: Literal["default", "cowbell"] | None = None
     midi_metronome: MidiMetronome | None = None
     midi_metronome_revision: str = Field(default="", max_length=64)
     midi_smf_type: Literal[0, 1, 2] = 1
@@ -528,6 +529,7 @@ class Project(BaseModel):
     auto_mix_snapshot: AutoMixSnapshot | None = None
     base_bpm: float | None = Field(default=None, gt=0, le=500)
     original_bpm: float | None = Field(default=None, gt=0, le=500)
+    metronome_sound: Literal["default", "cowbell"] = "default"
     metronome_mode: Literal["fixed", "zones", "adaptive"] = "fixed"
     vst_host_sync: bool = True
     vst_loop_enabled: bool = False

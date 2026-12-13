@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from .audio_backend import render_scope, selected as selected_audio_backend
+from .metronome_sounds import metronome_clicks, pulse_index
 from .models import AdaptiveTempoPoint, Clip, Project, Track
 from .plugins import chain_filter, effective_output_channels
 from .vst3_transport import project_scope,track_scope,render_settings
@@ -189,16 +190,8 @@ def generate_adaptive_metronome_wav(project: Project, out: Path, beat_times_ms: 
     except (TypeError, ValueError):
         numerator, denominator = 4, 4
     beats_per_bar = max(1, int(beats_per_bar or numerator))
-    click_len = max(1, round(0.045 * sample_rate))
+    clicks = metronome_clicks(project.metronome_sound, sample_rate)
     silence_chunk = b"\x00\x00" * 8192
-    def click_bytes(freq: float) -> bytes:
-        t = np.arange(click_len, dtype=np.float64) / sample_rate
-        wave_data = np.sin(2 * np.pi * freq * t) * np.exp(-t * 55.0)
-        peak = float(np.max(np.abs(wave_data))) if wave_data.size else 0.0
-        if peak > 0.0:
-            wave_data /= peak
-        return np.asarray(np.clip(wave_data, -1, 1) * 32767, dtype=np.int16).tobytes()
-    accent, secondary, regular = click_bytes(1320.0), click_bytes(1100.0), click_bytes(880.0)
     out.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(out), "wb") as handle:
         handle.setnchannels(1); handle.setsampwidth(2); handle.setframerate(sample_rate)
@@ -222,10 +215,14 @@ def generate_adaptive_metronome_wav(project: Project, out: Path, beat_times_ms: 
             if zone_signatures:
                 active_num, active_den = map(int, zone_signatures.get(str(zone_start_ms), project.time_signature).split('/'))
             pos = (beat_index - zone_start_index) % active_num
-            click = accent if pos == 0 else (secondary if active_den == 8 and active_num in {6,9,12} and pos % 3 == 0 else regular)
-            count = min(click_len, total_samples - cursor)
-            if count <= 0: break
-            handle.writeframesraw(click[:count * 2]); cursor += count
+            click = clicks[pulse_index(pos, active_num, active_den)]
+            end = total_samples
+            if beat_index + 1 < len(beat_times_ms):
+                end = min(end, round(float(beat_times_ms[beat_index + 1]) / 1000.0 * sample_rate))
+            count = min(len(click), end - cursor)
+            if count > 0:
+                handle.writeframesraw(click[:count].tobytes())
+                cursor += count
         remaining = total_samples - cursor
         while remaining > 0:
             count = min(8192, remaining); handle.writeframesraw(silence_chunk[:count * 2]); cursor += count; remaining -= count
@@ -296,21 +293,8 @@ def generate_metronome_wav(project: Project, out: Path, beats_per_bar: int | Non
     # multiply the playback speed merely because the denominator changes.
     beat_seconds = 60.0 / float(project.bpm)
     beat_samples = max(1.0, beat_seconds * sample_rate)
-    click_len = min(max(1, round(0.045 * sample_rate)), int(beat_samples))
+    clicks = metronome_clicks(project.metronome_sound, sample_rate)
     silence_chunk = b"\x00\x00" * 8192
-
-    def click_bytes(freq: float) -> bytes:
-        t = np.arange(click_len, dtype=np.float64) / sample_rate
-        env = np.exp(-t * 55.0)
-        wave_data = np.sin(2 * np.pi * freq * t) * env
-        peak = float(np.max(np.abs(wave_data))) if wave_data.size else 0.0
-        if peak > 0.0:
-            wave_data /= peak  # generated click is peak-normalized to exactly 0 dBFS
-        return np.asarray(np.clip(wave_data, -1, 1) * 32767, dtype=np.int16).tobytes()
-
-    accent = click_bytes(1320.0)
-    secondary_accent = click_bytes(1100.0)
-    regular = click_bytes(880.0)
     out.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(out), "wb") as handle:
         handle.setnchannels(1)
@@ -337,14 +321,9 @@ def generate_metronome_wav(project: Project, out: Path, beats_per_bar: int | Non
                     cursor += count
                     remaining -= count
             pos_in_bar = beat_index % beats_per_bar
-            if pos_in_bar == 0:
-                click = accent
-            elif denominator == 8 and numerator in {6, 9, 12} and pos_in_bar % 3 == 0:
-                click = secondary_accent
-            else:
-                click = regular
-            samples_to_write = min(click_len, total_samples - cursor)
-            handle.writeframesraw(click[: samples_to_write * 2])
+            click = clicks[pulse_index(pos_in_bar, numerator, denominator)]
+            samples_to_write = min(len(click), int(beat_samples), total_samples - cursor)
+            handle.writeframesraw(click[:samples_to_write].tobytes())
             cursor += samples_to_write
             beat_index += 1
             next_beat = origin + round(beat_index * beat_samples)
@@ -1322,7 +1301,12 @@ def render_track_export(
         render_track(track, source, rendered, apply_inserts=apply_inserts,**transport)
         gain = -120.0 if track.mute else track.volume_db
         pan = min(1.0, max(-1.0, track.pan))
-        filters = [f"volume={gain:.3f}dB", f"stereotools=balance_out={pan:.4f}"]
+        filters = [f"volume={gain:.3f}dB"]
+        if track.kind == "audio" and track.type == "click":
+            # The metronome stem is mono. Pan belongs to the project mix.
+            filters.append("aformat=channel_layouts=mono")
+        else:
+            filters.append(f"stereotools=balance_out={pan:.4f}")
         if project is not None:
             filters.append(project_time_pitch_filter(project))
         sample_rate = int(sample_rate) if int(sample_rate) in {44100, 48000, 96000} else 44100

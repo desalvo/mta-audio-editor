@@ -22,7 +22,7 @@ def editor(tmp_path, monkeypatch):
     p.metronome_bpm=120
     p.markers=[Marker(id='bridge',time_ms=3000,label='Bridge')]
     p.tracks=[Track(id='music',name='Music',filename='music.wav',duration_ms=6000,clips=[Clip(id='music-c',source_end_ms=6000)])]
-    sf.write(storage.audio_path(p.id,'music.wav'),np.zeros(6000*44100),44100)
+    sf.write(storage.audio_path(p.id,'music.wav'),np.zeros(6*44100),44100)
     storage.save_project(p)
     return TestClient(main.app,headers={'X-MTA-Request':'1'}),storage,p
 

@@ -229,7 +229,7 @@
       "line": 5696,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "fd771985fbe61914d1a66f8e20a3d6c9e97471e6258b9d9b1917cd28b5480d39",
-      "source_sha256": "6bacf1cee624b432eac6afd29f783e58cc271dec32bc529d8abb37df13d389b7",
+      "source_sha256": "ab497d062c1ec08949aeef8d49d8c182e5779ecaf77d30978dd18b9e9837b902",
       "category": "asset_download",
       "boundary": "Model/source/bank installation or source-metadata GET, not an audio inference dispatch. Download integrity, rights and external runtime acceptance remain separate.",
       "verification": "Explicit callsite review: response writes bounded installation assets or source manifests, no audio/score inference payload. Prior download/archive/security tests retained."
@@ -590,5 +590,14 @@
       "tests/test_r210_ai_job_center.py",
       "tests/test_r210_native_account_mail.py"
     ]
+  },
+  "cowbell_review_20261213": {
+    "base_commit": "6e12eb0ad11f48ec2bba58af70ce1db324b9ea71",
+    "date": "2026-12-13",
+    "evidence": [
+      "tests/test_r210_cowbell.py",
+      "docs/validation/r210/cowbell/bandit.json"
+    ],
+    "review": "The serialized mono metronome change route uses the existing actor-scoped project lookup and lock. It validates two sound IDs, reads project media and packaged samples, and creates a new unique project asset before saving. The existing waveform and clip metadata helpers are reused. No additional inference, billing, network or subprocess site."
   }
 }
