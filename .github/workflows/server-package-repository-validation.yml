@@ -36,8 +36,8 @@ jobs:
           fi
       - name: Validate package identity gate
         run: |
-          sudo apt-get update
-          sudo apt-get install -y dpkg-dev apt-utils createrepo-c rpm gnupg
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y dpkg-dev apt-utils createrepo-c rpm gnupg
           tmp=$(mktemp -d)
           mkdir -p "$tmp/bad/DEBIAN" "$tmp/out" "$tmp/incoming"
           printf 'Package: mta-audio-editor\nVersion: 0.3.0-1\nArchitecture: all\nMaintainer: Tests <test@example.org>\nDescription: Desktop package; should be rejected\n' > "$tmp/bad/DEBIAN/control"

@@ -42,8 +42,8 @@ jobs:
           [[ $(jq -r '.head_sha' <<<"$info") == "$GITHUB_SHA" ]] || { echo 'Source CI does not match publishing commit' >&2; exit 3; }
       - name: Install signing and repository tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y rpm rpm2cpio gnupg dpkg-dev apt-utils createrepo-c git jq rsync python3-rpm
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y rpm rpm2cpio gnupg dpkg-dev apt-utils createrepo-c git jq rsync python3-rpm
       - name: Download vetted native packages
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,3 +1,22 @@
+# 13 dicembre 2026 — isolamento delle fonti APT dei runner
+
+Un HTTP 403 del repository Microsoft sul runner Ubuntu ha bloccato la prova
+systemd prima della costruzione del DEB. Ora i comandi APT delle VM della CI
+usano la configurazione Ubuntu del runner, comprese le chiavi e i mirror
+della distribuzione, senza modificare il sistema. Restano invariati i test
+dei repository firmati nei container e i comandi di installazione degli
+utenti. Superati 264 test locali, inclusa la selezione delle fonti tramite
+APT in modalità di sola stampa degli URI.
+
+## Ubuntu CI package sources
+
+A Microsoft feed returned HTTP 403 before the systemd test could build
+its DEB. The CI virtual machines now use the runner's signed Ubuntu sources
+for each APT invocation. This preserves the distribution mirrors and keys.
+Container repository tests and end-user installers are unchanged. All 264
+targeted local tests passed, including source selection with APT in URI-only
+mode.
+
 # 13 dicembre 2026 — build macOS Intel e Android
 
 La suite completa su 4100edd ha superato 9.172 test con copertura del 78,46%.

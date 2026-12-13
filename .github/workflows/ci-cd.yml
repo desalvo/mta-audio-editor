@@ -41,8 +41,8 @@ jobs:
           cache: pip
       - name: Build sample-accurate VST3 host runtime
         run: |
-          sudo apt-get update
-          sudo apt-get install -y git cmake g++ make pkg-config libfreetype6-dev libasound2-dev libx11-dev libxext-dev libxrender-dev libxcomposite-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y git cmake g++ make pkg-config libfreetype6-dev libasound2-dev libx11-dev libxext-dev libxrender-dev libxcomposite-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev
           python scripts/build_vst3_runtime.py --wheel-dir "$RUNNER_TEMP/mta-host-wheels" --install
       - run: pip install -r requirements-dev.txt -r requirements-vst3.txt
       - run: pip check
@@ -53,7 +53,7 @@ jobs:
           python scripts/build_docs.py
           python scripts/build_vst3_manuals.py
       - name: Install FFmpeg for DSP preset validation
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg xvfb xauth openbox
+        run: bash .github/scripts/ubuntu-apt.sh update && bash .github/scripts/ubuntu-apt.sh install -y ffmpeg xvfb xauth openbox
       - name: Select Quality validation scope
         id: quality_scope
         env:
@@ -193,8 +193,8 @@ jobs:
           # Python 3.14 may resolve python-rtmidi from source even for pip's
           # metadata-only dry run. Audit the full dependency tree with its
           # actual ALSA/JACK build prerequisites; never skip native packages.
-          sudo apt-get update
-          sudo apt-get install -y g++ pkg-config libasound2-dev libjack-jackd2-dev
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y g++ pkg-config libasound2-dev libjack-jackd2-dev
           pip-audit -r requirements.txt --strict
           pip-audit -r requirements-native.txt --strict
           pip-audit -r requirements-lyrics.txt --strict
@@ -238,8 +238,8 @@ jobs:
       - name: Install cross-compiler dependencies
         shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y mingw-w64 libboost-dev git
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y mingw-w64 libboost-dev git
       - name: Cross-compile NNLS-Chroma / Chordino x64
         shell: bash
         run: |
@@ -906,8 +906,8 @@ jobs:
           cache: pip
       - name: Install Linux native dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg rpm pkg-config libopus-dev libgtk-3-0 libwebkit2gtk-4.1-0 libnotify4 libnss3 libasound2t64 libfreetype6-dev libasound2-dev libx11-dev libxext-dev libxrender-dev libxcomposite-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y ffmpeg rpm pkg-config libopus-dev libgtk-3-0 libwebkit2gtk-4.1-0 libnotify4 libnss3 libasound2t64 libfreetype6-dev libasound2-dev libx11-dev libxext-dev libxrender-dev libxcomposite-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev
           # audiopus_sys (sphn) must link the system Opus rather than invoke
           # an older bundled Opus CMake project incompatible with modern CMake.
           pkg-config --modversion opus
