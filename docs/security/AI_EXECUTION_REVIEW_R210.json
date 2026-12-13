@@ -564,7 +564,7 @@
     "scripts/server_packages/http_smoke.py": "sha256:9c3dbff644dd9ded9d54f18d5710772914c8953f5dd2bd1f5eb2901a3cdec898",
     "scripts/server_packages/install_runtime.py": "sha256:8c1c601da4557de75a6e4713f90b082513077f095cde30779f01cb1e830b5e87",
     "scripts/server_packages/prepare_runtime.py": "sha256:6d41230e6656c067adfd2cdbdcd4b40e340c33fa8aae15be613c994d93e0adbd",
-    "scripts/server_packages/smoke_offline_payload.py": "sha256:161661aedcbd62f65c05a95fa3552f358715b93af2469c34ac7e32889d305640",
+    "scripts/server_packages/smoke_offline_payload.py": "sha256:5515d5e398499da122d47d068d8810f074914a16f810fb02d601d13be0cb51f9",
     "scripts/server_packages/validate_stage.py": "sha256:95474790031ced65a0be8a5f6ddafa19af3ca0b175b4cd8347349c915c25e7ad",
     "scripts/server_packages/verify_native_installers.py": "sha256:417fe5d402cc3861470b2a6005b6ea7a5b7e18792ce438c2be51e794edd013aa",
     "scripts/server_packages/verify_offline_runtime.py": "sha256:decaaf733fd24e1f2aaf8fb91ea753aa7da75dce1c190cc6680d8742b4ba8c80",
@@ -12399,7 +12399,7 @@
     {
       "path": "scripts/server_packages/smoke_offline_payload.py",
       "function": "smoke",
-      "line": 24,
+      "line": 26,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "de3be79bd096cd7d2e5a5bb1b4101a8ae6b615392374474a87970c7900c77d12",
@@ -12413,7 +12413,7 @@
     {
       "path": "scripts/server_packages/smoke_offline_payload.py",
       "function": "smoke",
-      "line": 27,
+      "line": 29,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "3358442bc90874b4fb6ef58cb746f7669b4263f45c49b7d9066a0920990111b8",
@@ -12427,7 +12427,7 @@
     {
       "path": "scripts/server_packages/smoke_offline_payload.py",
       "function": "smoke",
-      "line": 30,
+      "line": 32,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "d6759300b85be587d9eb01f060abf4be1b4243a3cf57a6afb2aeb312e2f32485",
@@ -12441,7 +12441,7 @@
     {
       "path": "scripts/server_packages/smoke_offline_payload.py",
       "function": "smoke",
-      "line": 31,
+      "line": 33,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "5fc48b49a24f1fcd25d34fe484bfd1285b56b38113bfc21a68b415f13d7ab044",
@@ -13147,5 +13147,12 @@
       "docs/validation/r210/cowbell/bandit.json"
     ],
     "review": "The serialized mono metronome change route uses the existing actor-scoped project lookup and lock. It validates two sound IDs, reads project media and packaged samples, and creates a new unique project asset before saving. The existing waveform and clip metadata helpers are reused. No additional inference, billing, network or subprocess site."
+  },
+  "mono_payload_review_20261213": {
+    "base_commit": "8f3a7e62d566e8c459594b422b319e18d3fe1393",
+    "scope": "The offline server smoke test reads two fixed WAV paths with the standard library and validates distinct non-silent mono PCM before installing the extracted payload. All four existing process calls keep their arguments and boundaries. No new model execution, network access or subprocess site.",
+    "evidence": [
+      "tests/test_server_native_payload_smoke_208.py"
+    ]
   }
 }

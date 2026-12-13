@@ -17,11 +17,19 @@ def test_metronome_honours_signature_denominator(tmp_path):
     generate_metronome_wav(_project("6/8"), p6)
     with wave.open(str(p4), "rb") as a, wave.open(str(p6), "rb") as b:
         assert a.getnframes() == b.getnframes()
-    # Meter changes must not alter the audible pulse rate; compound meters only
-    # change grouping/accent structure.
-    source = Path("app/audio_engine.py").read_text(encoding="utf-8")
-    assert "beat_seconds = 60.0 / float(project.bpm)" in source
-    assert "numerator in {6, 9, 12}" in source
+        assert a.getnchannels() == b.getnchannels() == 1
+        assert a.getframerate() == b.getframerate() == 44100
+        # Compare actual half-second pulses, including the secondary accent
+        # and the different positions where 4/4 and 6/8 restart the bar.
+        four = [a.readframes(22050) for _ in range(8)]
+        six = [b.readframes(22050) for _ in range(8)]
+    accent, beat = four[:2]
+    secondary = six[3]
+    assert len({accent, secondary, beat}) == 3
+    for pulse in (accent, secondary, beat):
+        assert any(pulse[:128]) and not any(pulse[4410:])
+    assert four == [accent, beat, beat, beat] * 2
+    assert six == [accent, beat, beat, secondary, beat, beat, accent, beat]
 
 
 def test_r179_ui_features_present():

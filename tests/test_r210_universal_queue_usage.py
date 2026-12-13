@@ -1,4 +1,5 @@
 """Resource projection across all adapters, without changing ledger settlement."""
+from contextlib import contextmanager
 import json
 import os
 import sys
@@ -30,17 +31,29 @@ def add(uid, *, ident='ledger', kind='demucs', source='cgroup', status='done', u
             con.execute('INSERT INTO ai_verified_gpu_evidence VALUES(?,?)', (ident, evidence))
 
 
+@contextmanager
+def unchanged_ledger():
+    """Exclude concurrent scheduler commits while checking read-only projections."""
+    with auth.db() as guard:
+        # Readers still use independent connections. An accidental writer in
+        # the projection would conflict with this reservation and fail.
+        guard.execute('BEGIN IMMEDIATE')
+        version = guard.execute('PRAGMA data_version').fetchone()[0]
+        before = auth.db_path().read_bytes()
+        yield
+        assert guard.execute('PRAGMA data_version').fetchone()[0] == version
+        assert auth.db_path().read_bytes() == before
+
+
 @pytest.mark.parametrize('kind', ['whisper','chords-ml','markers','demucs','sam-audio','backing-vocals','singer-separation','future-adapter'])
 def test_historical_all_adapters_in_queue_and_admin(ledger, kind):
     add(ledger, kind=kind, source='gpu-kernel-verified', usage={'cpu_seconds':12.5,'gpu_seconds':3.25}, evidence=3.25)
-    before = auth.db_path().read_bytes()
     for value in (queue.get('job'), ai_queue_admin.query()['jobs'][0]):
         assert value['cpu_seconds'] == 12.5
         assert value['gpu_seconds'] == 3.25
     # Administrative query may initialize its own tables; projection itself is read-only.
-    before = auth.db_path().read_bytes()
-    assert enrich({'actor_user_id':ledger,'job_id':'job'})['gpu_seconds'] == 3.25
-    assert auth.db_path().read_bytes() == before
+    with unchanged_ledger():
+        assert enrich({'actor_user_id':ledger,'job_id':'job'})['gpu_seconds'] == 3.25
 
 
 @pytest.mark.parametrize('source,evidence', [('worker',None),('cgroup',None),('unmetered',None),('gpu-kernel-verified',None),('gpu-kernel-verified',8)])

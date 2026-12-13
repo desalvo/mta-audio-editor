@@ -2,13 +2,14 @@
 import json
 from pathlib import Path
 import subprocess
+from types import SimpleNamespace
 
 import pytest
 
-from app import ai_arranger_runtime as queue, auth
+from app import ai_arranger_runtime as queue, ai_job_statistics, auth
 from app.ai_compute_diagnostics import store, read
 from app.ai_queue_usage import enrich
-from test_r210_universal_queue_usage import ledger as ledger, add
+from test_r210_universal_queue_usage import ledger as ledger, add, unchanged_ledger
 
 
 def test_multistage_live_gpu_and_cpu_advance_beyond_last_checkpoint(ledger):
@@ -42,14 +43,16 @@ def test_partial_diagnostic_sample_preserves_other_resource_and_allows_refinemen
 def test_missing_gpu_uses_fixed_statistical_duration_only(ledger, monkeypatch, state):
     with queue._db() as con:
         con.execute('UPDATE jobs SET state=?,started_at=100,completed_at=112.5 WHERE job_id=?', (state,'job'))
-    before = auth.db_path().read_bytes()
-    first = queue.get('job')
-    monkeypatch.setattr(queue.time,'time',lambda:10000)
-    second = queue.get('job')
+    with unchanged_ledger():
+        first = queue.get('job')
+        # Don't alter process-wide time for background mail or billing services.
+        clock = SimpleNamespace(time=lambda: 10000, sleep=queue.time.sleep)
+        monkeypatch.setattr(queue, 'time', clock)
+        monkeypatch.setattr(ai_job_statistics, 'time', clock)
+        second = queue.get('job')
     for result in [first,second]:
         assert result['gpu_statistics'] == {'seconds':12.5,'estimated':True,'source':'job-duration','billable':False}
         assert result['gpu_seconds'] is None and result['gpu_seconds_estimated'] is None
-    assert auth.db_path().read_bytes() == before
 
 
 def test_verified_zero_wins_over_duration_and_queued_job_has_zero_statistics(ledger):
@@ -117,7 +120,7 @@ def test_report_finds_non_uuid_link_without_adding_queue_job_twice(ledger):
 def test_running_fallback_advances_and_does_not_change_telemetry(tmp_path, monkeypatch):
     monkeypatch.setattr(queue,'_ROOT',tmp_path)
     clock=[110.]
-    monkeypatch.setattr(queue.time,'time',lambda:clock[0])
+    monkeypatch.setattr(ai_job_statistics, 'time', SimpleNamespace(time=lambda: clock[0]))
     row={'job_id':'live','state':'running','started_at':100,'completed_at':None}
     assert queue._with_live_progress(row)['gpu_statistics']['seconds']==10
     clock[0]=113

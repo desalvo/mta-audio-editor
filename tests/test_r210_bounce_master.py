@@ -198,7 +198,7 @@ const document={createElement(){return {setAttribute(){},addEventListener(){},fo
     check="""openTrackContextMenuAt('t',900,700);
 assert.equal(inspectorRefreshes,1);
 assert.equal((html.match(/<details/g)||[]).length,4);
-for(const action of ['duplicateTrack','renameTrack','bounceToTrack','openTrackStemWorkflow','openAiRemixPanel','openSampleEditor','recalculateBpmFromTrack','openTextAnalysisChooser','extractMarkersFromTrack','openMetronomeSettings','refreshGeneratedTrackFromContext','openTrackDelayDialog','addTimelineChordAtPlayhead','addTimelineMarkerAtPlayhead','deleteSelection','deleteTracksByIds'])assert.ok(html.includes(action),action);
+for(const action of ['changeMetronomeSound','duplicateTrack','renameTrack','bounceToTrack','openTrackStemWorkflow','openAiRemixPanel','openSampleEditor','recalculateBpmFromTrack','openTextAnalysisChooser','extractMarkersFromTrack','openMetronomeSettings','refreshGeneratedTrackFromContext','openTrackDelayDialog','addTimelineChordAtPlayhead','addTimelineMarkerAtPlayhead','deleteSelection','deleteTracksByIds'])assert.ok(html.includes(action),action);
 assert.ok(html.includes('aria-keyshortcuts="B"'));
 assert.ok(html.includes('createEmptyTimelineTrack'));assert.ok(html.includes('openInsertProjectFileDialog'));
 assert.ok(html.includes('selectAllTracks()'));assert.ok(!html.includes('selectAllTimelineSegments()'));
@@ -208,4 +208,6 @@ assert.match(html,/disabled[^>]*joinSelectedTimelineSegments/);
 joinPair=['a','b'];openTrackContextMenuAt('t',900,700,true);
 assert.doesNotMatch(html,/disabled[^>]*joinSelectedTimelineSegments/);
 """
-    subprocess.run(['node','-e',setup+'\n'.join(function(name) for name in ('projectAllowsTrackKind','timelineCreationMenu','openTrackContextMenuAt'))+check],check=True)
+    functions = ('projectAllowsTrackKind', 'timelineCreationMenu', 'isAudioMetronome',
+                 'metronomeSoundMenu', 'openTrackContextMenuAt')
+    subprocess.run(['node', '-e', setup + '\n'.join(function(name) for name in functions) + check], check=True)

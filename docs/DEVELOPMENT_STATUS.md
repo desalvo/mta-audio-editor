@@ -1,3 +1,21 @@
+# 13 dicembre 2026 — verifica della build del metronomo mono
+
+Su 8f3a7e6 tre test hanno bloccato la pubblicazione. Ora il test del ritmo
+misura gli accenti nel WAV mono e quello del menu carica anche i comandi
+della sonorità. Il test delle statistiche GPU esclude le scritture concorrenti
+delle notifiche durante la verifica in sola lettura del database. I controlli
+sui DEB e RPM estratti richiedono due campioni Cowbell distinti, mono, PCM16
+a 48 kHz. Superati 232 test locali mirati, inclusi i 61 controlli di sicurezza.
+
+## Mono metronome build checks
+
+Three test failures blocked publication on 8f3a7e6. The rhythm test now
+checks the accents in the rendered mono WAV and the menu test loads the
+sound controls. The GPU statistics test isolates read-only database checks
+from concurrent notification writes. Extracted DEB and RPM packages must
+contain two distinct mono PCM16 Cowbell samples at 48 kHz. All 232 targeted
+local tests passed, including 61 security checks.
+
 # 13 dicembre 2026 — metronomo audio mono, Default e Cowbell
 
 In 0.3.0-r210 il metronomo standard, a zone e adattivo usa Default oppure

@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import wave
 
 
 def smoke(root: Path) -> None:
@@ -19,6 +20,7 @@ def smoke(root: Path) -> None:
         raise ValueError('Package lacks application entrypoints or requirements')
     if not wheels.is_dir() or not list(wheels.glob('*.whl')):
         raise ValueError('Package lacks offline wheels')
+    check_metronome_samples(app)
     with tempfile.TemporaryDirectory(prefix='mta-offline-payload-') as tmp:
         venv = Path(tmp) / 'venv'
         subprocess.run([sys.executable, '-m', 'venv', str(venv)], check=True)
@@ -31,6 +33,29 @@ def smoke(root: Path) -> None:
         subprocess.run([str(python), '-c',
                         'import app.main; import app.ai_cgroup_launcher; import pedalboard,av,mido; assert all(hasattr(pedalboard.VST3Plugin,n) for n in ("_mta_set_transport","_mta_set_musical_position","_mta_process_sidechain")); from app.cpp_audio import runtime; runtime(); print("OFFLINE_PAYLOAD_OK: C++ DSP ABI 1 and VST3/MIDI runtime")'],
                        cwd=app, env=env, check=True)
+
+
+def check_metronome_samples(app: Path) -> None:
+    """Check both recorded voices in the extracted DEB or RPM before installing."""
+    samples = []
+    for name in ('cowbell-accent.wav', 'cowbell-beat.wav'):
+        path = app / 'app/static/metronome' / name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError(f'Missing metronome sample {name}')
+        try:
+            with wave.open(str(path), 'rb') as stream:
+                frames = stream.getnframes()
+                if (stream.getnchannels(), stream.getsampwidth(), stream.getframerate()) != (1, 2, 48000):
+                    raise ValueError(f'Expected mono 16-bit 48 kHz metronome sample {name}')
+                data = stream.readframes(48000)
+                if len(data) != frames * 2 or not any(data):
+                    raise ValueError(f'Truncated or silent metronome sample {name}')
+                samples.append(data)
+        except (wave.Error, EOFError) as exc:
+            raise ValueError(f'Invalid metronome sample {name}') from exc
+    if samples[0] == samples[1]:
+        raise ValueError('Metronome accent and beat must be distinct')
+    print('OFFLINE_PAYLOAD_OK: mono cowbell accent and beat')
 
 
 def main() -> int:
