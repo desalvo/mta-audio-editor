@@ -1,3 +1,26 @@
+# 13 dicembre 2026 — build macOS Intel e Android
+
+La suite completa su 4100edd ha superato 9.172 test con copertura del 78,46%.
+La matrice server ha superato tutti gli otto job. Due build hanno bloccato
+la pubblicazione degli installer. Sul runner Intel la compilazione di FFmpeg
+richiedeva Python 3.15 e Homebrew tentava di sostituire i collegamenti del
+runner. Ora Homebrew installa questa dipendenza con `--skip-link` e la build
+verifica sia FFmpeg sia FFprobe. Android limita i worker di Gradle a due e
+riprova il download in caso di HTTP 429 dopo 30, 90 e 180 secondi. I test
+dei campioni per i pacchetti server coprono anche frequenza, profondità e
+intestazione WAV non valide. Superati 246 test locali mirati.
+
+## macOS Intel and Android builds
+
+All 9,172 executed tests on 4100edd passed with 78.46% coverage. All eight
+server jobs passed. The Intel build now installs Homebrew Python 3.15 with
+`--skip-link` so FFmpeg dependencies can use it without replacing the runner's
+Python links. Both FFmpeg and FFprobe must start. The Android build limits
+Gradle to two workers and retries HTTP 429 responses after 30, 90 and 180
+seconds. Other failures stop the build. Server package tests also cover
+invalid WAV headers, sample rates and bit depths. All 246 targeted local tests
+passed.
+
 # 13 dicembre 2026 — verifica della build del metronomo mono
 
 Su 8f3a7e6 tre test hanno bloccato la pubblicazione. Ora il test del ritmo

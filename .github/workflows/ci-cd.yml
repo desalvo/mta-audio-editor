@@ -563,7 +563,16 @@ jobs:
       - name: Install FFmpeg
         shell: bash
         run: |
+          set -euo pipefail
+          if [[ "${{ matrix.arch }}" == "x64" ]]; then
+            # Intel builds FFmpeg from source. Meson needs Homebrew Python,
+            # while the runner already owns /usr/local/bin/python3 and idle3.15.
+            # Install the build dependency in its keg without replacing those links.
+            brew install --skip-link python@3.15
+          fi
           brew install ffmpeg
+          ffmpeg -version
+          ffprobe -version
           echo "MTA_NATIVE_FFMPEG=$(command -v ffmpeg)" >> "$GITHUB_ENV"
           echo "MTA_NATIVE_FFPROBE=$(command -v ffprobe)" >> "$GITHUB_ENV"
       - name: Provision bundled Chordino runtime
@@ -696,11 +705,11 @@ jobs:
           fi
       - name: Compile Android sources preflight
         shell: bash
-        run: gradle -p mobile/android :app:compileDebugJavaWithJavac --stacktrace
+        run: bash scripts/ci_android_gradle.sh :app:compileDebugJavaWithJavac
       - name: Build Android debug APK and release AAB
         shell: bash
         run: |
-          gradle -p mobile/android :app:assembleDebug :app:bundleRelease :app:assembleRelease --stacktrace
+          bash scripts/ci_android_gradle.sh :app:assembleDebug :app:bundleRelease :app:assembleRelease
       - name: Package Android artifacts
         shell: bash
         run: |

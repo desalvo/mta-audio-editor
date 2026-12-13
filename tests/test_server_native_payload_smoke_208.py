@@ -24,7 +24,7 @@ def test_missing_wheels_rejected(tmp_path):
         mod.smoke(tmp_path)
 
 
-@pytest.mark.parametrize('damage', [None, 'accent', 'beat', 'stereo', 'same', 'truncated', 'silent'])
+@pytest.mark.parametrize('damage', [None, 'accent', 'beat', 'stereo', 'same', 'truncated', 'silent', 'rate', 'depth', 'invalid'])
 def test_cowbell_payload(tmp_path, damage):
     import shutil
     import wave
@@ -39,13 +39,15 @@ def test_cowbell_payload(tmp_path, damage):
         (folder / f'cowbell-{damage}.wav').unlink()
     elif damage == 'same':
         shutil.copyfile(folder / 'cowbell-accent.wav', beat)
+    elif damage == 'invalid':
+        beat.write_bytes(b'not a wave')
     elif damage == 'truncated':
         beat.write_bytes(beat.read_bytes()[:-100])
     else:
         with wave.open(str(beat), 'wb') as stream:
             stream.setnchannels(2 if damage == 'stereo' else 1)
-            stream.setsampwidth(2)
-            stream.setframerate(48000)
+            stream.setsampwidth(1 if damage == 'depth' else 2)
+            stream.setframerate(44100 if damage == 'rate' else 48000)
             stream.writeframes(bytes(200) if damage == 'silent' else bytes([1]) * 200)
     with pytest.raises(ValueError, match='[Mm]etronome'):
         mod.check_metronome_samples(tmp_path)
