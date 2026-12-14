@@ -38,4 +38,4 @@ def test_workflow_runs_version_cycles_and_signed_rpm():
     assert 'scripts/server_packages/test_rpm_version_cycle.sh' in src
     assert 'scripts/repositories/test_signed_rpm_repository_ci.sh' in src
     assert 'MTA_RPM_RELEASE=0.207.early' in src
-    assert "MTA_SERVER_VERSION='0.3.0~early.207'" in src
+    assert 'MTA_SERVER_VERSION="$(cat VERSION)~early.$(cat REVISION)+pkg1" MTA_SERVER_OUTPUT="$RUNNER_TEMP/old-out"' in src

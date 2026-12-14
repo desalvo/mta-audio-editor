@@ -547,7 +547,7 @@
     "scripts/repositories/r2_publish.py": "sha256:8e483bb8e1adac29ba33cd61197918738db10c489eb8804f264a9e5d12cdd4ff",
     "scripts/repositories/restore_previous_channel.py": "sha256:010e3eab6b14cf576674dfe0e70600df8d879baf8741ba6e776aad0a1351660d",
     "scripts/repositories/retain_channel_packages.py": "sha256:2f78e3cad889dcfb565e9707ab1a21fc8ea1fffb2686ce8889912ed08aed8549",
-    "scripts/repositories/verify_public_pages.py": "sha256:9aa5519f86468c75e48f66e2a2cac3695c4b49316f2dd097fe00bce22b071256",
+    "scripts/repositories/verify_public_pages.py": "sha256:c6a9807eb5e910cf1ed8250a86e54adb1c410715cbbca0d75f3c8f24d1cda9a4",
     "scripts/resolve_ace_step_version.py": "sha256:8f091352108b3dbf6d2a7e3b339b4a77c33475fbe0a97337fc2f8595d253d8e6",
     "scripts/restore_application_dump.py": "sha256:567779d4f00b746b5fd7499a4e4c740342cf926cabe0fd0493ccc1e961ab56a2",
     "scripts/review_optional_vst3.py": "sha256:36153de0399891619634209709a455cbbc450f59c7a62789aff9e7e06de31252",

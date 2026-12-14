@@ -110,8 +110,8 @@ def test_workflow_produces_small_bundle_preserving_full_retention(tmp_path):
     assert './rpm/early/el9/repodata/repomd.xml.asc' in names
     assert (tree / 'rpm/early/el9/packages/server.rpm').read_bytes() == b'payload'
     assert (tmp_path / 'pages-site.sha256').read_text().strip() == MOD.sha256_file(archive)
-    assert any(s.get('with', {}).get('name') == 'signed-mta-pages-${{ inputs.channel }}' for s in steps)
-    assert any(s.get('with', {}).get('name') == 'signed-mta-pages-site-${{ inputs.channel }}' for s in steps)
+    assert any(s.get("with", {}).get("name") == "signed-mta-pages-${{ env.CHANNEL }}" for s in steps)
+    assert any(s.get("with", {}).get("name") == "signed-mta-pages-site-${{ env.CHANNEL }}" for s in steps)
 
 
 def test_two_channels_use_independent_download_directories(tmp_path, monkeypatch):

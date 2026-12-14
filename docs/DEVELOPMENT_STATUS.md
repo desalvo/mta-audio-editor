@@ -1,3 +1,16 @@
+# 14 dicembre 2026 — aggiornamenti APT e DNF del server early
+
+La revisione dell’applicazione rimane 0.3.0-r210 PRE-RC. I DEB includono
+ora run e tentativo per consentire aggiornamenti da +pkg1 e fra build della
+stessa revisione. Il test systemd prova il ciclo a partire da +pkg1.
+Gli indici APT e le firme DNF pubbliche devono corrispondere ai file
+verificati sul runner. Procedura e limiti in PAGES_SIGNED_SERVER_PUBLISHING.md.
+
+Server DEBs now have a unique version per build and attempt. The protected
+publisher checks public APT and DNF metadata before retiring RPMs. Only
+the owner can request early signing via a marked main push. Stable remains
+manual. The release checklist stays at 34/42.
+
 # 13 dicembre 2026 — isolamento delle fonti APT dei runner
 
 Un HTTP 403 del repository Microsoft sul runner Ubuntu ha bloccato la prova
