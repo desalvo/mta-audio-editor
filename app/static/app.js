@@ -74,6 +74,7 @@ let persistedProjectSnapshot=null, projectLeavePending=null, projectNavigationAp
 let autosaveTimer=null, autosaveBusy=false, autosaveQueued=false, autosaveEnabled=true, projectDirty=false, stemPollTimer=null, activeStemJob=null, activeStemProjectId=null;
 let lyricsPdfPreviewObjectUrl=null;
 let nativeRecentProjects=[];
+let nativeRecentWrite=Promise.resolve(), nativeProjectOpening=false;
 let preferredStemCount=Number(MtaPreferences.getItem('mtaStemCount')||0);if(preferredStemCount!==0&&(preferredStemCount<2||preferredStemCount>64))preferredStemCount=0;
 function setPreferredStemCount(value){const n=Number(value||0);preferredStemCount=(n===0||(n>=2&&n<=64))?n:0;MtaPreferences.setItem('mtaStemCount',String(preferredStemCount));}
 let preferredStemExecution=MtaPreferences.getItem('mtaStemExecution')||'auto';if(!['auto','local','server'].includes(preferredStemExecution))preferredStemExecution='auto';
@@ -462,10 +463,19 @@ function recentProjectIds(){
   if(currentUser?.native_single_user)return [...nativeRecentProjects];
   try{return JSON.parse(MtaPreferences.getItem('mtaRecentProjects')||'[]').filter(Boolean)}catch(e){return[]}
 }
-async function persistNativeRecentProjects(){
+function persistNativeRecentProjects(){
   if(!currentUser?.native_single_user)return;
-  const bridge=await waitForNativeApi();
-  if(bridge?.set_recent_projects){try{const result=await bridge.set_recent_projects(nativeRecentProjects);if(Array.isArray(result?.recent_projects))nativeRecentProjects=result.recent_projects.map(String).filter(Boolean).slice(0,15)}catch(e){console.warn('Persist recent projects failed',e)}}
+  // Bridge calls run on separate threads. Never let an old reply undo a later selection.
+  const pending=nativeRecentProjects;
+  nativeRecentWrite=nativeRecentWrite.then(async()=>{
+    const bridge=await waitForNativeApi();
+    if(pending!==nativeRecentProjects||!bridge?.set_recent_projects)return;
+    const result=await bridge.set_recent_projects(nativeRecentProjects);
+    if(pending===nativeRecentProjects&&Array.isArray(result?.recent_projects)){
+      nativeRecentProjects=result.recent_projects.map(String).filter(Boolean).slice(0,15);
+    }
+  }).catch(e=>console.warn('Persist recent projects failed',e));
+  return nativeRecentWrite;
 }
 function rememberRecentProject(id){
   if(!id)return;const ids=[String(id),...recentProjectIds().filter(x=>String(x)!==String(id))].slice(0,15);
@@ -490,7 +500,7 @@ function showProjectOpenProgress(pct,message){
 }
 function finishProjectOpenProgress(){setMobileBusy(false);if(document.querySelector('.utility-modal .project-open-progress'))$('#utilityBackdrop')?.classList.add('hidden')}
 function projectPickerRows(projects,emptyMessage){
-  return projects.length?`<div class="project-picker-list">${projects.map(p=>{const shared=(p.shared_with_user_ids||[]).length>0||(currentUser&&p.owner_user_id&&p.owner_user_id!==currentUser.id);return `<button class="project-picker-row" onclick="openProjectFromPicker('${esc(p.id)}')"><span><b>${shared?'⌘ ':''}${esc(p.title)}</b><small>${shared?'Shared · ':''}${esc(p.target||'DAW')}</small></span><strong>Apri ›</strong></button>`}).join('')}</div>`:`<p class="hint">${esc(emptyMessage)}</p>`;
+  return projects.length?`<div class="project-picker-list">${projects.map(p=>{const shared=(p.shared_with_user_ids||[]).length>0||(currentUser&&p.owner_user_id&&p.owner_user_id!==currentUser.id);return `<button class="project-picker-row" data-project-id="${esc(p.id)}" onclick="openProjectFromPicker(this.dataset.projectId)"><span><b>${shared?'⌘ ':''}${esc(p.title)}</b><small>${shared?'Shared · ':''}${esc(p.target||'DAW')}</small></span><strong>Apri ›</strong></button>`}).join('')}</div>`:`<p class="hint">${esc(emptyMessage)}</p>`;
 }
 async function openProjectFromPicker(id){closeUtilityModal();await openP(id)}
 async function openProjectSelector(){
@@ -511,15 +521,65 @@ async function openRecentProjects(){
   const bridge=await waitForNativeApi();
   if(!bridge?.list_recent_projects)return toast('Bridge nativo non disponibile. Riprova tra un istante.');
   try{
+    await nativeRecentWrite;
     const result=await bridge.list_recent_projects();
+    if(result?.ok===false)throw new Error(result.error||tr('Cannot read recent projects','Lettura dei progetti recenti fallita'));
     const recent=Array.isArray(result?.projects)?result.projects:[];
-    const body=recent.length?`<div class="project-picker-list">${recent.map(p=>`<button class="project-picker-row" onclick="openRecentNativeProject('${esc(p.id)}')"><span><b>${esc(p.name||'Project')}</b><small>${esc(p.path||'')}</small></span><strong>Apri ›</strong></button>`).join('')}</div>`:'<p class="hint">Nessun progetto recente ancora disponibile.</p>';
+    const body=recent.length?`<div class="project-picker-list">${recent.map(p=>`<button class="project-picker-row" data-project-id="${esc(p.id)}" onclick="openRecentNativeProject(this.dataset.projectId)"><span><b>${esc(p.name||'Project')}</b><small>${esc(p.path||'')}</small></span><strong>Apri ›</strong></button>`).join('')}</div>`:'<p class="hint">Nessun progetto recente ancora disponibile.</p>';
     showUtilityModal('Open recent',`${body}<div class="utility-actions"><button class="utility-btn secondary" onclick="closeUtilityModal()">Annulla</button></div>`);
   }catch(e){toast('Impossibile leggere i progetti recenti: '+e.message)}
 }
 async function openRecentNativeProject(id){
-  const bridge=await waitForNativeApi();if(!bridge?.open_recent_project)return toast('Bridge nativo non disponibile.');showProjectOpenProgress(8,'Apertura progetto recente…');
-  try{const result=await bridge.open_recent_project(id);if(!result?.ok||!result?.project?.id)throw new Error(result?.error||'Progetto recente non disponibile');showProjectOpenProgress(40,'Inizializzazione tracce e metadata…');current=result.project;await offerFlacMigrationOnOpen();rememberRecentProject(current.id);selectedTrackId=current.tracks?.[0]?.id||null;resetProjectUiForOpen();resetSessionHistory();render();showProjectOpenProgress(70,'Caricamento waveform e interfaccia…');await refresh();showProjectOpenProgress(88,'Preparazione motore audio…');schedulePlaybackPrewarm(40);focusProjectWorkspace();showProjectOpenProgress(100,'Progetto pronto');finishProjectOpenProgress();toast('Progetto recente aperto')}catch(e){finishProjectOpenProgress();toast('Apertura progetto recente fallita: '+e.message)}
+  if(!id)return false;
+  return openBoundNativeProject(id);
+}
+async function openBoundNativeProject(id=null){
+  if(nativeProjectOpening)return false;
+  if(activeStemJob){toast(tr('Wait for separation to finish.','Attendi la fine della separazione.'));return false}
+  nativeProjectOpening=true;
+  const previousId=current?.id;
+  let progress=false;
+  try{
+    const bridge=await waitForNativeApi();
+    if(!(id===null?bridge?.open_project:bridge?.open_recent_project)){
+      toast(tr('Native bridge unavailable. Try again.','Bridge nativo non disponibile. Riprova tra un istante.'));
+      return false;
+    }
+    if(current?.id!==previousId||activeStemJob||!await prepareProjectLeave())return false;
+    if(current?.id!==previousId||activeStemJob)return false;
+    const approved=current, approvedSerial=projectMutationSerial;
+    progress=true;
+    showProjectOpenProgress(8,id===null?'Selezione e lettura file progetto…':'Apertura progetto recente…');
+    const result=id===null?await bridge.open_project():await bridge.open_recent_project(id);
+    if(result?.cancelled||current!==approved||current?.id!==previousId||activeStemJob)return false;
+    if(projectMutationSerial!==approvedSerial){
+      toast(tr('Project changed while opening. Try again.','Il progetto è cambiato durante l’apertura. Riprova.'));
+      return false;
+    }
+    if(!result?.ok||!result?.project?.id)throw new Error(result?.error||tr('Project unavailable','Progetto non disponibile'));
+    stopPlayback();
+    if(previousId&&previousId!==result.project.id)releaseProjectPreviewCache(previousId);
+    playCursorMs=0;pendingExportConfig=null;
+    showProjectOpenProgress(42,'Inizializzazione tracce e metadata…');
+    current=result.project;
+    await offerFlacMigrationOnOpen();
+    rememberRecentProject(current.id);
+    selectedTrackId=current.tracks?.[0]?.id||null;
+    resetProjectUiForOpen();resetSessionHistory();render();
+    showProjectOpenProgress(70,'Caricamento waveform e interfaccia…');
+    await refresh();
+    showProjectOpenProgress(88,'Preparazione motore audio…');
+    schedulePlaybackPrewarm(40);focusProjectWorkspace();
+    showProjectOpenProgress(100,'Progetto pronto');
+    toast(id===null?'Progetto aperto dal filesystem':'Progetto recente aperto');
+    return true;
+  }catch(e){
+    toast(tr('Could not open project','Apertura progetto fallita')+': '+e.message);
+    return false;
+  }finally{
+    nativeProjectOpening=false;
+    if(progress)finishProjectOpenProgress();
+  }
 }
 function openLocalProject(){
   if(currentUser?.native_single_user)return openProjectArchive();
@@ -650,10 +710,7 @@ async function saveProjectLocal(){
   window.location.href=`/api/projects/${current.id}/archive`;
 }
 async function openProjectArchive(){
-  if(currentUser?.native_single_user&&window.pywebview?.api?.open_project){
-    showProjectOpenProgress(5,'Selezione e lettura file progetto…');
-    try{if(!await prepareProjectLeave()){finishProjectOpenProgress();return}const result=await window.pywebview.api.open_project();if(!result?.ok){finishProjectOpenProgress();return}showProjectOpenProgress(42,'Inizializzazione tracce e metadata…');current=result.project;await offerFlacMigrationOnOpen();rememberRecentProject(current.id);selectedTrackId=current.tracks[0]?.id||null;resetProjectUiForOpen();resetSessionHistory();render();showProjectOpenProgress(70,'Caricamento waveform e interfaccia…');await refresh();showProjectOpenProgress(88,'Preparazione motore audio…');schedulePlaybackPrewarm(40);focusProjectWorkspace();showProjectOpenProgress(100,'Progetto pronto');finishProjectOpenProgress();toast('Progetto aperto dal filesystem');return}catch(e){finishProjectOpenProgress();toast('Apertura progetto fallita: '+e.message);return}
-  }
+  if(currentUser?.native_single_user)return openBoundNativeProject();
   $('#projectArchiveFile')?.click();
 }
 async function deleteProjectFromWorkspace(id,title){

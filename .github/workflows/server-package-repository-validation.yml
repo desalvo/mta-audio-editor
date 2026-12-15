@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/repositories/**'
+      - 'packaging/pages-repository/**'
+      - 'tests/*pages*.py'
       - 'scripts/server_packages/**'
       - 'tests/test_server_native*208.py'
       - 'docs/PACKAGE_REPOSITORIES.md'
@@ -11,6 +13,8 @@ on:
   pull_request:
     paths:
       - 'scripts/repositories/**'
+      - 'packaging/pages-repository/**'
+      - 'tests/*pages*.py'
       - 'scripts/server_packages/**'
       - 'tests/test_server_native*208.py'
       - 'docs/PACKAGE_REPOSITORIES.md'
@@ -52,7 +56,9 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install packaging test dependencies
-        run: python -m pip install 'pytest>=9,<10'
+        run: python -m pip install 'pytest>=9,<10' 'defusedxml==0.7.1' 'PyYAML>=6,<7'
+      - name: Validate signed repository listings and publication checks
+        run: python -m pytest -q tests/*pages*.py packaging/pages-repository/tests/test_rpm_links.py
       - name: Validate native server package staging and packaging tools
         run: |
           python -m pytest -q tests/test_server_native_packaging_208.py

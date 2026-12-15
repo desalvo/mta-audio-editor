@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Assemble verified Pages site from GitHub Actions release artifacts, not Git blobs."""
 import argparse
+import gzip
 import hashlib
 import html
 import json
-from pathlib import Path
 import re
 import subprocess
 import tarfile
 import tempfile
 import time
+from defusedxml import ElementTree as ET
+from pathlib import Path
 
 SOURCE = "desalvo/mta-audio-editor"
 FPR = "0833A4FCB008ECAC9F98840B4C1D2DD95F5AEDB7"
@@ -130,14 +132,45 @@ def assemble(manifests, output):
     render_file_indexes(output)
 
 
+def rpm_downloads(directory, channel, target):
+    """Render the external Release assets referenced by the verified site bundle."""
+    root = directory.parent
+    index = root / "repodata" / "repomd.xml"
+    primary, = ET.parse(index, forbid_dtd=True).findall("./{*}data[@type='primary']")
+    href = primary.find("{*}location").attrib["href"]
+    checksum = primary.find("{*}checksum")
+    if not re.fullmatch(r"repodata/[a-f0-9]{64}-primary\.xml\.gz", href):
+        raise ValueError(f"Unexpected primary index for {target}")
+    path = root / href
+    if checksum.get("type") != "sha256" or sha256_file(path) != checksum.text:
+        raise ValueError(f"Primary checksum mismatch for {target}")
+    with gzip.open(path, "rb") as stream:
+        metadata = ET.parse(stream, forbid_dtd=True).getroot()
+    base = f"https://github.com/{SOURCE}/releases/download/server-packages-{channel}/"
+    downloads = {}
+    for package in metadata.findall("{*}package"):
+        location = package.find("{*}location")
+        name = location.attrib["href"]
+        size = int(package.find("{*}size").attrib["package"])
+        if (location.get("{http://www.w3.org/XML/1998/namespace}base") != base
+                or not re.fullmatch(r"mta-audio-editor-server-[A-Za-z0-9._+~-]+\." + target + r"\.x86_64\.rpm", name)
+                or size <= 0 or name in downloads):
+            raise ValueError(f"Invalid or duplicate Release asset for {channel}/{target}")
+        downloads[name] = (name, base + name, size, False)
+    if not downloads or len(downloads) != int(metadata.attrib["packages"]):
+        raise ValueError(f"Incomplete RPM listing for {channel}/{target}")
+    print(f"Verified {len(downloads)} Release links for {channel}/{target}", flush=True)
+    return list(reversed(downloads.values()))
+
+
 def render_file_indexes(output):
     """Publish browsable static listings; never alter signed package indexes."""
     from urllib.parse import quote
 
-    def page(title, heading, items, prefix=""):
+    def page(title, heading, items, *, external=False):
         rows = []
         for label, href, size, is_dir in items:
-            safe_href = html.escape(quote(href, safe="/._-~"), quote=True)
+            safe_href = html.escape(quote(href, safe="/:._-~" if external else "/._-~"), quote=True)
             rows.append(f"<tr><td><a href=\"{safe_href}\">{html.escape(label)}</a></td>"
                         f"<td>{'Directory' if is_dir else f'{size:,} bytes'}</td></tr>")
         return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
@@ -152,6 +185,16 @@ def render_file_indexes(output):
                 "<table><thead><tr><th>Name</th><th>Size / type</th></tr></thead><tbody>"
                 + "".join(rows) + "</tbody></table></body></html>\n")
 
+    # RPM payloads are intentionally excluded from Pages. The archive need
+    # not preserve empty directories, so create the two listing paths here.
+    listings = {}
+    for channel in ("early", "stable"):
+        if (output / "rpm" / channel).is_dir():
+            for target in ("el9", "el10"):
+                directory = output / "rpm" / channel / target / "packages"
+                directory.mkdir(exist_ok=True)
+                listings[directory] = rpm_downloads(directory, channel, target)
+
     for directory in sorted([output, *(d for d in output.rglob("*") if d.is_dir())]):
         items = []
         for child in sorted(directory.iterdir(), key=lambda x: (not x.is_dir(), x.name)):
@@ -165,7 +208,8 @@ def render_file_indexes(output):
                               child.stat().st_size if child.is_file() else 0, child.is_dir()))
         relative = directory.relative_to(output).as_posix()
         heading = "MTA Audio Editor Server Packages" if directory == output else f"Files: /{relative}/"
-        (directory / "index.html").write_text(page(heading, heading, items), encoding="utf-8")
+        content = page(heading, heading, listings.get(directory, items), external=directory in listings)
+        (directory / "index.html").write_text(content, encoding="utf-8")
 
 
 

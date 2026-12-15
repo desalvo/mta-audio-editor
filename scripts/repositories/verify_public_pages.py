@@ -8,10 +8,17 @@ and show useful hashes if Pages has not deployed by the timeout.
 import argparse
 import hashlib
 import http.client
+from html.parser import HTMLParser
 from pathlib import Path
+import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode,urlsplit
+from urllib.parse import quote, urlencode, urlsplit
+
+try:
+    from scripts.repositories import _safe_xml as ET
+except ModuleNotFoundError:
+    import _safe_xml as ET
 
 MAX_RESPONSE_BYTES=16*1024*1024
 
@@ -41,16 +48,75 @@ def fetch(url: str, token: str, timeout: float) -> bytes:
     finally:connection.close()
 
 
+def referenced_indexes(root):
+    """Only request paths from the signed repomd, after checking them locally."""
+    tree = ET.parse(root / 'repodata/repomd.xml')
+    indexes = {}
+    for entry in tree.findall('{*}data'):
+        kind = entry.get('type')
+        location = entry.find('{*}location')
+        checksum = entry.find('{*}checksum')
+        href = location.get('href', '') if location is not None else ''
+        if (not kind or kind in indexes or not re.fullmatch(r'repodata/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*', href)
+                or href in indexes.values() or checksum is None or checksum.get('type') != 'sha256'):
+            raise ValueError(f'Invalid DNF metadata reference for {root.name}')
+        path = root / href
+        if not path.is_file() or sha256(path.read_bytes()) != checksum.text:
+            raise ValueError(f'Invalid staged DNF index: {href}')
+        indexes[kind] = href
+    if 'primary' not in indexes:
+        raise ValueError(f'Missing primary DNF index for {root.name}')
+    return indexes.values()
+
+
+class DownloadLinks(HTMLParser):
+    """Only real anchors count. A nonempty HTML shell is not a download list."""
+
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.invalid = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'a':
+            return
+        hrefs = [value for key, value in attrs if key == 'href']
+        if len(hrefs) != 1 or not hrefs[0]:
+            self.invalid = True
+        elif hrefs[0] != '/mta-audio-editor-packages/':
+            self.links.append(hrefs[0])
+
+
+def matches_listing(data, expected):
+    parser = DownloadLinks()
+    try:
+        parser.feed(data.decode('utf-8'))
+        parser.close()
+    except (UnicodeError, ValueError, AssertionError):
+        return False
+    return (not parser.invalid and bool(expected) and len(parser.links) == len(expected)
+            and set(parser.links) == expected)
+
+
 def verify(staging: Path, base: str, channel: str, run_id: str, max_wait: float = 900,
            interval: float = 15, timeout: float = 20) -> bool:
     paths = ['mta-archive-key.asc']
     paths.extend(f'apt/{channel}/{name}' for name in
                  ('InRelease', 'Release', 'Release.gpg', 'Packages', 'Packages.gz'))
-    listings = []
+    listings = {}
+    release = f'https://github.com/desalvo/mta-audio-editor/releases/download/server-packages-{channel}/'
+
     for target in ('el9', 'el10'):
         root = f'rpm/{channel}/{target}'
         paths.extend(f'{root}/repodata/{name}' for name in ('repomd.xml', 'repomd.xml.asc'))
-        listings.append(f'{root}/packages/')
+        # Repomd alone can be current before its referenced files reach the CDN.
+        paths.extend(f'{root}/{href}' for href in referenced_indexes(staging / root))
+        # publish_pages_rpm_indexes.populate has already checked these names
+        # and the release base URL against the staged primary.xml.
+        names = {f.name for f in (staging / root / 'packages').glob('*.rpm') if f.is_file()}
+        if not names:
+            raise ValueError(f'No staged RPMs for {target}')
+        listings[f'{root}/packages/'] = {release + quote(name) for name in names}
     expected = {}
     for path in paths:
         data = (staging / path).read_bytes()
@@ -63,11 +129,15 @@ def verify(staging: Path, base: str, channel: str, run_id: str, max_wait: float 
     while True:
         attempt += 1
         good = True
-        for path in paths + listings:
+        for path in paths + list(listings):
             try:
                 data = fetch(f'{base.rstrip("/")}/{path}', f'{run_id}-{attempt}', timeout)
                 if not data:
                     print(f'Pages {path} is empty (attempt {attempt})', flush=True)
+                    good = False
+                elif path in listings and not matches_listing(data, listings[path]):
+                    print(f'Pages {path} does not match the {len(listings[path])} staged RPMs '
+                          f'(attempt {attempt})', flush=True)
                     good = False
                 elif path in expected and sha256(data) != expected[path]:
                     print(f'Pages {path} not current: public={sha256(data)}, expected={expected[path]} '

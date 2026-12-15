@@ -1,3 +1,18 @@
+# 15 dicembre 2026 — progetti recenti e verifica del sito dei pacchetti
+
+Apri recenti e Apri file usano la stessa procedura nativa. Con modifiche
+in sospeso si applica il salvataggio automatico oppure la scelta esplicita
+Salva, Scarta o Annulla. Se il salvataggio fallisce, il progetto resta aperto.
+Il lettore si ferma solo dopo che il nuovo progetto è stato letto. Le scritture
+della cronologia sono serializzate e la lista conserva al massimo 15 voci.
+
+Native file and recent-project navigation share the same leave guard. A
+failed save, a cancelled picker or an edit while waiting for the bridge
+keeps the previous project open. Switching projects resets the transport.
+The Pages template now renders RPM links from DNF metadata. The publisher
+checks all referenced indexes and the exact download lists before cleanup.
+See PAGES_SIGNED_SERVER_PUBLISHING.md. RC checklist unchanged at 34/42.
+
 # 14 dicembre 2026 — aggiornamenti APT e DNF del server early
 
 La revisione dell’applicazione rimane 0.3.0-r210 PRE-RC. I DEB includono

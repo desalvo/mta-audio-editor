@@ -51,8 +51,10 @@ must match the independently pinned fingerprint
 gpgcheck=1 and repo_gpgcheck=1 enabled. After verification of the signed
 files on the runner, the publisher checks the public key, InRelease, Release,
 Release.gpg, both Packages indexes and both signed repomd.xml files against
-the staged bytes. Both EL download listings must be reachable before
-retiring old RPM assets. If public verification fails, inspect the Pages
+the staged bytes. The publisher also checks the compressed DNF metadata and compares every
+EL9 and EL10 download link with the staged RPMs. A page with an empty table,
+a repeated link or a link to another release blocks cleanup. The check retries
+the complete set to allow for CDN propagation. If public verification fails, inspect the Pages
 deployment and the channel manifest before trying again.
 
 ## Pubblicazione del canale early
@@ -68,4 +70,7 @@ Il DEB per Debian 13 indica il numero della build e del tentativo anche a
 parità di revisione. Ubuntu 24.04 ha un runtime distinto. Per DNF scegliere
 il repository EL9 o EL10. Prima di rimuovere i vecchi RPM il publisher
 confronta gli indici e le firme pubbliche di APT e DNF con i file verificati
-in fase di firma. Verificare sempre l'impronta della chiave riportata sopra.
+in fase di firma. Controlla anche i metadati compressi di DNF e ogni link di download EL9 ed
+EL10. Una tabella vuota, un duplicato o un collegamento a una versione errata
+bloccano la pulizia finché il controllo completo non riesce. Verificare sempre
+l'impronta della chiave riportata sopra.
