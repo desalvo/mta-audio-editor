@@ -28,7 +28,7 @@ jobs:
       - name: Prepare disposable runner
         run: |
           bash .github/scripts/ubuntu-apt.sh update
-          bash .github/scripts/ubuntu-apt.sh install -y python3-yaml podman
+          bash .github/scripts/ubuntu-apt.sh install -y python3-yaml podman socat
           df -h /
       - name: Exercise deployment, worker isolation and durable restart
         run: bash .github/rc/deploy.sh "${{ matrix.runtime }}"

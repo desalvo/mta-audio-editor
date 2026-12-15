@@ -1,0 +1,26 @@
+name: RC independent Linux hosts
+on:
+  workflow_dispatch:
+  push:
+    branches: [rc/acceptance-r210]
+    paths:
+      - '.github/rc/hosts/**'
+      - '.github/workflows/rc-hosts.yml'
+      - 'app/**'
+permissions:
+  contents: read
+jobs:
+  hosts:
+    if: github.repository == 'desalvo/mta-audio-editor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install hypervisor and authority prerequisites
+        run: |
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y --no-install-recommends acl cloud-image-utils qemu-system-x86 qemu-utils python3-venv ffmpeg libsndfile1
+      - name: Verify worker loss, partition, drain and concurrent crash recovery
+        run: bash .github/rc/hosts/launch.sh
