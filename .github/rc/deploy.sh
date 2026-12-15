@@ -17,6 +17,9 @@ echo "target=$target revision=$GITHUB_SHA base=$base"
 "${engine[@]}" --version
 # Replace the complete application tree over the released runtime, retaining its
 # native libraries, command, entrypoint, privileges and health check.
+shared=$(grep -o 'MTA_SHARED_MEDIA_DIR=[^ ]*' Dockerfile)
+[[ $shared == MTA_SHARED_MEDIA_DIR=/data/projects/.shared-media ]]
+grep -qF 'MTA_SHARED_MEDIA_DIR: /data/projects/.shared-media' docker-compose.yml
 cat > "$RUNNER_TEMP/Containerfile" <<EOF
 FROM $base
 USER root
@@ -24,7 +27,7 @@ RUN rm -rf /app/app
 COPY --chown=10001:10001 app/ /app/app/
 RUN chmod 755 /app/app/ace_step_http_worker.py
 USER 10001:10001
-ENV MTA_BUILD_ID=$GITHUB_RUN_ID
+ENV MTA_BUILD_ID=$GITHUB_RUN_ID $shared
 LABEL org.opencontainers.image.revision=$GITHUB_SHA
 EOF
 "${engine[@]}" build -t "$image" -f "$RUNNER_TEMP/Containerfile" .

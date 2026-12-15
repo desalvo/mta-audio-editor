@@ -17,7 +17,8 @@ def resources(image):
     pod["containers"] = [editor]
     editor.update(image=image, imagePullPolicy="Never")
     # Exercise a separate pull worker identity. No model or GPU sidecar.
-    editor["env"] = [e for e in editor["env"] if e["name"].startswith("MTA_ADMIN_")]
+    editor["env"] = [e for e in editor["env"] if e["name"].startswith("MTA_ADMIN_")
+                     or e["name"] == "MTA_SHARED_MEDIA_DIR"]
     for name, value in {"MTA_AI_EXECUTION_MODE": "pull", "MTA_DEMUCS_MODEL_AUTO_UPDATE": "false",
                         "MTA_UVR_KARA2_AUTO_REPAIR": "0"}.items():
         editor["env"].append({"name": name, "value": value})

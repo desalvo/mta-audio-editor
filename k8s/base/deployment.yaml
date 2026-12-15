@@ -31,6 +31,8 @@ spec:
             - containerPort: 8080
               name: http
           env:
+            - name: MTA_SHARED_MEDIA_DIR
+              value: /data/projects/.shared-media
             - name: MTA_ACE_MODEL_CACHE
               value: /models/checkpoints
             - name: HF_HOME
