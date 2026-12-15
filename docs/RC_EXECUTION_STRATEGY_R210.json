@@ -1,27 +1,28 @@
 {
   "schema": "mta-rc-delivery-plan-2",
-  "date": "2026-11-12",
+  "date": "2026-12-16",
   "release": "0.3.0-r210 PRE-RC",
   "measure": "Equal-weight RC checklist revision precommercial-20261030; no legacy monetary migration. Not directly comparable to v1 and not full-product completion.",
   "progress": {
-    "verified": 34,
+    "verified": 37,
     "total": 42,
-    "percent": 81.0,
-    "whole_macroareas_accepted": 2
+    "percent": 88.1,
+    "whole_macroareas_accepted": 4
   },
-  "accepted_this_cycle": [],
-  "latest_handoff": "docs/RC_RUNTIME_CLOSEOUT_20261112_IT_EN.md",
-  "latest_proof": "docs/validation/r210/rc-runtime-closeout/result.json",
-  "code_resume_handoff": "docs/RC_RUNTIME_CLOSEOUT_20261112_IT_EN.md",
-  "code_resume_archive": "MTA-0.3.0-r210-rc-runtime-closeout-cumulative.zip",
-  "remaining_original_criteria": [
-    "A6",
+  "accepted_this_cycle": [
     "B6",
     "C6",
+    "G5"
+  ],
+  "latest_handoff": "docs/RC_TARGETS_20261216_IT_EN.md",
+  "latest_proof": "docs/validation/r210/targets-20261216/result.json",
+  "code_resume_handoff": "docs/RC_TARGETS_20261216_IT_EN.md",
+  "code_resume_archive": null,
+  "remaining_original_criteria": [
+    "A6",
     "F4",
     "F5",
     "F6",
-    "G5",
     "G6"
   ],
   "original_criteria": [
@@ -107,8 +108,8 @@
     {
       "id": "B6",
       "criterion": "Multi-host worker loss, partition, drain and no duplicate execution acceptance",
-      "state": "environment_blocked",
-      "evidence": null,
+      "state": "verified",
+      "evidence": "docs/validation/r210/targets-20261216/result.json#/accepted/B6 — Two independent Linux VMs. Blocked guest route, frozen result resumed exactly once, admission drained. After hard power loss the uncertain task remains fenced with exit 78 and no competing execution.",
       "weight": 1
     },
     {
@@ -151,8 +152,8 @@
     {
       "id": "C6",
       "criterion": "Cross-host crash and concurrent transition end-to-end acceptance",
-      "state": "implementation_pending",
-      "evidence": " 2026-10-28:CUTOVER_SERVICE_DRAIN_R210.md;actual C2 guard held through commit/mirror/finalize,original drain-bound preview,postcommit resume refusal,17 new functional passes including actual SIGKILL;149 distinct affected passes/12 new browser prerequisites skipped. Restricted local profile only;complete financial transition and unchanged original C3/C5/C6/D6/E4 remain unaccepted.",
+      "state": "verified",
+      "evidence": "docs/validation/r210/targets-20261216/result.json#/accepted/C6 — Two remote HTTPS administrator sessions and one pinned authority. Post-commit SIGKILL, recovery under the original drain, concurrent reverse requests yielding 200 and 409, preserved financial snapshot and idempotent audit.",
       "weight": 1
     },
     {
@@ -313,8 +314,8 @@
     {
       "id": "G5",
       "criterion": "Container images, Podman/Docker and Kubernetes execution",
-      "state": "environment_blocked",
-      "evidence": null,
+      "state": "verified",
+      "evidence": "docs/validation/r210/targets-20261216/result.json#/accepted/G5 — Docker, Podman and K3s with Traefik. Verified project and WAV identity after container or Pod replacement, plus authentication, worker scope and revocation.",
       "weight": 1
     },
     {
@@ -326,9 +327,9 @@
     }
   ],
   "critical_path": [
-    "F4/F6 independent runtime/model rights",
-    "C6/B6 distributed acceptance",
-    "A6/F5/G5/G6 actual targets"
+    "F4/F6 interpreter, backend and checkpoint rights",
+    "F5/G6 installed native and physical targets",
+    "A6 isolated payment providers"
   ],
   "workstreams": [
     {
@@ -349,14 +350,10 @@
     {
       "id": "targets",
       "criteria": [
-        "A6",
-        "B6",
-        "C6",
         "F5",
-        "G5",
         "G6"
       ],
-      "next": "Real sandbox,independent hosts,installed OS/container/GPU/VST targets. Builds and local processes do not replace target acceptance."
+      "next": "Verify installed native applications in both local and remote NC modes. Exercise GPU, VST and audio hardware on real targets."
     }
   ],
   "active_workstream": "F4_runtime_backend_identity",
@@ -370,34 +367,28 @@
     "Report current v2 RC and retain v1 comparison; scope reductions are not original-scope implementation gains.",
     "Run affected checks; commit/push/tag/CI dispatch and real provider/server actions stay user-controlled."
   ],
-  "delivery": "Complete cumulative after confirmed ee4e37fd30c39a72638b303b01ca0cd5b090f272; commit deferred to user.",
+  "delivery": "GitHub main. Test revisions and commands are recorded with their results. Keep stable unchanged.",
   "guardrails": {
-    "commit_deferred": true,
-    "staging": false,
-    "push": false,
+    "commit_deferred": false,
     "tag": false,
-    "remote_ci_dispatch": false,
     "provider_or_server_mutation": false,
     "release_candidate": false,
-    "general_transition_enabled": false
+    "general_transition_enabled": false,
+    "remote_actions_require_user_authorization": true
   },
-  "parent_code_archive_sha256": "a6f9809c8a53c23196e5ee6255d919e7b39771d73f8d015fe00758162ef7f651",
   "latest_functional_checkpoint": {
-    "date": "2026-11-01",
-    "handoff": "docs/PAYPAL_CASH_HISTORY_ACCEPTANCE_R210.md",
-    "proof": "docs/validation/r210/paypal-cash-history/result.json",
-    "archive": "MTA-0.3.0-r210-pre-RC-paypal-cash-history-cumulative.zip",
-    "base_commit": "ee4e37fd30c39a72638b303b01ca0cd5b090f272",
-    "accepted_criteria": 34,
+    "date": "2026-12-16",
+    "handoff": "docs/RC_TARGETS_20261216_IT_EN.md",
+    "proof": "docs/validation/r210/targets-20261216/result.json",
+    "base_commit": "c3474f1fb2cee70b321ffb2f299ff422b2d79ba8",
+    "target_commit": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+    "accepted_criteria": 37,
     "criteria_total": 42,
-    "percent": 81.0,
+    "percent": 88.1,
     "scope_revision": "precommercial-20261030",
     "release_candidate": false,
-    "commit_deferred": true,
-    "local_distinct_passed": 927,
-    "new_remote_ci": false,
-    "new_cases": 48,
-    "browser_prerequisite_skips": 20
+    "commit_deferred": false,
+    "new_remote_ci": true
   },
   "scope_revision": {
     "id": "precommercial-20261030",
@@ -570,5 +561,35 @@
       ]
     },
     "ci_final": "pending-final-commit"
+  },
+  "history_20261101": {
+    "guardrails": {
+      "commit_deferred": true,
+      "staging": false,
+      "push": false,
+      "tag": false,
+      "remote_ci_dispatch": false,
+      "provider_or_server_mutation": false,
+      "release_candidate": false,
+      "general_transition_enabled": false
+    },
+    "latest_functional_checkpoint": {
+      "date": "2026-11-01",
+      "handoff": "docs/PAYPAL_CASH_HISTORY_ACCEPTANCE_R210.md",
+      "proof": "docs/validation/r210/paypal-cash-history/result.json",
+      "archive": "MTA-0.3.0-r210-pre-RC-paypal-cash-history-cumulative.zip",
+      "base_commit": "ee4e37fd30c39a72638b303b01ca0cd5b090f272",
+      "accepted_criteria": 34,
+      "criteria_total": 42,
+      "percent": 81.0,
+      "scope_revision": "precommercial-20261030",
+      "release_candidate": false,
+      "commit_deferred": true,
+      "local_distinct_passed": 927,
+      "new_remote_ci": false,
+      "new_cases": 48,
+      "browser_prerequisite_skips": 20
+    },
+    "parent_code_archive_sha256": "a6f9809c8a53c23196e5ee6255d919e7b39771d73f8d015fe00758162ef7f651"
   }
 }

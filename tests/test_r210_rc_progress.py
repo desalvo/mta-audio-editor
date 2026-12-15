@@ -1,0 +1,82 @@
+"""Recompute the equal-weight precommercial checklist independently of CI."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = ROOT / "docs" / "RC_EXECUTION_STRATEGY_R210.json"
+
+
+def test_original_criteria_and_published_percentage_are_consistent():
+    plan = json.loads(PLAN.read_bytes())
+    rows = plan["original_criteria"]
+    assert sorted(row["id"] for row in rows) == [f"{area}{i}" for area in "ABCDEFG" for i in range(1, 7)]
+    assert all(row["weight"] == 1 for row in rows)
+    # Detect accidental edits to the agreed 42 definitions independently of their status.
+    scope = [[row["id"], row["criterion"]] for row in sorted(rows, key=lambda row: row["id"])]
+    digest = hashlib.sha256(json.dumps(scope, ensure_ascii=False).encode()).hexdigest()
+    assert digest == "d4d7b7efd51226a16d70415cb88563f48c8d03d1895b76a05148cb5d35e1d1a0"
+    accepted = {row["id"] for row in rows if row["state"] == "verified"}
+    assert all(row["evidence"] for row in rows if row["id"] in accepted)
+    counts = Counter(key[0] for key in accepted)
+    assert plan["progress"] == {
+        "verified": len(accepted),
+        "total": len(rows),
+        "percent": round(100 * len(accepted) / len(rows), 1),
+        "whole_macroareas_accepted": sum(total == 6 for total in counts.values()),
+    }
+    assert sorted(plan["remaining_original_criteria"]) == sorted(row["id"] for row in rows if row["id"] not in accepted)
+    assert set(plan["accepted_this_cycle"]) <= accepted
+
+
+def test_pre_rc_public_summary_matches_evidence():
+    plan = json.loads(PLAN.read_bytes())
+    proof = json.loads((ROOT / plan["latest_proof"]).read_bytes())
+    assert proof["progress"] == plan["progress"]
+    assert proof["remaining"] == plan["remaining_original_criteria"]
+    assert sorted(proof["accepted"]) == sorted(plan["accepted_this_cycle"])
+    assert proof["release_candidate"] is False
+    for criterion in proof["accepted"]:
+        records = proof["accepted"][criterion]
+        assert records
+        for record in records:
+            assert record["conclusion"] == "success" and record["exit_code"] == 0
+            assert len(bytes.fromhex(record["commit"])) == 20
+            assert record["job_id"] > 0 and record["run_id"] > 0
+    count = plan["progress"]["verified"]
+    percent = f'{plan["progress"]["percent"]:.1f}'
+    for name in ("README.md", "README_IT.md", plan["latest_handoff"]):
+        summary = (ROOT / name).read_text(encoding="utf-8")[:850]
+        assert f"{count}/42" in summary and f"{percent}%" in summary.replace(",", ".")
+
+
+def test_december_target_evidence_has_independent_runs_and_recovered_audio():
+    proof = json.loads((ROOT / "docs/validation/r210/targets-20261216/result.json").read_bytes())
+    deployed = proof["accepted"]["G5"]
+    assert {row["job"] for row in deployed} == {f"deployment ({name})" for name in ("docker", "podman", "kubernetes")}
+    assert len({row["job_id"] for row in deployed}) == len(deployed) == 3
+    hashes = set()
+    for row in deployed:
+        lines = row["observations"]
+        for stage in ("create", "recover"):
+            digest, = [line.split()[-1] for line in lines if line.startswith(stage + " project ")]
+            assert len(bytes.fromhex(digest)) == 32
+            hashes.add(digest)
+        assert "worker claim, isolation and revocation verified" in lines
+        if row["job"] == "deployment (kubernetes)":
+            replacement, = [line for line in lines if line.startswith("replacement ")]
+            _, before, _, after = replacement.split()
+            assert before != after
+    assert len(hashes) == 1
+
+    loss, = proof["accepted"]["B6"]
+    cutover, = proof["accepted"]["C6"]
+    assert loss["run_id"] == cutover["run_id"] and loss["run_id"] != deployed[0]["run_id"]
+    assert {row["commit"] for row in [loss, cutover, *deployed]} == {proof["source"]}
+    identities = [line.split()[2] for line in loss["observations"] if line.startswith("guest ")]
+    assert len(identities) == len(set(identities)) == 3
+    assert any("exit=78 starts=2 jobs=2 peer=0 uncertain=1" in line for line in loss["observations"])
+    assert any("starts=1 settled=1" in line for line in loss["observations"])
+    assert any("premature resume=409 continuity=verified" in line for line in cutover["observations"])
+    assert any("revisions=2 events=4" in line for line in cutover["observations"])

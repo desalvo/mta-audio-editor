@@ -1,3 +1,12 @@
+# MTA Audio Editor 0.3.0-r210 · PRE-RC
+
+**16 December 2026 · 37/42 checks passed (88.1%).** The [acceptance report](docs/RC_TARGETS_20261216_IT_EN.md) covers worker loss, network partition, concurrent regime changes and persistent deployment on Docker, Podman and Kubernetes. The [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) lists five open criteria.
+
+Read-only containers now keep the shared audio store under `/data/projects/.shared-media` on the persistent volume. Preserve any custom `MTA_SHARED_MEDIA_DIR` mount during upgrades.
+
+<details>
+<summary>Earlier engineering notes through October 2026</summary>
+
 > Current iOS Core ML admission:local models require a checkpoint-specific rights review included in the signed app and a protected installation receipt. The shipped registry is empty,so no real Core ML checkpoint is approved. Existing cached files are preserved;server workflows remain available. Apple SDK acceptance is pending. See [iOS rights,build and migration](docs/IOS_LOCAL_MODEL_RIGHTS_R210.md).
 
 > Current PRE-RC handoff: [merchant-wide PayPal observations](docs/MERCHANT_HISTORY_HANDOFF_R210.md). RC false;23/42 criteria(54.8%);new browser acceptance remains blocked.
@@ -23,6 +32,7 @@
 
 > Pre-RC update (2026-10-22): checkout confirmations/reconciliation reject duplicate Stripe/PayPal provider references; legacy collisions block integrity audit. 173 selected tests passed. Release candidate remains blocked by authenticated provider, distributed-worker and full-CI verification.
 
+</details>
 
 ### Release candidate readiness
 
@@ -166,7 +176,7 @@ Read `native/vst3_probe/READINESS_GATES.md` before enabling the native host.
 
 The native probe now processes a bounded list of PCM requests with one plug-in activation, preserving the plug-in's state between requests. The Python `render_native_session()` and `render_native_session_chain()` APIs are experimental and must not run on the realtime audio callback. This is not yet an interactive worker daemon. See `VST3_HOST_SETUP.md`.
 
-# MTA Audio Editor 0.2.0
+## Overview
 
 ![MTA Audio Editor](app/static/logo.svg)
 

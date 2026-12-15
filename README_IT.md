@@ -1,3 +1,12 @@
+# MTA Audio Editor 0.3.0-r210 · PRE-RC
+
+**16 dicembre 2026 · 37/42 verifiche superate (88,1%).** Il [resoconto dei collaudi](docs/RC_TARGETS_20261216_IT_EN.md) documenta la perdita del worker, il guasto di rete, le transizioni concorrenti e la persistenza su Docker, Podman e Kubernetes. Nella [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) restano cinque criteri aperti.
+
+Nei container con filesystem di sola lettura i file audio condivisi risiedono sul volume persistente in `/data/projects/.shared-media`. Durante gli aggiornamenti conservare gli eventuali mount personalizzati di `MTA_SHARED_MEDIA_DIR`.
+
+<details>
+<summary>Note di sviluppo precedenti, fino a ottobre 2026</summary>
+
 > Current PRE-RC handoff: [merchant-wide PayPal observations](docs/MERCHANT_HISTORY_HANDOFF_R210.md). RC false;23/42 criteria(54.8%);new browser acceptance remains blocked.
 
 > Current PRE-RC continuation: [original subscription loss and revised strategy](docs/ORIGINAL_SUBSCRIPTION_LOSS_HANDOFF_R210.md). RC false;23/42 locally verified criteria(54.8%).
@@ -13,6 +22,7 @@
 
 > Aggiornamento pre-RC (22/10/2026): conferme e riconciliazione checkout rifiutano riferimenti Stripe/PayPal duplicati; le collisioni legacy bloccano l’audit. 173 test selezionati superati. RC ancora bloccata da verifiche autenticazione provider, worker distribuiti e CI completa.
 
+</details>
 
 ### Prontezza release candidate
 
@@ -150,7 +160,7 @@ Read `native/vst3_probe/READINESS_GATES.md` before enabling the native host.
 
 Il probe nativo può ora elaborare più richieste PCM consecutive durante una sola attivazione del plugin, mantenendone lo stato fra richieste. Le API Python `render_native_session()` e `render_native_session_chain()` sono sperimentali e non devono essere utilizzate nel callback audio realtime. Non si tratta ancora di un demone interattivo persistente. Consultare `VST3_HOST_SETUP.md`.
 
-# MTA Audio Editor 0.2.0
+## Panoramica
 
 ![MTA Audio Editor](app/static/logo.svg)
 

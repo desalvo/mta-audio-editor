@@ -1,0 +1,176 @@
+{
+  "schema": "mta-r210-targets-v1",
+  "date": "2026-12-16",
+  "scope": "precommercial-20261030",
+  "release_candidate": false,
+  "production_changes": false,
+  "source": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+  "source_tree": "a2eb3e5e4d5b15719a6c9e967b11cfb3f5aad4b7",
+  "repository": "desalvo/mta-audio-editor",
+  "prior": {
+    "verified": 34,
+    "total": 42,
+    "percent": 81,
+    "whole_macroareas_accepted": 2
+  },
+  "progress": {
+    "verified": 37,
+    "total": 42,
+    "percent": 88.1,
+    "whole_macroareas_accepted": 4
+  },
+  "remaining": [
+    "A6",
+    "F4",
+    "F5",
+    "F6",
+    "G6"
+  ],
+  "accepted": {
+    "B6": [
+      {
+        "run_id": 49672920888,
+        "attempt": 1,
+        "job_id": 153001555328,
+        "job": "hosts",
+        "commit": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+        "workflow": ".github/workflows/rc-hosts.yml",
+        "conclusion": "success",
+        "exit_code": 0,
+        "log_url": "https://github.com/desalvo/mta-audio-editor/actions/runs/49672920888/job/153001555328",
+        "command": "bash .github/rc/hosts/launch.sh",
+        "observations": [
+          "source=b0b4369a69fc652ba05b49dce4244a830b4ed328",
+          "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+          "Linux 7.0.0-1018-aws",
+          "8b30889c4dd7210ebb9a875fb57ea0a678064afcbeea2c73fc921352dacf8757  noble-server-cloudimg-amd64.img",
+          "Python 3.12.3",
+          "authority fc6d7281-1eab-492c-b571-c64e10e0ff79",
+          "boot 1 kvm",
+          "boot 2 kvm",
+          "guest 1 1b09ec8d-e1bd-46e1-9c45-e357bc1154e9 Linux 6.8.0-155-generic",
+          "/dev/vda1 ext4",
+          "guest 2 b6e887f4-fe6a-47b0-ac0c-e125e2abf3b8 Linux 6.8.0-155-generic",
+          "/dev/vda1 ext4",
+          "Worker transport/execution unavailable; journal retained",
+          "B6 partition drain resume starts=1 settled=1 cpu= 0.18054199999999998 artifact= f951a562e1e0e206fbc0aab7a7603df6c4c4ae6a26c3153ad4e3e78a9cb480a1",
+          "boot 1 tcg",
+          "guest 1 dbf0ac16-1399-451b-b942-ef29a50b49df Linux 6.8.0-155-generic",
+          "/dev/vda1 ext4",
+          "Worker stopped: configuration or uncertain ownership requires operator review",
+          "B6 hard power loss 1b09ec8d-e1bd-46e1-9c45-e357bc1154e9 -> dbf0ac16-1399-451b-b942-ef29a50b49df exit=78 starts=2 jobs=2 peer=0 uncertain=1",
+          "2 passed, 2 warnings in 170.92s (0:02:50)",
+          "B6 C6 independent hosts verified"
+        ]
+      }
+    ],
+    "C6": [
+      {
+        "run_id": 49672920888,
+        "attempt": 1,
+        "job_id": 153001555328,
+        "job": "hosts",
+        "commit": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+        "workflow": ".github/workflows/rc-hosts.yml",
+        "conclusion": "success",
+        "exit_code": 0,
+        "log_url": "https://github.com/desalvo/mta-audio-editor/actions/runs/49672920888/job/153001555328",
+        "command": "bash .github/rc/hosts/launch.sh",
+        "observations": [
+          "source=b0b4369a69fc652ba05b49dce4244a830b4ed328",
+          "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+          "Linux 7.0.0-1018-aws",
+          "8b30889c4dd7210ebb9a875fb57ea0a678064afcbeea2c73fc921352dacf8757  noble-server-cloudimg-amd64.img",
+          "Python 3.12.3",
+          "authority fc6d7281-1eab-492c-b571-c64e10e0ff79",
+          "boot 1 kvm",
+          "boot 2 kvm",
+          "guest 1 1b09ec8d-e1bd-46e1-9c45-e357bc1154e9 Linux 6.8.0-155-generic",
+          "/dev/vda1 ext4",
+          "guest 2 b6e887f4-fe6a-47b0-ac0c-e125e2abf3b8 Linux 6.8.0-155-generic",
+          "/dev/vda1 ext4",
+          "boot 1 tcg",
+          "guest 1 dbf0ac16-1399-451b-b942-ef29a50b49df Linux 6.8.0-155-generic",
+          "/dev/vda1 ext4",
+          ".SIGKILL at committed SQLite / pending mirror",
+          "C6 remote SIGKILL recovery revision=1 premature resume=409 continuity=verified",
+          "concurrent HTTPS arrival 1",
+          "concurrent HTTPS arrival 0",
+          "C6 competing clients [200, 409] revisions=2 events=4 credits=1000000 resumed=COMMERCIAL",
+          "2 passed, 2 warnings in 170.92s (0:02:50)",
+          "B6 C6 independent hosts verified"
+        ]
+      }
+    ],
+    "G5": [
+      {
+        "run_id": 49672920751,
+        "attempt": 1,
+        "job_id": 153001553879,
+        "job": "deployment (docker)",
+        "commit": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+        "workflow": ".github/workflows/rc-deployment.yml",
+        "conclusion": "success",
+        "exit_code": 0,
+        "log_url": "https://github.com/desalvo/mta-audio-editor/actions/runs/49672920751/job/153001553879",
+        "command": "bash .github/rc/deploy.sh docker",
+        "observations": [
+          "target=docker revision=b0b4369a69fc652ba05b49dce4244a830b4ed328 base=docker.io/desalvo/mta-audio-editor@sha256:3c5c73fdfb64f59b60cd4201a567aa107ad484740092851a6ee39ad9a80058fe",
+          "Docker version 28.0.4, build b8034c0",
+          "image=sha256:69cface4d3e43d04ab4b3b9e8664c58bbd7bd9d712a4b0a6deeefa5d6e43b3f6",
+          "create project and non-silent mono audio verified 3b8a4d5a73726324e6e2be0b11658458dc66338b52ce5e288ba4a129604c87cd",
+          "recover project and non-silent mono audio verified 3b8a4d5a73726324e6e2be0b11658458dc66338b52ce5e288ba4a129604c87cd",
+          "worker claim, isolation and revocation verified",
+          "G5 passed: docker b0b4369a69fc652ba05b49dce4244a830b4ed328"
+        ]
+      },
+      {
+        "run_id": 49672920751,
+        "attempt": 1,
+        "job_id": 153001554260,
+        "job": "deployment (podman)",
+        "commit": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+        "workflow": ".github/workflows/rc-deployment.yml",
+        "conclusion": "success",
+        "exit_code": 0,
+        "log_url": "https://github.com/desalvo/mta-audio-editor/actions/runs/49672920751/job/153001554260",
+        "command": "bash .github/rc/deploy.sh podman",
+        "observations": [
+          "target=podman revision=b0b4369a69fc652ba05b49dce4244a830b4ed328 base=docker.io/desalvo/mta-audio-editor@sha256:3c5c73fdfb64f59b60cd4201a567aa107ad484740092851a6ee39ad9a80058fe",
+          "podman version 4.9.3",
+          "image=6b8a905d4c171332f8c97c7ef042a109f7ed33d42bda98d83e76fa251bb80af3",
+          "create project and non-silent mono audio verified 3b8a4d5a73726324e6e2be0b11658458dc66338b52ce5e288ba4a129604c87cd",
+          "recover project and non-silent mono audio verified 3b8a4d5a73726324e6e2be0b11658458dc66338b52ce5e288ba4a129604c87cd",
+          "worker claim, isolation and revocation verified",
+          "G5 passed: podman b0b4369a69fc652ba05b49dce4244a830b4ed328"
+        ]
+      },
+      {
+        "run_id": 49672920751,
+        "attempt": 1,
+        "job_id": 153001554310,
+        "job": "deployment (kubernetes)",
+        "commit": "b0b4369a69fc652ba05b49dce4244a830b4ed328",
+        "workflow": ".github/workflows/rc-deployment.yml",
+        "conclusion": "success",
+        "exit_code": 0,
+        "log_url": "https://github.com/desalvo/mta-audio-editor/actions/runs/49672920751/job/153001554310",
+        "command": "bash .github/rc/deploy.sh kubernetes",
+        "observations": [
+          "target=kubernetes revision=b0b4369a69fc652ba05b49dce4244a830b4ed328 base=docker.io/desalvo/mta-audio-editor@sha256:3c5c73fdfb64f59b60cd4201a567aa107ad484740092851a6ee39ad9a80058fe",
+          "Docker version 28.0.4, build b8034c0",
+          "image=sha256:a0af2dbc365ce8916db081a3ef3273ce64ccb699eb1a80a2948c32c1d488bf18",
+          "Server Version: v1.37.3+k3s1",
+          "19bd079839ce0c638a3163798455b9b1a5261a0eb67bd45c9044a2f606ae9ad1  /home/runner/work/_temp/objects.json",
+          "persistentvolumeclaim/mta-audio-editor-data   Bound    pvc-14f3923c-d080-4cf0-baef-2b86326c3e0c   1Gi        RWO            local-path     <unset>                 18s   Filesystem",
+          "ingress.networking.k8s.io/mta-audio-editor   traefik   mta.example.test             80      18s",
+          "create project and non-silent mono audio verified 3b8a4d5a73726324e6e2be0b11658458dc66338b52ce5e288ba4a129604c87cd",
+          "replacement 6afdac71-0751-47ec-980a-6de280e2644f -> 7688cab8-b9f1-4384-8569-3dccfcce1a40",
+          "recover project and non-silent mono audio verified 3b8a4d5a73726324e6e2be0b11658458dc66338b52ce5e288ba4a129604c87cd",
+          "worker claim, isolation and revocation verified",
+          "G5 passed: kubernetes b0b4369a69fc652ba05b49dce4244a830b4ed328"
+        ]
+      }
+    ]
+  }
+}
