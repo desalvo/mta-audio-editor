@@ -20,7 +20,7 @@ Il punteggio passa da 34 a 37 verifiche superate sullo stesso insieme di 42 crit
 
 Su Docker e Podman la prima prova ha rilevato un errore di scrittura su `/data/shared-media`. L'immagine, Compose e il Deployment Kubernetes ora impostano `MTA_SHARED_MEDIA_DIR=/data/projects/.shared-media` dentro il volume già previsto. Il filesystem di base resta di sola lettura. Il codice nativo mantiene i percorsi esistenti. Se si usa un archivio condiviso personalizzato, mantenere il suo mount e il valore personalizzato. La procedura non sposta né elimina archivi preesistenti.
 
-Per ripetere le verifiche di regressione usare [RC desktop and operator regression](../.github/workflows/rc-regression.yml). Il flusso richiede 44 casi Chromium in italiano e inglese, sette casi su storage, compilazione e DSP, senza salti. Il comando `python -m pytest -q tests/test_r210_rc_progress.py` ricontrolla i 42 criteri, la percentuale, le prove conservate e i due README.
+Per ripetere le verifiche di regressione usare [RC desktop and operator regression](../.github/workflows/rc-regression.yml). Il flusso richiede 44 casi Chromium in italiano e inglese, otto casi su storage, compilazione e DSP, senza salti. Il comando `python -m pytest -q tests/test_r210_rc_progress.py` ricontrolla i 42 criteri, la percentuale, le prove conservate e i due README.
 
 ### Limiti e prossime verifiche
 
@@ -44,7 +44,7 @@ The pre-commercial checklist advances from 34 to 37 verified criteria. The 42 de
 
 ### Reproduction and limits
 
-[RC desktop and operator regression](../.github/workflows/rc-regression.yml) requires 44 Chromium cases in Italian and English plus seven storage, build and DSP cases with no skips. Run `python -m pytest -q tests/test_r210_rc_progress.py` to check the original definitions, percentage, saved evidence and both README summaries.
+[RC desktop and operator regression](../.github/workflows/rc-regression.yml) requires 44 Chromium cases in Italian and English plus eight storage, build and DSP cases with no skips. Run `python -m pytest -q tests/test_r210_rc_progress.py` to check the original definitions, percentage, saved evidence and both README summaries.
 
 Use the GitHub Actions workflows [RC independent Linux hosts](../.github/workflows/rc-hosts.yml) and [RC deployment acceptance](../.github/workflows/rc-deployment.yml) on disposable hosted runners. The evidence file records exact commands, job links, image IDs, kernel and guest identities, and the Kubernetes manifest digest. The two guests ran on one runner with distinct kernels and writable disks. The single authority alone retained SQLite. This exercise covers the supported single-authority topology. It does not certify multi-leader failover or independent physical failure domains.
 

@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Install native rendering dependencies
+        run: |
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y --no-install-recommends ffmpeg cmake g++ libsndfile1
+          ffmpeg -version
       - name: Install Chromium and the pinned test dependencies
         run: |
           python -m pip install -q -r requirements-dev.txt playwright==1.51.0
@@ -62,5 +67,5 @@ jobs:
           python - <<'PY'
           from defusedxml import ElementTree as ET
           root = ET.parse("storage.xml")
-          assert len(root.findall(".//testcase")) == 7 and not root.findall(".//skipped")
+          assert len(root.findall(".//testcase")) == 8 and not root.findall(".//skipped")
           PY
