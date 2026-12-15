@@ -22,6 +22,8 @@ Su Docker e Podman la prima prova ha rilevato un errore di scrittura su `/data/s
 
 Per ripetere le verifiche di regressione usare [RC desktop and operator regression](../.github/workflows/rc-regression.yml). Il flusso richiede 44 casi Chromium in italiano e inglese, otto casi su storage, compilazione e DSP, senza salti. Il comando `python -m pytest -q tests/test_r210_rc_progress.py` ricontrolla i 42 criteri, la percentuale, le prove conservate e i due README.
 
+La selezione comprende **1566 casi distinti superati**. In locale ne sono passati 1517. I 49 casi che richiedevano Chromium completo o CMake sono passati [sul runner Linux](https://github.com/desalvo/mta-audio-editor/actions/runs/49674746988/job/153008036741). Tre dei 52 casi del runner erano già passati in locale. Le due prove distribuite e i tre ambienti della matrice G5 sono conteggiati separatamente. Le prove contabili locali usano dati di test isolati e lasciano A6 aperto.
+
 ### Limiti e prossime verifiche
 
 I due guest Ubuntu hanno kernel, identificativi di avvio e dischi scrivibili propri su un unico runner temporaneo. Solo l'autorità Linux possiede il database. Il guasto del worker lascia intenzionalmente una richiesta da verificare a mano. Le prove coprono il protocollo ad autorità singola, senza replica attiva o subentro automatico. I container usano il runtime pubblicato identificato dal digest e i sorgenti applicativi di questa revisione, in modalità CPU. Il cluster usa un PVC di prova da 1 GiB e un Ingress HTTP locale. Nessun aggiornamento dei server in esercizio.
@@ -45,6 +47,8 @@ The pre-commercial checklist advances from 34 to 37 verified criteria. The 42 de
 ### Reproduction and limits
 
 [RC desktop and operator regression](../.github/workflows/rc-regression.yml) requires 44 Chromium cases in Italian and English plus eight storage, build and DSP cases with no skips. Run `python -m pytest -q tests/test_r210_rc_progress.py` to check the original definitions, percentage, saved evidence and both README summaries.
+
+**1566 distinct selected cases passed.** Of these, 1517 passed locally. The [Linux job](https://github.com/desalvo/mta-audio-editor/actions/runs/49674746988/job/153008036741) covered all 49 missing Chromium and CMake cases and repeated three local cases. The two distributed tests and three G5 targets are separate. Offline accounting fixtures leave A6 open.
 
 Use the GitHub Actions workflows [RC independent Linux hosts](../.github/workflows/rc-hosts.yml) and [RC deployment acceptance](../.github/workflows/rc-deployment.yml) on disposable hosted runners. The evidence file records exact commands, job links, image IDs, kernel and guest identities, and the Kubernetes manifest digest. The two guests ran on one runner with distinct kernels and writable disks. The single authority alone retained SQLite. This exercise covers the supported single-authority topology. It does not certify multi-leader failover or independent physical failure domains.
 
