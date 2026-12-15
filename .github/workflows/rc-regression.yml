@@ -56,10 +56,11 @@ jobs:
       - name: Verify the native audio core and shared storage across processes
         env:
           MTA_DATA_DIR: ${{ runner.temp }}/mta-storage
+          MTA_AI_JOB_STATE_DIR: ${{ runner.temp }}/mta-storage/.ai-jobs
         run: |
-          python -m pytest -q tests/test_r210_docker_audio_build.py tests/test_r210_container_shared_media.py --junitxml=storage.xml
+          python -m pytest -q tests/test_r210_server_dsp.py tests/test_r210_docker_audio_build.py tests/test_r210_container_shared_media.py --junitxml=storage.xml
           python - <<'PY'
           from defusedxml import ElementTree as ET
           root = ET.parse("storage.xml")
-          assert len(root.findall(".//testcase")) == 4 and not root.findall(".//skipped")
+          assert len(root.findall(".//testcase")) == 7 and not root.findall(".//skipped")
           PY

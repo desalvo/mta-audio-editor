@@ -24,7 +24,8 @@ def test_media_location_is_the_same_in_each_read_only_deployment():
 def test_nested_shared_store_survives_independent_process_gc(tmp_path):
     projects = tmp_path / "projects"
     media = projects / Path(MEDIA).name
-    env = dict(os.environ, MTA_DATA_DIR=str(projects), MTA_SHARED_MEDIA_DIR=str(media))
+    env = dict(os.environ, MTA_DATA_DIR=str(projects), MTA_SHARED_MEDIA_DIR=str(media),
+               MTA_AI_JOB_STATE_DIR=str(projects / ".ai-jobs"))
     setup = """
 from app import storage as store
 from app.models import Project, Track
