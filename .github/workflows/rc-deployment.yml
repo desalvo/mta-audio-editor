@@ -1,0 +1,34 @@
+name: RC deployment acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [rc/acceptance-r210]
+    paths:
+      - '.github/rc/deploy.sh'
+      - '.github/rc/manifests.py'
+      - '.github/rc/probe.py'
+      - '.github/workflows/rc-deployment.yml'
+      - 'app/**'
+      - 'k8s/**'
+permissions:
+  contents: read
+jobs:
+  deployment:
+    if: github.repository == 'desalvo/mta-audio-editor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [docker, podman, kubernetes]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare disposable runner
+        run: |
+          bash .github/scripts/ubuntu-apt.sh update
+          bash .github/scripts/ubuntu-apt.sh install -y python3-yaml podman
+          df -h /
+      - name: Exercise deployment, worker isolation and durable restart
+        run: bash .github/rc/deploy.sh "${{ matrix.runtime }}"
