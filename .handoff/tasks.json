@@ -1,0 +1,14 @@
+[
+  {
+    "id": "MTA-01",
+    "title": "Complete A6, F4, F5, F6, G6 according to the existing checklist.",
+    "status": "pending",
+    "evidence": []
+  },
+  {
+    "id": "MTA-02",
+    "title": "Check exact-commit CI, preserve early/stable publication restrictions and update IT/EN evidence.",
+    "status": "pending",
+    "evidence": []
+  }
+]

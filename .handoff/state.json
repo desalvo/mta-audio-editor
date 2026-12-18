@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "repository": "desalvo/mta-audio-editor",
+  "work_branch": "main",
+  "baseline_source_commit": "6d20f903e6c245819ca0bd35e6ab10fcdaddb50c",
+  "status": "active",
+  "updated_at": "2026-12-18",
+  "last_agent": "ChatGPT",
+  "summary": "0.3.0-r210 PRE-RC; 37 of 42 criteria on 16 December.",
+  "progress_percent": 88.1,
+  "progress_basis": "37/42 equally weighted RC criteria; 4/7 areas; not a new verification.",
+  "ci_status": "Not re-run by protocol-only migration; inspect exact source and current run(s).",
+  "evidence": [
+    "https://github.com/desalvo/mta-audio-editor/commit/6d20f903e6c245819ca0bd35e6ab10fcdaddb50c"
+  ],
+  "detail_paths": [
+    "docs/RC_TARGETS_20261216_IT_EN.md",
+    "docs/DEVELOPMENT_STATUS.md",
+    "docs/RC_EXECUTION_STRATEGY_R210.json"
+  ],
+  "library_backup_filename": "MTA-Audio-Editor-HANDOFF-GitHub.md"
+}
