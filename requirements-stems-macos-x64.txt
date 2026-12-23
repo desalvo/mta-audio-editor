@@ -7,7 +7,7 @@ torchaudio==2.2.2
 torchvision==0.17.2
 demucs==4.1.0
 msgpack==1.2.4
-urllib3==2.8.0
+urllib3==2.8.1
 
 # Lead/backing vocal AI model download and inference (on-demand).
 # The legacy Intel torch/numpy stack cannot resolve audio-separator 0.48 dependencies.
