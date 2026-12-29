@@ -4,15 +4,15 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`a336d027228297ddd19a574583d2572008d3fb53`](https://github.com/desalvo/mta-audio-editor/commit/a336d027228297ddd19a574583d2572008d3fb53).
+Baseline source commit: [`ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5`](https://github.com/desalvo/mta-audio-editor/commit/ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5).
 
-**[MTA-33–37](docs/MTA_ROADMAP_IT_EN.md)** · **38/41 (92.7%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–38](docs/MTA_ROADMAP_IT_EN.md)** · **38/41 (92.7%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 **Project → Arrange from guide → Form → Blocks** now supports 9 meters, local tempo, lyric overrides, offline IT/EN directions and section regeneration. Manual chords and explicit melodies take precedence. Check the [reproduction record](docs/validation/r210/rc-music/README.md) for 819 local pytest passes and a standalone Chromium run in both languages.
 
 **Progetto → Arrangia da guida → Struttura → Blocchi**. Manuali IT/EN aggiornati. F6 verificato per i soli file esaminati. Il profilo privato esclude i pesi non approvati. Nessuna equivalenza commerciale o prova ROCm fisica dichiarata. A6 facoltativo. Pillow resta soggetto alla sola eccezione condizionata già autorizzata.
 
-[Baseline CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52557159361) passed the dependency audit, with quality still in progress at the last observation. CodeQL and eight native offline matrix jobs passed on a336d02. Check the actual HEAD run separately. No tag, release, server or production action.
+[Previous quality job](https://github.com/desalvo/mta-audio-editor/actions/runs/52557159361/job/162614744209) on a336d02 reported ten failures. Four stale inventories were refreshed on ab1a163. Six failures reproduced locally when legacy tests assumed billable work in the new private default. This checkpoint verifies all three cases through real test databases. 48 additional tests passed locally, 867 total. Verify full CI on the latest HEAD. No changes to production billing, no release or deployment.
 
 ## Authoritative detailed project records
 

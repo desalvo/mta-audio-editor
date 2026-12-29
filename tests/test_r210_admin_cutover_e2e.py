@@ -111,8 +111,13 @@ def test_actual_admin_roundtrip_preserves_wallet_periods_and_real_nc_history(rea
 
 
 @pytest.mark.parametrize('providers_prepared',[False,True])
-def test_real_registered_builtin_harmony_and_measured_nc_statement_survive_actual_return_cutover(ready, monkeypatch, providers_prepared):
-    client, uid, _ = ready
+@pytest.mark.parametrize('recover_costs',[False,True])
+def test_real_registered_builtin_harmony_and_measured_nc_statement_survive_actual_return_cutover(
+    ready, monkeypatch, providers_prepared, recover_costs
+):
+    from app import model_license_policy as policy
+
+    client, uid, admin = ready
     if providers_prepared:
         paypal_payments.settings({'enabled':True,'environment':'sandbox','client_id':'prepared-client',
             'client_secret':'prepared-secret','webhook_id':'prepared-webhook'})
@@ -120,6 +125,14 @@ def test_real_registered_builtin_harmony_and_measured_nc_statement_survive_actua
         with auth.db() as con:con.execute('UPDATE resource_plans SET price_micro=5000000')
     body = begin(client)
     assert client.post(BASE, headers=HEADERS, json=body).status_code == 200
+    # Merely preparing a payment provider must never enable model cost recovery.
+    assert not policy.commercial_service_enabled()
+    if recover_costs:
+        policy.configure_commercial_service(
+            dict(enabled=True, acknowledge_impact=True, confirm_risk_twice=True,
+                 reason="Explicit cost allocation for this temporary test account"), admin
+        )
+    assert policy.evaluate("vocal-harmony", {}).billable is recover_costs
     from app import ai_metering_agent, ai_studio_adapter
     from app.studio_score import Score
     from app.music_interchange import MusicResult, MusicPart
@@ -137,7 +150,14 @@ def test_real_registered_builtin_harmony_and_measured_nc_statement_survive_actua
         json={'start': start, 'end': int(time.time()) + 1, 'documented_cost_cents': 10,
               'operator_cost_exclusion_confirmed': True})
     assert statement.status_code == 200, statement.text
-    assert statement.json()['jobs_count'] == 1
+    report = statement.json()
+    assert not report['payments_collected'] and not report['posting_enabled']
+    if recover_costs:
+        assert report['jobs_count'] == 1
+        assert report['measured_milliseconds'][str(uid)] > 0
+    else:
+        assert report['jobs_count'] == 0
+        assert report['measured_milliseconds'] == {} and report['total_draft_cents'] == 0
     with auth.db() as con:
         con.execute('BEGIN IMMEDIATE')
         original = snapshot(con)

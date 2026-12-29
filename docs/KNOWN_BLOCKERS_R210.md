@@ -1,4 +1,16 @@
-# Blocchi correnti verso la RC — 1 novembre 2026
+# Blocchi correnti verso la RC · 29 dicembre 2026
+
+**38/41 · 92,7% · PRE-RC** · [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [Evidenze](validation/r210/rc-music/README.md)
+
+| Criterio | Prova mancante |
+| --- | --- |
+| F4 | Identità di tutti gli interpreti, delle dipendenze esterne e dei checkpoint usati dai backend remoti. Il profilo RC privato esclude i componenti non verificati. |
+| F5 | Esecuzione locale e remota delle applicazioni installate, errori e rifiuti, sul commit da qualificare. |
+| G6 | GPU, plugin, dispositivi audio e ascolto sui sistemi fisici. |
+
+F6 vale solo per i file dell’installazione verificata. A6 è facoltativo per RC e produzione. Le eccezioni su Pillow restano limitate alla vulnerabilità senza correzione indicata nella [decisione del 29 dicembre](R210_RELEASE_CANDIDATE_GATE_IT_EN.md).
+
+## Stato storico del 1 novembre 2026
 
 **34/42 = 81,0%, PRE-RC**, perimetro autorizzato `precommercial-20261030`. Elenco coerente con `RC_EXECUTION_STRATEGY_R210.json`: 8 criteri aperti, pesi e testi invariati. Riprendere da `PAYPAL_CASH_HISTORY_ACCEPTANCE_R210.md`, senza riapplicare archivi o istruzioni storici.
 

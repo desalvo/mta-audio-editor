@@ -353,5 +353,15 @@
       "docs/validation/r210/rc-music/README.md",
       "docs/VOCAL_STUDIO_IT_EN.md"
     ]
+  },
+  {
+    "id": "MTA-38",
+    "title": "Verify private defaults and explicit cost recovery through the real NC statement and pull publication flows",
+    "status": "done",
+    "evidence": [
+      "tests/test_r210_admin_cutover_e2e.py",
+      "tests/test_r210_pull_lifecycle.py",
+      "tests/test_r210_noncommercial_service_switch.py"
+    ]
   }
 ]

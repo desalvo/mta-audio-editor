@@ -1,3 +1,13 @@
+# 29 December 2026 · MTA-38 · 38/41 (92.7%) · PRE-RC
+
+[Quality evidence](https://github.com/desalvo/mta-audio-editor/actions/runs/52557159361/job/162614744209) · [Test baseline](https://github.com/desalvo/mta-audio-editor/commit/ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5)
+
+The earlier run ended with 9,288 passed, 130 skipped and 10 failed. After the four inventory repairs, the remaining six cases reproduced locally. The real harmony worker now exercises a free period and a cost-allocation period with and without provider configuration. The pull flow verifies the exemption and ownership for the private default, the explicitly allowed recovery case and a free-only grant overriding opt-in. The 48 additional tests passed locally, bringing this cycle to 867. No application billing policy changed in MTA-38.
+
+I sei casi residui sono stati riprodotti in locale prima della correzione. Il collaudo usa archivi temporanei e prova sia la gratuità sia il recupero dei costi con attivazione esplicita. Il conteggio RC resta invariato. Controllare la CI sul nuovo commit.
+
+---
+
 # 29 December 2026 · MTA-33–37 · 38/41 (92.7%) · PRE-RC
 
 [Baseline a336d02](https://github.com/desalvo/mta-audio-editor/commit/a336d027228297ddd19a574583d2572008d3fb53) · [Results and reproduction / Prove e ripetizione](validation/r210/rc-music/README.md) · [Roadmap](MTA_ROADMAP_IT_EN.md)

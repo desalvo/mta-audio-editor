@@ -1,6 +1,6 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline a336d02** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-29 · main · baseline ab1a163** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
@@ -101,3 +101,9 @@ Percorso verificato su account web non amministratore in un server di prova, int
 - **MTA-37** · 819 local pytest passes across six suites. Inspect the new full CI, including packaging, before claiming acceptance. Physical GPU, VST and audio stay in G6.
 
 **IT.** Metro, tempo, testo e varianti sono nel pannello Blocchi. F6 è verificato solo per OpenVoice V2 e FluidR3 GM dell’installazione privata ispezionata. Restano F4 per la copertura di tutti gli esecutori, F5 per le app installate e G6 per l’hardware. Per la prossima sessione controllare la CI del commit corrente, le sette prove di installazione e le impronte delle risorse prima di estendere il profilo.
+
+### MTA-38 · Non-commercial regression / Regressione non commerciale
+
+48 additional tests passed after reproducing the remaining six quality failures on ab1a163. The application remains private by default. Isolated tests activate cost recovery explicitly and verify that a free-only grant still takes precedence. Total local pytest passes for this cycle · 867. Final full CI pending.
+
+Verificati separatamente uso privato predefinito, recupero dei costi esplicitamente autorizzato nel test e licenza gratuita. La sola configurazione di un fornitore di pagamento non abilita addebiti. Nessuna modifica al regime operativo.

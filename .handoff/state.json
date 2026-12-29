@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "a336d027228297ddd19a574583d2572008d3fb53",
+  "baseline_source_commit": "ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Nine meters, section tempo, syllables, controlled IT/EN directions, regeneration and MIDI conductor changes. 819 local pytest passes. F6 accepted for the reviewed private inventory only. F4, F5 and G6 remain open.",
+  "summary": "Separated default private use, explicit free-only rights and explicit cost recovery in real cutover and pull tests. 48 additional checks passed locally, bringing the cycle to 867. F4, F5 and G6 remain open.",
   "progress_percent": 92.7,
   "progress_basis": "38/41 required criteria, 5/7 areas. F6 accepted for the inspected private installation. A6 optional.",
-  "ci_status": "a336d02 passed dependency audit, CodeQL and eight offline jobs. Verify the new full CI, including Windows, macOS and Linux NC installer tests. No tag or publication.",
+  "ci_status": "a336d02 full CI reported 10 failures. Four stale inventories addressed in ab1a163. Six cost assumptions reproduced and corrected in this test checkpoint. Verify full CI on the current main SHA.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -32,7 +32,10 @@
     "docs/validation/r210/rc-music/F6.json",
     "docs/validation/r210/rc-music/native-source.json",
     "tests/test_rc_private_music.py",
-    ".github/rc/native_nc.py"
+    ".github/rc/native_nc.py",
+    "tests/test_r210_admin_cutover_e2e.py",
+    "tests/test_r210_pull_lifecycle.py",
+    "tests/test_r210_noncommercial_service_switch.py"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",

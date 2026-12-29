@@ -137,18 +137,26 @@ def test_completed_erasure_receipt_drops_private_artifacts_and_acknowledges_lost
 
 @pytest.mark.parametrize('adapter', ['arranger','remix'])
 @pytest.mark.parametrize('billing_enabled', [True,False])
-@pytest.mark.parametrize('free_only', [False,True])
-def test_pull_executor_preserves_original_deferred_owner_until_publication(authority, monkeypatch, adapter, billing_enabled, free_only):
+@pytest.mark.parametrize('model_policy', ['private_default', 'cost_recovery', 'explicit_free'])
+def test_pull_executor_preserves_original_deferred_owner_until_publication(authority, monkeypatch, adapter, billing_enabled, model_policy):
     from app import ai_arranger_runtime as queue, ai_metering_agent, ai_metering_bridge as bridge
     from app import ai_publish_outbox as publication, ai_billing_outbox as billing
     from app.ai_global_execution import current_job
     from app.deferred_execution_owner import execution_scope
     uid, registration, folder = authority
     ai_billing.set_user_billing_enabled(uid,billing_enabled)
-    if free_only:
-        from app.model_license_policy import configure
-        configure('ace-step',{'mode':'free_only','acknowledge_responsibility':True,'evidence_url':'https://example.org/synthetic-fixture',
+    from app import model_license_policy as policy
+    assert not policy.commercial_service_enabled()
+    if model_policy != 'private_default':
+        policy.configure_commercial_service(
+            dict(enabled=True, acknowledge_impact=True, confirm_risk_twice=True,
+                 reason="Explicit cost recovery test for this temporary pull authority"), uid
+        )
+    if model_policy == 'explicit_free':
+        policy.configure('ace-step',{'mode':'free_only','acknowledge_responsibility':True,'evidence_url':'https://example.org/synthetic-fixture',
             'reason':'Synthetic generated media; no third-party weights used','free_access_confirmed':True},uid)
+    free_only = model_policy != 'cost_recovery'
+    assert policy.evaluate('ace-step', {}).billable is (not free_only)
     job = 'pull_deferred_' + adapter
     queue.start('project1', adapter, None, job_id=job, defer_spawn=True,
                 payload={'schema_version': 1, 'actor_user_id': uid, 'adapter': adapter})
