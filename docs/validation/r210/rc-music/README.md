@@ -1,0 +1,58 @@
+# Private music qualification / Collaudo musicale privato
+
+29 December 2026 · PRE-RC · base [a336d02](https://github.com/desalvo/mta-audio-editor/commit/a336d027228297ddd19a574583d2572008d3fb53) plus the changes in this checkpoint.
+
+## Decision / Esito
+
+| Gate | Evidence / Prove | Scope / Perimetro |
+| --- | --- | --- |
+| F4 · open | [Admission tests](../../../../tests/test_rc_private_music.py) and [execution inventory](../../../security/AI_EXECUTION_REVIEW_R210.json) | Private allowlist and negative tests. Other runtime identities and proof of what a remote worker actually loaded remain open. |
+| F5 · open | [Source diagnostic](native-source.json) and [installer test](../../../../.github/rc/native_nc.py) | Eight successful checks in a Linux source run. Require seven installed results on the actual candidate. |
+| F6 · verified | [Review A](f6_first.md), [review B](f6_second.md), [installed files](installed.json), [review digests](F6.json) | Two independent AI reviews of the installed private test set. Reopen for a changed installation, rights or digest. |
+| G6 · open | CPU and browser measurements only | Physical audio, VST and ROCm still require target evidence. |
+
+**IT.** Le verifiche dei diritti coprono solo i file identificati in questa installazione di prova. Il titolare ha autorizzato due revisori AI separati. Entrambi hanno controllato fonti, licenze e file di OpenVoice V2 e FluidR3 GM. I documenti di licenza del banco sono stati estratti dall’archivio verificato e sono richiesti accanto al banco. Il convertitore copia solo i nove file ammessi. Un file presente in una cache, un nome di modello o il regime non commerciale da soli non autorizzano l’esecuzione. Il consenso per la voce rimane obbligatorio. Nessuna autorizzazione alla redistribuzione o all’uso commerciale è implicita.
+
+**EN.** The owner authorized two separate AI reviewers. Both checked the actual OpenVoice V2 and FluidR3 GM material and its stated terms. The GM notices were extracted from the verified distribution and are required alongside the bank. Only nine pinned files enter the converter. A model name, a cache hit or private use alone cannot grant permission. Consent to use the voice remains mandatory. This review grants no general commercial or redistribution clearance.
+
+## Reproduce / Ripetizione
+
+1. **IT** · In una sessione di prova non commerciale imposta `MTA_RC_PROFILE=private` prima dell’avvio. Anche il file di canale `rc` attiva la restrizione. Per l’arrangiatore interno non servono pesi. **EN** · Set the variable before starting a non-commercial test session. The packaged RC channel also locks the profile. The internal arranger needs no weights.
+2. **IT** · Per l’inventario completo configura `MTA_OPENVOICE_DIR`, `MTA_GM_SOUNDFONT_DIR` e `MTA_RC_VOICE_DEPS` con percorsi assoluti. Usa l’interprete corrente e lascia `MTA_OPENVOICE_PYTHON` non impostato. **EN** · Use absolute paths and the running MTA interpreter. Leave the external Python override unset. See the [administrator manual](../../../../app/docs/admin-en.html#private-rc) and [manuale amministratore](../../../../app/docs/admin.html#private-rc).
+3. **IT** · Esegui i controlli sotto. Confronta gli hash prima di usare entrambe le risorse. Se mancano o cambiano, mantieni i moduli interessati disabilitati e richiedi una nuova revisione. **EN** · Run the checks below. Keep failed components disabled pending another review. The inventory check requires both optional assets.
+
+```sh
+export MTA_RC_PROFILE=private
+python -m app.rc_profile
+python -m app.vocal_studio --check cpu
+python -m app.vocal_studio --check-clone cpu
+MTA_TEST_GM=1 MTA_TEST_OPENVOICE=1 python -m pytest -q tests/test_studio_performance.py
+```
+
+The OpenVoice lab used Linux x86_64, CPython 3.12 and PyTorch 2.16.0+cpu. The separate read-only import tree contains 16,983 files including NumPy 2.3.5, SciPy 1.17.0, SoundFile 0.14.0, CFFI and native libraries. [Runtime verification](../../../../app/rc_profile.py) sorts relative file names and SHA-256 digests, then hashes the compact JSON representation. Interpreter flags `-I -S -B` exclude user site and startup hooks. An arbitrary pip installation will generally differ. This checkpoint does not ship a portable runtime or authorize its substitution. Native OS libraries and the installed application remain trusted. The private control does not provide kernel confinement.
+
+La cartella delle dipendenze usata nella prova è specifica di questa macchina. Il repository conserva le impronte e i controlli. Non include pesi o un runtime preconfezionato. Un’installazione ROCm, un interprete esterno e una build desktop congelata richiedono una verifica dedicata prima di abilitare la clonazione con questo profilo. Le 17 voci sintetiche interne rimangono indipendenti.
+
+## F4 and F5
+
+- The private profile checks free-only admission and explicit plans before dispatch. Unsupported models, Flash, remote ACE, substituted workers, Demucs prefetch, custom soundbanks and injected component selectors are refused. The current model permission is checked again for conversion. External executors outside this profile, native libraries and authenticated identity of remote models still require acceptance under the original F4 definition.
+- Run `python .github/rc/native_nc.py --source` to test the launcher locally. For F5 the workflow installs the Windows EXE, opens and copies the Intel and ARM macOS DMGs, and installs DEB and RPM packages on x86_64 and ARM64 Linux. RPMs use the runner’s existing Ubuntu libraries with dependency resolution skipped. A native RPM distribution remains a separate integration test.
+- Each installed run must emit `MTA_NC_RESULT` with the matching commit, installer and executable digests, platform, architecture, `installed=true`, `frozen=true` and eight checks. The disposable loopback HTTPS peer verifies the token, decodes the production request and renders a different internal voice. The diagnostic checks session isolation, local and remote free rendering, token failure, modified digest, HTTP 503 and two rejected model paths. The loopback peer exercises the client protocol. It does not attest a deployed production server. The result belongs to the Actions job summary. Never substitute a source run for the seven installed results.
+
+**IT.** F4 resta aperto per l’insieme dei runtime e per la prova dell’identità dei modelli remoti. Per F5 servono sette risultati installati sullo stesso commit. La prova locale usa HTTPS su loopback, un certificato temporaneo e il motore reale di MTA. Non viene contattato il server dell’utente. Il test RPM usa dipendenze già presenti su Ubuntu.
+
+## Local checks / Prove locali
+
+| Group | Passed | Evidence |
+| --- | ---: | --- |
+| Arrangement, guide voices and Flash interface | 32 | [Worker](../../../../tests/arranger_solos.cjs), [project](../../../../tests/test_arranger_blocks.py), vocal tests |
+| Locked private performance | 12 | [17 IT/EN voices, 36 instruments, 128 GM programs, choir, consent and real CPU converter](../../../../tests/test_studio_performance.py) |
+| Private profile and legacy rights | 671 | Direct, legacy, separator, selector, opaque adapter, interpreter isolation and remote rights suites |
+| Inventories, manuals, audit, RC acceptance and extensions | 80 | [Bandit scan](bandit.json), 859 execution boundaries, 195 service sites, 36 transports |
+| Progress calculation | 3 | [Unchanged criteria and historical snapshot](../../../../tests/test_r210_rc_progress.py) |
+| Model updater, native desktop and packaging checks | 21 | Native launcher, single user, dependencies, Linux core and VST workflow tests |
+
+The 819 pytest passes above exclude superseded test runs. A separate Chromium session in Italian and English used synthetic material and checked a ten-block preset, 24-second audition, local MIDI and audio guides, 7/8 at 108 BPM, a tempo change and nine exported MIDI tracks including the conductor. The 1,848 style/instrument pairs and 297 meter/instrument pairs are cases inside the worker test. No listening score, artist identity, GPU result or commercial quality parity is inferred.
+
+
+[CPU IT/EN synthesis](synth-private.json) · [CPU IT/EN converter](clone-private.json). The diagnostic uses synthetic references and checks duration, waveform response and sustained pitch. Le 34 rese vocali e i due confronti di timbro a 48 kHz usano soltanto riferimenti sintetici.

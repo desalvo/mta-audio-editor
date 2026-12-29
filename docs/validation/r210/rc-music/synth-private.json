@@ -1,0 +1,243 @@
+{
+  "device": "cpu",
+  "renders": [
+    {
+      "language": "it",
+      "voice": "alba",
+      "rate": 48000,
+      "peak": 0.3132380247116089,
+      "seconds": 1.520456603000639
+    },
+    {
+      "language": "it",
+      "voice": "bruno",
+      "rate": 48000,
+      "peak": 0.32558655738830566,
+      "seconds": 0.032563372998993145
+    },
+    {
+      "language": "it",
+      "voice": "iride",
+      "rate": 48000,
+      "peak": 0.33342480659484863,
+      "seconds": 0.031562015999952564
+    },
+    {
+      "language": "it",
+      "voice": "clara",
+      "rate": 48000,
+      "peak": 0.31048452854156494,
+      "seconds": 0.028365054000460077
+    },
+    {
+      "language": "it",
+      "voice": "elisa",
+      "rate": 48000,
+      "peak": 0.31974661350250244,
+      "seconds": 0.026864036000915803
+    },
+    {
+      "language": "it",
+      "voice": "mira",
+      "rate": 48000,
+      "peak": 0.3326418399810791,
+      "seconds": 0.04702260100020794
+    },
+    {
+      "language": "it",
+      "voice": "flora",
+      "rate": 48000,
+      "peak": 0.33501100540161133,
+      "seconds": 0.06007581400081108
+    },
+    {
+      "language": "it",
+      "voice": "viola",
+      "rate": 48000,
+      "peak": 0.34279000759124756,
+      "seconds": 0.030408148999413243
+    },
+    {
+      "language": "it",
+      "voice": "diana",
+      "rate": 48000,
+      "peak": 0.3477606773376465,
+      "seconds": 0.04143682500034629
+    },
+    {
+      "language": "it",
+      "voice": "elia",
+      "rate": 48000,
+      "peak": 0.3440648317337036,
+      "seconds": 0.03735728700121399
+    },
+    {
+      "language": "it",
+      "voice": "andrea",
+      "rate": 48000,
+      "peak": 0.34507548809051514,
+      "seconds": 0.13875799699962954
+    },
+    {
+      "language": "it",
+      "voice": "leo",
+      "rate": 48000,
+      "peak": 0.3466503620147705,
+      "seconds": 0.04350502800116374
+    },
+    {
+      "language": "it",
+      "voice": "remo",
+      "rate": 48000,
+      "peak": 0.33218443393707275,
+      "seconds": 0.027631671000563074
+    },
+    {
+      "language": "it",
+      "voice": "marco",
+      "rate": 48000,
+      "peak": 0.31021320819854736,
+      "seconds": 0.02797739200104843
+    },
+    {
+      "language": "it",
+      "voice": "dario",
+      "rate": 48000,
+      "peak": 0.3055335283279419,
+      "seconds": 0.02856976199836936
+    },
+    {
+      "language": "it",
+      "voice": "ugo",
+      "rate": 48000,
+      "peak": 0.2925293445587158,
+      "seconds": 0.030163301000357023
+    },
+    {
+      "language": "it",
+      "voice": "aldo",
+      "rate": 48000,
+      "peak": 0.28961479663848877,
+      "seconds": 0.03383369399853109
+    },
+    {
+      "language": "en",
+      "voice": "alba",
+      "rate": 48000,
+      "peak": 0.3179764747619629,
+      "seconds": 0.029855296999812708
+    },
+    {
+      "language": "en",
+      "voice": "bruno",
+      "rate": 48000,
+      "peak": 0.2820671796798706,
+      "seconds": 0.08315894000043045
+    },
+    {
+      "language": "en",
+      "voice": "iride",
+      "rate": 48000,
+      "peak": 0.3390873670578003,
+      "seconds": 0.039611230000446085
+    },
+    {
+      "language": "en",
+      "voice": "clara",
+      "rate": 48000,
+      "peak": 0.3161879777908325,
+      "seconds": 0.04018564699981653
+    },
+    {
+      "language": "en",
+      "voice": "elisa",
+      "rate": 48000,
+      "peak": 0.3116532564163208,
+      "seconds": 0.03398916799960716
+    },
+    {
+      "language": "en",
+      "voice": "mira",
+      "rate": 48000,
+      "peak": 0.31702303886413574,
+      "seconds": 0.03946563600038644
+    },
+    {
+      "language": "en",
+      "voice": "flora",
+      "rate": 48000,
+      "peak": 0.3057591915130615,
+      "seconds": 0.041187421998984064
+    },
+    {
+      "language": "en",
+      "voice": "viola",
+      "rate": 48000,
+      "peak": 0.2940710783004761,
+      "seconds": 0.05143802000020514
+    },
+    {
+      "language": "en",
+      "voice": "diana",
+      "rate": 48000,
+      "peak": 0.29927074909210205,
+      "seconds": 0.09003386400036106
+    },
+    {
+      "language": "en",
+      "voice": "elia",
+      "rate": 48000,
+      "peak": 0.30945122241973877,
+      "seconds": 0.09801275700010592
+    },
+    {
+      "language": "en",
+      "voice": "andrea",
+      "rate": 48000,
+      "peak": 0.290067195892334,
+      "seconds": 0.13981164200049534
+    },
+    {
+      "language": "en",
+      "voice": "leo",
+      "rate": 48000,
+      "peak": 0.2962387800216675,
+      "seconds": 0.0699307079994469
+    },
+    {
+      "language": "en",
+      "voice": "remo",
+      "rate": 48000,
+      "peak": 0.2767770290374756,
+      "seconds": 0.04772965799929807
+    },
+    {
+      "language": "en",
+      "voice": "marco",
+      "rate": 48000,
+      "peak": 0.26836681365966797,
+      "seconds": 0.05252384800041909
+    },
+    {
+      "language": "en",
+      "voice": "dario",
+      "rate": 48000,
+      "peak": 0.27468955516815186,
+      "seconds": 0.05676224999842816
+    },
+    {
+      "language": "en",
+      "voice": "ugo",
+      "rate": 48000,
+      "peak": 0.2629673480987549,
+      "seconds": 0.10815095500038296
+    },
+    {
+      "language": "en",
+      "voice": "aldo",
+      "rate": 48000,
+      "peak": 0.2528812885284424,
+      "seconds": 0.08681121400150005
+    }
+  ]
+}

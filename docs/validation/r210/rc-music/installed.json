@@ -1,0 +1,22 @@
+{
+  "fluidr3-gm": {
+    "FluidR3-COPYING.txt": "8ef830b65c97a976b86e34bb5fde08d99dfb1db13c4149b5b20bc837ac6c4568",
+    "FluidR3-README.txt": "2f92d462684629f207e43815115b79d7f1ce130d30ca8792b7d82b398a8306f9",
+    "FluidR3_GM.sf2": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0"
+  },
+  "openvoice-v2": {
+    "LICENSE": "bb3541f421e6273d3a3e3dd5bdba2bd3b79a3c2eadca65cde9c62c2467903ac0",
+    "checkpoint.pth": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e",
+    "config.json": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47",
+    "openvoice/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "openvoice/attentions.py": "6a392057838e6051afc8beed43c2d1279d75de8c8b600552e7232ad930b356c3",
+    "openvoice/commons.py": "046943d265635c3d9c99195562e703564a26300981a7db5b87d4cd3fd180ae0d",
+    "openvoice/models.py": "54f9e8284a0e9a89c75cb3163d2694cf34d90a5d05cfbcbf12ccd4f0b1ba2dc8",
+    "openvoice/modules.py": "b2376049141934eb63bb4d905920c486a286bec65f0735b78ba52b2fb54564d0",
+    "openvoice/transforms.py": "e6798989a0d75cbec45e7e24e3697e1c4886b3664c6a80a452645ef1d2a93f9c"
+  },
+  "profile": "private",
+  "schema": 1,
+  "unlisted_weights": "denied",
+  "voice_runtime": "bfec401bbc16a6b9aaebe840b84ce3b486a39a84ae37709665e6db4288c47afb"
+}

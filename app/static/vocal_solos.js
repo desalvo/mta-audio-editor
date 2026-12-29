@@ -77,7 +77,62 @@ const MtaSolos = (() => {
     });
   }
   const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+  // The tempo always counts quarter notes. Groups specify the metric accents.
+  const meters = {
+    "2/4": [1, 1],
+    "3/4": [1, 1, 1],
+    "4/4": [1, 1, 1, 1],
+    "5/4": [3, 2],
+    "5/8": [3, 2],
+    "6/8": [3, 3],
+    "7/8": [2, 2, 3],
+    "9/8": [3, 3, 3],
+    "12/8": [3, 3, 3, 3],
+  };
+  function meterInfo(name = "4/4") {
+    if (typeof name !== "string" || !Object.hasOwn(meters, name))
+      throw Error("Invalid meter / Metro non valido");
+    const [n, d] = name.split("/").map(Number);
+    let elapsed = 0;
+    const accents = meters[name].map((size) => {
+      const step = (16 * elapsed) / n;
+      elapsed += size;
+      return step;
+    });
+    return { name, n, d, quarters: (n * 4) / d, accents };
+  }
+  // Controlled vocabulary, shared by the block editor and offline worker.
+  function cues(text = "") {
+    const terms = new Set(text.toLowerCase().split(/[^\p{L}]+/u));
+    const lexicon = {
+      rise: ["crescendo", "build"],
+      fade: ["diminuendo", "decrescendo", "fade"],
+      light: ["sparse", "light", "leggero", "rarefatto"],
+      offbeat: ["syncopated", "syncopation", "sincopato", "sincopi"],
+      arp: ["arpeggio", "arpeggi", "arpeggiate"],
+      stop: ["stop", "stacco"],
+      open: ["open", "aperta", "aperto"],
+      close: ["resolve", "risolvi", "chiusa", "chiuso"],
+    };
+    return Object.keys(lexicon).filter((k) => lexicon[k].some((t) => terms.has(t)));
+  }
   function validate(block, required = true) {
+    meterInfo(block.meter);
+    if (block.tempo != null && !int(block.tempo, 40, 240)) throw Error("Section BPM / BPM sezione 40–240");
+    const { words = "", direction = "", revision = 0 } = block;
+    if (
+      !int(revision, 0, 999) ||
+      typeof words !== "string" ||
+      words.length > 2048 ||
+      words
+        .trim()
+        .split(/\s+/)
+        .some((w) => w.length > 64) ||
+      words.trim().split(/\s+/)[0] === "+" ||
+      typeof direction !== "string" ||
+      direction.length > 240
+    )
+      throw Error("Invalid section text or take / Testo o variante di sezione non validi");
     const { solo: s, guide = [], chords = "" } = block;
     if (
       s != null &&
@@ -114,11 +169,11 @@ const MtaSolos = (() => {
     return end;
   }
   // Loop whole bars. Fit a longer take uniformly within the selected section.
-  function guideNotes(block, bars, bar) {
+  function guideNotes(block, bars, bar, stretch = 1) {
     const end = validate(block);
     if (!end || (block.kind === "solo" && block.solo && block.solo.mode !== "guide")) return [];
-    const ratio = Math.min(1, (bars * bar) / end),
-      cycle = Math.max(1, Math.ceil(end / bar - 1e-6));
+    const ratio = Math.min(stretch, (bars * bar) / end),
+      cycle = Math.max(1, Math.ceil((end * stretch) / bar - 1e-6));
     const notes = [];
     for (let b = 0; b < bars; b += cycle) {
       for (const [pitch, start, duration, velocity] of block.guide) {
@@ -442,6 +497,6 @@ const MtaSolos = (() => {
     }
     return method;
   }
-  return { instruments, parseChords, validate, guideNotes, generate };
+  return { instruments, meters, meterInfo, cues, parseChords, validate, guideNotes, generate };
 })();
 if (typeof module !== "undefined") module.exports = MtaSolos;

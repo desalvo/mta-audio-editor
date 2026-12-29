@@ -206,6 +206,9 @@ def _load_server_model(model_name:str):
     need the large Demucs/PyTorch stem dependencies installed. Production
     containers/native builds still call the real implementation.
     """
+    from .model_license_policy import evaluate
+    from .model_selectors import demucs_model
+    evaluate('demucs', {'model':demucs_model(model_name)})
     import torch
     torch.hub.set_dir(str(SERVER_DIR/'torch-hub'))
     from demucs.pretrained import get_model
@@ -236,6 +239,9 @@ def cached_catalog()->list[dict]:
 
 @admitted('model-update')
 def update_once(model_ids:set[str]|None=None,force=False,prefetch_server=False)->dict:
+    from .rc_profile import locked
+    if locked():
+        return {"updated":[],"unchanged":[],"errors":["No reviewed Demucs models in private RC profile"]}
     if not ENABLED and not prefetch_server:
         return {"updated":[],"unchanged":[],"errors":[]}
     result={"updated":[],"unchanged":[],"server_ready":[],"skipped_blacklist":[],"errors":[]}
@@ -338,5 +344,6 @@ def _loop():
         time.sleep(INTERVAL)
 def start_background_updater():
     global _started
-    if not ENABLED or _started:return
+    from .rc_profile import locked
+    if locked() or not ENABLED or _started:return
     _started=True;threading.Thread(target=_loop,name='demucs-model-updater',daemon=True).start()

@@ -1,7 +1,7 @@
 {
   "schema": "mta-security-review-1",
   "bandit_version": "1.9.4",
-  "scope": "331 application Python files. 191 unsuppressed findings reviewed, 0 HIGH, 21 MEDIUM and 170 LOW.",
+  "scope": "345 application Python files. 193 unsuppressed findings reviewed, 0 HIGH, 21 MEDIUM and 172 LOW.",
   "source_sha256": {
     "app/__init__.py": "sha256:eb3205cb75b2a7474361060d9b8d89329c29272cd8978ba62b6290b9a29b7550",
     "app/account_erasure.py": "sha256:eb074aec67b28079948aa846fe7aa1d034af2a1636e09b37ae6e31a0283ae6c8",
@@ -15,7 +15,7 @@
     "app/ace_model_cache.py": "sha256:fb41e1be65741ed13761d5792d5f14f8a878afc469c7d3ad1ce1e9d5b079c3c2",
     "app/ace_profile_server.py": "sha256:92aa99c3ea428cdcacac103cbbc45223954a2ae08f5f088519b3732d8f24c93f",
     "app/ace_step_desktop_manager.py": "sha256:0d62f1d60181e204838869e321daf860f958cfd47b3cd78501ee00008927b551",
-    "app/ace_step_http_worker.py": "sha256:b3e453cb558843b7f79431a7130968842a0bfd03a602d0afae0018233b9835fe",
+    "app/ace_step_http_worker.py": "sha256:3ff9f76c24d5864d3ff2feb8a48072854ba8daf6bbef9ed273bca86ed82a53bb",
     "app/ace_step_live_smoke.py": "sha256:c3714ccdc48e4a4cfa30f4c40b796a9b1ae312d04f5a0e4eaefe096dc9219a4f",
     "app/ace_step_local.py": "sha256:6af9a076d429a7aea95cfee448f7a12051604732c62d7d1f48351a2074d1580c",
     "app/ace_step_readiness.py": "sha256:2e065faa004b6492573a2d98b9fbc060c3f81ceb54ac3c4a57e7ce5557a9fa27",
@@ -25,9 +25,9 @@
     "app/admin_dump_routes.py": "sha256:aecf5f7e83457dccf5db05d53d1fff5ef27458ff33dc6e6978627eee57824679",
     "app/admin_navigation.py": "sha256:a5b91f451786afdec45a087a0db840c0242aa7fc079c819614d231274354e56b",
     "app/ai_access.py": "sha256:8ca028716c25ef3a677bf26f096868e65fc1793185f090acd3d26697051e9b35",
-    "app/ai_adapter_identity.py": "sha256:44102cff9b57d788e23f84f3e1b8e6656cb6ef3254c0bcb71bca2aeb405b1cbc",
+    "app/ai_adapter_identity.py": "sha256:8144dffcb2d544f1200f0c2e3827d3a4a9c53bfd58c08391c069da119fef643e",
     "app/ai_amd_smi_collector.py": "sha256:1fe0af0b3a9ce13765c4bbc3572698f966464d0ddc7e249ca28e3820d68af50b",
-    "app/ai_arranger.py": "sha256:4542cfa2668487c1ab309a5758aa593d37a8c18e60ee91b8a73e681047cabbc3",
+    "app/ai_arranger.py": "sha256:3befb9815e7a7c7dbef25a0b4b8567cec9833ebcf2a315397080c29e50010343",
     "app/ai_arranger_runtime.py": "sha256:cf428500ba85f05a84f6e15ac810c8372995815b42df7a62c3c211fe49493ef4",
     "app/ai_async_track_transaction.py": "sha256:cc197d7afb09c65394019db140ad05a6e75009fe9572b4b5634bb173fa5b8a16",
     "app/ai_backend_models.py": "sha256:4dc7ae6d47016cf686df0b70333cbf2d835703461ae3f2e3c570c201dd8d3f6e",
@@ -43,7 +43,7 @@
     "app/ai_device_auth.py": "sha256:5af5b48cef66c34b18f1bed6ae738553c452131da86bc603a4fa263f68451e5a",
     "app/ai_durable_remote_executor.py": "sha256:d31426b85058d2442328a6532e2910135f5c1a853fab2f24a3fe30766ac3a287",
     "app/ai_execution_limits.py": "sha256:6110c24edd1311d570d0bcd6cab62422bae840425d6b3d9c23334d46494121b1",
-    "app/ai_execution_policy.py": "sha256:452d4163a66007255331818377f36d7688b84b91c4e569b001dfddcd6d329c9a",
+    "app/ai_execution_policy.py": "sha256:695d273d1539436d691ed1491094584dd23e371a0a76720980ac3eae31b8f368",
     "app/ai_finalization.py": "sha256:5e76aa10adc53b7cbc6515bf0e06d63ee08065735d1d47de89c549270d19ad33",
     "app/ai_gateway.py": "sha256:8a618601080cab61e27922991c5c6fa9ea60c0496b6185187e74b5baa30bd00b",
     "app/ai_global_execution.py": "sha256:f52f484940e12645be04bd1d0ede5cddc313c9530d54f265b5e2f1cbe4782d36",
@@ -65,8 +65,8 @@
     "app/ai_metering_bridge.py": "sha256:792ebf36d5a3c2cea95f64e6b5bac19c8d13054147a8cf27f9129caac87c6629",
     "app/ai_model_attestation.py": "sha256:640de33803b6b306b0f9005e5a1d1ddd965065ccba6ebb0b8c674ee0d7c2dc10",
     "app/ai_model_bytes.py": "sha256:fdcf600ccf14c0d8a66eca2c7e75775ecdb61cd86eabfe7e3f90ad1bd531bef0",
-    "app/ai_model_download.py": "sha256:ef8a2b180203eac208fe3fa7f4edc6c1cff0e025a7b2319be2abcc581812bfde",
-    "app/ai_models.py": "sha256:e9eec5bdda4a9c42e39da7e805d83ae8412fad4ad45f3999e60dee9855bbf199",
+    "app/ai_model_download.py": "sha256:b4f0c24e5298a46ab969fe1f10d45203e5a3d0131e199b6b6f12710375f23ca9",
+    "app/ai_models.py": "sha256:ced1cdce833a1e8708378a7a1778fa44fd0b693cfee0ea20b3926d946cb682e4",
     "app/ai_native_remote_journal.py": "sha256:ff398ac148d5cc3b1a361ef46fad151b389b32fe8f92079693f3b9419828c588",
     "app/ai_notification_routes.py": "sha256:c9572bd27f8dcf3210d0617853780fccd7b158d89123946e890625e854df7c66",
     "app/ai_notifications.py": "sha256:18a1e81217e438eadc2de2514636ae473ef954c8d0a5d95396238fe836c54dcf",
@@ -101,8 +101,9 @@
     "app/ai_upload_transaction.py": "sha256:2fbaf2ad0b181a20827f681c8fbe2f40bc076e3eef9e92cf1a3d748b13580ed5",
     "app/ai_usage_reporting.py": "sha256:78e5d35956563c2528c85267c69fa20b0cf781f778dfb869403bb9a139cd9b05",
     "app/ai_worker_artifacts.py": "sha256:9b539711f09c9d85a22a11480452b6d931c8ee10b3f40cc72bd45272b9952a28",
-    "app/ai_worker_protocol.py": "sha256:70255f784389b81e80edeaca1fb8d6698375284b962c11dec0cbaecac40c26fb",
+    "app/ai_worker_protocol.py": "sha256:f7666cb9df64bb93dd9e2dedcf212bb80d507e21ad061c0d9418c494d8fb193f",
     "app/ai_worker_registry.py": "sha256:90df1cbdadcb50574debe2489e074cb47fd9fc5c6178bde0dc1e44e0eb14115a",
+    "app/arrangement.py": "sha256:caa9add82ddcf4fc8becb42b87da7c97394e65537659d921bb4f7b771ff2e355",
     "app/audio_backend.py": "sha256:4d91382bcd6eb8e6c7792c52e440df2dd50a01db1cb31eeee4ebaf1835cc064c",
     "app/audio_capture.py": "sha256:3ff571db7d8a926b380b0dc738d4dfd5b8c30cc16197e06b9d66728efa31de3a",
     "app/audio_engine.py": "sha256:c9b7e27a1d4b3a1bb52be7660a7cbea2b6bc7fce1d7652d133a3eeb9eed9919d",
@@ -124,26 +125,30 @@
     "app/cpp_timeline.py": "sha256:0c0d70eb5ab21517a6c1b76c7750b936a88227f5fb1b893478f5ef9ca749eac7",
     "app/credit_purchases.py": "sha256:6ab3c6a4f9a37b4e6ccd95e9ab72a26592141fe5b561f77f7a78013be1002ea6",
     "app/deferred_execution_owner.py": "sha256:e20d7f1e99c5fa9288793ea99ed8c03034f78fccc3376eb71cccd7f8f1938f74",
-    "app/demucs_runtime.py": "sha256:c462e406817cade19b7e8d7b73bbf00cb8c640baed503b3fe9be9d36f036a828",
+    "app/demucs_runtime.py": "sha256:87ce522ed345d7db4c1656cda171c1239661be4f80b16a0c17c9f74449b97975",
+    "app/dependency_audit.py": "sha256:8a6d1066d844f167c4195ca618ef645b5e8915922fb348e4a7f535d921e6d9b2",
     "app/diagnostic_bundle.py": "sha256:4dec1e08e02793482b8d46cbdedbe2bf7cf2afadeacabe6d920c9a6e59485189",
     "app/diffsinger_bridge.py": "sha256:27055c93551c2abee3b1925cf406d1a3c6ffb6a3a07d3cee73dea2bd9cb195ef",
     "app/diffsinger_onnx.py": "sha256:8dac6440e42a18978ea46326079c81394e73d51599799b8d9c6e9ee5f4c49b12",
     "app/direct_messaging.py": "sha256:55e8e015120d7221be6e27bbe3b9f6141262f3b3ce53703eb82f20fc42dbd69d",
     "app/drumsep_onnx_worker.py": "sha256:0858dd1b003942654ae0da859fa36e26a3d646e8bf0afffc4a4b595e90e07412",
     "app/editor_layout.py": "sha256:ebab4f9c61dfde7f105c8ba9a30025029a4ef96af772137b0a32ca4d1ff1e5a6",
+    "app/flash_local.py": "sha256:8644802be4e84feddcc9408babb1638d1109bab90db4bf2e677c626375105e65",
+    "app/flash_worker.py": "sha256:716d0bd2037b30bb6876049e59c6803acd0b5139e24ed83f46ab95d66a44383a",
     "app/fs_durability.py": "sha256:2d8f75d663a856c15c278e41ad0eb08ce26a0fef9dea43dbbabc16670928aa62",
     "app/gm_banks.py": "sha256:8f5519646655b7ded5b9df77acda9c0820c2aa1d5650b6ff4fe90e4fea46be66",
     "app/gm_installer.py": "sha256:7e8ad61776b4464883028e482af2b2ad97424f445a64bd261fcf43f0fee08890",
-    "app/gm_instruments.py": "sha256:a54d33ec1ceaf70d12f3fdb0dd5f9fed5df14a3d86f7f06ef83a2fc0c6495cb0",
+    "app/gm_instruments.py": "sha256:bf7fc3414525e5938fbf8d40b45ff29d19de00296f79d7c0d13312e1a8d276f4",
     "app/gm_portable.py": "sha256:ff965188048a6be0180bff83cf40f37112c88f553cf5751c3e00ae0fe98f293a",
-    "app/i18n.py": "sha256:eb5b62ade2caabcd6f913c1bbf3536c98ae9904428b7024419cd44a3fcabe1f9",
+    "app/guide_singer.py": "sha256:8073e5e6294efad7368f4b1a5da8a3f449f680b142842e0ac1d0ce2e6c2b620c",
+    "app/i18n.py": "sha256:af33087ab1834444066bb466b3c9469fb18007c3cb31bce03e3a70783948d554",
     "app/job_settlement_contract.py": "sha256:3f038a80e05e1414999b89f130c97b6e87ee8eaa954464062f2eab19ac68b018",
     "app/legal.py": "sha256:a764112349637d1cc15492fe60e3f77057e71d9fb3fead4d19fa75c2e94aac42",
     "app/linux_proc_view.py": "sha256:76faadb240dc3af7f2ecfbdd2c5b1016d0a6f6c100afd4bacb1bbfb0118fd022",
     "app/live_mixer.py": "sha256:c6ff8e9b9b7cc66b5f6cf7c3c44b46991eecf387803e6f8c8323c7352ec9a291",
     "app/live_sources.py": "sha256:729653cab99964a56a4d56716e76e40e7b9c01ee7cce215679780c0703828dae",
     "app/lyric_layout.py": "sha256:c1194810bd6f75f128c51b53c51350febdba2522287d872fba1e17af4e90c000",
-    "app/main.py": "sha256:ab497d062c1ec08949aeef8d49d8c182e5779ecaf77d30978dd18b9e9837b902",
+    "app/main.py": "sha256:9564ce9c6d3e9f02d611e2556fc56d1cb4678880aa02d0cfc67402b117d7d13f",
     "app/mega53_install.py": "sha256:12bd2e0ee889a7ed6b982d42b060c454f3d978d0e465b42baf7c40c86b76ed08",
     "app/mega53_runtime.py": "sha256:1c5d494f1680b999446ccaabdbbaae2ad60accc9352d3bd7299e4a57670414c1",
     "app/merish_mta16.py": "sha256:a5b114a5c3e29491890d28f92b7e5e6a76c21bde3f6989f262429d331bdec816",
@@ -154,18 +159,18 @@
     "app/midi_metronome.py": "sha256:961922e793e0b76570c66d0bf2114dddc993fab972a46bd2f80a31a573a63b00",
     "app/midi_monitor.py": "sha256:27e1d1d9592cad17264e65ba2fc8e94ff11bba62fd756d8ad5d14f44c9552728",
     "app/midi_render.py": "sha256:1d2ada7f3254c22ca81948976c9e3ad24d0e1d773727cfbac153cb95d562a8ba",
-    "app/midi_routes.py": "sha256:9e5c8677fc1278ec6b42c5ac01a6119c29a75abdad66bb3ec47242ebf30ac469",
+    "app/midi_routes.py": "sha256:4dfe2edb2157a6c302fe1a6552d527372be43ccfd5c3aea2c805126afbc9ba56",
     "app/midi_smf.py": "sha256:20486d0f8fdc7afbc0859645d3616517901cdaabc9951880a865909bee6cc478",
     "app/midi_ump.py": "sha256:5bc915e5a04b841937fec3ebb7ec453fd48dc37b7eb03fcfe0c9d2c0b3825bee",
     "app/mlive_mp3.py": "sha256:d83e56a2142fed65fe0ad85053c18aa0af293186f271619b22bb3ca3b557fe31",
     "app/mlive_profile.py": "sha256:4ebfd83f1137fcd3c88d413078170481ec41d24cb2e909ccb17a502b1b87c695",
     "app/model_asset_admin.py": "sha256:b5ff8b4741b9dccd1db960a9c8841aea0426499095cbc226c9e84bb2396b22b0",
     "app/model_asset_admin_routes.py": "sha256:db34e4ddf331c57f29d7c7fb1260f95b51433bd7243bf12ff9ad2bd6f181421e",
-    "app/model_license_policy.py": "sha256:98a22c99761a59ba84b09fc3a5b95355c3fc4a67860dcdc8bfded8652c7659bc",
+    "app/model_license_policy.py": "sha256:2d37405b34c22032b7530f143c82df5ca8d42e4fa6ec211eec1b33e966e697ca",
     "app/model_rights_dossiers.py": "sha256:11df3374fa033cbc5843e9429aa1dd1b7340bfe2cf768af80aa05e809b6dec32",
     "app/model_selectors.py": "sha256:f0d8cdd4073630767cabae11f2c4077a72b034691426506ddeceb2b5a8bab51e",
     "app/model_storage.py": "sha256:99a7c255f886ae7bf1cd6a9506455592f2efd0da9aaba8327a8940a916b1da6b",
-    "app/model_updater.py": "sha256:2ceb9df25b17d70d46427bda86fc5a52a9adabe0587b6af944d469306d0ce977",
+    "app/model_updater.py": "sha256:5d0f218e0f22752d6ebb01494f9ce7fc569c6bb27c915f9616d63de086392ac1",
     "app/models.py": "sha256:23110e27ff5d09853b014f2dfe84779d440a8aa2eef864ab4a9e28a540d0971b",
     "app/mp3g.py": "sha256:8cf260e75c2fee4ab397008d9f5aa36186791002082f723da9673d28e75c6a3a",
     "app/mrmt3_adapter.py": "sha256:9c8179fe122d3dfd000fd1c269b654ae45d55b2edd3894011d9016d7ec41bb83",
@@ -221,7 +226,8 @@
     "app/project_media_conversion.py": "sha256:0ac88bdac1306baa1890c00fc5d5b9bc2e885fb12c686e04ca7a917a3eac9cc4",
     "app/project_media_usage.py": "sha256:85300cbd24bf3df6fa8b4c34b7a4b4aa94d77471b7858bd69b50ae7f0990e3f6",
     "app/qixuan_profiles.py": "sha256:0cf26f379cc704c483db8a3b902fb8f8456af8e2af955d7a395fd22b59e469c7",
-    "app/rc_acceptance.py": "sha256:c7f524b417dd7748d67ba7fe53fff4980e86b6c4dabb560124bc7cb4d1739f91",
+    "app/rc_acceptance.py": "sha256:69ca40268723c2bbb5aea573f168fb14f625523dc439da2c8ff91cf27f43d92a",
+    "app/rc_profile.py": "sha256:c8043decd498f520c2fcd8e462c665694c3c1dd660a17d0669adeff73831d8d7",
     "app/regime_admin_closure.py": "sha256:632f0a4862c42087ece9d2d0abf8eac80d29b43b20e02a32fda18a015c3d6753",
     "app/regime_admin_cutover.py": "sha256:ad64b10daad349002fa7ac2a7d8c08e166ac3db9c3d4c1754ddb18f230ede54a",
     "app/regime_balance_continuity.py": "sha256:a9888d50e85c8076f473c6c2ba9e34f9bc4eb10db835d9ab822131cab3f62163",
@@ -289,14 +295,19 @@
     "app/studio_asset_registry.py": "sha256:38b5a865090bd157765f6534255a90afb169baf03c500f2f6cd42fff98e1559d",
     "app/studio_assets/yourmt3_t5_compat.py": "sha256:71a3617401c0af3f87affedc882efce2b8fd4dac7fa355b78b709659eb9fcd21",
     "app/studio_audio.py": "sha256:1711c4e0728abee69b841b44d5697df58aa8329514626dec62aaa86a8d6083e8",
-    "app/studio_catalog.py": "sha256:c78ae2721709de6a486afcfe1cc0f6933de95aebc6ba68b8bc5b0be2ab337533",
+    "app/studio_catalog.py": "sha256:99c94ca9ff3d9969628750812e28308cc40e0050fdb6c310f5fa47e0c9c036e9",
     "app/studio_checkpoint.py": "sha256:cf11e27d4bbbceb26f384ed1b8b060aeb25c8da41da060d3452d0b12252beb6e",
     "app/studio_compute.py": "sha256:2e034c501678e53d9d67180d2d6d59f522a04393b3cb5aac945bc2d3dc8310e5",
-    "app/studio_jobs.py": "sha256:c178405eada5504d2909036ff166f09f92aad0129dd8fcd0cbc5a57853eb06bd",
+    "app/studio_extensions.py": "sha256:4b98b1f44d435b95bd8949091b483856aefd6163189ee459e0105ce707c70a56",
+    "app/studio_instruments.py": "sha256:552da883eaa01e92c7e753ccc09df3115b31dc05b6fa0f9165fd4ab8a2fb9a01",
+    "app/studio_jobs.py": "sha256:e4bf4940fbcb2642990f9144849fb27dfbfa42ba3a470735413794fbd9dc7a76",
     "app/studio_midi_benchmark.py": "sha256:1dda9eb9be209a6f3798f8b45eb3a3a254f76aa665bd47060f26ce46e5a03e8b",
     "app/studio_multitrack.py": "sha256:b423000390da122cdcf006e4c386d9c80b3bd8f7ef932ec8c953517523fdc3d3",
     "app/studio_offline_runner.py": "sha256:a976a0552f97a74eeb73d3b0c7ac59dd78252fc2a2c0d062d39a348c988f8f96",
     "app/studio_parameters.py": "sha256:279b5d76516c67a8770d0d85fbbc1117b28b292a98835013a4f6688008bffac9",
+    "app/studio_performance.py": "sha256:1f1ad4ac0b91c039a3ae88a773e11366b2617121fb6031d96b95011d4fbbaf6d",
+    "app/studio_plugins/reeds.py": "sha256:f1fefc713222baff3f65296002789e9b53e9427b3fdf22bf74095e815eb66470",
+    "app/studio_plugins/tines.py": "sha256:ea433a1956292c2598f0e066d52ab92517e79a4569c080b6f8266cad66e6d470",
     "app/studio_score.py": "sha256:b667d6e54287b3959b44d1b8cd2b8126505df396340aec2cd12a0839338f21b4",
     "app/studio_stage_cache.py": "sha256:4bde92832321b0494d3ce9be72e28d429a833692d993c61cf01f2da82603dea7",
     "app/subscription_basis_audit.py": "sha256:a73cdb2e2faeb558041094bddd5f650c54a33738867e935c68cecab30ec7169d",
@@ -304,6 +315,7 @@
     "app/subscription_receivables.py": "sha256:ebd5d1fb9c7bc89361f7dbaa81878b9a781fcb4565b61913f549bcb32109b82c",
     "app/timeline_editing.py": "sha256:5bfbe968ba505ca7f393d4e8046ad94e7c6f05d1dbf108cc3909239ec95758a1",
     "app/timeline_media.py": "sha256:61c1fbc25230f3fa9f81d7f93e4d7e53acfa37b25e082a7e56efa9a59aec67e8",
+    "app/tone_clone.py": "sha256:e25a14f2e7b6ee4286062a4e557b081137a1cad9482cd29ed93ff32e669a161f",
     "app/track_match.py": "sha256:cdec4949487c0bac848dd897580174a327cd758bda559936987cb3867b1f6082",
     "app/transcription_source_contract.py": "sha256:2f87dfd312a74b1922a47e86c0882513ea581a63033b581d9cb7547cd85a49f5",
     "app/transcription_timing.py": "sha256:b70274158cf7e9d5a8fcaf09957a3858620fd1b63d1858967c8a54cf8091f50d",
@@ -318,7 +330,9 @@
     "app/vocal_g2p_bridge.py": "sha256:26f4fda4de8f7db9d7b23afe1d44313d203773bb333035479b75999f9f4caa6c",
     "app/vocal_harmony.py": "sha256:a3fce1870c56222152451f9e3011840981bcc4bc0807f1b63f4d0a3878575596",
     "app/vocal_phonemizer.py": "sha256:093c42c8ebb50daa8172f8da1669db324ec211b60c2ab66f05019e954fc34a11",
-    "app/vocal_synthesis.py": "sha256:ddde8c8ffd1aa81ff834ac00f9ea71381baaf5777b12dd41c9851fc8a06f26c1",
+    "app/vocal_studio.py": "sha256:c561359f06ed18616d1a0dd9a75464662a8b3412172a42ae99eb88177bb0fbfb",
+    "app/vocal_synthesis.py": "sha256:c8a98a41e6b41156197f871db0f4e0394573d90fbf6b1adfdc55af6006828c9f",
+    "app/voice_profiles.py": "sha256:1846d8bef1d0617fc324e6f61563802f417c7c26577e8bdcba0b1c201f9c4d4a",
     "app/vst3_editor.py": "sha256:09b66e64ee150559ef30ba45072f4cf23d40c19349953c73788974cc6d442d03",
     "app/vst3_host.py": "sha256:bf8981aa543dcd5e24abe1bd2b301d70c08202601827b71a494cf30d02e461ad",
     "app/vst3_live.py": "sha256:337f75ee8e5a20c82b456b18e02f8259c1e3b15a2c9d64db4f7412ee0a4621b5",
@@ -638,28 +652,28 @@
       "verification": "tests/test_r210_execution_entry_acceptance.py:all18 kinds/extension actualAPI/process/CPU,queue/running revocation,private cancellation,observer failure and no replay;test_r207_process_metering.py."
     },
     {
-      "id": "a73758621abc6a0639a5529310d7fca5ed70073bd6d7d9aab525890289e7ede8",
+      "id": "825c67ce2045fc5c005a60dcf9fd88a0f0baaa2d03f89e1f7c31a247a3731ba3",
       "disposition": "false_positive",
       "rationale": "Importing subprocess does not itself execute code. Concrete process calls in this module are separately reviewed below. The interpreter is validated by installed runtime selection; download invokes one fixed repository script with distinct kind/model/path arguments. It does not interpolate shell text.",
       "boundary": "Operator-configured AI Python runs the fixed model download script in isolated mode with sanitized inherited environment; API model identifiers are allowlisted and cannot select the command.",
       "verification": "Reviewed changed subprocess arguments and fixed diagnostic output. Tests in test_r210_ai_install_lifecycle.py and test_r210_cgroup_worker_diagnostics.py cover interpreter selection and safe error propagation."
     },
     {
-      "id": "00f05bdbca3c15ea49438dbc16107c528bee33ebc76788a286ac2e63bd30fa93",
+      "id": "780d1b5ab2d958af7cd404bf8bc87c4f51535050811488a2922400d778a0019c",
       "disposition": "reviewed_trust_boundary",
       "rationale": "The interpreter is validated by installed runtime selection; download invokes one fixed repository script with distinct kind/model/path arguments. It does not interpolate shell text.",
       "boundary": "Operator-configured AI Python runs the fixed model download script in isolated mode with sanitized inherited environment; API model identifiers are allowlisted and cannot select the command.",
       "verification": "Reviewed changed subprocess arguments and fixed diagnostic output. Tests in test_r210_ai_install_lifecycle.py and test_r210_cgroup_worker_diagnostics.py cover interpreter selection and safe error propagation."
     },
     {
-      "id": "cb765f42f6a1d402a61b29b57b483c20c0c3f3f41b6157329ac930b6e9338422",
+      "id": "3b2ea6e8a1c207dd8878ca16b97d912bd511c8456ccd4b4498d2e39abff30856",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Validated registered chords worker interpreter, isolated -I execution of a literal importlib dependency check, ten-second timeout. This is availability inspection only, with no user Python/executable selection, model inference or financial transition.",
       "boundary": "Validated registered chords worker interpreter, isolated -I execution of a literal importlib dependency check, ten-second timeout. This is availability inspection only, with no user Python/executable selection, model inference or financial transition.",
       "verification": "Explicit caller/source review plus tests/test_timeline_cross_track.py, tests/test_timeline_cross_track_ui.py and tests/test_r210_project_file_conversion.py: authorization, bounded PCM, overlap denial, rollback, original preservation, archive/export and undo/redo. No external hardware attestation."
     },
     {
-      "id": "9c013b0097fea2f7f583ac062f6451056a90a7407618d5464732f0327c4b834d",
+      "id": "b6e517a82eb658febe75803b4ec15e285a51bd9771c64a592cb81f805fcd55ab",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Validated registered chords worker interpreter, isolated -I execution of a literal importlib dependency check, ten-second timeout. This is availability inspection only, with no user Python/executable selection, model inference or financial transition.",
       "boundary": "Validated registered chords worker interpreter, isolated -I execution of a literal importlib dependency check, ten-second timeout. This is availability inspection only, with no user Python/executable selection, model inference or financial transition.",
@@ -771,21 +785,21 @@
       "verification": "tests/test_r210_opaque_adapter_identity.py plus existing protocol/transport/accounting tests; unchanged shell=False process supervision. DiffSinger remains a separate supported bridge."
     },
     {
-      "id": "07ad65908726a3479f3616c259cf4ec2b517343f14a1e944ba4a8037d7f7eccd",
+      "id": "adb727adcc1062f24c28760f91cf29b832ec6c8e3523c0b558b0332fe6ab4a3c",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Worker registry/configured_worker controls the executable. Per-kind protocol files and argv are separate, shell=False is explicit, results are bounded and legacy execution does not create trusted metering.",
       "boundary": "Fixed supported MTA adapter resolution precedes execution; original process/session and policy boundaries remain. Installed interpreter/runtime is operator-trusted, not checkpoint attestation.",
       "verification": "tests/test_r210_opaque_adapter_identity.py plus existing protocol/transport/accounting tests; unchanged shell=False process supervision. DiffSinger remains a separate supported bridge."
     },
     {
-      "id": "18128005f14a3be0c05f53167ebfb82ffbf4ad036763dd277355532f0470dae0",
+      "id": "b720337162c156c332ae31ee30a3fb87c2e7ca7f61370fb766fc6c7ca7d437e5",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Worker registry/configured_worker controls the executable. Per-kind protocol files and argv are separate, shell=False is explicit, results are bounded and legacy execution does not create trusted metering.",
       "boundary": "Fixed supported MTA adapter resolution precedes execution; original process/session and policy boundaries remain. Installed interpreter/runtime is operator-trusted, not checkpoint attestation.",
       "verification": "tests/test_r210_opaque_adapter_identity.py plus existing protocol/transport/accounting tests; unchanged shell=False process supervision. DiffSinger remains a separate supported bridge."
     },
     {
-      "id": "0cf4995b6c5bc48de37fce5f6087e785833fd5650f505c0e48d3090002fcfffd",
+      "id": "5d99f171c336c31152ee5f6c75492703c1f6f46693f285d6afed6c2faed7855d",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Worker registry/configured_worker controls the executable. Per-kind protocol files and argv are separate, shell=False is explicit, results are bounded and legacy execution does not create trusted metering.",
       "boundary": "Fixed supported MTA adapter resolution precedes execution; original process/session and policy boundaries remain. Installed interpreter/runtime is operator-trusted, not checkpoint attestation.",
@@ -876,6 +890,34 @@
       "verification": "Read exact flagged context and corresponding auth/config route; active-token verification and account ACL are covered by retained authentication tests."
     },
     {
+      "id": "e26a9eeb45a22433e709671800cd1735fb8a060bc2a6c013067b6a85960ed05e",
+      "disposition": "reviewed_trust_boundary",
+      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
+      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
+      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation."
+    },
+    {
+      "id": "43a6b41d6f5171995cd33ea0dff37e0d9d2210b5048d737f3aa92bc46e552852",
+      "disposition": "reviewed_trust_boundary",
+      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
+      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
+      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation. Device-validation continuation: fixed probe program and one enumerated device argument reviewed; tests/test_bass_roformer_device_probe.py covers synthetic backend and kernel errors. No new process call shape."
+    },
+    {
+      "id": "ac4331fe19b4ba59faa9aef5eb90731e1d796d839771763b20b429f1d714eee5",
+      "disposition": "reviewed_trust_boundary",
+      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
+      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
+      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation. Device-validation continuation: fixed probe program and one enumerated device argument reviewed; tests/test_bass_roformer_device_probe.py covers synthetic backend and kernel errors. No new process call shape."
+    },
+    {
+      "id": "3d0329399bfa65a4cd1cae77a800fa94cf775b5b9962b3f87b1cbf318ede4998",
+      "disposition": "reviewed_trust_boundary",
+      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
+      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
+      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation. Device-validation continuation: fixed probe program and one enumerated device argument reviewed; tests/test_bass_roformer_device_probe.py covers synthetic backend and kernel errors. No new process call shape."
+    },
+    {
       "id": "45319b62b80cf6645e60ddb1451a45ffa249e903603b9776deb56a80541bc5d4",
       "disposition": "false_positive",
       "rationale": "Importing subprocess does not itself execute code. Concrete process calls in this module are separately reviewed below. Local inference executes the installed model-specific script with argv paths and timeout. Downloads/extraction/publication are now bounded and transactional; the upstream runtime remains operator-trusted code.",
@@ -939,11 +981,25 @@
       "verification": "Module process entry points are included in this source-bound ledger; no source #nosec or Bandit skip flags are introduced."
     },
     {
-      "id": "dee2b9545252d727886eece3e90aa364369656bc1149e5249f45ee427e1ca684",
+      "id": "0f9c508a54427496f68b48ded35686bf3e1b4ebcae359b0961ed28e31615b522",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Only an absolute selected Python is probed with a fixed import string. No user-supplied Python source is evaluated by the probe.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
+    },
+    {
+      "id": "0d8da646074907adc5f8bf6141990d00dc018eb2649eb5668e99e8696b6905b3",
+      "disposition": "reviewed_trust_boundary",
+      "rationale": "The CI operator supplies pip-audit flags. The executable is the current Python with a fixed module name. No shell is invoked.",
+      "boundary": "Offline package audit. HTTP clients cannot supply command arguments.",
+      "verification": "Inspected the subprocess call, cache isolation and tests/test_dependency_audit.py."
+    },
+    {
+      "id": "81b2f16a1bf06b7786c7dfcd30e50beeb261dcb6258f1652f91e59179f6dc014",
+      "disposition": "reviewed_trust_boundary",
+      "rationale": "The CI operator supplies pip-audit flags. The executable is the current Python with a fixed module name. No shell is invoked.",
+      "boundary": "Offline package audit. HTTP clients cannot supply command arguments.",
+      "verification": "Inspected the subprocess call, cache isolation and tests/test_dependency_audit.py."
     },
     {
       "id": "4fad6be00be2670e0615d47d1c317713b9472d234b3f53bb6c80a956c49e6dfd",
@@ -981,91 +1037,91 @@
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "f13cf094085bc6abef1759ba3474d215e7aebf9990d4506b389eac7c4fd224ec",
+      "id": "990a3aacfe1b7aca98fcfd1cc530e2eb6e4bb8fa23b9e770c6ae4302e934bc8d",
       "disposition": "false_positive",
       "rationale": "The flagged literal/default in verify_email_page is an empty or absent token value, boolean/None field, environment-variable name, OAuth endpoint/type, or fixed SQL statement; it is not a usable credential. Actual authentication/configuration values are generated, verified or stored separately.",
       "boundary": "No usable secret is introduced by the flagged source literal or optional empty parameter.",
       "verification": "Read exact flagged context and corresponding auth/config route; active-token verification and account ACL are covered by retained authentication tests."
     },
     {
-      "id": "e05034f28ed5f6b1cf9fe082211169870bd5b950cf06023c88e6b1faa440074f",
+      "id": "04586993cda30bd3b4f7e30db74d7818501f75a898a40769743681c4c83917c1",
       "disposition": "false_positive",
       "rationale": "The flagged literal/default in reset_password_page is an empty or absent token value, boolean/None field, environment-variable name, OAuth endpoint/type, or fixed SQL statement; it is not a usable credential. Actual authentication/configuration values are generated, verified or stored separately.",
       "boundary": "No usable secret is introduced by the flagged source literal or optional empty parameter.",
       "verification": "Read exact flagged context and corresponding auth/config route; active-token verification and account ACL are covered by retained authentication tests."
     },
     {
-      "id": "018c52196cce5e25f9eb1ef1e70f7afc556f7c3cc4e0fc099fed132aca637fef",
+      "id": "5394b2fe47f94153082d2dabe3503ad170cccdd4121f7a7d29a5a26f85484df5",
       "disposition": "false_positive",
       "rationale": "Importing subprocess does not itself execute code. Concrete process calls in this module are separately reviewed below. Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper.",
       "boundary": "Module import alone does not receive or execute an untrusted shell command.",
       "verification": "Module process entry points are included in this source-bound ledger; no source #nosec or Bandit skip flags are introduced."
     },
     {
-      "id": "2c9de80266ab6b3be1f81d8ccc897f979e6560fcb53d578d4a903b54bac487cb",
+      "id": "b8f212ecaff1e645dbb60d808dcd46336a160e68aa8fbb211f7c33f9bf8e4cb5",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: vst3_parameters.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "142200f1ff4a776976eedf8bbb9545a52be704c1058d992722f7206adecf009c",
+      "id": "46c09affd3350a7aced1f4b1ca5f13c58ac5adc77d3004f93456e3029909f821",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _normalize_audio_to_project_rate. PATH lookup is an explicit deployment trust requirement, not proof that the external binary is safe.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "58c19df81140e5e8edc7cc917983ce63fd00447ae7070ed9f779d5c88a8d863b",
+      "id": "e773fa7f46a2d07d13afca27b24739aee0a9dcf360db70596b64b87423716fa3",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _normalize_audio_to_project_rate.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "d96ba8706a7545be886a3266bffdee6d53bd043a21c335bf9452b0b4d7cbca9b",
+      "id": "84268884aac097479d4c94b1d0d474727a18514f5a2590e80342935e522f2f74",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _native_remote_infer. PATH lookup is an explicit deployment trust requirement, not proof that the external binary is safe.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "32981303e1225aa2525bc4da9bfd77b9aaec48fb49e4ecbb4c348b0f2f4bcdce",
+      "id": "0f5b85b0cf1822dcba0d7dfc19ec49b2e03dab8e9c9ba00a2b7aac5f29d5ac37",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _native_remote_infer.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "e3f950d6bdd04aea6924bde24deb67741dc39198b610eab5f9a12db6fb4e390f",
+      "id": "89b3bc73ad87b3662868bb079bb84c0e527eb9dd03a10e3d220ca89f8e26cdee",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed FFmpeg PCM normalization of a private rendered timeline WAV before existing authorized text inference. Crop start and duration are numeric values, never shell text; actor, engine and publication conflict checks remain in place.",
       "boundary": "Fixed FFmpeg PCM normalization of a private rendered timeline WAV before existing authorized text inference. Crop start and duration are numeric values, never shell text; actor, engine and publication conflict checks remain in place.",
       "verification": "Explicit caller/source review plus tests/test_timeline_cross_track.py, tests/test_timeline_cross_track_ui.py and tests/test_r210_project_file_conversion.py: authorization, bounded PCM, overlap denial, rollback, original preservation, archive/export and undo/redo. No external hardware attestation."
     },
     {
-      "id": "9c330efd01a9deb4c93644a31905713a27ba730e888179970c6e00eba8c03312",
+      "id": "21572b029d4eaee677bbf93f5ef0f1f00bb584343beefefe8554ec02a7cd8b9b",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed FFmpeg PCM normalization of a private rendered timeline WAV before existing authorized text inference. Crop start and duration are numeric values, never shell text; actor, engine and publication conflict checks remain in place.",
       "boundary": "Fixed FFmpeg PCM normalization of a private rendered timeline WAV before existing authorized text inference. Crop start and duration are numeric values, never shell text; actor, engine and publication conflict checks remain in place.",
       "verification": "Explicit caller/source review plus tests/test_timeline_cross_track.py, tests/test_timeline_cross_track_ui.py and tests/test_r210_project_file_conversion.py: authorization, bounded PCM, overlap denial, rollback, original preservation, archive/export and undo/redo. No external hardware attestation."
     },
     {
-      "id": "42c676c1217bf702cb816418e8fbd2d8f81cfa0f003051ac259b9f7b89dd8f82",
+      "id": "a8875b11c3f37a7c4e4448a833810872afc2b7f759f9c8e1b2c00417f8237862",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _drumsep_extract.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "31be6954a4ae2de642f5ad4c0bfdfe0347ea60795baed1c927d5c39ed7887061",
+      "id": "a0dec5174a8e7153cd85e234b31308a1bd937e4d41f1247531149e532ba49f0d",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _render_karaoke_video.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "c00c3feb9e660d87327fc9be4e025e5d87f646992ad7e8cc3bbebc41579e6784",
+      "id": "aa467fdb2207e9df660a4f543679739efb7e6514e1cd1eecff8d5d15a1ce6c24",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Fixed renderer/inspection/registered model argv uses project-owned paths, enumerated targets and bounded numeric/filter serialization. Optional interpreter paths come from operator configuration; custom separator now runs through the bounded process helper. Reviewed entry point: _karaoke_export_worker.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
@@ -1492,14 +1548,14 @@
       "verification": "Module process entry points are included in this source-bound ledger; no source #nosec or Bandit skip flags are introduced."
     },
     {
-      "id": "1606ba1ff208b07f699a1bf6c8695286bd7529dfce1ce036bc7d160218b50794",
+      "id": "6835af35fb6261514bc0186b8744b49396d733e44df23085ff9b2bed3df81894",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Installation/test commands are built from pinned runtime selections and fixed MTA adapter scripts. Existing consent, cancellation and finite watchdogs remain required.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
       "verification": "Reviewed producer and call-site source; retained model/codec/plugin tests plus current real separator, archive and admission regressions. Actual optional binaries/platforms remain externally unverified."
     },
     {
-      "id": "0328c10b02bdd0aac7d9832a5b87009ce50686027babb03829e7ae56c0d35944",
+      "id": "dc64af574c4470fa184f2dd735300b58744930448fa9207f0865f21006be88f2",
       "disposition": "reviewed_trust_boundary",
       "rationale": "Installation/test commands are built from pinned runtime selections and fixed MTA adapter scripts. Existing consent, cancellation and finite watchdogs remain required.",
       "boundary": "Trusted operator installation/configuration controls executables and PATH; untrusted request values are separate argv/data, never shell program text.",
@@ -1644,34 +1700,6 @@
       "rationale": "Dedicated Linux guardian uses installed interpreter and fixed MTA bootstrap. Worker argv is generated by the authenticated registered/native/pull caller and never accepted from an HTTP plan; no shell or preexec_fn.",
       "boundary": "Private inherited pipes carry one bounded command. Durable guard rechecks original scope, claim, host, guardian/supervisor creation identities before Popen under the original DB lock. Model children inherit neither control/result pipe. Only kernel ECHILD authorizes a local-tree receipt; ACE external-service loss remains blocked.",
       "verification": "tests/test_r210_independent_process_guard.py: actual kernel setsid descendants, pidfds, SIGKILL, original HTTP token/admin recovery in both regimes, guardian-loss hold and external ACE refusal; source/checker gates unchanged."
-    },
-    {
-      "id": "e26a9eeb45a22433e709671800cd1735fb8a060bc2a6c013067b6a85960ed05e",
-      "disposition": "reviewed_trust_boundary",
-      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
-      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
-      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation."
-    },
-    {
-      "id": "43a6b41d6f5171995cd33ea0dff37e0d9d2210b5048d737f3aa92bc46e552852",
-      "disposition": "reviewed_trust_boundary",
-      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
-      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
-      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation. Device-validation continuation: fixed probe program and one enumerated device argument reviewed; tests/test_bass_roformer_device_probe.py covers synthetic backend and kernel errors. No new process call shape."
-    },
-    {
-      "id": "ac4331fe19b4ba59faa9aef5eb90731e1d796d839771763b20b429f1d714eee5",
-      "disposition": "reviewed_trust_boundary",
-      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
-      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
-      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation. Device-validation continuation: fixed probe program and one enumerated device argument reviewed; tests/test_bass_roformer_device_probe.py covers synthetic backend and kernel errors. No new process call shape."
-    },
-    {
-      "id": "3d0329399bfa65a4cd1cae77a800fa94cf775b5b9962b3f87b1cbf318ede4998",
-      "disposition": "reviewed_trust_boundary",
-      "rationale": "Administrator-only explicit installer runs fixed Git/venv/pip/model-load commands without a shell; device is a closed enum and no request supplies commands, paths or URLs.",
-      "boundary": "Versioned private BS RoFormer runtime; source commit, YAML and checkpoint size/SHA256 are pinned. Environment injection is removed, child timeout/cancellation is bounded, and only strict-load success publishes the receipt.",
-      "verification": "tests/test_bass_roformer_install.py covers admin route admission, checksum rejection, strict-load ordering and rollback preserving the previous runtime. Neural quality and deployment rights are not granted by installation. Device-validation continuation: fixed probe program and one enumerated device argument reviewed; tests/test_bass_roformer_device_probe.py covers synthetic backend and kernel errors. No new process call shape."
     }
   ],
   "resolved_historical": [
@@ -1738,7 +1766,7 @@
     "review": "New owner-derived account financial context validates UID through parameterized SQL, verifies private NC/loss histories, exposes only aggregate own totals and no combined debt. Account limits begins a read snapshot after schema setup and includes verified NC closed period ranges. The authenticated limits route returns a generic 409 for unverifiable context without leaking journal identities. No new subprocess, dynamic SQL or suppression. All existing findings matched unchanged code after line-number shifts.",
     "evidence": "tests/test_r210_account_financial_context.py; tests/test_r210_account_financial_browser.py; account-financial-final.xml"
   },
-  "current_scan": "docs/validation/r210/cowbell/bandit.json",
+  "current_scan": "docs/validation/r210/rc-music/bandit.json",
   "owner_payment_continuation": {
     "date": "2026-10-23",
     "reviewed_sources": [
@@ -1910,8 +1938,8 @@
     "evidence": "docs/validation/r210/executor-boundaries-result.json",
     "native_error_mapping": "Denied or unverifiable native compatibility-model rights now return readable HTTP409 before upload copy; no unchecked exception or model side effect."
   },
-  "current_scan_sha256": "sha256:c52d032290e105c5ddd8bbc983b10c7821d281e014f1c63903647f6466faca04",
-  "date": "2026-11-03",
+  "current_scan_sha256": "sha256:6f9f99de1655c77237897a3fd07d3fb14a53755241b05a7d979c2b3ac6c7d15c",
+  "date": "2026-12-29",
   "export_exclusive_contention_review": {
     "date": "2026-10-27",
     "review": "Inspected all new source branches:BUSY/LOCKED classification by SQLite base error code and narrow legacy fallback;no missing-table/syntax/corruption masking;barrier snapshot reuses caller connection,restores integer-derived bounded busy_timeout,and rolls back only its own read transaction.Original cutover missing state stays unavailable;no dirty reads,positive auth cache,barrier bypass or forced journal/WAL change.Authentication/session revocation and original-owner checks run again after lock release.Private503 messages contain no SQL,path,cookie or user data.Mutations are explicitly nonretryable;browser replays only GET/HEAD after exact typedbusy503.Completed download retries are opt-in on the three export callbacks;general callbacks which may write are not replayed.No new HTTP clients,subprocesses,filesystem trust primitives or financial operations.",

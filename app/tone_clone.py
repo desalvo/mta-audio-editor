@@ -220,6 +220,19 @@ def convert(model, device, source, reference, strength=1.0, preserve_pitch=True)
 
 
 def execute(folder, backend, strength, preserve_pitch):
+    # The CLI is an entry point too. Recompute the manifest in the isolated
+    # interpreter before importing any non-standard package.
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from app.rc_profile import locked, runtime_digest, RUNTIME
+
+    if locked() and not (
+        sys.flags.no_site
+        and sys.flags.isolated
+        and sys.flags.dont_write_bytecode
+        and runtime_digest(Path(sys.path[-1])) == RUNTIME
+    ):
+        raise ValueError("Isolated, pinned voice runtime required")
     import soundfile as sf
     from scipy.signal import resample_poly
 

@@ -1,0 +1,13 @@
+{
+  "criterion": "F6",
+  "reviewers": "two independent AI reviewers, owner authorized",
+  "date": "2026-12-29",
+  "baseline": "a336d027228297ddd19a574583d2572008d3fb53",
+  "profile": "private",
+  "scope": "Installed optional assets in the inspected private CPU test installation only. Reopen review before any asset change.",
+  "files": {
+    "docs/validation/r210/rc-music/installed.json": "71d4b2e145c3a18af81bbbd13d4b19874b2519d12a70afd773fb60d0a2e7dbe6",
+    "docs/validation/r210/rc-music/f6_first.md": "fc5fa6bad875421e1868dc8f9f100456f88d4c77063b98ba957de55636c01e27",
+    "docs/validation/r210/rc-music/f6_second.md": "709b942a2b8035b429d37535acb1043858eafcbfdae7286bdf22a82409044914"
+  }
+}

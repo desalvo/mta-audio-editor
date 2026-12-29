@@ -50,6 +50,10 @@ class Song(BaseModel):
 
 
 def config():
+    from .rc_profile import locked
+
+    if locked():
+        return None
     if os.name != "posix" or os.getenv("MTA_FLASH_LOCAL") != "noncommercial-reviewed":
         return None
     from .service_regime import Regime, current_regime

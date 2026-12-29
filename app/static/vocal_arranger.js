@@ -178,7 +178,7 @@ function keyFor(notes, key) {
 }
 // Section-specific hidden Markov model. Fit the seven transition rows to
 // this melody with regularised forward/backward counts, then decode with Viterbi.
-function harmony(notes, bars, bar, key, style, role, reference, period, active) {
+function harmony(notes, bars, bar, key, style, role, reference, period, active, cues = [], revision = 0) {
   const color = reference?.character;
   const jazz = ["jazz", "latin-jazz", "fusion", "bossa-nova", "neo-soul", "lounge", "quiet-storm"].includes(
     style,
@@ -240,7 +240,13 @@ function harmony(notes, bars, bar, key, style, role, reference, period, active) 
       outro: 4,
       guide: 0,
     }[role] ?? 0;
-  const ending = ["pre", "bridge", "break", "intro", "instrumental", "solo"].includes(role) ? 4 : 0;
+  const ending = cues.includes("close")
+    ? 0
+    : cues.includes("open")
+      ? 4
+      : ["pre", "bridge", "break", "intro", "instrumental", "solo"].includes(role)
+        ? 4
+        : 0;
   const fav = {
     ambient: 3,
     organ: 1,
@@ -284,6 +290,8 @@ function harmony(notes, bars, bar, key, style, role, reference, period, active) 
         score +=
           counts[b % period][pc] * (active ? 1 : 0.33) * (n < 0 ? -7 : n === 3 ? -1.5 : n === 0 ? 0.35 : 0);
       }
+      if (revision && i === (revision * 5 + b * 3) % 6) score += 1.35;
+      if (b === bars - 1 && i === ending && (cues.includes("open") || cues.includes("close"))) score += 4;
       if (!b && i === opening) score += 1.75;
       if (b === bars - 1 && i === ending) score += 1.95;
       if (b === bars - 2 && i === (ending === 0 ? 4 : 1)) score += 1.1;
@@ -430,6 +438,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
           !Number.isInteger(b.energy) ||
           b.energy < 30 ||
           b.energy > 100 ||
+          (b.tempo != null && (!Number.isInteger(b.tempo) || b.tempo < 40 || b.tempo > 240)) ||
           typeof b.lead !== "boolean" ||
           typeof b.choir !== "boolean" ||
           !["off", "harmony", "answer"].includes(b.duet) ||
@@ -441,12 +450,14 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
     if (blocks.reduce((sum, b) => sum + (b.guide?.length || 0), 0) > 4096)
       throw Error("Max 4096 section guide notes");
   }
+  const barFor = (b) => (60000 / (b?.tempo ?? bpm)) * solos.meterInfo(b?.meter).quarters;
+  const guideCount = (b) => Math.ceil(length / (beat * solos.meterInfo(b?.meter).quarters) - 1e-8);
   const isolate = custom && Number.isInteger(section);
   const plan = custom
     ? blocks
         .map((b, i) => [
           names[b.kind],
-          b.units * (b.lead && !b.guide?.length ? count : 1),
+          b.units * (b.lead && !b.guide?.length ? guideCount(b) : 1),
           b.energy / 100,
           b,
           i,
@@ -471,7 +482,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
     : null;
   const duetLyrics = [];
   if (
-    plan.reduce((s, item) => s + item[1], 0) * bar > 600000 ||
+    plan.reduce((s, item) => s + item[1] * barFor(item[3]), 0) > 600000 ||
     notes.length *
       (custom
         ? plan.reduce((sum, row) => sum + (row[3].lead && !row[3].guide?.length ? row[3].units : 0), 0)
@@ -489,18 +500,57 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
     lastVoice = [],
     previousKeys = [];
   const defaultStyle = style;
+  const barStarts = [],
+    barMeters = [];
+  let elapsed = 0,
+    quarters = 0;
   for (const [name, bars, energy, block, slot] of plan) {
+    const tempo = block?.tempo ?? bpm,
+      beat = 60000 / tempo,
+      stretch = bpm / tempo;
+    const guide =
+      stretch === 1
+        ? notes
+        : notes.map((n) => ({ ...n, start_ms: n.start_ms * stretch, duration_ms: n.duration_ms * stretch }));
+    const meter = solos.meterInfo(block?.meter),
+      bar = barFor(block),
+      count = guideCount(block);
+    const startMs = elapsed;
+    for (let i = 0; i < bars; i++) {
+      barStarts.push(startMs + i * bar);
+      barMeters.push(meter.name);
+    }
+    elapsed += bars * bar;
+    const revision = block?.revision ?? 0,
+      cues = solos.cues(block?.direction);
+    const localWords = block?.words?.trim().split(/\s+/).filter(Boolean);
+    let syllable = 0;
     const style = block?.style || defaultStyle;
-    const [, , , kick, snare, bline, comp, ratio] = styles[style];
+    const [, , , kickPattern, snarePattern, bline, comp, ratio] = styles[style];
+    const common = meter.name === "4/4";
+    const kick = common ? kickPattern : meter.accents.filter((_, i) => i % 2 === 0);
+    const snare = common ? snarePattern : meter.accents.filter((_, i) => i % 2 === 1);
     const swing = influence ? (3 * ratio + influence[7]) / 4 : ratio;
+    const atStep = (s) =>
+      common ? beat * (Math.floor(s / 4) + [0, swing / 2, swing, (1 + swing) / 2][s % 4]) : (s * bar) / 16;
     const progressive = ["progressive-rock", "symphonic-rock"].includes(style);
     const start = chart.length,
       active = block ? block.lead : !["Intro", "Outro", "Bridge"].includes(name);
     const solo = block?.solo;
     const fill = !!solo && block.kind !== "solo";
     const label = solo ? (fill ? name + " / Fill - " : "Solo - ") + solos.instruments[solo.program][0] : name;
-    sections.push({ name: label, start_ms: start * bar, bars });
-    const dedicated = block ? solos.guideNotes(block, bars, bar) : [];
+    sections.push({
+      name: label,
+      start_ms: startMs,
+      start_quarters: quarters,
+      tempo,
+      bars,
+      meter: meter.name,
+      cues,
+      revision,
+    });
+    quarters += bars * meter.quarters;
+    const dedicated = block ? solos.guideNotes(block, bars, bar, stretch) : [];
     let changes = solos.parseChords(block?.chords ?? "");
     if (changes.length > bars)
       throw Error(name + " · " + changes.length + " chords / accordi, " + bars + " bars / battute");
@@ -513,7 +563,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
     const localHarmony = dedicated.length > 0 && (!solo || solo.program < 128 || fill);
     if (!changes.length)
       changes = harmony(
-        localHarmony ? dedicated : notes,
+        localHarmony ? dedicated : guide,
         bars,
         bar,
         k,
@@ -522,6 +572,8 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
         reference,
         localHarmony ? bars : count,
         active || localHarmony,
+        cues,
+        revision,
       );
     for (let j = 0; j < bars; j++) chart.push(changes[j % changes.length]);
     if (solo) {
@@ -534,12 +586,15 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
         fill,
         leadActive: active,
         period: fill && dedicated.length ? bars : count,
-        s: solo,
+        s:
+          revision && solo.mode !== "guide"
+            ? { ...solo, variation: 1 + ((solo.variation - 1 + revision) % 32) }
+            : solo,
         bars,
         bar,
-        atStep: (s) => beat * (Math.floor(s / 4) + [0, swing / 2, swing, (1 + swing) / 2][s % 4]),
+        atStep,
         guide: dedicated,
-        notes: fill && dedicated.length ? dedicated : notes,
+        notes: fill && dedicated.length ? dedicated : guide,
         chart: chart.slice(start),
         energy,
         style,
@@ -547,41 +602,40 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
         put,
         part,
         channel,
-        offset: start * bar,
+        offset: startMs,
         accentSteps: Array.from(
           new Set([...comp, ...(texture?.[4] ?? []), ...(influence ? influence[6] : [])]),
         ),
       });
     }
-    const phrase = dedicated.length ? dedicated : notes,
+    const phrase = dedicated.length ? dedicated : guide,
       span = dedicated.length ? bars : count;
     if (active && melody.notes.length + (phrase.length * bars) / span > 10000.00001)
       throw Error("Max 10000 lead notes / Massimo 10000 note solista");
-    if (active && dedicated.length) localRanges.push([start * bar, (start + bars) * bar]);
+    if (active && (dedicated.length || stretch !== 1)) localRanges.push([startMs, elapsed]);
     if (active)
       for (let rep = 0; rep < bars; rep += span) {
-        const offset = (start + rep) * bar;
-        if (!dedicated.length) repeats.push(offset);
+        const offset = startMs + rep * bar;
+        if (!dedicated.length && stretch === 1) repeats.push(offset);
         phrase.forEach((n, index) => {
           const t = offset + n.start_ms,
-            chord = chart[Math.min(chart.length - 1, Math.floor(t / bar + 1e-9))];
+            chord = chart[Math.min(chart.length - 1, start + Math.floor((t - startMs) / bar + 1e-9))];
           put(melody, n.pitch, t, n.duration_ms, n.velocity, 0);
-          leadLyrics.push(lyrics?.[index % notes.length] || "la");
+          const word = localWords?.length
+            ? localWords[syllable++ % localWords.length]
+            : lyrics?.[index % notes.length];
+          leadLyrics.push(word || "la");
           if (duet && block.duet !== "off") {
             const answer = block.duet === "answer";
             const at = t + (answer ? Math.min(beat, (span * bar - phrase[0].start_ms) / 3) : 0);
             const duration = Math.min(n.duration_ms, offset + span * bar - at);
             if (duration >= 1) {
-              const alt = chart[Math.min(chart.length - 1, Math.floor(at / bar))].pcs.filter(
-                (p) => p !== mod(n.pitch),
-              );
+              const alt = chart[
+                Math.min(chart.length - 1, start + Math.floor((at - startMs) / bar + 1e-9))
+              ].pcs.filter((p) => p !== mod(n.pitch));
               const pitch = nearest(alt, n.pitch + (answer ? 4 : -4), 40, 84);
               put(duet, pitch, at, duration, Math.round(88 * energy), 8);
-              duetLyrics.push(
-                lyrics?.[index % notes.length] === "+" && !duetLyrics.length
-                  ? "la"
-                  : lyrics?.[index % notes.length] || "la",
-              );
+              duetLyrics.push(word === "+" && !duetLyrics.length ? "la" : word || "la");
             }
           }
           if (block ? !block.choir : energy < 0.9 && choir !== "harmony" && choir !== "canon") return;
@@ -603,7 +657,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
             }
           }
           voices.forEach((part, i) => {
-            const stop = (start + bars) * bar;
+            const stop = elapsed;
             // Keep both entries audible even for a short phrase with a pickup.
             const delay = Math.min(beat * 2, (bars * bar - phrase[0].start_ms) / 3);
             const at = t + (choir === "canon" ? (i + 1) * delay : 0);
@@ -617,31 +671,48 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
               lastVoice[i] = pitch;
             }
             const words = choirLyrics[part.id];
-            words.push(
-              lyrics?.[index % notes.length] === "+" && !words.length
-                ? "la"
-                : lyrics?.[index % notes.length] || "la",
-            );
+            words.push(word === "+" && !words.length ? "la" : word || "la");
             put(part, pitch, at, Math.min(n.duration_ms, stop - at), choir === "gospel" ? 84 : 64, 4 + i);
           });
         });
       }
     for (let j = 0; j < bars; j++) {
       const idx = start + j,
-        t = idx * bar,
+        t = barStarts[idx],
         ch = chart[idx],
-        ending = name === "Outro" && j === bars - 1;
-      const at = (s) => t + beat * (Math.floor(s / 4) + [0, swing / 2, swing, (1 + swing) / 2][s % 4]);
+        ending = (name === "Outro" || cues.includes("stop")) && j === bars - 1;
+      const at = (s) => t + atStep(s);
+      const phase = bars > 1 ? j / (bars - 1) : 0.5;
+      const shape = cues.includes("rise")
+        ? 0.55 + phase * 0.65
+        : cues.includes("fade")
+          ? 1.12 - phase * 0.65
+          : 1;
+      const light = cues.includes("light"),
+        short = ending && cues.includes("stop");
+      const pulsesFor = (pattern, comping = false) => {
+        if (ending || light) return [0];
+        let beats = common ? pattern : meter.accents;
+        if (comping && cues.includes("offbeat")) beats = beats.map((s) => s + 1).filter((s) => s < 16);
+        if (revision) {
+          // Keep the downbeat stable, move the response inside this bar.
+          const reply = 1 + ((revision * (comping ? 7 : 11) + j * 3) % 15);
+          beats = Array.from(new Set([...beats, reply])).sort((a, b) => a - b);
+        }
+        return beats;
+      };
       const lift = texture ? texture[3] * (name.includes("Chorus") ? 1.09 : 1) : 1;
-      const vel = (v) => Math.min(127, Math.round(v * energy * lift));
+      const vel = (v) => Math.min(127, Math.round(v * energy * lift * shape));
       const walk = ["jazz", "blues", "ska", "country", "gospel"].includes(style);
-      const pulses = ending
-        ? [0]
-        : progressive && j % 2
-          ? [0, 2, 5, 8, 10, 13]
-          : influence && j % 2
-            ? influence[5]
-            : bline;
+      const pulses = pulsesFor(
+        ending
+          ? [0]
+          : progressive && j % 2
+            ? [0, 2, 5, 8, 10, 13]
+            : influence && j % 2
+              ? influence[5]
+              : bline,
+      );
       if (fill || !solo || solo.program < 32 || solo.program > 39)
         pulses.forEach((step, i) => {
           const degree = walk ? i % ch.pcs.length : i % 3 === 2 ? 2 : 0;
@@ -650,21 +721,24 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
             low,
             pitch,
             at(step),
-            (ending ? bar : at(pulses[i + 1] ?? 16) - at(step)) * (walk ? 0.9 : 0.73),
+            (short ? beat / 2 : ending ? bar : at(pulses[i + 1] ?? 16) - at(step)) * (walk ? 0.9 : 0.73),
             vel(100 - (i % 2) * 13),
             1,
           );
         });
       const voicing = keyboardVoicing(ch.pcs, previousKeys);
       previousKeys.splice(0, previousKeys.length, ...voicing);
-      const stabs = ending ? [0] : energy < 0.7 ? [0, 8] : influence && !(j % 2) ? influence[6] : comp;
+      const arpeggio = cues.includes("arp") && !ending;
+      const stabs = arpeggio
+        ? [0, 2, 4, 6, 8, 10, 12, 14]
+        : pulsesFor(energy < 0.7 ? [0, 8] : influence && !(j % 2) ? influence[6] : comp, true);
       stabs.forEach((step, i) =>
-        voicing.forEach((p) =>
+        (arpeggio ? [voicing[(i + revision) % voicing.length]] : voicing).forEach((p) =>
           put(
             piano,
             p,
             at(step),
-            (at(stabs[i + 1] ?? 16) - at(step)) *
+            (short ? beat / 2 : at(stabs[i + 1] ?? 16) - at(step)) *
               (texture?.[2] ??
                 ([
                   "lounge",
@@ -682,7 +756,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
           ),
         ),
       );
-      if (!solo && (energy > 0.9 || !active || (texture && energy >= 0.65)))
+      if (!solo && !light && !short && (energy > 0.9 || !active || (texture && energy >= 0.65)))
         for (const step of ending ? [0] : (texture?.[4] ?? [12]))
           for (const p of voicing.slice(-2))
             put(
@@ -694,8 +768,8 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
               3,
             );
       if (!fill && solo?.program === 128) continue;
-      for (const step of ending ? [0] : kick) put(drums, 36, at(step), 85, vel(110), 9);
-      if (!ending) {
+      for (const step of ending || light ? [0] : kick) put(drums, 36, at(step), 85, vel(110), 9);
+      if (!ending && !light) {
         for (const step of snare)
           put(
             drums,
@@ -705,36 +779,47 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
             vel(95),
             9,
           );
-        for (
-          let s = 0;
-          s < 16;
-          s += [
-            "funky",
-            "trap",
-            "drum-and-bass",
-            "afrobeat",
-            "samba",
-            "funk-pop",
-            "soul-funk",
-            "urban-rnb",
-          ].includes(style)
-            ? 1
-            : 2
-        )
-          put(
-            drums,
-            style === "orchestral"
-              ? 49
-              : ["jazz", "fusion"].includes(style)
-                ? 51
-                : s % 4 === 2 && style === "house"
-                  ? 46
-                  : 42,
-            at(s),
-            55,
-            vel(s % 4 === 0 ? 65 : 46),
-            9,
-          );
+        if (!common) {
+          for (let i = 0; i < meter.n; i++)
+            put(
+              drums,
+              42,
+              at((i * 16) / meter.n),
+              52,
+              vel(meter.accents.includes((i * 16) / meter.n) ? 72 : 44),
+              9,
+            );
+        } else
+          for (
+            let s = 0;
+            s < 16;
+            s += [
+              "funky",
+              "trap",
+              "drum-and-bass",
+              "afrobeat",
+              "samba",
+              "funk-pop",
+              "soul-funk",
+              "urban-rnb",
+            ].includes(style)
+              ? 1
+              : 2
+          )
+            put(
+              drums,
+              style === "orchestral"
+                ? 49
+                : ["jazz", "fusion"].includes(style)
+                  ? 51
+                  : s % 4 === 2 && style === "house"
+                    ? 46
+                    : 42,
+              at(s),
+              55,
+              vel(s % 4 === 0 ? 65 : 46),
+              9,
+            );
         if (j === bars - 1 && (form === "develop" || custom))
           for (const s of [14, 15]) put(drums, 47, at(s), 80, vel(85), 9);
       }
@@ -756,13 +841,15 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
     throw Error("Too many notes / Riduci il numero di note");
   for (const part of result) {
     for (const note of part.notes) {
-      if (part.percussion) note.duration_ms = Math.min(note.duration_ms, chart.length * bar - note.start_ms);
+      if (part.percussion) note.duration_ms = Math.min(note.duration_ms, elapsed - note.start_ms);
     }
     part.notes.sort((a, b) => a.start_ms - b.start_ms || a.pitch - b.pitch);
   }
   return {
     parts: result,
     sections,
+    barStarts,
+    barMeters,
     chart: chart.map((c) => c.name),
     bar,
     bpm,
@@ -773,7 +860,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs
     repeats,
     localRanges,
     length,
-    duration: chart.length * bar,
+    duration: elapsed,
   };
 }
 
@@ -786,7 +873,10 @@ function midiFile(song) {
     while ((n >>>= 7)) data.unshift(128 | (n & 127));
     return data;
   }
-  const time = (ms) => Math.round((ms * 1920) / song.bar);
+  const time = (ms) => {
+    const s = song.sections.findLast((x) => x.start_ms <= ms) ?? song.sections[0];
+    return Math.round(480 * (s.start_quarters + ((ms - s.start_ms) * s.tempo) / 60000));
+  };
   const bytes = [...chars("MThd"), ...u32(6), 0, 1, ...u16(song.parts.length + 1), ...u16(480)];
   function track(events) {
     let last = 0;
@@ -805,10 +895,17 @@ function midiFile(song) {
     return [time(ms), 1, [255, type, ...vlq(a.length), ...a]];
   };
   track([
-    [0, 0, [255, 81, 3, ...u32(Math.round(60000000 / song.bpm)).slice(1)]],
-    [0, 0, [255, 88, 4, 4, 2, 24, 8]],
+    ...song.sections
+      .filter((s, i) => !i || song.sections[i - 1].tempo !== s.tempo)
+      .map((s) => [time(s.start_ms), 0, [255, 81, 3, ...u32(Math.round(60000000 / s.tempo)).slice(1)]]),
+    ...song.sections
+      .filter((s, i) => !i || s.meter !== song.sections[i - 1].meter)
+      .map((s) => {
+        const { n, d } = solos.meterInfo(s.meter);
+        return [time(s.start_ms), 0, [255, 88, 4, n, Math.log2(d), d === 8 && n % 3 === 0 ? 36 : 24, 8]];
+      }),
     ...song.sections.map((s) => text(s.start_ms, 6, s.name)),
-    ...song.chart.map((c, i) => text(i * song.bar, 1, c)),
+    ...song.chart.map((c, i) => text(song.barStarts[i], 1, c)),
   ]);
   for (const p of song.parts) {
     const events = [text(0, 3, p.name)];

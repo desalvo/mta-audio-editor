@@ -1,7 +1,7 @@
 [
   {
     "id": "MTA-01",
-    "title": "Complete F4, F5, F6 and G6. A6 is an optional unverified sandbox campaign.",
+    "title": "Complete F4, F5 and G6. Keep F6 bound to its reviewed inventory and A6 optional.",
     "status": "pending",
     "evidence": []
   },
@@ -222,10 +222,11 @@
   },
   {
     "id": "MTA-24",
-    "title": "Explore explicit meter changes, text-driven section regeneration and broader module support",
-    "status": "pending",
+    "title": "Broader plugin compatibility beyond the installed DSP module contract. Meter, tempo and section directions delivered in MTA-33.",
+    "status": "in_progress",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "tests/arranger_solos.cjs"
     ]
   },
   {
@@ -304,6 +305,53 @@
       "app/static/vocal_arranger.js",
       "app/static/vocal_solos.js",
       "tests/arranger_solos.cjs"
+    ]
+  },
+  {
+    "id": "MTA-33",
+    "title": "Section meters, tempo changes, local lyrics and repeatable directions",
+    "status": "done",
+    "evidence": [
+      "tests/arranger_solos.cjs",
+      "tests/test_arranger_blocks.py"
+    ]
+  },
+  {
+    "id": "MTA-34",
+    "title": "F4 private execution profile and residual runtime and remote identity",
+    "status": "in_progress",
+    "evidence": [
+      "app/rc_profile.py",
+      "tests/test_rc_private_music.py"
+    ]
+  },
+  {
+    "id": "MTA-35",
+    "title": "F5 installed native NC matrix and recovery tests",
+    "status": "in_progress",
+    "evidence": [
+      ".github/rc/native_nc.py",
+      "docs/validation/r210/rc-music/native-source.json"
+    ]
+  },
+  {
+    "id": "MTA-36",
+    "title": "F6 independent asset review for the inspected private installation",
+    "status": "done",
+    "evidence": [
+      "docs/validation/r210/rc-music/F6.json",
+      "docs/validation/r210/rc-music/installed.json",
+      "docs/validation/r210/rc-music/f6_first.md",
+      "docs/validation/r210/rc-music/f6_second.md"
+    ]
+  },
+  {
+    "id": "MTA-37",
+    "title": "IT/EN guides, regression evidence, full CI and resume checkpoint",
+    "status": "in_progress",
+    "evidence": [
+      "docs/validation/r210/rc-music/README.md",
+      "docs/VOCAL_STUDIO_IT_EN.md"
     ]
   }
 ]

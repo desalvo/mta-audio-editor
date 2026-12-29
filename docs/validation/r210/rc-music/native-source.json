@@ -1,0 +1,21 @@
+{
+    "arch": "x86_64",
+    "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+    ],
+    "commit": null,
+    "executable": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "frozen": false,
+    "installed": false,
+    "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "platform": "linux",
+    "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "mta-remote-transport-review-1",
-  "date": "2026-11-03",
+  "date": "2026-12-29",
   "scope": "Explicit app-owned Python HTTP/client/openers and socket constructors. Opaque operator commands, native libraries and dynamic code are separate trust boundaries; this inventory never grants rights or proves a remote checkpoint.",
   "sites": [
     {
@@ -31,7 +31,7 @@
       "line": 104,
       "call": "urllib.request.build_opener().open",
       "call_sha256": "d9ae80365ea1cd2cbf7006d878a6a0cdad0837799882f4dac3b7485dc648ce5b",
-      "source_sha256": "b3e453cb558843b7f79431a7130968842a0bfd03a602d0afae0018233b9835fe",
+      "source_sha256": "3ff9f76c24d5864d3ff2feb8a48072854ba8daf6bbef9ed273bca86ed82a53bb",
       "category": "inference_guarded",
       "boundary": "Direct mutation/inference rechecks current model/regime rights before network. Commercial remote inference remains denied without authenticated checkpoint rights.",
       "verification": "tests/test_r210_remote_transport_rights.py and test_r210_remote_license_dispatch_gate.py exercise direct, gateway and standalone denial without source/network execution."
@@ -226,10 +226,10 @@
     {
       "path": "app/main.py",
       "function": "_download_drumsep_model",
-      "line": 5696,
+      "line": 5698,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "fd771985fbe61914d1a66f8e20a3d6c9e97471e6258b9d9b1917cd28b5480d39",
-      "source_sha256": "ab497d062c1ec08949aeef8d49d8c182e5779ecaf77d30978dd18b9e9837b902",
+      "source_sha256": "9564ce9c6d3e9f02d611e2556fc56d1cb4678880aa02d0cfc67402b117d7d13f",
       "category": "asset_download",
       "boundary": "Model/source/bank installation or source-metadata GET, not an audio inference dispatch. Download integrity, rights and external runtime acceptance remain separate.",
       "verification": "Explicit callsite review: response writes bounded installation assets or source manifests, no audio/score inference payload. Prior download/archive/security tests retained."
@@ -273,7 +273,7 @@
       "line": 29,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "a87081dd5231f6dfaced8ab50e5948df4c1b63f7203818518cba6ee8ff3a1e3b",
-      "source_sha256": "2ceb9df25b17d70d46427bda86fc5a52a9adabe0587b6af944d469306d0ce977",
+      "source_sha256": "5d0f218e0f22752d6ebb01494f9ce7fc569c6bb27c915f9616d63de086392ac1",
       "category": "asset_download",
       "boundary": "Model/source/bank installation or source-metadata GET, not an audio inference dispatch. Download integrity, rights and external runtime acceptance remain separate.",
       "verification": "Explicit callsite review: response writes bounded installation assets or source manifests, no audio/score inference payload. Prior download/archive/security tests retained."
@@ -367,6 +367,17 @@
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
     },
     {
+      "path": "app/tone_clone.py",
+      "function": "install",
+      "line": 70,
+      "call": "secure_https.https_urlopen",
+      "call_sha256": "079e78a50033f4cf8dba9cb0811346090db4ae5213eb75b88eb62356366749df",
+      "source_sha256": "e25a14f2e7b6ee4286062a4e557b081137a1cad9482cd29ed93ff32e669a161f",
+      "category": "asset_download",
+      "boundary": "Only the pinned upstream code and converter URLs are read. Verified copies must match all nine SHA-256 digests before load.",
+      "verification": "Reviewed installer URL construction and tested wrong bytes in test_studio_performance."
+    },
+    {
       "path": "app/vocal_banks.py",
       "function": "install",
       "line": 106,
@@ -376,6 +387,17 @@
       "category": "asset_download",
       "boundary": "Model/source/bank installation or source-metadata GET, not an audio inference dispatch. Download integrity, rights and external runtime acceptance remain separate.",
       "verification": "Explicit callsite review: response writes bounded installation assets or source manifests, no audio/score inference payload. Prior download/archive/security tests retained."
+    },
+    {
+      "path": "app/vocal_studio.py",
+      "function": "main",
+      "line": 277,
+      "call": "socket.socket",
+      "call_sha256": "06b8d5274314fc2fa9793924420004ad7ab2dc22c4cefcba46457dc28fdd8e44",
+      "source_sha256": "c561359f06ed18616d1a0dd9a75464662a8b3412172a42ae99eb88177bb0fbfb",
+      "category": "local_health",
+      "boundary": "Bind an ephemeral IPv4 loopback listener for the local Studio session. No outbound model dispatch.",
+      "verification": "Standalone origin and token checks, IT and EN loopback Chromium runs."
     }
   ],
   "commercial_remote_inference_enabled": false,

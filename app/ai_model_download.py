@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 
 def main():
+    from app.rc_profile import locked
+    if locked():raise ValueError('Unreviewed RC model download')
     parser = argparse.ArgumentParser()
     parser.add_argument('--kind', choices=('whisper', 'chords-ml', 'backing-vocals'), required=True)
     parser.add_argument('--model', required=True)

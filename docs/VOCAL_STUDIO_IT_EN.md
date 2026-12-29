@@ -1,5 +1,7 @@
 # MTA Arranger & Vocal Studio · 2026-12-29
 
+**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+
 ## English
 
 Use a **DAW + MIDI** project for combined audio and MIDI. In MTA, open **Project → Arrange from guide**. Use **MIDI → MTA Vocal Studio** for voices. For a local session, run `python -m app.vocal_studio` from the MTA Python environment. The browser opens on loopback with a private session URL. Save your exports before closing the session.
@@ -32,7 +34,9 @@ Usa un progetto **DAW + MIDI** per lavorare con audio e MIDI insieme. In MTA apr
 | ACE-Step | AI Arranger / Remix → Execution / Esecuzione | Use the editor / Usare l’editor |
 | ACE Music V1 Flash | Local native administrator only / Solo amministratore desktop locale | MTA Arranger → ACE Music V1 Flash |
 
-### English
+#**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+
+## English
 
 Open **Form → Blocks**. With the default verse you can play a whole song once. For a short motif, **Build song form** replaces the sequence with eight sections. Select a tile to change its role, style or intensity. Use +, arrows, duplicate and delete to edit the order. The lead can be instrumental. A lead tile without a local line repeats the entire guide. With Lead off, length counts backing bars. At least one tile must contain the guide. The limits are 24 sections, 16 units each, 10,000 lead notes and 10 minutes. A section audition plays that tile on its own for 24 seconds, looping short material. The full preview starts at the beginning.
 
@@ -52,10 +56,12 @@ Scegli **Seconda voce → Armonia** per una parte basata sugli accordi o **Rispo
 
 ## Section editing / Modifica delle sezioni
 
-### English
+#**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+
+## English
 
 1. **Project → Arrange from guide → Form → Blocks**. Select a tile. Intro, verse, pre-chorus, chorus, bridge, break, instrumental, solo and outro have independent harmony. Duplicate a chorus and edit just its second occurrence.
-2. **Section chords** defaults to automatic. **Edit suggestion** opens a draft. Edit at least one character to apply it. Leaving the field untouched preserves its previous state. One chord per 4/4 bar. A short sequence repeats. On leaving the field the editor can extend the block to fit, up to 16 units. **AI chords** removes only this override. Recheck length after changing guide, BPM or role.
+2. **Section chords** defaults to automatic. **Edit suggestion** opens a draft. Edit at least one character to apply it. Leaving the field untouched preserves its previous state. One chord per bar in the selected meter. A short sequence repeats. On leaving the field the editor can extend the block to fit, up to 16 units. **AI chords** removes only this override. Recheck length after changing guide, BPM or role.
 3. **Section melody → Use line** copies the current piano roll or a project track. **Audio / MIDI file** reads a single line from a file. The editor stores notes relative to the first onset. A local line uses bars, repeats shorter takes by whole bars and compresses long takes. Select **Remove line** to restore the default role. The global key still comes from the main guide or your key selection.
 4. **+ Solo** inserts a new instrumental section. Choose a patch and bars. For fills alongside a lead, enable **Instrumental fill** on another section. A local melody on that tile remains the lead. **Automatic AI** proposes a phrase. **New take** steps through 32 repeatable variants. Select **Rhythmic pattern** to bypass inference. **Develop song melody** and **Improvise on chords** are separate rule-based choices. Import a line on a solo to use **Dedicated guide**. Switch modes without deleting the take.
 5. For a Toto ballad, select **Ballad**, then **Toto**. Leave **Use Arena Rock** untouched. **Keep genre rhythm** retains the style’s bass and keyboard groove and swing, while the reference colors instruments, harmony, accents and phrasing. **Rhythm and sound** also blends rhythmic patterns. Try **Arena Rock** on the next tile and compare **Section · 24 s**. **Arrange** exports markers, chord symbols and separate solo/fill parts in MIDI. The demo approximates patches. Flash can receive a text brief. It is a separate generation path with no guarantee of exact instrumental notes.
@@ -63,12 +69,19 @@ Scegli **Seconda voce → Armonia** per una parte basata sugli accordi o **Rispo
 ### Italiano
 
 1. Apri **Progetto → Arrangia da guida → Struttura → Blocchi**. Seleziona un riquadro. Intro, strofa, pre-ritornello, ritornello, ponte, break, strumentale, assolo e coda hanno armonie indipendenti. Duplica un ritornello per modificare soltanto la seconda occorrenza.
-2. **Accordi sezione** è automatico se vuoto. Con **Modifica proposta** ottieni una bozza. Cambia almeno un carattere per applicarla. Uscendo senza modifiche conservi l’impostazione precedente. Ogni accordo dura una battuta in 4/4. Un giro corto si ripete. All’uscita dal campo il blocco può estendersi fino a 16 unità. **Accordi AI** elimina soltanto questa modifica. Ricontrolla la durata se cambi guida, BPM o tipo di sezione.
+2. **Accordi sezione** è automatico se vuoto. Con **Modifica proposta** ottieni una bozza. Cambia almeno un carattere per applicarla. Uscendo senza modifiche conservi l’impostazione precedente. Ogni accordo dura una battuta nel metro selezionato. Un giro corto si ripete. All’uscita dal campo il blocco può estendersi fino a 16 unità. **Accordi AI** elimina soltanto questa modifica. Ricontrolla la durata se cambi guida, BPM o tipo di sezione.
 3. **Melodia sezione → Usa linea** copia il piano roll corrente o una traccia del progetto. **File audio / MIDI** legge una singola linea da file. Le note partono dal primo attacco. In presenza di una guida locale la durata si misura in battute. Le frasi più brevi si ripetono per battute intere, quelle lunghe vengono compresse. **Rimuovi linea** ripristina il ruolo iniziale. La tonalità globale deriva dalla guida principale o dalla scelta esplicita.
 4. **+ Assolo** inserisce un blocco strumentale. Scegli timbro e battute. Per rispondere alla melodia attiva **Fraseggio strumentale** in un altro blocco. L’eventuale linea locale resta la melodia principale di quel blocco. **AI automatica** propone una frase. **Nuova frase** scorre 32 varianti riproducibili. **Pattern ritmico** passa direttamente ai pattern. **Sviluppa melodia** e **Improvvisa sugli accordi** usano regole dedicate. Importando una linea in un assolo attivi **Guida dedicata**. Puoi cambiare modalità senza cancellare la linea.
 5. Per provare i Toto in una ballad seleziona **Ballad**, poi **Toto**, lasciando invariato **Usa Arena Rock**. **Mantieni ritmo del genere** conserva il ritmo di basso e tastiere e lo swing dello stile. Il riferimento orienta suoni, armonia, accenti e fraseggi. **Ritmo e suoni** mescola anche i ritmi. Prova **Arena Rock** sul blocco successivo e confronta con **Sezione · 24 s**. **Arrangia** esporta nel MIDI marker, accordi e parti separate per assoli e fraseggi. La demo approssima i timbri. Flash può ricevere la descrizione testuale e genera separatamente, senza garanzia sulle singole note.
 
 ![Accordi e assoli nel progetto](../app/static/docs-assets/solos-it.png)
+
+### Meter, tempo and direction / Metro, tempo e indicazioni
+
+1. **Project → Arrange from guide → Form → Blocks**. Choose **Meter** and **Local BPM** on the active tile. Blank inherits the main tempo. Use 40–240 quarter notes per minute. A 6/8 bar lasts 1.5 s at 120 BPM. Use 7/8 at 108 for a contrasting solo. The MIDI conductor track and ABC score carry changes at section boundaries. Timing is applied to notes in the project. Original audio stays intact and retimed sections use a synthesized lead for preview.
+2. **Local syllables** follows the notes of this section in order, repeating short text. Use spaces and extend a syllable with `+`. Clear to follow the main guide. **Direction** recognizes `build, diminuendo, sparse, syncopated, arpeggio, stop, open, resolve`. Other text has no effect. Prefer one direction per pair. **Regenerate section** auditions a new take for 24 seconds. Use **Arrange** for the full song. Entered chords and explicit melodies take precedence.
+3. **Progetto → Arrangia da guida → Struttura → Blocchi**. Seleziona un riquadro, scegli **Metro** e imposta **BPM locali** fra 40 e 240 semiminime al minuto. Con il campo vuoto vale il tempo principale. A 120 BPM una battuta in 6/8 dura 1,5 s. Prova un assolo in 7/8 a 108 BPM. Il MIDI e lo spartito ABC contengono i cambi. Il progetto conserva gli istanti delle note. Quando il tempo cambia la demo risuona la linea sintetica lasciando intatto l’audio originale.
+4. **Sillabe locali** segue le note della sezione e ripete i testi brevi. Separa le sillabe con spazi e prolunga con `+`. Lascia vuoto per seguire la guida. In **Indicazioni** usa `crescendo, diminuendo, leggero, sincopato, arpeggio, stop, aperta, chiusa`. Il vocabolario locale ignora parole sconosciute. Evita richieste opposte. **Rigenera sezione** propone una variante e la fa ascoltare per 24 s. Con **Arrangia** ricrea il brano. Le guide esplicite e gli accordi scritti restano prioritari.
 
 ### Limits and model / Limiti e modello
 
@@ -112,7 +125,7 @@ Il menu **Timbro** offre 17 profili guida originali per italiano e inglese, dal 
 
 - 36 MTA patches use FM and additive synthesis. The six groups cover keyboards, strings, winds, brass, guitars and bass, synthesizers and mallets. / I 36 timbri interni usano sintesi FM e additiva. Comprendono tastiere, archi, fiati, ottoni, chitarre, bassi, sintetizzatori e percussioni intonate.
 - 128 optional General MIDI programs include effects and variants. Install the [reviewed GM bank](AI_STUDIOS_IMPLEMENTATION_R210_EN.md) and FluidSynth or the portable engine. Set `MTA_GM_SOUNDFONT_DIR` to an absolute directory containing FluidR3_GM.sf2 version 3.1. Some instruments only sound in range. / Per i 128 programmi GM opzionali, inclusi varianti ed effetti, installa il [banco verificato](AI_STUDIOS_IMPLEMENTATION_R210.md) con FluidSynth o il motore portatile. Imposta la variabile sul percorso assoluto della cartella del banco. Prova il contrabbasso nel registro grave.
-- 56 four-beat styles / 56 stili in 4/4 — funky, house, blues, Motown, soul, dance, lounge, jazz, bossa nova, samba, reggae, ska, disco, pop, rock, hard rock, indie, unplugged, country, bluegrass, orchestral, synthwave, lo-fi, neo soul, gospel, Latin jazz, fusion, hip hop, trap, techno, drum and bass, Afrobeat, progressive rock, ballad, 60s, 70s, 80s, 90s, power ballad, pop R&B, funk pop, soul funk, symphonic rock, space rock, new wave, quiet storm, adult contemporary, arena rock, 2000s, 2010s, 2020s, Latin pop, reggaeton, Italian pop, modern pop, urban R&B.
+- 56 styles, 4/4 default / 56 stili, 4/4 predefinito — funky, house, blues, Motown, soul, dance, lounge, jazz, bossa nova, samba, reggae, ska, disco, pop, rock, hard rock, indie, unplugged, country, bluegrass, orchestral, synthwave, lo-fi, neo soul, gospel, Latin jazz, fusion, hip hop, trap, techno, drum and bass, Afrobeat, progressive rock, ballad, 60s, 70s, 80s, 90s, power ballad, pop R&B, funk pop, soul funk, symphonic rock, space rock, new wave, quiet storm, adult contemporary, arena rock, 2000s, 2010s, 2020s, Latin pop, reggaeton, Italian pop, modern pop, urban R&B.
 
 The arrangement stores your singer, choir assignments, doublings and note-aligned backing lyrics. Use **Change style** to recall them. / L’arrangiamento conserva il solista, le voci assegnate al coro, i raddoppi e le sillabe associate alle note. **Cambia stile** ripristina le scelte.
 
@@ -185,7 +198,9 @@ I profili XL sono selezionabili dall’operatore su un runtime predisposto. Il v
 
 [Runtime 0.4.3](https://github.com/ACE-Music/ACE-Music-V1-Flash/tree/v0.4.3) · [Installation](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/v0.4.3/docs/INSTALL.md) · [Weights](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) · [Community License and acceptable use policy](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE)
 
-### English
+#**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+
+## English
 
 Open **ACE Music V1 Flash** in MTA Arranger on a local Linux or macOS workstation. Flash is optional and disabled by default. It runs only in the native single-user admin session on loopback or in local standalone. MTA does not bundle the models, sign in, call a paid API or substitute a provider. The feature is unavailable to hosted accounts. The global billing configuration for other MTA services is unchanged.
 

@@ -129,14 +129,22 @@ class Section(BaseModel):
     choir: bool
     duet: Literal["off", "harmony", "answer"]
 
+    meter: Literal["2/4", "3/4", "4/4", "5/4", "5/8", "6/8", "7/8", "9/8", "12/8"] = "4/4"
+    words: str = Field(default="", max_length=2048)
+    direction: str = Field(default="", max_length=240)
+    tempo: int | None = Field(default=None, ge=40, le=240)
+    revision: int = Field(default=0, ge=0, le=999)
     chords: str = Field(default="", max_length=4800)
     guide: list[Annotated[list[int], Field(min_length=4, max_length=4)]] = Field(default_factory=list, max_length=1024)
     solo: Solo | None = None
 
     @model_validator(mode="after")
     def check_section(self):
+        tokens = self.words.split()
+        if tokens[:1] == ["+"] or any(len(w) > 64 for w in tokens):
+            raise ValueError("Invalid section syllables")
         symbols = [v for v in re.split(r"[\s,|]+", self.chords) if v]
-        limit = self.units if not self.lead or self.guide else 600
+        limit = self.units if not self.lead or self.guide else 1200
         if (
             (self.chords.strip() and not symbols)
             or len(symbols) > limit
@@ -191,6 +199,9 @@ class Arrangement(BaseModel):
         default_factory=dict
     )
     duet_singer: str = "leo"
+    lead_lyrics: list[Annotated[str, Field(min_length=1, max_length=64)]] = Field(
+        default_factory=list, max_length=10000
+    )
     duet_lyrics: list[Annotated[str, Field(min_length=1, max_length=64)]] = Field(
         default_factory=list, max_length=10000
     )
@@ -249,6 +260,8 @@ def parse(data):
                 or any(n.channel != (9 if kit else 10 + slot % 6) for n in p.notes)
             ):
                 raise ValueError("Mismatched solo instrument")
+    if cfg.lead_lyrics and len(cfg.lead_lyrics) != sum(len(p.notes) for p in result.parts if p.id == "lead"):
+        raise ValueError("Mismatched lead lyrics")
     duet = next((p for p in result.parts if p.id == "duet"), None)
     if bool(duet) != any(b.lead and b.duet != "off" for b in cfg.blocks) or len(cfg.duet_lyrics) != (
         len(duet.notes) if duet else 0
@@ -297,7 +310,7 @@ def fingerprint(track):
 
 
 def stamp(track, cfg):
-    receipt = cfg.model_dump(exclude={"replace", "lyrics", "choir_lyrics", "duet_lyrics"})
+    receipt = cfg.model_dump(exclude={"replace", "lyrics", "lead_lyrics", "choir_lyrics", "duet_lyrics"})
     if track.music_part_id != "lead":
         receipt.pop("main_guide", None)
         for block in receipt["blocks"]:
@@ -305,6 +318,8 @@ def stamp(track, cfg):
     receipt.update(backend="mta-arranger-1", fingerprint=fingerprint(track))
     if track.music_part_id == "lead":
         receipt["lyrics"] = cfg.lyrics
+        if cfg.lead_lyrics:
+            receipt["lead_lyrics"] = cfg.lead_lyrics
     elif track.music_part_id == "duet":
         receipt["lyrics"] = cfg.duet_lyrics
         receipt["singer"] = cfg.duet_singer

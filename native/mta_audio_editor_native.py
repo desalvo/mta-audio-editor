@@ -56,7 +56,14 @@ def _data_root() -> Path:
 
 
 def _prepare_environment() -> Path:
-    _configure_native_tls()
+    if "--native-nc-check" in sys.argv:
+        # Diagnostic only. Trust the one-use loopback CA via SSL_CERT_FILE.
+        # Neither the OS trust store nor the normal desktop profile are modified.
+        if not (os.environ.get("SSL_CERT_FILE") and os.environ.get("MTA_NC_TOKEN")
+                and os.environ.get("MTA_NC_PORT") and os.environ.get("MTA_NATIVE_DATA_DIR")):
+            raise RuntimeError("Run the isolated NC acceptance driver")
+    else:
+        _configure_native_tls()
     root = _data_root()
     root.mkdir(parents=True, exist_ok=True)
     cache = root / ".cache"
@@ -99,6 +106,9 @@ def _run_demucs_worker() -> int:
     _prepare_environment()
     marker = sys.argv.index("--demucs-worker")
     args = sys.argv[marker + 1 :]
+    from app.model_selectors import demucs_arguments
+    from app.model_license_policy import evaluate
+    evaluate("demucs", {"model": demucs_arguments(args)})
     from demucs.separate import main as demucs_main
 
     old = sys.argv[:]
@@ -1039,6 +1049,9 @@ def main() -> int:
         raise
     try:
         _wait_ready(url, timeout=_startup_timeout_seconds(), server=server, thread=thread)
+        if "--native-nc-check" in sys.argv:
+            from native.nc_acceptance import run
+            return run(port)
         if "--native-smoke" in sys.argv:
             return _native_smoke(url)
 

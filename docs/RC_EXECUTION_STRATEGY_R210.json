@@ -2,14 +2,16 @@
   "schema": "mta-rc-delivery-plan-2",
   "date": "2026-12-29",
   "release": "0.3.0-r210 PRE-RC",
-  "measure": "37 of 41 required criteria. A6 optional for RC and production by owner decision on 2026-12-29. No new test credit.",
+  "measure": "38 of 41 required criteria. A6 optional for RC and production. F6 covers only the inspected private inventory on 2026-12-29.",
   "progress": {
-    "verified": 37,
+    "verified": 38,
     "total": 41,
-    "percent": 90.2,
+    "percent": 92.7,
     "whole_macroareas_accepted": 5
   },
-  "accepted_this_cycle": [],
+  "accepted_this_cycle": [
+    "F6"
+  ],
   "latest_handoff": "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
   "latest_proof": "docs/validation/r210/targets-20261216/result.json",
   "code_resume_handoff": "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
@@ -17,7 +19,6 @@
   "remaining_original_criteria": [
     "F4",
     "F5",
-    "F6",
     "G6"
   ],
   "original_criteria": [
@@ -261,21 +262,21 @@
       "id": "F4",
       "criterion": "Rights and bypass acceptance for every legacy executor",
       "state": "implementation_pending",
-      "evidence": "Partial: 29 explicit app-owned Python transport sites classified with exact source/call/checker hashes, direct bypass acceptance and native policy visibility completed. Opaque commands, native/runtime libraries, dynamic networking and full legacy executor acceptance remain open. docs/security/REMOTE_TRANSPORT_REVIEW_R210.json. EXECUTION_OWNER_HANDOFF_R210.md: active durable original actor/scheduler checks before local/pull dispatch and source conversion, pre-spawn cancellation and supervised bounded preparation;347 distinct affected cases,37 new. Scoped path complete, not all-executor/kernel/rights acceptance;criterion remains open. CUMULATIVE_HANDOFF_R210.md:strict server/native dispatch regardless of diagnostic auth bypass,native-only zero Studio actor and synchronous compatibility model-rights/side-effect barrier;194 distinct affected cases/26 new. Full all-executor/opaque/checkpoint-rights acceptance remains open. 2026-10-27: LEGACY_EXECUTION_BOUNDARIES_R210.md;raw gateway work/result access refused,native-only direct execution and admitted policy,bounded stubborn-worker cancellation/native session cleanup;434 distinct affected passes,28new. Finite legacy substream completed;full criterion remains open. 2026-10-29:DIRECT_EXECUTOR_RIGHTS_R210.md;18 direct entry policy checks and component-bound offline wrappers with real script/role/rights refusal,470 distinct passes/97new/7 explicit skips. Entire original F4 remains open for full native/opaque/dynamic acceptance. 2026-10-29:DIRECT_EXECUTOR_RIGHTS_R210.md;18 direct entry policy checks and component-bound offline wrappers with real script/role/rights refusal,507 distinct passes/99new/7 explicit skips. Entire original F4 remains open for full native/opaque/dynamic acceptance. 2026-10-29:MODEL_SELECTOR_BOUNDARIES_R210.md;Whisper/SAM/Demucs selector bypasses and environment/profile overrides refused before worker/ledger;274 distinct passes/44new. Entire every-executor criterion remains open;not F6 installed-weight rights. 2026-10-29:LEGACY_SEPARATOR_ACCEPTANCE_R210.md;direct Demucs/backing and cached/ROCm revocation,opaque-command refusal and explicit DSP;286distinct affected passes/47new. Entire F4 remains open,including current/offline CoreML and full opaque/native/dynamic acceptance. 2026-10-29:IOS_LOCAL_MODEL_RIGHTS_R210.md;integrated bundled-review/source-byte/Keychain/compiled-inventory/per-prediction admission and build guards.90local distinct passes/41new. Apple32-check+actual-app-build acceptance is prepared but BLOCKED,not executed;real registry empty. Entire F4 remains pending. 2026-10-29:CI_40858_REPAIR_R210.md;actual Apple40858613243 supersedes the earlier SDK block:32exact checks,real Keychain,unsigned iOS app build and13current source hashes verified. No real neural or installed-device/full-F4 acceptance;criterion remains open. 2026-10-30:RESTORED_MODEL_RIGHTS_R210.md;strict imported-review contract,cached chord/Madmom/Mega53/profile and ACE/MRMT3 diagnostics guarded;1104distinct affected passes,305new,7explicit prerequisite skips.72actual token API denials cover18registered kinds/two transports before worker/ledger. Opaque executable/model identity and dynamic/native universal acceptance remain open;criterion not promoted. 2026-10-30:PINNED_TRANSCRIPTION_LOADERS_R210.md;789passes,3skips.Independent shipped MT3 source/tensor pins,source-only importlib and immutable tensor input,per-forward permissions.OriginalF4 remains pending external interpreter/dependency/ACE model contracts;PS refused without independent tensor pin. 2026-11-01: WORKER_STARTUP_ISOLATION_R210.md;real guardian/ACE startup injection blocked and legacy Demucs paths isolated; independent interpreter/dependency/remote ACE identity and complete rights acceptance remain pending.",
+      "evidence": "Partial: 29 explicit app-owned Python transport sites classified with exact source/call/checker hashes, direct bypass acceptance and native policy visibility completed. Opaque commands, native/runtime libraries, dynamic networking and full legacy executor acceptance remain open. docs/security/REMOTE_TRANSPORT_REVIEW_R210.json. EXECUTION_OWNER_HANDOFF_R210.md: active durable original actor/scheduler checks before local/pull dispatch and source conversion, pre-spawn cancellation and supervised bounded preparation;347 distinct affected cases,37 new. Scoped path complete, not all-executor/kernel/rights acceptance;criterion remains open. CUMULATIVE_HANDOFF_R210.md:strict server/native dispatch regardless of diagnostic auth bypass,native-only zero Studio actor and synchronous compatibility model-rights/side-effect barrier;194 distinct affected cases/26 new. Full all-executor/opaque/checkpoint-rights acceptance remains open. 2026-10-27: LEGACY_EXECUTION_BOUNDARIES_R210.md;raw gateway work/result access refused,native-only direct execution and admitted policy,bounded stubborn-worker cancellation/native session cleanup;434 distinct affected passes,28new. Finite legacy substream completed;full criterion remains open. 2026-10-29:DIRECT_EXECUTOR_RIGHTS_R210.md;18 direct entry policy checks and component-bound offline wrappers with real script/role/rights refusal,470 distinct passes/97new/7 explicit skips. Entire original F4 remains open for full native/opaque/dynamic acceptance. 2026-10-29:DIRECT_EXECUTOR_RIGHTS_R210.md;18 direct entry policy checks and component-bound offline wrappers with real script/role/rights refusal,507 distinct passes/99new/7 explicit skips. Entire original F4 remains open for full native/opaque/dynamic acceptance. 2026-10-29:MODEL_SELECTOR_BOUNDARIES_R210.md;Whisper/SAM/Demucs selector bypasses and environment/profile overrides refused before worker/ledger;274 distinct passes/44new. Entire every-executor criterion remains open;not F6 installed-weight rights. 2026-10-29:LEGACY_SEPARATOR_ACCEPTANCE_R210.md;direct Demucs/backing and cached/ROCm revocation,opaque-command refusal and explicit DSP;286distinct affected passes/47new. Entire F4 remains open,including current/offline CoreML and full opaque/native/dynamic acceptance. 2026-10-29:IOS_LOCAL_MODEL_RIGHTS_R210.md;integrated bundled-review/source-byte/Keychain/compiled-inventory/per-prediction admission and build guards.90local distinct passes/41new. Apple32-check+actual-app-build acceptance is prepared but BLOCKED,not executed;real registry empty. Entire F4 remains pending. 2026-10-29:CI_40858_REPAIR_R210.md;actual Apple40858613243 supersedes the earlier SDK block:32exact checks,real Keychain,unsigned iOS app build and13current source hashes verified. No real neural or installed-device/full-F4 acceptance;criterion remains open. 2026-10-30:RESTORED_MODEL_RIGHTS_R210.md;strict imported-review contract,cached chord/Madmom/Mega53/profile and ACE/MRMT3 diagnostics guarded;1104distinct affected passes,305new,7explicit prerequisite skips.72actual token API denials cover18registered kinds/two transports before worker/ledger. Opaque executable/model identity and dynamic/native universal acceptance remain open;criterion not promoted. 2026-10-30:PINNED_TRANSCRIPTION_LOADERS_R210.md;789passes,3skips.Independent shipped MT3 source/tensor pins,source-only importlib and immutable tensor input,per-forward permissions.OriginalF4 remains pending external interpreter/dependency/ACE model contracts;PS refused without independent tensor pin. 2026-11-01: WORKER_STARTUP_ISOLATION_R210.md;real guardian/ACE startup injection blocked and legacy Demucs paths isolated; independent interpreter/dependency/remote ACE identity and complete rights acceptance remain pending. 2026-12-29. Private RC restriction, isolated voice runtime, native Demucs, prefetch and ACE guards. See docs/validation/r210/rc-music/README.md. External runtimes and remote checkpoint attestation outside the private profile remain pending.",
       "weight": 1
     },
     {
       "id": "F5",
       "criterion": "Native NC guarantees on all supported operating systems",
       "state": "environment_blocked",
-      "evidence": null,
+      "evidence": "docs/validation/r210/rc-music/native-source.json. Source run only. Require installed NC results in all seven matrix cells on the candidate SHA.",
       "weight": 1
     },
     {
       "id": "F6",
       "criterion": "Complete independent rights review of every optional installed checkpoint",
-      "state": "implementation_pending",
-      "evidence": null,
+      "state": "verified",
+      "evidence": "docs/validation/r210/rc-music/F6.json",
       "weight": 1
     },
     {
@@ -322,7 +323,7 @@
     }
   ],
   "critical_path": [
-    "F4/F6 interpreter, backend and checkpoint rights",
+    "F4 interpreter, backend and executor acceptance",
     "F5/G6 installed native and physical targets"
   ],
   "workstreams": [
@@ -340,7 +341,7 @@
         "F4",
         "F6"
       ],
-      "next": "Complete residual executor/runtime/checkpoint identity and independent rights reviews; missing assets stay explicit."
+      "next": "Qualify outstanding F4 runtime identities. Reopen F6 if the installed set or its rights change."
     },
     {
       "id": "targets",
@@ -359,7 +360,7 @@
     "No pre-release commercial history migration or fee reconstruction. Unexpected financial history blocks activation.",
     "New payments use immutable quote/target receipts. Uncertain dispatch never automatically repeats.",
     "Keep original NC usage, balances, periods and statements. No financial reset or automatic cleanup.",
-    "Preserve the 16 December test snapshot separately. The revised score changes scope only.",
+    "Preserve the 16 December test snapshot separately. Report later acceptance using dated evidence.",
     "Run affected checks; commit/push/tag/CI dispatch and real provider/server actions stay user-controlled."
   ],
   "delivery": "GitHub main. Test revisions and commands are recorded with their results. Keep stable unchanged.",
@@ -599,5 +600,6 @@
     ],
     "previous": "precommercial-20261030",
     "pillow": "Only CVE-2026-137940 on Pillow 13.0.0 without a fix reported by the current audit"
-  }
+  },
+  "additional_proof": "docs/validation/r210/rc-music/F6.json"
 }

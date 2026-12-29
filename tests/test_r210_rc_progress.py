@@ -40,11 +40,16 @@ def test_pre_rc_public_summary_matches_evidence():
     proof = json.loads((ROOT / plan["latest_proof"]).read_bytes())
     # The evidence and the original 42 definitions stay immutable across the scope change.
     assert proof["progress"] == {"verified": 37, "total": 42, "percent": 88.1, "whole_macroareas_accepted": 4}
-    assert proof["progress"]["verified"] == plan["progress"]["verified"]
+    new = json.loads((ROOT / plan["additional_proof"]).read_bytes())
+    assert new["profile"] == "private" and new["criterion"] == "F6"
+    assert {Path(item).name for item in new["files"]} == {"installed.json", "f6_first.md", "f6_second.md"}
+    for path, digest in new["files"].items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+    assert proof["progress"]["verified"] + 1 == plan["progress"]["verified"]
     assert plan["progress"]["total"] == proof["progress"]["total"] - 1
-    assert proof["remaining"] == ["A6"] + plan["remaining_original_criteria"]
+    assert proof["remaining"] == sorted(["A6", "F6"] + plan["remaining_original_criteria"])
     assert sorted(proof["accepted"]) == ["B6", "C6", "G5"]
-    assert plan["accepted_this_cycle"] == []
+    assert plan["accepted_this_cycle"] == ["F6"]
     assert proof["release_candidate"] is False
     for criterion in proof["accepted"]:
         records = proof["accepted"][criterion]

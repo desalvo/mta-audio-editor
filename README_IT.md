@@ -1,8 +1,10 @@
 # MTA Audio Editor 0.3.0-r210 · PRE-RC
 
+**Progetto → Arrangia da guida → Struttura → Blocchi** · [Metro, BPM locali, testo e rigenerazione](docs/VOCAL_STUDIO_IT_EN.md) · [Profilo RC privato](docs/validation/r210/rc-music/README.md)
+
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**29 dicembre 2026 · 37/41 criteri vincolanti (90,2%).** A6 è facoltativo per RC e produzione. Restano F4, F5, F6 e G6. [Criteri e gestione del rischio Pillow](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Prove del 16 dicembre](docs/RC_TARGETS_20261216_IT_EN.md).
+**29 dicembre 2026 · 38/41 criteri vincolanti (92,7%).** A6 è facoltativo per RC e produzione. F6 copre l’installazione privata verificata. Restano F4, F5 e G6. [Criteri e gestione del rischio Pillow](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Prove del 16 dicembre](docs/RC_TARGETS_20261216_IT_EN.md).
 
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 

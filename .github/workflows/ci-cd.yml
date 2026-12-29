@@ -478,6 +478,14 @@ jobs:
           $outputDir=(Resolve-Path ".\dist-installer").Path
           $buildSuffix = if ((Get-Content RELEASE_CHANNEL -Raw).Trim() -eq "early") { "-b$((Get-Content BUILD_INFO -Raw).Trim())" } else { "" }
           & $iscc "/DMyAppVersion=$version" "/DMyAppRevision=$revision" "/DMyAppBuildSuffix=$buildSuffix" "/DSourceDir=$sourceDir" "/DOutputDir=$outputDir" "native\windows-installer.iss"
+      - name: Validate installed Windows private local and HTTPS modes
+        shell: pwsh
+        run: |
+          $file = (Get-ChildItem dist-installer\*.exe -File -ErrorAction Stop).FullName
+          $dest = Join-Path $env:RUNNER_TEMP "f5-installed"
+          $result = Start-Process -FilePath $file -ArgumentList ('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="' + $dest + '"') -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Installer exit $($result.ExitCode)" }
+          python .github/rc/native_nc.py --installer "$file" --exe "$dest\MTA Audio Editor.exe"
       - name: Checksum Windows installer
         shell: pwsh
         run: |
@@ -636,6 +644,18 @@ jobs:
             -srcfolder dmg-root \
             -ov -format UDZO \
             "dist-installer/MTA-Audio-Editor-${version}-r${revision}${build_suffix}-macOS-${{ matrix.arch }}.dmg"
+      - name: Validate installed macOS private local and HTTPS modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=(dist-installer/*.dmg)
+          volume="$(mktemp -d)"
+          target="$RUNNER_TEMP/Applications/MTA Audio Editor.app"
+          mkdir -p "$RUNNER_TEMP/Applications"
+          hdiutil attach -nobrowse -readonly -mountpoint "$volume" "${image[0]}"
+          trap 'hdiutil detach "$volume"' EXIT
+          ditto "$volume/MTA Audio Editor.app" "$target"
+          python .github/rc/native_nc.py --installer "${image[0]}" --exe "$target/Contents/MacOS/MTA Audio Editor"
       - name: Checksum macOS installer
         shell: bash
         run: |
@@ -945,6 +965,16 @@ jobs:
           dpkg-deb --info dist-installer/*.deb
           rpm -qip dist-installer/*.rpm
           cat dist-installer/SHA256SUMS
+      - name: Validate installed Linux private local and HTTPS modes
+        run: |
+          set -euo pipefail
+          bash .github/scripts/ubuntu-apt.sh install -y libportaudio2
+          sudo dpkg -i dist-installer/*.deb
+          python .github/rc/native_nc.py --installer dist-installer/*.deb --exe "/opt/mta-audio-editor/MTA Audio Editor"
+          sudo dpkg -r mta-audio-editor
+          # Dependencies on this Ubuntu runner come from apt, not the RPM database.
+          sudo rpm -ivh --nodeps dist-installer/*.rpm
+          python .github/rc/native_nc.py --installer dist-installer/*.rpm --exe "/opt/mta-audio-editor/MTA Audio Editor"
       - uses: actions/upload-artifact@v7
         with:
           name: native-linux-${{ matrix.arch }}

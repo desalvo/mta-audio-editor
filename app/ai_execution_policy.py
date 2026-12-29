@@ -16,8 +16,13 @@ _STARTUP_INJECTION_KEYS=frozenset({'PYTHONPATH','PYTHONHOME','PYTHONSTARTUP','PY
 def isolated_env(environment=None):
     """Preserve model/device policy while excluding interpreter/loader injection."""
     source=os.environ if environment is None else environment
+    from .rc_profile import locked
+    blocked=_STARTUP_INJECTION_KEYS
+    if locked():
+        blocked=blocked|{'LD_LIBRARY_PATH','DYLD_LIBRARY_PATH','DYLD_FRAMEWORK_PATH','PYTHONPLATLIBDIR'}
+        source={**source,'MTA_RC_PROFILE':'private'}
     return {key:value for key,value in source.items()
-            if (key.decode('ascii','ignore') if isinstance(key,bytes) else key).upper() not in _STARTUP_INJECTION_KEYS}
+            if (key.decode('ascii','ignore') if isinstance(key,bytes) else key).upper() not in blocked}
 
 
 def admitted_env(kind,decision):

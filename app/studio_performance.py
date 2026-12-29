@@ -35,6 +35,13 @@ def _runtime():
     root = tone_clone.root()
     if not all((root / name).is_file() for name in tone_clone.FILES):
         return None
+    from .rc_profile import locked, voice_command
+
+    if locked():
+        try:
+            voice_command(python, root)
+        except (ValueError, OSError):
+            return None
     return python, root
 
 
@@ -62,9 +69,15 @@ async def _clone(folder, runtime, device, strength, preserve_pitch=True):
         )
     }
     env.update(OMP_NUM_THREADS="4", OPENBLAS_NUM_THREADS="1")
+    from .rc_profile import locked, voice_command
+
+    command = [python, "-I"]
+    if locked():
+        command = await asyncio.to_thread(voice_command, python, root)
+        env.pop("LD_LIBRARY_PATH", None)
+        env["MTA_RC_PROFILE"] = "private"
     proc = await asyncio.create_subprocess_exec(
-        python,
-        "-I",
+        *command,
         str(Path(tone_clone.__file__).resolve()),
         "--worker",
         str(root),

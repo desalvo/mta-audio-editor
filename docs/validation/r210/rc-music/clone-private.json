@@ -1,0 +1,20 @@
+{
+  "converter": "OpenVoice V2",
+  "device": "cpu",
+  "renders": [
+    {
+      "language": "it",
+      "rate": 48000,
+      "frames": 575522,
+      "reference_delta": 0.0552629753947258,
+      "median_hz": 185.32818532818533
+    },
+    {
+      "language": "en",
+      "rate": 48000,
+      "frames": 575522,
+      "reference_delta": 0.05469055846333504,
+      "median_hz": 185.32818532818533
+    }
+  ]
+}

@@ -1,12 +1,18 @@
 # Release candidate gate / Criteri per la release candidate (0.3.0-r210)
 
-**29 dicembre 2026 · 37/41 (90,2%) · 5/7 aree** · **29 December 2026 · 37/41 (90.2%) · 5/7 areas**
+**29 dicembre 2026 · 38/41 (92,7%) · 5/7 aree** · **29 December 2026 · 38/41 (92.7%) · 5/7 areas**
 
 [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [16 December snapshot / Prove precedenti](RC_TARGETS_20261216_IT_EN.md)
 
-A6 è facoltativo per RC e produzione. Il passaggio da 37/42 a 37/41 deriva dal cambio di perimetro. I collaudi Stripe e PayPal in sandbox restano disponibili e non sono conteggiati fra i successi. Restano vincolanti le verifiche software sui pagamenti. Nessun incasso o cambio di regime viene attivato. Restano aperti F4, F5, F6 e G6.
+A6 è facoltativo per RC e produzione. Il passaggio da 37/42 a 37/41 deriva dal cambio di perimetro. I collaudi Stripe e PayPal in sandbox restano disponibili e non sono conteggiati fra i successi. Restano vincolanti le verifiche software sui pagamenti. Nessun incasso o cambio di regime viene attivato. Restano aperti F4, F5 e G6.
 
-The owner made A6 optional for RC and production. The numerator remains 37. The Stripe and PayPal sandbox checks are reported separately and remain unverified. Keep the software tests for payment readiness. Deployment and live payment activation are separate decisions.
+The owner made A6 optional for RC and production. At that step the numerator stayed at 37. The Stripe and PayPal sandbox checks are reported separately and remain unverified. Keep the software tests for payment readiness. Deployment and live payment activation are separate decisions.
+
+## Private RC profile / Profilo RC privato
+
+F6 adds one verified criterion. [Two independent reviews](validation/r210/rc-music/README.md) cover the inspected OpenVoice V2 converter and FluidR3 GM bank. The admission rule excludes changed or unlisted assets. Reopen F6 before expanding the inventory. F4 requires proof for the other executors and runtimes. F5 needs installed application results. G6 still needs real targets.
+
+Il punto aggiuntivo deriva da F6. Le due revisioni indipendenti riguardano il convertitore OpenVoice V2 e il banco FluidR3 GM effettivamente installati. La verifica va riaperta se cambiano i file o l’installazione. Restano F4 per l’insieme degli esecutori, F5 per le app installate e G6 per le prove fisiche.
 
 ## Pillow · MTA-29
 

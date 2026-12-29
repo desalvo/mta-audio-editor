@@ -23,6 +23,12 @@ def plan(root, backend, values):
 
 
 def main():
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from app.rc_profile import locked
+
+    if locked():
+        raise SystemExit("Flash weights outside reviewed private RC profile")
     if version("acemusic") != "0.4.3":
         raise SystemExit(10)
     backend = sys.argv[2]

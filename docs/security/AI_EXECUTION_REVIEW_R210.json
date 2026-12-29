@@ -1,7 +1,7 @@
 {
   "schema": "mta-execution-entry-review-1",
-  "date": "2026-11-03",
-  "baseline_commit": "4c3c73afe6d3829aad155c23f5f1bbb6d375433a",
+  "date": "2026-12-29",
+  "baseline_commit": "a336d027228297ddd19a574583d2572008d3fb53",
   "source_sha256": {
     "app/__init__.py": "sha256:eb3205cb75b2a7474361060d9b8d89329c29272cd8978ba62b6290b9a29b7550",
     "app/account_erasure.py": "sha256:eb074aec67b28079948aa846fe7aa1d034af2a1636e09b37ae6e31a0283ae6c8",
@@ -15,7 +15,7 @@
     "app/ace_model_cache.py": "sha256:fb41e1be65741ed13761d5792d5f14f8a878afc469c7d3ad1ce1e9d5b079c3c2",
     "app/ace_profile_server.py": "sha256:92aa99c3ea428cdcacac103cbbc45223954a2ae08f5f088519b3732d8f24c93f",
     "app/ace_step_desktop_manager.py": "sha256:0d62f1d60181e204838869e321daf860f958cfd47b3cd78501ee00008927b551",
-    "app/ace_step_http_worker.py": "sha256:b3e453cb558843b7f79431a7130968842a0bfd03a602d0afae0018233b9835fe",
+    "app/ace_step_http_worker.py": "sha256:3ff9f76c24d5864d3ff2feb8a48072854ba8daf6bbef9ed273bca86ed82a53bb",
     "app/ace_step_live_smoke.py": "sha256:c3714ccdc48e4a4cfa30f4c40b796a9b1ae312d04f5a0e4eaefe096dc9219a4f",
     "app/ace_step_local.py": "sha256:6af9a076d429a7aea95cfee448f7a12051604732c62d7d1f48351a2074d1580c",
     "app/ace_step_readiness.py": "sha256:2e065faa004b6492573a2d98b9fbc060c3f81ceb54ac3c4a57e7ce5557a9fa27",
@@ -25,9 +25,9 @@
     "app/admin_dump_routes.py": "sha256:aecf5f7e83457dccf5db05d53d1fff5ef27458ff33dc6e6978627eee57824679",
     "app/admin_navigation.py": "sha256:a5b91f451786afdec45a087a0db840c0242aa7fc079c819614d231274354e56b",
     "app/ai_access.py": "sha256:8ca028716c25ef3a677bf26f096868e65fc1793185f090acd3d26697051e9b35",
-    "app/ai_adapter_identity.py": "sha256:44102cff9b57d788e23f84f3e1b8e6656cb6ef3254c0bcb71bca2aeb405b1cbc",
+    "app/ai_adapter_identity.py": "sha256:8144dffcb2d544f1200f0c2e3827d3a4a9c53bfd58c08391c069da119fef643e",
     "app/ai_amd_smi_collector.py": "sha256:1fe0af0b3a9ce13765c4bbc3572698f966464d0ddc7e249ca28e3820d68af50b",
-    "app/ai_arranger.py": "sha256:4542cfa2668487c1ab309a5758aa593d37a8c18e60ee91b8a73e681047cabbc3",
+    "app/ai_arranger.py": "sha256:3befb9815e7a7c7dbef25a0b4b8567cec9833ebcf2a315397080c29e50010343",
     "app/ai_arranger_runtime.py": "sha256:cf428500ba85f05a84f6e15ac810c8372995815b42df7a62c3c211fe49493ef4",
     "app/ai_async_track_transaction.py": "sha256:cc197d7afb09c65394019db140ad05a6e75009fe9572b4b5634bb173fa5b8a16",
     "app/ai_backend_models.py": "sha256:4dc7ae6d47016cf686df0b70333cbf2d835703461ae3f2e3c570c201dd8d3f6e",
@@ -43,7 +43,7 @@
     "app/ai_device_auth.py": "sha256:5af5b48cef66c34b18f1bed6ae738553c452131da86bc603a4fa263f68451e5a",
     "app/ai_durable_remote_executor.py": "sha256:d31426b85058d2442328a6532e2910135f5c1a853fab2f24a3fe30766ac3a287",
     "app/ai_execution_limits.py": "sha256:6110c24edd1311d570d0bcd6cab62422bae840425d6b3d9c23334d46494121b1",
-    "app/ai_execution_policy.py": "sha256:452d4163a66007255331818377f36d7688b84b91c4e569b001dfddcd6d329c9a",
+    "app/ai_execution_policy.py": "sha256:695d273d1539436d691ed1491094584dd23e371a0a76720980ac3eae31b8f368",
     "app/ai_finalization.py": "sha256:5e76aa10adc53b7cbc6515bf0e06d63ee08065735d1d47de89c549270d19ad33",
     "app/ai_gateway.py": "sha256:8a618601080cab61e27922991c5c6fa9ea60c0496b6185187e74b5baa30bd00b",
     "app/ai_global_execution.py": "sha256:f52f484940e12645be04bd1d0ede5cddc313c9530d54f265b5e2f1cbe4782d36",
@@ -65,8 +65,8 @@
     "app/ai_metering_bridge.py": "sha256:792ebf36d5a3c2cea95f64e6b5bac19c8d13054147a8cf27f9129caac87c6629",
     "app/ai_model_attestation.py": "sha256:640de33803b6b306b0f9005e5a1d1ddd965065ccba6ebb0b8c674ee0d7c2dc10",
     "app/ai_model_bytes.py": "sha256:fdcf600ccf14c0d8a66eca2c7e75775ecdb61cd86eabfe7e3f90ad1bd531bef0",
-    "app/ai_model_download.py": "sha256:ef8a2b180203eac208fe3fa7f4edc6c1cff0e025a7b2319be2abcc581812bfde",
-    "app/ai_models.py": "sha256:e9eec5bdda4a9c42e39da7e805d83ae8412fad4ad45f3999e60dee9855bbf199",
+    "app/ai_model_download.py": "sha256:b4f0c24e5298a46ab969fe1f10d45203e5a3d0131e199b6b6f12710375f23ca9",
+    "app/ai_models.py": "sha256:ced1cdce833a1e8708378a7a1778fa44fd0b693cfee0ea20b3926d946cb682e4",
     "app/ai_native_remote_journal.py": "sha256:ff398ac148d5cc3b1a361ef46fad151b389b32fe8f92079693f3b9419828c588",
     "app/ai_notification_routes.py": "sha256:c9572bd27f8dcf3210d0617853780fccd7b158d89123946e890625e854df7c66",
     "app/ai_notifications.py": "sha256:18a1e81217e438eadc2de2514636ae473ef954c8d0a5d95396238fe836c54dcf",
@@ -101,8 +101,9 @@
     "app/ai_upload_transaction.py": "sha256:2fbaf2ad0b181a20827f681c8fbe2f40bc076e3eef9e92cf1a3d748b13580ed5",
     "app/ai_usage_reporting.py": "sha256:78e5d35956563c2528c85267c69fa20b0cf781f778dfb869403bb9a139cd9b05",
     "app/ai_worker_artifacts.py": "sha256:9b539711f09c9d85a22a11480452b6d931c8ee10b3f40cc72bd45272b9952a28",
-    "app/ai_worker_protocol.py": "sha256:70255f784389b81e80edeaca1fb8d6698375284b962c11dec0cbaecac40c26fb",
+    "app/ai_worker_protocol.py": "sha256:f7666cb9df64bb93dd9e2dedcf212bb80d507e21ad061c0d9418c494d8fb193f",
     "app/ai_worker_registry.py": "sha256:90df1cbdadcb50574debe2489e074cb47fd9fc5c6178bde0dc1e44e0eb14115a",
+    "app/arrangement.py": "sha256:caa9add82ddcf4fc8becb42b87da7c97394e65537659d921bb4f7b771ff2e355",
     "app/audio_backend.py": "sha256:4d91382bcd6eb8e6c7792c52e440df2dd50a01db1cb31eeee4ebaf1835cc064c",
     "app/audio_capture.py": "sha256:3ff571db7d8a926b380b0dc738d4dfd5b8c30cc16197e06b9d66728efa31de3a",
     "app/audio_engine.py": "sha256:c9b7e27a1d4b3a1bb52be7660a7cbea2b6bc7fce1d7652d133a3eeb9eed9919d",
@@ -124,26 +125,30 @@
     "app/cpp_timeline.py": "sha256:0c0d70eb5ab21517a6c1b76c7750b936a88227f5fb1b893478f5ef9ca749eac7",
     "app/credit_purchases.py": "sha256:6ab3c6a4f9a37b4e6ccd95e9ab72a26592141fe5b561f77f7a78013be1002ea6",
     "app/deferred_execution_owner.py": "sha256:e20d7f1e99c5fa9288793ea99ed8c03034f78fccc3376eb71cccd7f8f1938f74",
-    "app/demucs_runtime.py": "sha256:c462e406817cade19b7e8d7b73bbf00cb8c640baed503b3fe9be9d36f036a828",
+    "app/demucs_runtime.py": "sha256:87ce522ed345d7db4c1656cda171c1239661be4f80b16a0c17c9f74449b97975",
+    "app/dependency_audit.py": "sha256:8a6d1066d844f167c4195ca618ef645b5e8915922fb348e4a7f535d921e6d9b2",
     "app/diagnostic_bundle.py": "sha256:4dec1e08e02793482b8d46cbdedbe2bf7cf2afadeacabe6d920c9a6e59485189",
     "app/diffsinger_bridge.py": "sha256:27055c93551c2abee3b1925cf406d1a3c6ffb6a3a07d3cee73dea2bd9cb195ef",
     "app/diffsinger_onnx.py": "sha256:8dac6440e42a18978ea46326079c81394e73d51599799b8d9c6e9ee5f4c49b12",
     "app/direct_messaging.py": "sha256:55e8e015120d7221be6e27bbe3b9f6141262f3b3ce53703eb82f20fc42dbd69d",
     "app/drumsep_onnx_worker.py": "sha256:0858dd1b003942654ae0da859fa36e26a3d646e8bf0afffc4a4b595e90e07412",
     "app/editor_layout.py": "sha256:ebab4f9c61dfde7f105c8ba9a30025029a4ef96af772137b0a32ca4d1ff1e5a6",
+    "app/flash_local.py": "sha256:8644802be4e84feddcc9408babb1638d1109bab90db4bf2e677c626375105e65",
+    "app/flash_worker.py": "sha256:716d0bd2037b30bb6876049e59c6803acd0b5139e24ed83f46ab95d66a44383a",
     "app/fs_durability.py": "sha256:2d8f75d663a856c15c278e41ad0eb08ce26a0fef9dea43dbbabc16670928aa62",
     "app/gm_banks.py": "sha256:8f5519646655b7ded5b9df77acda9c0820c2aa1d5650b6ff4fe90e4fea46be66",
     "app/gm_installer.py": "sha256:7e8ad61776b4464883028e482af2b2ad97424f445a64bd261fcf43f0fee08890",
-    "app/gm_instruments.py": "sha256:a54d33ec1ceaf70d12f3fdb0dd5f9fed5df14a3d86f7f06ef83a2fc0c6495cb0",
+    "app/gm_instruments.py": "sha256:bf7fc3414525e5938fbf8d40b45ff29d19de00296f79d7c0d13312e1a8d276f4",
     "app/gm_portable.py": "sha256:ff965188048a6be0180bff83cf40f37112c88f553cf5751c3e00ae0fe98f293a",
-    "app/i18n.py": "sha256:eb5b62ade2caabcd6f913c1bbf3536c98ae9904428b7024419cd44a3fcabe1f9",
+    "app/guide_singer.py": "sha256:8073e5e6294efad7368f4b1a5da8a3f449f680b142842e0ac1d0ce2e6c2b620c",
+    "app/i18n.py": "sha256:af33087ab1834444066bb466b3c9469fb18007c3cb31bce03e3a70783948d554",
     "app/job_settlement_contract.py": "sha256:3f038a80e05e1414999b89f130c97b6e87ee8eaa954464062f2eab19ac68b018",
     "app/legal.py": "sha256:a764112349637d1cc15492fe60e3f77057e71d9fb3fead4d19fa75c2e94aac42",
     "app/linux_proc_view.py": "sha256:76faadb240dc3af7f2ecfbdd2c5b1016d0a6f6c100afd4bacb1bbfb0118fd022",
     "app/live_mixer.py": "sha256:c6ff8e9b9b7cc66b5f6cf7c3c44b46991eecf387803e6f8c8323c7352ec9a291",
     "app/live_sources.py": "sha256:729653cab99964a56a4d56716e76e40e7b9c01ee7cce215679780c0703828dae",
     "app/lyric_layout.py": "sha256:c1194810bd6f75f128c51b53c51350febdba2522287d872fba1e17af4e90c000",
-    "app/main.py": "sha256:ab497d062c1ec08949aeef8d49d8c182e5779ecaf77d30978dd18b9e9837b902",
+    "app/main.py": "sha256:9564ce9c6d3e9f02d611e2556fc56d1cb4678880aa02d0cfc67402b117d7d13f",
     "app/mega53_install.py": "sha256:12bd2e0ee889a7ed6b982d42b060c454f3d978d0e465b42baf7c40c86b76ed08",
     "app/mega53_runtime.py": "sha256:1c5d494f1680b999446ccaabdbbaae2ad60accc9352d3bd7299e4a57670414c1",
     "app/merish_mta16.py": "sha256:a5b114a5c3e29491890d28f92b7e5e6a76c21bde3f6989f262429d331bdec816",
@@ -154,18 +159,18 @@
     "app/midi_metronome.py": "sha256:961922e793e0b76570c66d0bf2114dddc993fab972a46bd2f80a31a573a63b00",
     "app/midi_monitor.py": "sha256:27e1d1d9592cad17264e65ba2fc8e94ff11bba62fd756d8ad5d14f44c9552728",
     "app/midi_render.py": "sha256:1d2ada7f3254c22ca81948976c9e3ad24d0e1d773727cfbac153cb95d562a8ba",
-    "app/midi_routes.py": "sha256:9e5c8677fc1278ec6b42c5ac01a6119c29a75abdad66bb3ec47242ebf30ac469",
+    "app/midi_routes.py": "sha256:4dfe2edb2157a6c302fe1a6552d527372be43ccfd5c3aea2c805126afbc9ba56",
     "app/midi_smf.py": "sha256:20486d0f8fdc7afbc0859645d3616517901cdaabc9951880a865909bee6cc478",
     "app/midi_ump.py": "sha256:5bc915e5a04b841937fec3ebb7ec453fd48dc37b7eb03fcfe0c9d2c0b3825bee",
     "app/mlive_mp3.py": "sha256:d83e56a2142fed65fe0ad85053c18aa0af293186f271619b22bb3ca3b557fe31",
     "app/mlive_profile.py": "sha256:4ebfd83f1137fcd3c88d413078170481ec41d24cb2e909ccb17a502b1b87c695",
     "app/model_asset_admin.py": "sha256:b5ff8b4741b9dccd1db960a9c8841aea0426499095cbc226c9e84bb2396b22b0",
     "app/model_asset_admin_routes.py": "sha256:db34e4ddf331c57f29d7c7fb1260f95b51433bd7243bf12ff9ad2bd6f181421e",
-    "app/model_license_policy.py": "sha256:98a22c99761a59ba84b09fc3a5b95355c3fc4a67860dcdc8bfded8652c7659bc",
+    "app/model_license_policy.py": "sha256:2d37405b34c22032b7530f143c82df5ca8d42e4fa6ec211eec1b33e966e697ca",
     "app/model_rights_dossiers.py": "sha256:11df3374fa033cbc5843e9429aa1dd1b7340bfe2cf768af80aa05e809b6dec32",
     "app/model_selectors.py": "sha256:f0d8cdd4073630767cabae11f2c4077a72b034691426506ddeceb2b5a8bab51e",
     "app/model_storage.py": "sha256:99a7c255f886ae7bf1cd6a9506455592f2efd0da9aaba8327a8940a916b1da6b",
-    "app/model_updater.py": "sha256:2ceb9df25b17d70d46427bda86fc5a52a9adabe0587b6af944d469306d0ce977",
+    "app/model_updater.py": "sha256:5d0f218e0f22752d6ebb01494f9ce7fc569c6bb27c915f9616d63de086392ac1",
     "app/models.py": "sha256:23110e27ff5d09853b014f2dfe84779d440a8aa2eef864ab4a9e28a540d0971b",
     "app/mp3g.py": "sha256:8cf260e75c2fee4ab397008d9f5aa36186791002082f723da9673d28e75c6a3a",
     "app/mrmt3_adapter.py": "sha256:9c8179fe122d3dfd000fd1c269b654ae45d55b2edd3894011d9016d7ec41bb83",
@@ -221,7 +226,8 @@
     "app/project_media_conversion.py": "sha256:0ac88bdac1306baa1890c00fc5d5b9bc2e885fb12c686e04ca7a917a3eac9cc4",
     "app/project_media_usage.py": "sha256:85300cbd24bf3df6fa8b4c34b7a4b4aa94d77471b7858bd69b50ae7f0990e3f6",
     "app/qixuan_profiles.py": "sha256:0cf26f379cc704c483db8a3b902fb8f8456af8e2af955d7a395fd22b59e469c7",
-    "app/rc_acceptance.py": "sha256:c7f524b417dd7748d67ba7fe53fff4980e86b6c4dabb560124bc7cb4d1739f91",
+    "app/rc_acceptance.py": "sha256:69ca40268723c2bbb5aea573f168fb14f625523dc439da2c8ff91cf27f43d92a",
+    "app/rc_profile.py": "sha256:c8043decd498f520c2fcd8e462c665694c3c1dd660a17d0669adeff73831d8d7",
     "app/regime_admin_closure.py": "sha256:632f0a4862c42087ece9d2d0abf8eac80d29b43b20e02a32fda18a015c3d6753",
     "app/regime_admin_cutover.py": "sha256:ad64b10daad349002fa7ac2a7d8c08e166ac3db9c3d4c1754ddb18f230ede54a",
     "app/regime_balance_continuity.py": "sha256:a9888d50e85c8076f473c6c2ba9e34f9bc4eb10db835d9ab822131cab3f62163",
@@ -294,14 +300,14 @@
     "app/static/ai_studio.js": "sha256:26bdd4964fc9b6463713e520741abfd34f36bba14b137cae74e7e797f3ed8057",
     "app/static/ai_tokens.js": "sha256:b8230165ed07196489bbe892829d7e0d760c61f23b08f80d454411626770e009",
     "app/static/ai_usage_panel.js": "sha256:f80d09bcdbdb67e38cea6ce10161d7c9f4f7e51d0144540ffb28b34a80afa738",
-    "app/static/app.js": "sha256:0e691449c3775e64acd3a46a841f053ed31fe090beb2c064cd7164d885080630",
+    "app/static/app.js": "sha256:661f943dd7ac4ac032d98e85154b6b4125a2efd098a17375efc86ba6a40c6b9f",
     "app/static/audio_capture.js": "sha256:35bced64b929beb014dc96d37906200518959773365aa9e1c300cf258acb6328",
     "app/static/audio_capture_worklet.js": "sha256:9a7e53d96f016f7446f38f1545ba371049e31d5d65b858497b43f0a2ff70627d",
     "app/static/credit_notice.js": "sha256:a890accb63ab1b03570530c5ecfa067ed33c77261f1231352b2b5ab9ec813007",
     "app/static/credit_shop.js": "sha256:b7808b1ec39d4ebf2c5b1a57f0e5cda58468feba1bc0ae99c4cb2f64c90e1358",
     "app/static/direct_messaging.js": "sha256:31dbfe521fe552af65fbd36daf979d08dec7192fbe1989678d6b9160627107d9",
     "app/static/editor_layout.js": "sha256:965b2979bcd228f550951582425f76c30406b0da9129da61bdbd06b34e002d6f",
-    "app/static/i18n_catalog.js": "sha256:34c8bc67e30093fe680b660e24b50bdd1a878f1d56f5acfbd1bbce7349e3eb9c",
+    "app/static/i18n_catalog.js": "sha256:19c7976cecdef92e169bc92366042d5e135fb062537912b4f4b66a18e33bfa19",
     "app/static/localization.js": "sha256:9a71a3555134547e52a36ae8582b424cdbc5e3343fecbc4b53b229052dc59a1a",
     "app/static/lyrics_timing.js": "sha256:92e0a5b6504ef9ab14cdecb3388a94fb2938191115ee239e7df3bd84619483e5",
     "app/static/metronome_graph.js": "sha256:e1c4bbb1592c4314b83f8b06f9b4fa7c820663d59361035eda6d25b6e468e6bf",
@@ -339,6 +345,11 @@
     "app/static/subscriptions.js": "sha256:edc11e89cb80c1bf7d56e39b36da1407db9cd4094fc44f6eb5911d04ecc13ace",
     "app/static/timeline_rules.js": "sha256:a28080b2d310a171e26a1f30161b38e35ba1a9a0947481b5242efeda51863594",
     "app/static/user_preferences.js": "sha256:5e0e536df912d82feffeba360c4d6e072f8ee7f0ee2f47a2e2b5bdfda8c60e7c",
+    "app/static/vocal_arranger.js": "sha256:c016bae35d9bd132cb201fa1b607d13079d0f63f94e08c0abbb1779c5b82ef94",
+    "app/static/vocal_blocks.js": "sha256:067cb9730b472244627266ef3e75e4fcfb2b43e1302aac5a7c70b38f737c80a1",
+    "app/static/vocal_flash.js": "sha256:93d41a53c973d616526f17efc1758263662f0db5bb5185cc2d09bfb70d762230",
+    "app/static/vocal_solos.js": "sha256:7ef906bbc8e2e2f3cb0516a0e684035f0cb050175ef58be4043f24c8bcba4fb6",
+    "app/static/vocal_studio.js": "sha256:206016bac9d379b937af5ada5dcf1548c15ac5688d43f30d0ec1e073777aba4e",
     "app/static/worker_loss_admin.js": "sha256:71986d0c229ff55a95988d165f450f8e561587d851d3cba5169cda9e1fe8bdc8",
     "app/static/worker_loss_history.js": "sha256:657afc8cd509fdce9cd1a67c52507512412460cbad82441fac46c77c972de6da",
     "app/static/worker_recovery_admin.js": "sha256:ce399ee76535e44c54076e18ff6de10ad948accfaba2d48ba7264f745f3e3419",
@@ -349,14 +360,19 @@
     "app/studio_asset_registry.py": "sha256:38b5a865090bd157765f6534255a90afb169baf03c500f2f6cd42fff98e1559d",
     "app/studio_assets/yourmt3_t5_compat.py": "sha256:71a3617401c0af3f87affedc882efce2b8fd4dac7fa355b78b709659eb9fcd21",
     "app/studio_audio.py": "sha256:1711c4e0728abee69b841b44d5697df58aa8329514626dec62aaa86a8d6083e8",
-    "app/studio_catalog.py": "sha256:c78ae2721709de6a486afcfe1cc0f6933de95aebc6ba68b8bc5b0be2ab337533",
+    "app/studio_catalog.py": "sha256:99c94ca9ff3d9969628750812e28308cc40e0050fdb6c310f5fa47e0c9c036e9",
     "app/studio_checkpoint.py": "sha256:cf11e27d4bbbceb26f384ed1b8b060aeb25c8da41da060d3452d0b12252beb6e",
     "app/studio_compute.py": "sha256:2e034c501678e53d9d67180d2d6d59f522a04393b3cb5aac945bc2d3dc8310e5",
-    "app/studio_jobs.py": "sha256:c178405eada5504d2909036ff166f09f92aad0129dd8fcd0cbc5a57853eb06bd",
+    "app/studio_extensions.py": "sha256:4b98b1f44d435b95bd8949091b483856aefd6163189ee459e0105ce707c70a56",
+    "app/studio_instruments.py": "sha256:552da883eaa01e92c7e753ccc09df3115b31dc05b6fa0f9165fd4ab8a2fb9a01",
+    "app/studio_jobs.py": "sha256:e4bf4940fbcb2642990f9144849fb27dfbfa42ba3a470735413794fbd9dc7a76",
     "app/studio_midi_benchmark.py": "sha256:1dda9eb9be209a6f3798f8b45eb3a3a254f76aa665bd47060f26ce46e5a03e8b",
     "app/studio_multitrack.py": "sha256:b423000390da122cdcf006e4c386d9c80b3bd8f7ef932ec8c953517523fdc3d3",
     "app/studio_offline_runner.py": "sha256:a976a0552f97a74eeb73d3b0c7ac59dd78252fc2a2c0d062d39a348c988f8f96",
     "app/studio_parameters.py": "sha256:279b5d76516c67a8770d0d85fbbc1117b28b292a98835013a4f6688008bffac9",
+    "app/studio_performance.py": "sha256:1f1ad4ac0b91c039a3ae88a773e11366b2617121fb6031d96b95011d4fbbaf6d",
+    "app/studio_plugins/reeds.py": "sha256:f1fefc713222baff3f65296002789e9b53e9427b3fdf22bf74095e815eb66470",
+    "app/studio_plugins/tines.py": "sha256:ea433a1956292c2598f0e066d52ab92517e79a4569c080b6f8266cad66e6d470",
     "app/studio_score.py": "sha256:b667d6e54287b3959b44d1b8cd2b8126505df396340aec2cd12a0839338f21b4",
     "app/studio_stage_cache.py": "sha256:4bde92832321b0494d3ce9be72e28d429a833692d993c61cf01f2da82603dea7",
     "app/subscription_basis_audit.py": "sha256:a73cdb2e2faeb558041094bddd5f650c54a33738867e935c68cecab30ec7169d",
@@ -364,6 +380,7 @@
     "app/subscription_receivables.py": "sha256:ebd5d1fb9c7bc89361f7dbaa81878b9a781fcb4565b61913f549bcb32109b82c",
     "app/timeline_editing.py": "sha256:5bfbe968ba505ca7f393d4e8046ad94e7c6f05d1dbf108cc3909239ec95758a1",
     "app/timeline_media.py": "sha256:61c1fbc25230f3fa9f81d7f93e4d7e53acfa37b25e082a7e56efa9a59aec67e8",
+    "app/tone_clone.py": "sha256:e25a14f2e7b6ee4286062a4e557b081137a1cad9482cd29ed93ff32e669a161f",
     "app/track_match.py": "sha256:cdec4949487c0bac848dd897580174a327cd758bda559936987cb3867b1f6082",
     "app/transcription_source_contract.py": "sha256:2f87dfd312a74b1922a47e86c0882513ea581a63033b581d9cb7547cd85a49f5",
     "app/transcription_timing.py": "sha256:b70274158cf7e9d5a8fcaf09957a3858620fd1b63d1858967c8a54cf8091f50d",
@@ -378,7 +395,9 @@
     "app/vocal_g2p_bridge.py": "sha256:26f4fda4de8f7db9d7b23afe1d44313d203773bb333035479b75999f9f4caa6c",
     "app/vocal_harmony.py": "sha256:a3fce1870c56222152451f9e3011840981bcc4bc0807f1b63f4d0a3878575596",
     "app/vocal_phonemizer.py": "sha256:093c42c8ebb50daa8172f8da1669db324ec211b60c2ab66f05019e954fc34a11",
-    "app/vocal_synthesis.py": "sha256:ddde8c8ffd1aa81ff834ac00f9ea71381baaf5777b12dd41c9851fc8a06f26c1",
+    "app/vocal_studio.py": "sha256:c561359f06ed18616d1a0dd9a75464662a8b3412172a42ae99eb88177bb0fbfb",
+    "app/vocal_synthesis.py": "sha256:c8a98a41e6b41156197f871db0f4e0394573d90fbf6b1adfdc55af6006828c9f",
+    "app/voice_profiles.py": "sha256:1846d8bef1d0617fc324e6f61563802f417c7c26577e8bdcba0b1c201f9c4d4a",
     "app/vst3_editor.py": "sha256:09b66e64ee150559ef30ba45072f4cf23d40c19349953c73788974cc6d442d03",
     "app/vst3_host.py": "sha256:bf8981aa543dcd5e24abe1bd2b301d70c08202601827b71a494cf30d02e461ad",
     "app/vst3_live.py": "sha256:337f75ee8e5a20c82b456b18e02f8259c1e3b15a2c9d64db4f7412ee0a4621b5",
@@ -445,7 +464,8 @@
     "native/host_transport/MtaHostTransport.h": "sha256:c7c806d5869a28403ed342e551939e6e5053939b144005b62889e8bacef2b815",
     "native/host_transport/MtaSidechainMethods.h": "sha256:e72663230014fc1acab6cadb389a086b121a0d723255af16ce173f847f8dcacc",
     "native/model_manager.py": "sha256:9652c6d900ecb23c53c7f6bdb6a385086d1961d44911a94732e00799958106eb",
-    "native/mta_audio_editor_native.py": "sha256:9cfd1db6eba610e04016c475117be2cec0f5c93699e4c0e24bc3d00ffd8c807e",
+    "native/mta_audio_editor_native.py": "sha256:d06fa2562c7009ff71f45d318f0f927927987ad14760072a4259e509826c16ca",
+    "native/nc_acceptance.py": "sha256:ca55d95cbdc202813a5075c2210680ec2499e8a5cc534a21c306dddf8f16f92a",
     "native/third_party/miniaudio/miniaudio.h": "sha256:7e4f3f13c8fe66df2080ac3dd12a89193e3c2463cb7f067c798abd7331cd8ee6",
     "native/third_party/oddvoices/cpp/src/deque.hpp": "sha256:76b52c38fdda2b5c7f0b7fb968109d0885dda93dc54e090b9e7e793f706f4d6a",
     "native/third_party/oddvoices/cpp/src/g2p.cpp": "sha256:4a950fca5e21d72089b9deccff5b9d51cda28e89e100eb857347ff1556385057",
@@ -1830,7 +1850,7 @@
     {
       "path": "app/ai_models.py",
       "function": "_isolated_model_download",
-      "line": 112,
+      "line": 114,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "2e7863f8514f79e46756129c59dc06ab327020432c7504bf1a8bf2268268c754",
@@ -1843,7 +1863,7 @@
     {
       "path": "app/ai_models.py",
       "function": "chord_engine_available",
-      "line": 223,
+      "line": 227,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "e51ba9bf248db7f6791d8c44bd45bb5c506774874aa6e9d53db56ea836bde724",
@@ -2587,7 +2607,7 @@
     {
       "path": "app/ai_worker_protocol.py",
       "function": "run_worker_with_project_audio",
-      "line": 373,
+      "line": 376,
       "kind": "inference_call",
       "call": "ai_cgroup_metering.run_cgroup_process",
       "shape_sha256": "65f166c9ca2d1b1c3123032ec58f8efecc0c6931ac44c0d24c3cf6eaba3641ed",
@@ -2602,7 +2622,7 @@
     {
       "path": "app/ai_worker_protocol.py",
       "function": "run_worker_with_project_audio",
-      "line": 399,
+      "line": 402,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "059177c9d1f530f9ae643dea78b2284cb1a0797cfa3e9a7c4bdd33ef84aaf6f6",
@@ -2617,7 +2637,7 @@
     {
       "path": "app/ai_worker_protocol.py",
       "function": "run_worker_with_project_audio",
-      "line": 404,
+      "line": 407,
       "kind": "process_boundary",
       "call": "subprocess.Popen",
       "shape_sha256": "815d34474e3bbf617b8ec62c484f8b2309ea9df3d003a296071b295b9c916d61",
@@ -2632,7 +2652,7 @@
     {
       "path": "app/ai_worker_protocol.py",
       "function": "probe_worker",
-      "line": 447,
+      "line": 450,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "894f69f2d9d803d9c0ccd4b14aca070eab31844702ed9e89ab1b6062a67e5257",
@@ -2861,7 +2881,7 @@
     {
       "path": "app/demucs_runtime.py",
       "function": "_installed",
-      "line": 27,
+      "line": 29,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "4c228aea3c33a62cb498c30ec89641a7bc8c8362c73c0c05e4cfd29cfa3d79cc",
@@ -2870,6 +2890,19 @@
       "evidence": [
         "docs/validation/r210/ci-4c3c73a-observation.json",
         "docs/security/SERVICE_ADMISSION_REVIEW_R210.json"
+      ]
+    },
+    {
+      "path": "app/dependency_audit.py",
+      "function": "main",
+      "line": 45,
+      "kind": "process_boundary",
+      "call": "subprocess.run",
+      "shape_sha256": "4dcedb487f982559be8fad39d51a770e45e521177cfb1f6380c1428c36e22571",
+      "family": "operator_diagnostic",
+      "boundary": "Offline CI pip-audit command with a strict local requirements input. No model or user payload.",
+      "evidence": [
+        "tests/test_dependency_audit.py"
       ]
     },
     {
@@ -3236,7 +3269,7 @@
     {
       "path": "app/main.py",
       "function": "oauth_start",
-      "line": 869,
+      "line": 871,
       "kind": "http_entry",
       "route": "/oauth/{provider}/start",
       "shape_sha256": "a9f14c9a7ef05997f2b9c74c2d1c2def2d7cf7973b130b6c4ec15a16f4dfcc46",
@@ -3250,7 +3283,7 @@
     {
       "path": "app/main.py",
       "function": "oauth_callback",
-      "line": 877,
+      "line": 879,
       "kind": "http_entry",
       "route": "/oauth/{provider}/callback",
       "shape_sha256": "84cf174b32306810b66263dacc3b40262292d7177c9798e2a61697830e110d92",
@@ -3264,7 +3297,7 @@
     {
       "path": "app/main.py",
       "function": "login_page",
-      "line": 905,
+      "line": 907,
       "kind": "http_entry",
       "route": "/login",
       "shape_sha256": "b0042fd168540e0f4f38016d1de0dfab69c3cbaf4f7ffc888610037a85fbf20a",
@@ -3278,7 +3311,7 @@
     {
       "path": "app/main.py",
       "function": "login_submit",
-      "line": 915,
+      "line": 917,
       "kind": "http_entry",
       "route": "/login",
       "shape_sha256": "345f5c06778961d651bd9d7201831c5a113fc61ff549490e72086a384070a967",
@@ -3292,7 +3325,7 @@
     {
       "path": "app/main.py",
       "function": "logout",
-      "line": 937,
+      "line": 939,
       "kind": "http_entry",
       "route": "/logout",
       "shape_sha256": "c9dc9179f571e0e31aa7e4fe1be438acdff071335f6df93e0720d98cf6572906",
@@ -3306,7 +3339,7 @@
     {
       "path": "app/main.py",
       "function": "register_page",
-      "line": 945,
+      "line": 947,
       "kind": "http_entry",
       "route": "/register",
       "shape_sha256": "f2b724d852d119066225e8bf50b91638cf4151ba511a06295c5c1b45f4eacefb",
@@ -3320,7 +3353,7 @@
     {
       "path": "app/main.py",
       "function": "register_submit",
-      "line": 952,
+      "line": 954,
       "kind": "http_entry",
       "route": "/register",
       "shape_sha256": "dbdbd29dc23d620477280d7b1b6a6bbb71bcf240854b33b80c807a9b0d422eb3",
@@ -3334,7 +3367,7 @@
     {
       "path": "app/main.py",
       "function": "verify_email_page",
-      "line": 979,
+      "line": 981,
       "kind": "http_entry",
       "route": "/verify-email",
       "shape_sha256": "92583cc86aed64b4cfe0e5290f1b437eebdc69d47cf8471bf6ae9c61bb742a51",
@@ -3348,7 +3381,7 @@
     {
       "path": "app/main.py",
       "function": "resend_verification_page",
-      "line": 998,
+      "line": 1000,
       "kind": "http_entry",
       "route": "/resend-verification",
       "shape_sha256": "8b7965e2c42612c94327a2b86acf12b1deafbb53eb7a4ea9c0c89ce481bf8afe",
@@ -3362,7 +3395,7 @@
     {
       "path": "app/main.py",
       "function": "forgot_password_page",
-      "line": 1012,
+      "line": 1014,
       "kind": "http_entry",
       "route": "/forgot-password",
       "shape_sha256": "7ae302074048add2df13d94ce0a6d1988889538b974668e9032fda1f97766841",
@@ -3376,7 +3409,7 @@
     {
       "path": "app/main.py",
       "function": "forgot_password_submit",
-      "line": 1017,
+      "line": 1019,
       "kind": "http_entry",
       "route": "/forgot-password",
       "shape_sha256": "ab868005298c42ee80fb4bdfaea15131f51536ee12959a005e7de4af35c6c6f3",
@@ -3390,7 +3423,7 @@
     {
       "path": "app/main.py",
       "function": "reset_password_page",
-      "line": 1029,
+      "line": 1031,
       "kind": "http_entry",
       "route": "/reset-password",
       "shape_sha256": "e1d2d72523a6f6c593c32097fd94bb5cdd36c4e99941af0ff3952f29f6a74f2a",
@@ -3404,7 +3437,7 @@
     {
       "path": "app/main.py",
       "function": "reset_password_submit",
-      "line": 1034,
+      "line": 1036,
       "kind": "http_entry",
       "route": "/reset-password",
       "shape_sha256": "0a4e18383600832f0b9f43fc2ad15d20237b732cb47574537d33c5c9ba80e1a6",
@@ -3418,7 +3451,7 @@
     {
       "path": "app/main.py",
       "function": "account_page",
-      "line": 1051,
+      "line": 1053,
       "kind": "http_entry",
       "route": "/account",
       "shape_sha256": "ab4c4363d80dba31f2b612b7716cb1c600543e5f22d2685c34373faff7591d3b",
@@ -3432,7 +3465,7 @@
     {
       "path": "app/main.py",
       "function": "admin_users_page",
-      "line": 1060,
+      "line": 1062,
       "kind": "http_entry",
       "route": "/admin/users",
       "shape_sha256": "df3fa058372b14495d7d57eff1eae109a8d4c1b06eedd96b1684fb5c5b04ae67",
@@ -3446,7 +3479,7 @@
     {
       "path": "app/main.py",
       "function": "settings_page",
-      "line": 1066,
+      "line": 1068,
       "kind": "http_entry",
       "route": "/settings",
       "shape_sha256": "74676d88d6cfc33b8cd9552e544678e96e008e3ba0946a3b6243d441ec37fa78",
@@ -3460,7 +3493,7 @@
     {
       "path": "app/main.py",
       "function": "server_audio_engine_status",
-      "line": 1072,
+      "line": 1074,
       "kind": "http_entry",
       "route": "/api/admin/audio-engine",
       "shape_sha256": "a979aeedd876a49a259007230702195af3937e840c38bcd10a0efd464c2d5b2e",
@@ -3474,7 +3507,7 @@
     {
       "path": "app/main.py",
       "function": "server_audio_engine_select",
-      "line": 1079,
+      "line": 1081,
       "kind": "http_entry",
       "route": "/api/admin/audio-engine",
       "shape_sha256": "96e019df27414824fc264483322183fef3c213dbb80e4f429ce2f80ba02e5f9e",
@@ -3488,7 +3521,7 @@
     {
       "path": "app/main.py",
       "function": "native_audio_engine_status",
-      "line": 1093,
+      "line": 1095,
       "kind": "http_entry",
       "route": "/api/native/audio-engine",
       "shape_sha256": "76bb07a759d098fbb8bc6fef85b45b7e02a1bba8f05f6d2bdb038885b3e4f44f",
@@ -3502,7 +3535,7 @@
     {
       "path": "app/main.py",
       "function": "api_session",
-      "line": 1101,
+      "line": 1103,
       "kind": "http_entry",
       "route": "/api/session",
       "shape_sha256": "42c499d6b2c87c0ef3e93a6fca8deabcf8b702587da5e0d1ee32cd18bef0dc9a",
@@ -3516,7 +3549,7 @@
     {
       "path": "app/main.py",
       "function": "credit_purchase_page",
-      "line": 1110,
+      "line": 1112,
       "kind": "http_entry",
       "route": "/account/credits",
       "shape_sha256": "db07627b90fbc9d98e2e41c28d2cca7b0694497ebe5692cefb53750bb4bc80e7",
@@ -3530,7 +3563,7 @@
     {
       "path": "app/main.py",
       "function": "api_account",
-      "line": 1116,
+      "line": 1118,
       "kind": "http_entry",
       "route": "/api/account",
       "shape_sha256": "1fdc4199025cbfb8401424898c1c83138d33c5e48ea019a79bacfdfbf995f13a",
@@ -3544,7 +3577,7 @@
     {
       "path": "app/main.py",
       "function": "api_account_update",
-      "line": 1121,
+      "line": 1123,
       "kind": "http_entry",
       "route": "/api/account",
       "shape_sha256": "bbae6d767039412443eb0b1968869b18e96ca58ad5d17824499def00bad911fa",
@@ -3558,7 +3591,7 @@
     {
       "path": "app/main.py",
       "function": "api_account_password",
-      "line": 1139,
+      "line": 1141,
       "kind": "http_entry",
       "route": "/api/account/password",
       "shape_sha256": "72c33ce4e513eb7dbd317c44be5a6ddbedacb217d6f56956386701a5b70eadc9",
@@ -3572,7 +3605,7 @@
     {
       "path": "app/main.py",
       "function": "api_totp_begin",
-      "line": 1150,
+      "line": 1152,
       "kind": "http_entry",
       "route": "/api/account/totp/begin",
       "shape_sha256": "19989e21ba7d2caad6210836c9a564f6999c6fe2d924603ac895f84d2b6dca42",
@@ -3586,7 +3619,7 @@
     {
       "path": "app/main.py",
       "function": "api_totp_qr",
-      "line": 1157,
+      "line": 1159,
       "kind": "http_entry",
       "route": "/api/account/totp/qr",
       "shape_sha256": "d776d3a70372278369fcde0e4339f6beb9511e6d40e0b10c662827e75c3bcc1c",
@@ -3600,7 +3633,7 @@
     {
       "path": "app/main.py",
       "function": "api_totp_enable",
-      "line": 1166,
+      "line": 1168,
       "kind": "http_entry",
       "route": "/api/account/totp/enable",
       "shape_sha256": "d5b1c17a2adf5e981fbb642c17b6ff435caed329e26298a380393e47360d5d5a",
@@ -3614,7 +3647,7 @@
     {
       "path": "app/main.py",
       "function": "api_totp_disable",
-      "line": 1176,
+      "line": 1178,
       "kind": "http_entry",
       "route": "/api/account/totp/disable",
       "shape_sha256": "ed121e1d9f3def1f28fc90553c5da2ba8b891a7bf4e1356390ccb5b84e45ce1a",
@@ -3628,7 +3661,7 @@
     {
       "path": "app/main.py",
       "function": "api_account_limits",
-      "line": 1203,
+      "line": 1205,
       "kind": "http_entry",
       "route": "/api/account/limits",
       "shape_sha256": "c06e60c7f424789d33fb02fdbf52c01c3e15c8813cc23e3212cf0854fceefe1b",
@@ -3642,7 +3675,7 @@
     {
       "path": "app/main.py",
       "function": "api_storage",
-      "line": 1247,
+      "line": 1249,
       "kind": "http_entry",
       "route": "/api/storage",
       "shape_sha256": "8675113091390023d0d987206c7f196cf9b3140d913bdb8406f9c630e1544082",
@@ -3656,7 +3689,7 @@
     {
       "path": "app/main.py",
       "function": "api_storage_shared_rescan",
-      "line": 1253,
+      "line": 1255,
       "kind": "http_entry",
       "route": "/api/storage/shared/rescan",
       "shape_sha256": "db9008786d89819697400443f65afb4bb7b0ccedc2d34d850d47aaebe39f4c30",
@@ -3670,7 +3703,7 @@
     {
       "path": "app/main.py",
       "function": "admin_diagnostics_settings",
-      "line": 1263,
+      "line": 1265,
       "kind": "http_entry",
       "route": "/api/admin/diagnostics/settings",
       "shape_sha256": "5bc303c90990c68d6142ff22c2ae33e4ac343c6a67688ce695ab34f48b017283",
@@ -3684,7 +3717,7 @@
     {
       "path": "app/main.py",
       "function": "admin_diagnostics_update",
-      "line": 1270,
+      "line": 1272,
       "kind": "http_entry",
       "route": "/api/admin/diagnostics/settings",
       "shape_sha256": "dcb68e9fb20cc25e52cafbee72809174c48cc794e05b2bc9b84c99cc52623b6f",
@@ -3698,7 +3731,7 @@
     {
       "path": "app/main.py",
       "function": "admin_diagnostics_create",
-      "line": 1279,
+      "line": 1281,
       "kind": "http_entry",
       "route": "/api/admin/diagnostics/bundles",
       "shape_sha256": "82772344d7d39dea0b3c95fc13ab6f501679131f812edbc30e870116ae8c7b2a",
@@ -3712,7 +3745,7 @@
     {
       "path": "app/main.py",
       "function": "admin_diagnostics_download",
-      "line": 1315,
+      "line": 1317,
       "kind": "http_entry",
       "route": "/api/admin/diagnostics/bundles/{name}",
       "shape_sha256": "e0cd10b57d42b110677c7455163d16b4b9c4e24e88eca2bf5abfa7d59f513766",
@@ -3726,7 +3759,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_web_settings",
-      "line": 1328,
+      "line": 1330,
       "kind": "http_entry",
       "route": "/api/admin/web-settings",
       "shape_sha256": "9a9a4ea6cb0d4aa362c2c0c65b7cef1991356ace80a840c9109d97ccca13c525",
@@ -3740,7 +3773,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_users",
-      "line": 1333,
+      "line": 1335,
       "kind": "http_entry",
       "route": "/api/admin/users",
       "shape_sha256": "48380a54136a73e4ce5b20792ed97429ee8bc27ba5bdb47e9215e0357b1af204",
@@ -3754,7 +3787,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_user_update",
-      "line": 1339,
+      "line": 1341,
       "kind": "http_entry",
       "route": "/api/admin/users/{user_id}",
       "shape_sha256": "df8ff5471e370f7afa7757393390a21694bb7ae6693074b9615a251c324bb4bf",
@@ -3768,7 +3801,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_user_delete",
-      "line": 1348,
+      "line": 1350,
       "kind": "http_entry",
       "route": "/api/admin/users/{user_id}",
       "shape_sha256": "e3cca34eba3cb42bf999eb9e9d9417aecd2d466d8d2c1a63eb0768e7f349aa84",
@@ -3782,7 +3815,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_smtp",
-      "line": 1358,
+      "line": 1360,
       "kind": "http_entry",
       "route": "/api/admin/smtp",
       "shape_sha256": "dd9dc8278b17cd377b3fa616e89fdee4f464bfe290641858abef79369220094e",
@@ -3796,7 +3829,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_smtp_save",
-      "line": 1364,
+      "line": 1366,
       "kind": "http_entry",
       "route": "/api/admin/smtp",
       "shape_sha256": "185bd186070476377c673ff430e64e2a1ea90c72306925e288d95544db2a78ff",
@@ -3810,7 +3843,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_smtp_test",
-      "line": 1373,
+      "line": 1375,
       "kind": "http_entry",
       "route": "/api/admin/smtp/test",
       "shape_sha256": "6fd7cd0ec17b827258d50ddbcfe7663567eca7799315578a4bd5b18157c405b8",
@@ -3824,7 +3857,7 @@
     {
       "path": "app/main.py",
       "function": "admin_smtp_send_test",
-      "line": 1383,
+      "line": 1385,
       "kind": "http_entry",
       "route": "/api/admin/smtp/send-test",
       "shape_sha256": "03d80ea6de7937306dca4d4ab8b1fcabbc1336af89e89331c36a7e4db224a7c4",
@@ -3838,7 +3871,7 @@
     {
       "path": "app/main.py",
       "function": "admin_social_get",
-      "line": 1407,
+      "line": 1409,
       "kind": "http_entry",
       "route": "/api/admin/social-login",
       "shape_sha256": "59bace50c820baa273940240f3d3dacb033e0077e73d40470084c19f1c909bcc",
@@ -3852,7 +3885,7 @@
     {
       "path": "app/main.py",
       "function": "admin_social_save",
-      "line": 1414,
+      "line": 1416,
       "kind": "http_entry",
       "route": "/api/admin/social-login",
       "shape_sha256": "da70af34218048ae86fddcf8082d3e03effbfb195a89389a69683d428f89f023",
@@ -3866,7 +3899,7 @@
     {
       "path": "app/main.py",
       "function": "api_admin_projects_dump",
-      "line": 1422,
+      "line": 1424,
       "kind": "http_entry",
       "route": "/api/admin/projects-dump",
       "shape_sha256": "09f2913dd77fdada495b2a77a5d368db703536d053bee1e9174557c2773930cb",
@@ -3880,7 +3913,7 @@
     {
       "path": "app/main.py",
       "function": "home",
-      "line": 1462,
+      "line": 1464,
       "kind": "http_entry",
       "route": "/",
       "shape_sha256": "1b1343cdaa2fdbdf60ab4b7c44dd1d756a85770cda8875f0cff954a8a5cbd1be",
@@ -3894,7 +3927,7 @@
     {
       "path": "app/main.py",
       "function": "user_docs",
-      "line": 1488,
+      "line": 1490,
       "kind": "http_entry",
       "route": "/docs/user",
       "shape_sha256": "8a278f4fc36c27f63bdaa1beace97f3244592f7d463f57a25f1201fa8079ebdc",
@@ -3908,7 +3941,7 @@
     {
       "path": "app/main.py",
       "function": "admin_docs",
-      "line": 1493,
+      "line": 1495,
       "kind": "http_entry",
       "route": "/docs/admin",
       "shape_sha256": "7025accd71b410f8d7f6af716d19c996e1e1b153c4b79222fe5367ae0cb59a82",
@@ -3922,7 +3955,7 @@
     {
       "path": "app/main.py",
       "function": "user_docs_en",
-      "line": 1501,
+      "line": 1503,
       "kind": "http_entry",
       "route": "/docs/user/en",
       "shape_sha256": "b3220f6d1f5c263dfb086484a673489eb056dcc740ad6c5962a30ff183ac571f",
@@ -3936,7 +3969,7 @@
     {
       "path": "app/main.py",
       "function": "admin_docs_en",
-      "line": 1506,
+      "line": 1508,
       "kind": "http_entry",
       "route": "/docs/admin/en",
       "shape_sha256": "72e9ec82d33c113ef7a58c4fbdd52f8393097db64c7b6ab9306f9b4965ede73e",
@@ -3950,7 +3983,7 @@
     {
       "path": "app/main.py",
       "function": "user_pdf",
-      "line": 1514,
+      "line": 1516,
       "kind": "http_entry",
       "route": "/docs/pdf/user",
       "shape_sha256": "86b8d8fbcd6bbda174bdf51aa8ce54292ad10baacc112ff9b6ce0d306fdb50fe",
@@ -3964,7 +3997,7 @@
     {
       "path": "app/main.py",
       "function": "admin_pdf",
-      "line": 1519,
+      "line": 1521,
       "kind": "http_entry",
       "route": "/docs/pdf/admin",
       "shape_sha256": "d747abd395059cd4634c3eb885025d7e0837bb7ce070e07defe2138b998e0bef",
@@ -3978,7 +4011,7 @@
     {
       "path": "app/main.py",
       "function": "user_pdf_en",
-      "line": 1530,
+      "line": 1532,
       "kind": "http_entry",
       "route": "/docs/pdf/user/en",
       "shape_sha256": "8ce0ae657e374765388e777601ba02edd1b52dca3efc37fdce403b7b0e034a05",
@@ -3992,7 +4025,7 @@
     {
       "path": "app/main.py",
       "function": "vst3_manual",
-      "line": 1535,
+      "line": 1537,
       "kind": "http_entry",
       "route": "/docs/pdf/vst3/{language}",
       "shape_sha256": "625c454128cb798b90aa2b687fe8cddb0bbc394b75cd0e704d8440c256534613",
@@ -4006,7 +4039,7 @@
     {
       "path": "app/main.py",
       "function": "admin_pdf_en",
-      "line": 1543,
+      "line": 1545,
       "kind": "http_entry",
       "route": "/docs/pdf/admin/en",
       "shape_sha256": "844acfd8afb576410b9674c4736a3d412c60203b3586b06b939bed91320f8396",
@@ -4020,7 +4053,7 @@
     {
       "path": "app/main.py",
       "function": "health",
-      "line": 1554,
+      "line": 1556,
       "kind": "http_entry",
       "route": "/health",
       "shape_sha256": "0209f796390b2bba73c70f117886b85593a55ef4c50b90f2873fccafd7eb148c",
@@ -4034,7 +4067,7 @@
     {
       "path": "app/main.py",
       "function": "health",
-      "line": 1555,
+      "line": 1557,
       "kind": "http_entry",
       "route": "/api/health",
       "shape_sha256": "3aeb76d09b902c117495c79eea65843968c8ec2b7974bff4b43441605fde6f25",
@@ -4048,7 +4081,7 @@
     {
       "path": "app/main.py",
       "function": "about",
-      "line": 1560,
+      "line": 1562,
       "kind": "http_entry",
       "route": "/api/about",
       "shape_sha256": "b21c911071f764dc323ff9bd9c95782b97174e4d7f1b83efb82ee6556eb71f32",
@@ -4062,7 +4095,7 @@
     {
       "path": "app/main.py",
       "function": "vst3_plugin_list",
-      "line": 1580,
+      "line": 1582,
       "kind": "http_entry",
       "route": "/api/vst3/plugins",
       "shape_sha256": "5505cbb9f60488f7dc76bd2292a2baaff584cfc3abea14c81cf6404fcd290410",
@@ -4076,7 +4109,7 @@
     {
       "path": "app/main.py",
       "function": "vst3_parameters",
-      "line": 1592,
+      "line": 1594,
       "kind": "http_entry",
       "route": "/api/vst3/parameters",
       "shape_sha256": "31fac36d78938cdbf220b77967b579b396291264d6da42687b048aae53613be6",
@@ -4090,7 +4123,7 @@
     {
       "path": "app/main.py",
       "function": "vst3_parameters",
-      "line": 1604,
+      "line": 1606,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "ed80931ac27dbcefb0d8e3590f252599fe79c87557e31b086bd4af990c524610",
@@ -4104,7 +4137,7 @@
     {
       "path": "app/main.py",
       "function": "plugins",
-      "line": 1643,
+      "line": 1645,
       "kind": "http_entry",
       "route": "/api/plugins",
       "shape_sha256": "2cf1129a1a3ff82bd70f3e45029a477b6cda83d023a5056275ce21b50b6dc308",
@@ -4118,7 +4151,7 @@
     {
       "path": "app/main.py",
       "function": "create_custom_preset",
-      "line": 1657,
+      "line": 1659,
       "kind": "http_entry",
       "route": "/api/presets",
       "shape_sha256": "f3917bd591d43025dbd2b76426006173b90d6355ecb7ed1596ee1e6f69bb78f0",
@@ -4132,7 +4165,7 @@
     {
       "path": "app/main.py",
       "function": "remove_custom_preset",
-      "line": 1666,
+      "line": 1668,
       "kind": "http_entry",
       "route": "/api/presets/{plugin}/{name}",
       "shape_sha256": "e4d15128acfff7fb45bb03111d3e07f184de238eaaff252311a85264debae00b",
@@ -4146,7 +4179,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_model_cache",
-      "line": 1677,
+      "line": 1679,
       "kind": "http_entry",
       "route": "/api/ai-arranger/model-cache",
       "shape_sha256": "b21460a65214c1de34031d79f079ab86734e8394d487b0aae6367e283bd818df",
@@ -4160,7 +4193,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_worker_status",
-      "line": 1686,
+      "line": 1688,
       "kind": "http_entry",
       "route": "/api/ai-arranger/worker-status",
       "shape_sha256": "f77b2a3a568539c44f98843b06de268465a696dc8759f19507823ac4e42bf84b",
@@ -4174,7 +4207,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_catalog",
-      "line": 1692,
+      "line": 1694,
       "kind": "http_entry",
       "route": "/api/ai-arranger/catalog",
       "shape_sha256": "6a15041d9504f7db293503a2db0d0292b262391726e521a6de3002080bc1e71e",
@@ -4188,7 +4221,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_preflight",
-      "line": 1705,
+      "line": 1707,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/preflight",
       "shape_sha256": "1644260b85928318300511b5cf2b20cfd4fb353a33904cfff2f102cf30123724",
@@ -4202,7 +4235,7 @@
     {
       "path": "app/main.py",
       "function": "ai_remix_preflight",
-      "line": 1714,
+      "line": 1716,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/remix/preflight",
       "shape_sha256": "544a79afca89a2e7bc880a52e220ee8c15f2dcf0bfb26d5fbe4262463b46a9fe",
@@ -4216,7 +4249,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_project_plan",
-      "line": 1723,
+      "line": 1725,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/plan",
       "shape_sha256": "40a7f8831bdadbfe77962bbfc6471ab2b8befcdf471b44de5319cef9fd2d3480",
@@ -4230,7 +4263,7 @@
     {
       "path": "app/main.py",
       "function": "ai_remix_project_plan",
-      "line": 1732,
+      "line": 1734,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/remix/plan",
       "shape_sha256": "6c0d69c6f5c4c4265a97ce69f4bb47b00ef22831bc9a745ff0e98898c3df8dd0",
@@ -4244,7 +4277,7 @@
     {
       "path": "app/main.py",
       "function": "create_ai_arranger_job",
-      "line": 1741,
+      "line": 1743,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/jobs",
       "shape_sha256": "9456de0a84cd6927ef5d28f29accd4b3bf77043ff9d1aefc368d2e9c460eb69b",
@@ -4259,7 +4292,7 @@
     {
       "path": "app/main.py",
       "function": "create_ai_remix_job",
-      "line": 1751,
+      "line": 1753,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/remix/jobs",
       "shape_sha256": "03117910d3446f5c291397ff2a949e479c9158786894addaa90aa150fb3ea4f7",
@@ -4274,7 +4307,7 @@
     {
       "path": "app/main.py",
       "function": "list_ai_planning_jobs",
-      "line": 1761,
+      "line": 1763,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-jobs",
       "shape_sha256": "88f164cbcfb371cfcc6ceb110357a87c3cc52f821b6972bc339fb21eeafccada",
@@ -4288,7 +4321,7 @@
     {
       "path": "app/main.py",
       "function": "get_ai_job",
-      "line": 1772,
+      "line": 1774,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-jobs/{job_id}",
       "shape_sha256": "8739d6703c099de9fe0f99b06d7499da451b282bd10d1ee52f1f597997d84bcd",
@@ -4302,7 +4335,7 @@
     {
       "path": "app/main.py",
       "function": "cancel_ai_job",
-      "line": 1781,
+      "line": 1783,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-jobs/{job_id}/cancel",
       "shape_sha256": "c87769a1076f8063207e90538345e564b5a956bea7018e3051a544eb9c87d3f5",
@@ -4316,7 +4349,7 @@
     {
       "path": "app/main.py",
       "function": "_generate_ai_preview",
-      "line": 1823,
+      "line": 1825,
       "kind": "inference_call",
       "call": "native_ai_account.execute_arranger",
       "shape_sha256": "adb4eb5b6585a2531767110411092fa49e481528b5b65c02f51b99bf1c5323e1",
@@ -4331,7 +4364,7 @@
     {
       "path": "app/main.py",
       "function": "_generate_ai_preview",
-      "line": 1825,
+      "line": 1827,
       "kind": "inference_call",
       "call": "ai_worker_protocol.run_worker_with_project_audio",
       "shape_sha256": "5715c0f4d6f5fceddfd001772fe4a2f4422ff58c5fdae8335dca255cd653f66a",
@@ -4346,7 +4379,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_generate",
-      "line": 1838,
+      "line": 1840,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/generate",
       "shape_sha256": "1ec22506841f78b6d30da588ed3729f476af00be66b564c0b76b90c7f24baec9",
@@ -4361,7 +4394,7 @@
     {
       "path": "app/main.py",
       "function": "ai_remix_generate",
-      "line": 1854,
+      "line": 1856,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/remix/generate",
       "shape_sha256": "95c43f0abc967884ad1aafa8cef5eac8bfdcd68bbdd049454e72a1f185f7c4c1",
@@ -4376,7 +4409,7 @@
     {
       "path": "app/main.py",
       "function": "ai_execution_jobs",
-      "line": 2028,
+      "line": 2030,
       "kind": "http_entry",
       "route": "/api/ai-execution/jobs",
       "shape_sha256": "e0656cfa1f2bbe2e25d8ad7d6d6ec636e38fac4b69f6e79578e1bdbbcc389e71",
@@ -4390,7 +4423,7 @@
     {
       "path": "app/main.py",
       "function": "ai_execution_bulk",
-      "line": 2039,
+      "line": 2041,
       "kind": "http_entry",
       "route": "/api/ai-execution/jobs/bulk",
       "shape_sha256": "ad80652cec10ffe1ced5ac0d077ff6128bef39349cefb3d07d62869d3dbcef67",
@@ -4404,7 +4437,7 @@
     {
       "path": "app/main.py",
       "function": "ai_execution_ack",
-      "line": 2049,
+      "line": 2051,
       "kind": "http_entry",
       "route": "/api/ai-execution/notifications/ack",
       "shape_sha256": "3a5bd85242ceb4d322f25ce3664551a6617ecf2f242678b92b998dd1b911ea76",
@@ -4418,7 +4451,7 @@
     {
       "path": "app/main.py",
       "function": "admin_home",
-      "line": 2059,
+      "line": 2061,
       "kind": "http_entry",
       "route": "/admin",
       "shape_sha256": "c67d3426f802b40a25ce1d32233640fd18454f68680bb98dffebcddcb23531ac",
@@ -4432,7 +4465,7 @@
     {
       "path": "app/main.py",
       "function": "admin_ai_execution_jobs",
-      "line": 2065,
+      "line": 2067,
       "kind": "http_entry",
       "route": "/api/admin/ai-execution/jobs",
       "shape_sha256": "725c13df555ce9d3b4f0ca1cd31661c837ca1a3455103c8e9c422e5fe264b066",
@@ -4446,7 +4479,7 @@
     {
       "path": "app/main.py",
       "function": "admin_ai_execution_history",
-      "line": 2073,
+      "line": 2075,
       "kind": "http_entry",
       "route": "/api/admin/ai-execution/history",
       "shape_sha256": "13a26de42ff07759b5ab7e8c99b35fcb1fb65c2a63b6582d0137202e2f1d71f0",
@@ -4460,7 +4493,7 @@
     {
       "path": "app/main.py",
       "function": "admin_ai_execution_settings",
-      "line": 2081,
+      "line": 2083,
       "kind": "http_entry",
       "route": "/api/admin/ai-execution/settings",
       "shape_sha256": "9c4fdeef0187d2c1996a64365c5716e6bc7ca9b505ed38011f7fe13c5590fac6",
@@ -4474,7 +4507,7 @@
     {
       "path": "app/main.py",
       "function": "admin_ai_execution_settings_update",
-      "line": 2089,
+      "line": 2091,
       "kind": "http_entry",
       "route": "/api/admin/ai-execution/settings",
       "shape_sha256": "c3fee1ddfacac94056b1eebd663ca3483572ff2484b8f585482e13f59e7196fb",
@@ -4488,7 +4521,7 @@
     {
       "path": "app/main.py",
       "function": "admin_ai_execution_cancel",
-      "line": 2099,
+      "line": 2101,
       "kind": "http_entry",
       "route": "/api/admin/ai-execution/jobs/{job_id}/cancel",
       "shape_sha256": "aa3fb37aee9d8edaf17d2978c4ed6580da34fb0f78689c2c805b2c5bf99cc004",
@@ -4502,7 +4535,7 @@
     {
       "path": "app/main.py",
       "function": "admin_ai_execution_move",
-      "line": 2111,
+      "line": 2113,
       "kind": "http_entry",
       "route": "/api/admin/ai-execution/jobs/{job_id}/move",
       "shape_sha256": "ca9bc49b062768b9e9d97015c317a6ea25d9ec0952cca4e502afcf754d2e5ce4",
@@ -4516,7 +4549,7 @@
     {
       "path": "app/main.py",
       "function": "generate",
-      "line": 2138,
+      "line": 2140,
       "kind": "inference_call",
       "call": "native_ai_account.execute_arranger",
       "shape_sha256": "ddfa263d5a29d95fa4cb4914cc37ee252ea3180b02ed6695ae6813422724fbbb",
@@ -4531,7 +4564,7 @@
     {
       "path": "app/main.py",
       "function": "generate",
-      "line": 2147,
+      "line": 2149,
       "kind": "inference_call",
       "call": "ai_server_execution.infer",
       "shape_sha256": "08cbd3889567b4880227deacc34a250b5d2e8790dac06f876887e23c5a8a096c",
@@ -4546,7 +4579,7 @@
     {
       "path": "app/main.py",
       "function": "generate",
-      "line": 2153,
+      "line": 2155,
       "kind": "inference_call",
       "call": "ai_worker_protocol.run_worker_with_project_audio",
       "shape_sha256": "19539f9a705b4eea7db8ed0dd449db405a06702b0ced0e0aa21e0f97e54a827a",
@@ -4561,7 +4594,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_active_generation",
-      "line": 2222,
+      "line": 2224,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/active-generation",
       "shape_sha256": "849575c8528fb3a31c0290ae58374fab53c5fb4e4cc4b19e8047f60597a7f010",
@@ -4575,7 +4608,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_cancel_generation",
-      "line": 2228,
+      "line": 2230,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/generations/{job_id}/cancel",
       "shape_sha256": "d1799817112a3d424840c456e310905783ca1ebf3a163d09ec6480d88f74dd08",
@@ -4589,7 +4622,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_start_generation",
-      "line": 2240,
+      "line": 2242,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/start-generation",
       "shape_sha256": "0a20a82926a7238a94dee455c34d6e40de41b8c73ad4144ec5bdfb0b7a7c5a20",
@@ -4604,7 +4637,7 @@
     {
       "path": "app/main.py",
       "function": "ai_remix_start_generation",
-      "line": 2282,
+      "line": 2284,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/remix/start-generation",
       "shape_sha256": "44fb9e7c321fe7c75ddba687eebab7d94fd7d448752a30b0fce1052d93a4296d",
@@ -4619,7 +4652,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_generate_and_add",
-      "line": 2320,
+      "line": 2322,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-arranger/generate-and-add",
       "shape_sha256": "46b09d738d4c7d8310116ba3f93dc1c915873fc670da191914bb2a9a0c0e3c90",
@@ -4634,7 +4667,7 @@
     {
       "path": "app/main.py",
       "function": "ai_arranger_generate_and_add",
-      "line": 2331,
+      "line": 2333,
       "kind": "inference_call",
       "call": "ai_worker_protocol.run_worker_with_project_audio",
       "shape_sha256": "5715c0f4d6f5fceddfd001772fe4a2f4422ff58c5fdae8335dca255cd653f66a",
@@ -4649,7 +4682,7 @@
     {
       "path": "app/main.py",
       "function": "ai_remix_generate_and_add",
-      "line": 2340,
+      "line": 2342,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/remix/generate-and-add",
       "shape_sha256": "d5e067b8479d642363ca262952bc79341f1cdd3eb7769f9a422e4a54aea71e3e",
@@ -4664,7 +4697,7 @@
     {
       "path": "app/main.py",
       "function": "ai_remix_generate_and_add",
-      "line": 2351,
+      "line": 2353,
       "kind": "inference_call",
       "call": "ai_worker_protocol.run_worker_with_project_audio",
       "shape_sha256": "5715c0f4d6f5fceddfd001772fe4a2f4422ff58c5fdae8335dca255cd653f66a",
@@ -4679,7 +4712,7 @@
     {
       "path": "app/main.py",
       "function": "projects",
-      "line": 2360,
+      "line": 2362,
       "kind": "http_entry",
       "route": "/api/projects",
       "shape_sha256": "9d7f971fb38e8c43d9d7ae7463f14e0b79dfc3cda5acb587e7cbfc5afdfeb1ef",
@@ -4693,7 +4726,7 @@
     {
       "path": "app/main.py",
       "function": "project_new",
-      "line": 2381,
+      "line": 2383,
       "kind": "http_entry",
       "route": "/api/projects",
       "shape_sha256": "3bad1fcf15ddd990bbf96419db9687414b304950be1db920bde0e145ee6bde0b",
@@ -4707,7 +4740,7 @@
     {
       "path": "app/main.py",
       "function": "project_migrate_flac",
-      "line": 2530,
+      "line": 2532,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/migrate-flac",
       "shape_sha256": "1567f81f36baa223db5064406684a1803a85e573912418e11ad2b102a9e758a2",
@@ -4721,7 +4754,7 @@
     {
       "path": "app/main.py",
       "function": "project_get",
-      "line": 2543,
+      "line": 2545,
       "kind": "http_entry",
       "route": "/api/projects/{pid}",
       "shape_sha256": "f213e4cb0df5c5a4f6ca038a9dffd86cedc8244049be58d50c8052f002a8c20e",
@@ -4735,7 +4768,7 @@
     {
       "path": "app/main.py",
       "function": "project_put",
-      "line": 2566,
+      "line": 2568,
       "kind": "http_entry",
       "route": "/api/projects/{pid}",
       "shape_sha256": "f92b7e94729c596d11b973851a07b4797e7e30259227d0474b93559fed9f25d4",
@@ -4749,7 +4782,7 @@
     {
       "path": "app/main.py",
       "function": "project_delete",
-      "line": 2624,
+      "line": 2626,
       "kind": "http_entry",
       "route": "/api/projects/{pid}",
       "shape_sha256": "b463e420c0d0e8e5c20f4e6ec6c3847f8963aa571c44cbc175d34419d7ac7b27",
@@ -4763,7 +4796,7 @@
     {
       "path": "app/main.py",
       "function": "project_shares",
-      "line": 2635,
+      "line": 2637,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/shares",
       "shape_sha256": "e2071457a5ffd0a44b7fe143d61ad8fd9eb6cc3446f550ab435dc31858e10bb0",
@@ -4777,7 +4810,7 @@
     {
       "path": "app/main.py",
       "function": "project_share_add",
-      "line": 2649,
+      "line": 2651,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/shares",
       "shape_sha256": "e8048f29561bb68d4389ae3bd96bcf9f87ed7af9bc79a17892067b2d528888b2",
@@ -4791,7 +4824,7 @@
     {
       "path": "app/main.py",
       "function": "project_share_remove",
-      "line": 2667,
+      "line": 2669,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/shares/{user_id}",
       "shape_sha256": "0502bac0ec81c8d8989d1c4eb8e66b076446bc017fa92f301f5bde572b0cfff6",
@@ -4805,7 +4838,7 @@
     {
       "path": "app/main.py",
       "function": "project_file_list",
-      "line": 2676,
+      "line": 2678,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files",
       "shape_sha256": "fde715615aec33fc83947477d2c3f085e14c31a33139f55d569b3f12d7c6463e",
@@ -4819,7 +4852,7 @@
     {
       "path": "app/main.py",
       "function": "project_media_cleanup",
-      "line": 2682,
+      "line": 2684,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/cleanup",
       "shape_sha256": "be8c566a379b816f7228204953502092577673003b71a5b3ecfa2f844f209504",
@@ -4833,7 +4866,7 @@
     {
       "path": "app/main.py",
       "function": "project_media_convert",
-      "line": 2694,
+      "line": 2696,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/convert",
       "shape_sha256": "6b63402abd4de89aefbd3c74d0624e5e798c9390a7b82398b5d00291bfe25a5d",
@@ -4848,7 +4881,7 @@
     {
       "path": "app/main.py",
       "function": "project_media_restore_backup",
-      "line": 2706,
+      "line": 2708,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/restore-backup",
       "shape_sha256": "d995b0f525115383947573149f56f6ded7d8a2aded5f1fe6ff2f29d5737ea9ab",
@@ -4863,7 +4896,7 @@
     {
       "path": "app/main.py",
       "function": "project_file_upload",
-      "line": 2718,
+      "line": 2720,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/upload",
       "shape_sha256": "d5b0717b491d1f4ac7633fdd1a868b108e1ca04d8eae554e6d61f5bbd818a484",
@@ -4877,7 +4910,7 @@
     {
       "path": "app/main.py",
       "function": "project_file_download",
-      "line": 2736,
+      "line": 2738,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/{category}/{filename}",
       "shape_sha256": "4292b9f93d4a1744659fe5eef3f780893b8baf3dd617501faffc8f3f501e1769",
@@ -4891,7 +4924,7 @@
     {
       "path": "app/main.py",
       "function": "project_file_delete",
-      "line": 2748,
+      "line": 2750,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/{category}/{filename}",
       "shape_sha256": "65dde9359b3ef9d983466271025499bdbe84880c343e0df4d2d1da02fa8034c3",
@@ -4905,7 +4938,7 @@
     {
       "path": "app/main.py",
       "function": "project_files_batch_delete",
-      "line": 2761,
+      "line": 2763,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/files/batch-delete",
       "shape_sha256": "5411f077b40941b3240e97c47e48e55934751fbfbf2c3b6287f1312a0aaf7281",
@@ -4919,7 +4952,7 @@
     {
       "path": "app/main.py",
       "function": "project_archive_export",
-      "line": 2781,
+      "line": 2783,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/archive",
       "shape_sha256": "e1660c4c2e607f33f725cfc8e2c0aedc759efb987eacfe8a5758f34696628d54",
@@ -4933,7 +4966,7 @@
     {
       "path": "app/main.py",
       "function": "project_save_as",
-      "line": 2798,
+      "line": 2800,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/save-as",
       "shape_sha256": "33455e04b49a1005eecef3ef31a605d954b7076f3af545a96e1baf7682b35798",
@@ -4947,7 +4980,7 @@
     {
       "path": "app/main.py",
       "function": "project_archive_import",
-      "line": 2831,
+      "line": 2833,
       "kind": "http_entry",
       "route": "/api/project-archives/import",
       "shape_sha256": "b8727965d6482789978a51ac883efa2c7e5e48dd94d4c9df7514d81f19f77752",
@@ -4961,7 +4994,7 @@
     {
       "path": "app/main.py",
       "function": "project_audio",
-      "line": 2846,
+      "line": 2848,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/audio/{filename}",
       "shape_sha256": "2cb6c2d045ee124341b91cdd5b1313a8b64900c70cbb294924144cf7434cc03c",
@@ -4975,7 +5008,7 @@
     {
       "path": "app/main.py",
       "function": "sample_editor_info",
-      "line": 2860,
+      "line": 2862,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sample-editor",
       "shape_sha256": "c690c73733ac49d1220a54317eb60473eca91251be00ce1bfb77a3ff4176595d",
@@ -4989,7 +5022,7 @@
     {
       "path": "app/main.py",
       "function": "sample_editor_audio",
-      "line": 2878,
+      "line": 2880,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sample-editor/audio",
       "shape_sha256": "3deb069ae7b97c5f9217e0a584d0141da9749efef0cf60ed06651f7b7655498f",
@@ -5003,7 +5036,7 @@
     {
       "path": "app/main.py",
       "function": "sample_editor_edit",
-      "line": 2901,
+      "line": 2903,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sample-editor/edit",
       "shape_sha256": "f9aa32fd694e4a1fa917ff10f210e86d7160cc56b4220e465483b2162f875b56",
@@ -5017,7 +5050,7 @@
     {
       "path": "app/main.py",
       "function": "sample_editor_match_analysis",
-      "line": 2921,
+      "line": 2923,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sample-editor/match-analysis",
       "shape_sha256": "38d1de8e08c447b28225459044cfe05271c93127f740992ed8c4b66d3e68bf0c",
@@ -5031,7 +5064,7 @@
     {
       "path": "app/main.py",
       "function": "sample_editor_effect_preview",
-      "line": 2935,
+      "line": 2937,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sample-editor/effect-preview",
       "shape_sha256": "5f10a733b9257658c83176ea80bb193fe4dc155351ac48a00b67b16c34213392",
@@ -5045,7 +5078,7 @@
     {
       "path": "app/main.py",
       "function": "sample_editor_effect_apply",
-      "line": 2948,
+      "line": 2950,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sample-editor/effect-apply",
       "shape_sha256": "cd6e5cf9331e7e7bf15e32155c9b47f699ca7b7ce3467acd74213c182349e590",
@@ -5059,7 +5092,7 @@
     {
       "path": "app/main.py",
       "function": "_normalize_audio_to_project_rate",
-      "line": 3022,
+      "line": 3024,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "1ef3cbaf0a3abeca889313cd85b3eb87211f557a3dba84291ffe6d0e541d70ba",
@@ -5073,7 +5106,7 @@
     {
       "path": "app/main.py",
       "function": "start_waveform_job",
-      "line": 3218,
+      "line": 3220,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/waveform-jobs",
       "shape_sha256": "c250cdba0d569cfa56ee90e0fb3b1d00c42afcedbd2a643a985f962293a0095f",
@@ -5087,7 +5120,7 @@
     {
       "path": "app/main.py",
       "function": "start_track_import_job",
-      "line": 3384,
+      "line": 3386,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/track-import-jobs",
       "shape_sha256": "243f2b4b3bc4c890aa9d0d1dabf556ac7283e46753581b5ae31337bfa441c8db",
@@ -5101,7 +5134,7 @@
     {
       "path": "app/main.py",
       "function": "_native_remote_infer",
-      "line": 3504,
+      "line": 3506,
       "kind": "inference_call",
       "call": ".ai_server_execution.infer",
       "shape_sha256": "de548938c6bc4299da45148e90ddf7109171dbf52b927c6f5ac0e1b8325482cc",
@@ -5116,7 +5149,7 @@
     {
       "path": "app/main.py",
       "function": "_native_remote_infer",
-      "line": 3507,
+      "line": 3509,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "63354d4a762c50c82a3ee076466ad3186afcfe33afcf9ec6be8fdd300359c035",
@@ -5131,7 +5164,7 @@
     {
       "path": "app/main.py",
       "function": "_native_remote_infer",
-      "line": 3508,
+      "line": 3510,
       "kind": "inference_call",
       "call": ".native_ai_routing.infer",
       "shape_sha256": "83beee30f6f3e553d17edf71db260430662d983cf45e7702f1e376c6b77f9b72",
@@ -5146,7 +5179,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3534,
+      "line": 3536,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "f55f9882602b8af337cfa6c132dad2e18f7c325b3e04c915ef169492cd65983d",
@@ -5161,7 +5194,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3554,
+      "line": 3556,
       "kind": "inference_call",
       "call": "music_text.extract_lyrics",
       "shape_sha256": "6f2d4a59f19057559dffa976acdfa02dac06ab615014b3b4cc0dcaeb74ac151a",
@@ -5176,7 +5209,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3555,
+      "line": 3557,
       "kind": "inference_call",
       "call": "music_text.extract_lyrics",
       "shape_sha256": "2e70d9c0359b2a3a182717c6783228e5558411ec7431561505f55a963bf2a1b0",
@@ -5191,7 +5224,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3558,
+      "line": 3560,
       "kind": "inference_call",
       "call": "music_text.extract_lyrics_progressive",
       "shape_sha256": "db17cde10da7c9c51af5d2eae7e9d708e816ab799b4629771569f3e3500a73c1",
@@ -5206,7 +5239,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3608,
+      "line": 3610,
       "kind": "inference_call",
       "call": "music_text.extract_chords",
       "shape_sha256": "ca177e1ce6931898004fcd646073d4ea2b26a9c2a42d6417ff888f4306ec9a2c",
@@ -5221,7 +5254,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3609,
+      "line": 3611,
       "kind": "inference_call",
       "call": "music_text.extract_chords",
       "shape_sha256": "149f470e51ae8b5f207f3607ee47e08e5bfffd5d30eb277f50c66d3d64897da1",
@@ -5236,7 +5269,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3612,
+      "line": 3614,
       "kind": "inference_call",
       "call": "music_text.extract_chords_progressive",
       "shape_sha256": "99fdc329d3022b5371069b17e94832520879caa349d4230dfd833b81db7e8f80",
@@ -5250,7 +5283,7 @@
     {
       "path": "app/main.py",
       "function": "_text_music_worker",
-      "line": 3653,
+      "line": 3655,
       "kind": "inference_call",
       "call": "music_text.extract_markers",
       "shape_sha256": "f860febd678e90fa7a08fdfac1ad9f8d9393cae23f64c24f302a704139d800c5",
@@ -5265,7 +5298,7 @@
     {
       "path": "app/main.py",
       "function": "start_lyrics_extraction",
-      "line": 3733,
+      "line": 3735,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/extract-lyrics-jobs",
       "shape_sha256": "c9757e37d39b8e381fe8ede50e822809d2c0dcd917137e93e79511341917ca03",
@@ -5280,7 +5313,7 @@
     {
       "path": "app/main.py",
       "function": "start_chord_extraction",
-      "line": 3738,
+      "line": 3740,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/extract-chords-jobs",
       "shape_sha256": "cb5d7fceaf738d032f0ee2e155d894cd7122469d18d2b546d14f6f928bbc9b6d",
@@ -5295,7 +5328,7 @@
     {
       "path": "app/main.py",
       "function": "start_marker_extraction",
-      "line": 3764,
+      "line": 3766,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/extract-markers-jobs",
       "shape_sha256": "a0f5557bf68ef1e41622ca9ff5031e41cf082aa85e7b6f631da5a8b7c893dae9",
@@ -5310,7 +5343,7 @@
     {
       "path": "app/main.py",
       "function": "reset_project_lyrics",
-      "line": 3769,
+      "line": 3771,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/lyrics/reset",
       "shape_sha256": "ce6bca4c938162d003c6452d159e91dced7509d2d97c1af46c284c8dbf6a4d0c",
@@ -5324,7 +5357,7 @@
     {
       "path": "app/main.py",
       "function": "reset_project_chords",
-      "line": 3780,
+      "line": 3782,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/chords/reset",
       "shape_sha256": "b91893ed84fcd2e1856c2790755985d8fb2a651da3cad2526ba1595ea3f160cf",
@@ -5338,7 +5371,7 @@
     {
       "path": "app/main.py",
       "function": "download_project_lyrics",
-      "line": 3791,
+      "line": 3793,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/lyrics.txt",
       "shape_sha256": "4fb616d31aefd8917882a5832875a4f6f354da1d7ee83950662ec7c0f9864e1a",
@@ -5352,7 +5385,7 @@
     {
       "path": "app/main.py",
       "function": "download_project_chordpro",
-      "line": 3805,
+      "line": 3807,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/lyrics.chordpro",
       "shape_sha256": "03053c2910d23ec1510c7e7ad010741bf802fd4da7b1d1bca737c45c847b2060",
@@ -5366,7 +5399,7 @@
     {
       "path": "app/main.py",
       "function": "download_project_lyrics_pdf",
-      "line": 3841,
+      "line": 3843,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/lyrics.pdf",
       "shape_sha256": "1e6622f94e36334e47e3f52f39c53d25544c7ae031f8fce89b453f9f4977f872",
@@ -5380,7 +5413,7 @@
     {
       "path": "app/main.py",
       "function": "preview_project_lyrics_pdf_exact",
-      "line": 3860,
+      "line": 3862,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/lyrics.pdf.preview",
       "shape_sha256": "6b1f5d629d6b42f9ac1b0e76b52ef613a1a750b35668e734323ebab3bcc5b2d0",
@@ -5394,7 +5427,7 @@
     {
       "path": "app/main.py",
       "function": "api_project_metadata_search",
-      "line": 3896,
+      "line": 3898,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metadata-search",
       "shape_sha256": "3b251d68e471d1181163c9cb6ce6913b66b7791d1ac3dcf8418f238f827218e3",
@@ -5408,7 +5441,7 @@
     {
       "path": "app/main.py",
       "function": "api_project_metadata_resolve",
-      "line": 3919,
+      "line": 3921,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metadata-resolve/{mbid}",
       "shape_sha256": "f05db56d126552e17f9f01138bcf46342d6fdb4886b34e7817bfd228af8e68d4",
@@ -5422,7 +5455,7 @@
     {
       "path": "app/main.py",
       "function": "api_rights_providers",
-      "line": 3929,
+      "line": 3931,
       "kind": "http_entry",
       "route": "/api/rights-providers",
       "shape_sha256": "fdb09819030fea86684b46d5c91f13d6eb71ac023087e0245af9394d548b4a53",
@@ -5436,7 +5469,7 @@
     {
       "path": "app/main.py",
       "function": "api_project_rights_search",
-      "line": 3935,
+      "line": 3937,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/rights-search",
       "shape_sha256": "7eeaffd3a65c1fea56c6036673dbfccc48a51d86be51bca2cc2b6ef41f62d125",
@@ -5450,7 +5483,7 @@
     {
       "path": "app/main.py",
       "function": "api_project_rights_records",
-      "line": 3963,
+      "line": 3965,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/rights-records",
       "shape_sha256": "dc31ffb49e81be1851918607af605af87e80d0fed64fc243f28999caaa0f4f2f",
@@ -5464,7 +5497,7 @@
     {
       "path": "app/main.py",
       "function": "start_youtube_import_job",
-      "line": 4115,
+      "line": 4117,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/youtube-import-jobs",
       "shape_sha256": "958b0ce712cf643dc28158e8b8a5693150a44a60a334e6fa167cfc63962cc0db",
@@ -5478,7 +5511,7 @@
     {
       "path": "app/main.py",
       "function": "media_job_status",
-      "line": 4189,
+      "line": 4191,
       "kind": "http_entry",
       "route": "/api/media-jobs/{job_id}",
       "shape_sha256": "bc131432b2606ae3e938175f3c4d3c33f73646c1b29642b064afcace8959cbb8",
@@ -5492,7 +5525,7 @@
     {
       "path": "app/main.py",
       "function": "cancel_media_job",
-      "line": 4205,
+      "line": 4207,
       "kind": "http_entry",
       "route": "/api/media-jobs/{job_id}/cancel",
       "shape_sha256": "30d7e9ffa384a72f6652b7510d6f019c8e74e18fb77854eaaecca3ddb7af0a62",
@@ -5506,7 +5539,7 @@
     {
       "path": "app/main.py",
       "function": "bounce_project_job",
-      "line": 4268,
+      "line": 4270,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/bounce",
       "shape_sha256": "7a8a3e55aff63d34fdf014c8dca6bfed98b4eb757066ebefda89f2a5570995d5",
@@ -5520,7 +5553,7 @@
     {
       "path": "app/main.py",
       "function": "bounce_track_job",
-      "line": 4272,
+      "line": 4274,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/bounce",
       "shape_sha256": "17c2d2d153dae1ade86a45ebd875258569461497d59660bf6eee4e2cc13aabd7",
@@ -5534,7 +5567,7 @@
     {
       "path": "app/main.py",
       "function": "add_empty_timeline_track",
-      "line": 4276,
+      "line": 4278,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/empty",
       "shape_sha256": "f451d0c979366ce8b67a40213bbdb010ef2d76303dec0e15fb7ad0acd28f3ed1",
@@ -5549,7 +5582,7 @@
     {
       "path": "app/main.py",
       "function": "transfer_timeline_segments",
-      "line": 4287,
+      "line": 4289,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/timeline/transfer",
       "shape_sha256": "17742541260a5a954f8acdea3cdaa343767add00f2c9b569b74c977bfa255c27",
@@ -5564,7 +5597,7 @@
     {
       "path": "app/main.py",
       "function": "join_timeline_segments",
-      "line": 4298,
+      "line": 4300,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/timeline/join",
       "shape_sha256": "2de630e0a9144710938fc6f4c1ed73c275e57e3dff2baf682fa64ee9a969755b",
@@ -5579,7 +5612,7 @@
     {
       "path": "app/main.py",
       "function": "duplicate_track",
-      "line": 4309,
+      "line": 4311,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/duplicate",
       "shape_sha256": "2e84f4686b8021144095e12429654c90c9242278244885266b4cb6d7364aedb1",
@@ -5593,7 +5626,7 @@
     {
       "path": "app/main.py",
       "function": "add_track",
-      "line": 4354,
+      "line": 4356,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks",
       "shape_sha256": "393dc1993355499358b55861c662f75f7fbe2150e3ed587a25ea7de2b26f0bd8",
@@ -5607,7 +5640,7 @@
     {
       "path": "app/main.py",
       "function": "replace_track",
-      "line": 4426,
+      "line": 4428,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/replace",
       "shape_sha256": "24e8e4c0b2ce89305b2ed633c9f0f7d881ad7dacb46370b587cc4e5b88d9044f",
@@ -5621,7 +5654,7 @@
     {
       "path": "app/main.py",
       "function": "update_project_clip",
-      "line": 4496,
+      "line": 4498,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/clip-library/{clip_id}",
       "shape_sha256": "2b51161eba5352474fc3b8d2f6e8c996a8991d2bb30c3608cad75faf183abc1c",
@@ -5635,7 +5668,7 @@
     {
       "path": "app/main.py",
       "function": "instantiate_project_clip",
-      "line": 4516,
+      "line": 4518,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/clip-library/{clip_id}/instantiate",
       "shape_sha256": "c75e4eecc6f17cc0177a7e8742896860e5cff6909591c57095a031c8a3ab430b",
@@ -5649,7 +5682,7 @@
     {
       "path": "app/main.py",
       "function": "delete_tracks",
-      "line": 4605,
+      "line": 4607,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/delete-tracks",
       "shape_sha256": "50bb7f593ad7005b6ff69053f92e2c122ea312b679e066f7eaf9fc7cab7939c3",
@@ -5663,7 +5696,7 @@
     {
       "path": "app/main.py",
       "function": "set_track_delay",
-      "line": 4658,
+      "line": 4660,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/delay",
       "shape_sha256": "20b0701112a8682931ae47b40164798df8c4e850a5e770d7e5b4b35b67f4ec0f",
@@ -5677,7 +5710,7 @@
     {
       "path": "app/main.py",
       "function": "sync_metronome_to_track",
-      "line": 4670,
+      "line": 4672,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/sync-metronome",
       "shape_sha256": "fd63ce71dc01f2e7824f584b535b1f1c5b7cbaaceb07f5424cb58711a96c00b6",
@@ -5691,7 +5724,7 @@
     {
       "path": "app/main.py",
       "function": "move_track",
-      "line": 4689,
+      "line": 4691,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/move",
       "shape_sha256": "426749ce2dd853bdba5965f0884cafa8065674ace37056fc2565995bde9d272c",
@@ -5705,7 +5738,7 @@
     {
       "path": "app/main.py",
       "function": "autosync_track",
-      "line": 4701,
+      "line": 4703,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/autosync",
       "shape_sha256": "ccfc324ca01361a273d834ca43e53e0b9ca98fab4a616aabb39c97f66f132547",
@@ -5719,7 +5752,7 @@
     {
       "path": "app/main.py",
       "function": "project_auto_mix",
-      "line": 4719,
+      "line": 4721,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/auto-mix",
       "shape_sha256": "27d2dadb345386f8ab5bdc9e8ac43fba40b00af9d5da3b3ff6825005b9ad885d",
@@ -5733,7 +5766,7 @@
     {
       "path": "app/main.py",
       "function": "edit_delete_range",
-      "line": 4731,
+      "line": 4733,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/delete-range",
       "shape_sha256": "07c29a35ffddf4cd06244fe2ab511d447f9557429c249914e1bb3f0c6b78271f",
@@ -5747,7 +5780,7 @@
     {
       "path": "app/main.py",
       "function": "start_mta_import_job",
-      "line": 4784,
+      "line": 4786,
       "kind": "http_entry",
       "route": "/api/import-jobs",
       "shape_sha256": "5a9f1f43d2e2b93dab7f939d3b0142b74841b74166e6e856b1b89f314b57aef2",
@@ -5761,7 +5794,7 @@
     {
       "path": "app/main.py",
       "function": "import_file",
-      "line": 4823,
+      "line": 4825,
       "kind": "http_entry",
       "route": "/api/import",
       "shape_sha256": "420e5999d6c0dd4728dbe3612c1273535fff2be4de1a674ab10096ec9be1f80a",
@@ -5775,7 +5808,7 @@
     {
       "path": "app/main.py",
       "function": "_split_lead_backing_vocals",
-      "line": 4882,
+      "line": 4884,
       "kind": "inference_call",
       "call": "mega53_runtime.infer",
       "shape_sha256": "8dd93bdd71b1422d77b0a57b3babfbe6b5efcb4d9aee49671c0d0030a45d76cf",
@@ -5790,7 +5823,7 @@
     {
       "path": "app/main.py",
       "function": "_stem_split_worker",
-      "line": 5281,
+      "line": 5283,
       "kind": "inference_call",
       "call": "music_text.extract_lyrics",
       "shape_sha256": "c3b21ff4dd438dbce0729da49cfc4ca3eb30b99b497794f1faa04d0d88e6d328",
@@ -5805,7 +5838,7 @@
     {
       "path": "app/main.py",
       "function": "_stem_split_worker",
-      "line": 5310,
+      "line": 5312,
       "kind": "inference_call",
       "call": "music_text.extract_chords",
       "shape_sha256": "e91ce52f2abc7707d564da343983712604c17e68c952cab54961fd67b22c72fb",
@@ -5820,7 +5853,7 @@
     {
       "path": "app/main.py",
       "function": "mobile_demucs_coreml_status",
-      "line": 5390,
+      "line": 5392,
       "kind": "http_entry",
       "route": "/api/mobile/demucs-coreml/status",
       "shape_sha256": "a62f4b4a260305b2d6e1afa2c42185b025e92cd74c578eb86ffb74e2db406354",
@@ -5834,7 +5867,7 @@
     {
       "path": "app/main.py",
       "function": "mobile_demucs_coreml_bootstrap",
-      "line": 5405,
+      "line": 5407,
       "kind": "http_entry",
       "route": "/api/mobile/demucs-coreml/bootstrap",
       "shape_sha256": "5df4de882b9249965d5319e8075caed2919d308bdb487a75a2ef673dd5b524d4",
@@ -5848,7 +5881,7 @@
     {
       "path": "app/main.py",
       "function": "mobile_demucs_coreml_model",
-      "line": 5427,
+      "line": 5429,
       "kind": "http_entry",
       "route": "/api/mobile/demucs-coreml/models/{stem_count}",
       "shape_sha256": "ac9cabfa90c9b3e18a8dd18e978bc134e4d9ab61b7a7ac1feaa8fb1ed1f91cb9",
@@ -5862,7 +5895,7 @@
     {
       "path": "app/main.py",
       "function": "mobile_demucs_onnx_status",
-      "line": 5440,
+      "line": 5442,
       "kind": "http_entry",
       "route": "/api/mobile/demucs-onnx/status",
       "shape_sha256": "fb40322d79723b80dccda035148dd0425c6fa365b00688b9e4d21401867bca98",
@@ -5876,7 +5909,7 @@
     {
       "path": "app/main.py",
       "function": "mobile_demucs_onnx_bootstrap",
-      "line": 5447,
+      "line": 5449,
       "kind": "http_entry",
       "route": "/api/mobile/demucs-onnx/bootstrap",
       "shape_sha256": "edba759d5345e68b4ef667ff70dc147c5ee430543bdb31dfab7bb758d5045066",
@@ -5890,7 +5923,7 @@
     {
       "path": "app/main.py",
       "function": "mobile_demucs_onnx_model",
-      "line": 5455,
+      "line": 5457,
       "kind": "http_entry",
       "route": "/api/mobile/demucs-onnx/models/{stem_count}",
       "shape_sha256": "ffdad6d903015056066b623ac69dc73789bd31f040bb42185a13696b17287778",
@@ -5904,7 +5937,7 @@
     {
       "path": "app/main.py",
       "function": "issue_model_access_token",
-      "line": 5463,
+      "line": 5465,
       "kind": "http_entry",
       "route": "/api/models/token",
       "shape_sha256": "f4000a5e97f23a8c321538fa6847ecfc0b9008424e2c013f812437693c1c7478",
@@ -5918,7 +5951,7 @@
     {
       "path": "app/main.py",
       "function": "revoke_my_model_access_tokens",
-      "line": 5470,
+      "line": 5472,
       "kind": "http_entry",
       "route": "/api/models/tokens",
       "shape_sha256": "f1b4cd118095b5f2a3a01fa6e3b6d271fb2d35df7bc9d7eaa07c7621365a73af",
@@ -5932,7 +5965,7 @@
     {
       "path": "app/main.py",
       "function": "demucs_model_catalog",
-      "line": 5476,
+      "line": 5478,
       "kind": "http_entry",
       "route": "/api/models/catalog",
       "shape_sha256": "98d5255febe2ff14d4027494d77cb6e31fbfa2e848d6349adc52f00ef501ae85",
@@ -5946,7 +5979,7 @@
     {
       "path": "app/main.py",
       "function": "demucs_native_model_download",
-      "line": 5480,
+      "line": 5482,
       "kind": "http_entry",
       "route": "/api/models/native/{model_id}",
       "shape_sha256": "e67995ac1cc5fcc056da37a9eef3a2b1348688165cda7ed625d5bfee1040ae43",
@@ -5960,7 +5993,7 @@
     {
       "path": "app/main.py",
       "function": "demucs_coreml_model_by_id",
-      "line": 5494,
+      "line": 5496,
       "kind": "http_entry",
       "route": "/api/models/coreml/{model_id}",
       "shape_sha256": "4193293b2a2fe2e38b2586668e892148557772f2621a618befa42af20202f6b7",
@@ -5974,7 +6007,7 @@
     {
       "path": "app/main.py",
       "function": "demucs_onnx_model_by_id",
-      "line": 5506,
+      "line": 5508,
       "kind": "http_entry",
       "route": "/api/models/onnx/{model_id}",
       "shape_sha256": "bfcae10a1bb6c40f216a1e46dc8223073cac622243141e478a377cebc7a6d7f5",
@@ -5988,7 +6021,7 @@
     {
       "path": "app/main.py",
       "function": "admin_update_demucs_mobile_models",
-      "line": 5518,
+      "line": 5520,
       "kind": "http_entry",
       "route": "/api/admin/demucs-mobile-models/update",
       "shape_sha256": "467037b1ee2a7912c7ea618f483a71fd3d15067ef5edce84c373b0c63b92b015",
@@ -6002,7 +6035,7 @@
     {
       "path": "app/main.py",
       "function": "admin_demucs_models",
-      "line": 5523,
+      "line": 5525,
       "kind": "http_entry",
       "route": "/api/admin/demucs-models",
       "shape_sha256": "74601e4d72cd1af6729ab5dd45b7c103e6499dc7a6b78f43108bdf3794208eed",
@@ -6016,7 +6049,7 @@
     {
       "path": "app/main.py",
       "function": "admin_demucs_models_update",
-      "line": 5528,
+      "line": 5530,
       "kind": "http_entry",
       "route": "/api/admin/demucs-models/update",
       "shape_sha256": "d2423b9871d39ca2c40eda93d8f039ad86beb67a371acdeafecf1f894f975a07",
@@ -6030,7 +6063,7 @@
     {
       "path": "app/main.py",
       "function": "admin_demucs_model_update",
-      "line": 5533,
+      "line": 5535,
       "kind": "http_entry",
       "route": "/api/admin/demucs-models/{model_id}/update",
       "shape_sha256": "b0f4949eb3e40d5c0753bc17185f2df10cbec3d5cf3ca1301d07350a5a01c30f",
@@ -6044,7 +6077,7 @@
     {
       "path": "app/main.py",
       "function": "admin_demucs_model_blacklist",
-      "line": 5540,
+      "line": 5542,
       "kind": "http_entry",
       "route": "/api/admin/demucs-models/{model_id}/blacklist",
       "shape_sha256": "2332150f0ccf4087f559300d88567c11e187561d8d1cd0ae61fe4343d05bc955",
@@ -6058,7 +6091,7 @@
     {
       "path": "app/main.py",
       "function": "admin_demucs_model_unblacklist",
-      "line": 5545,
+      "line": 5547,
       "kind": "http_entry",
       "route": "/api/admin/demucs-models/{model_id}/blacklist",
       "shape_sha256": "6baa113d21af75be23d390fef1491c2cd1a35a9e95a57fdb023d6e7a93188453",
@@ -6072,7 +6105,7 @@
     {
       "path": "app/main.py",
       "function": "admin_demucs_model_delete_local",
-      "line": 5551,
+      "line": 5553,
       "kind": "http_entry",
       "route": "/api/admin/demucs-models/{model_id}/local",
       "shape_sha256": "1f6bd54c4b71499a80ec4cc8807b265f0e9c9ce46e6094526addace8973dda52",
@@ -6086,7 +6119,7 @@
     {
       "path": "app/main.py",
       "function": "managed_ai_models",
-      "line": 5559,
+      "line": 5561,
       "kind": "http_entry",
       "route": "/api/ai-models",
       "shape_sha256": "b087b5a1467e9ca871d9a8c5acc662b1f2949e18b1cf56f5573596281ae13424",
@@ -6100,7 +6133,7 @@
     {
       "path": "app/main.py",
       "function": "managed_lyrics_model_download",
-      "line": 5564,
+      "line": 5566,
       "kind": "http_entry",
       "route": "/api/ai-models/lyrics/{model_id}/download",
       "shape_sha256": "4dedd78ba56760dcdb5e83693948843bd46a43212eac13d464b2190feba61273",
@@ -6114,7 +6147,7 @@
     {
       "path": "app/main.py",
       "function": "managed_lyrics_model_download_job",
-      "line": 5635,
+      "line": 5637,
       "kind": "http_entry",
       "route": "/api/ai-models/lyrics/{model_id}/download-jobs",
       "shape_sha256": "fc33bce8c81cd29599844d7daabc0473a8338049887378363146265a45f8a8a6",
@@ -6128,7 +6161,7 @@
     {
       "path": "app/main.py",
       "function": "managed_chord_model_download_job",
-      "line": 5642,
+      "line": 5644,
       "kind": "http_entry",
       "route": "/api/ai-models/chords/{model_id}/download-jobs",
       "shape_sha256": "1ebcace049fae186030a7da2e6837a8d64960314993149e11793b4a4b2dc4246",
@@ -6142,7 +6175,7 @@
     {
       "path": "app/main.py",
       "function": "managed_lyrics_model_delete",
-      "line": 5649,
+      "line": 5651,
       "kind": "http_entry",
       "route": "/api/ai-models/lyrics/{model_id}",
       "shape_sha256": "6e8929bda3f32c0e67ba6224953b01be164d7704bd481d251a94f2820e95e63a",
@@ -6156,7 +6189,7 @@
     {
       "path": "app/main.py",
       "function": "managed_chord_model_download",
-      "line": 5655,
+      "line": 5657,
       "kind": "http_entry",
       "route": "/api/ai-models/chords/{model_id}/download",
       "shape_sha256": "126a7bd93088940e21b908241ae8d726ae76c91cfe90b9dd04c2a5881c770054",
@@ -6170,7 +6203,7 @@
     {
       "path": "app/main.py",
       "function": "managed_chord_model_delete",
-      "line": 5665,
+      "line": 5667,
       "kind": "http_entry",
       "route": "/api/ai-models/chords/{model_id}",
       "shape_sha256": "d7e21dcf69b66eecbf7485ac4b3db8ef8d0722997808da067a456c83ee8ecfe1",
@@ -6184,7 +6217,7 @@
     {
       "path": "app/main.py",
       "function": "_drumsep_extract",
-      "line": 5736,
+      "line": 5738,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "16ed5cdd033b2e3fc4bf7190188bdfceca04b04671cde85b4f1b66c449fc7c91",
@@ -6199,7 +6232,7 @@
     {
       "path": "app/main.py",
       "function": "drumsep_models",
-      "line": 5743,
+      "line": 5745,
       "kind": "http_entry",
       "route": "/api/drumsep/models",
       "shape_sha256": "bc0ce9735731528e3b1bddc9afb257dea3d41b0aeca824c2c3585a8cc4d75e76",
@@ -6213,7 +6246,7 @@
     {
       "path": "app/main.py",
       "function": "drumsep_model_download",
-      "line": 5749,
+      "line": 5751,
       "kind": "http_entry",
       "route": "/api/drumsep/models/download",
       "shape_sha256": "e86412f0b56bee54cebd9fbf6304e61f069a904da13da74226829a8c52d1f565",
@@ -6227,7 +6260,7 @@
     {
       "path": "app/main.py",
       "function": "drumsep_model_delete",
-      "line": 5756,
+      "line": 5758,
       "kind": "http_entry",
       "route": "/api/drumsep/models",
       "shape_sha256": "f716b4ac597fe0e1175d177ec8189fbb521c1a3a109e5bfa43ceeae71f3d33c2",
@@ -6241,7 +6274,7 @@
     {
       "path": "app/main.py",
       "function": "lead_backing_models",
-      "line": 5762,
+      "line": 5764,
       "kind": "http_entry",
       "route": "/api/vocal-separation/models",
       "shape_sha256": "d03f517042c5c76720c925ec968733849ddee55ae1e8ca65eb191e04cf83e8d9",
@@ -6255,7 +6288,7 @@
     {
       "path": "app/main.py",
       "function": "lead_backing_model_delete",
-      "line": 5767,
+      "line": 5769,
       "kind": "http_entry",
       "route": "/api/vocal-separation/models/{model_id}",
       "shape_sha256": "742cf8606edfb38ae5e5bbe7412d39c61c084bcb060e3a22fdafc401877e15aa",
@@ -6269,7 +6302,7 @@
     {
       "path": "app/main.py",
       "function": "lead_backing_model_download",
-      "line": 5779,
+      "line": 5781,
       "kind": "http_entry",
       "route": "/api/vocal-separation/models/{model_id}/download",
       "shape_sha256": "1525a0369a109d5b3bd59d556e302c7fad54f7579f0d8631c6ad57c485a37ae0",
@@ -6283,7 +6316,7 @@
     {
       "path": "app/main.py",
       "function": "stem_job_start",
-      "line": 5789,
+      "line": 5791,
       "kind": "http_entry",
       "route": "/api/stems/jobs",
       "shape_sha256": "2274daebd0282af7eb1261844b866ed9b69329957f12936873a16b0dfa55ca61",
@@ -6298,7 +6331,7 @@
     {
       "path": "app/main.py",
       "function": "stem_job_status",
-      "line": 5974,
+      "line": 5976,
       "kind": "http_entry",
       "route": "/api/stems/jobs/{job_id}",
       "shape_sha256": "b293628242d4b76ccb40269a54336025eb6da29c202e938239441ee1e2eca1fb",
@@ -6312,7 +6345,7 @@
     {
       "path": "app/main.py",
       "function": "stem_job_cancel",
-      "line": 5985,
+      "line": 5987,
       "kind": "http_entry",
       "route": "/api/stems/jobs/{job_id}/cancel",
       "shape_sha256": "d8d75f813c82bdee43372b44c0b1361edb2b86a579716a186e511ccb68efc37d",
@@ -6326,7 +6359,7 @@
     {
       "path": "app/main.py",
       "function": "split_stems_compat",
-      "line": 6013,
+      "line": 6015,
       "kind": "http_entry",
       "route": "/api/stems/split",
       "shape_sha256": "74fbd035629cd554d850d46630ecd844d3451e52fe673ee2a5b39553d3b4b95c",
@@ -6341,7 +6374,7 @@
     {
       "path": "app/main.py",
       "function": "start_track_stem_job",
-      "line": 6084,
+      "line": 6086,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/stem-jobs",
       "shape_sha256": "8c0b2f24defe7847dfc84480426eb7e2111e496cd6ebe21be5fe59e7eee63b90",
@@ -6356,7 +6389,7 @@
     {
       "path": "app/main.py",
       "function": "change_metronome_sound",
-      "line": 6257,
+      "line": 6259,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/metronome-sound",
       "shape_sha256": "9b2101d2e772f3cb1ad48d3740f9632e5891c244d817ba377df82f0a612d949c",
@@ -6369,7 +6402,7 @@
     {
       "path": "app/main.py",
       "function": "create_metronome_track",
-      "line": 6315,
+      "line": 6317,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metronome-track",
       "shape_sha256": "944ffc8638fb0d7b5e0a1a492b0dc86907ef0567a2093712fbee3f49b551597e",
@@ -6383,7 +6416,7 @@
     {
       "path": "app/main.py",
       "function": "set_metronome_zone_bpm",
-      "line": 6655,
+      "line": 6657,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metronome-zone-bpm",
       "shape_sha256": "45d01ba97fc4162378a38ea47634f7668a2b3a26241bcbdea0aa63c0edf05265",
@@ -6397,7 +6430,7 @@
     {
       "path": "app/main.py",
       "function": "refresh_metronome_at_playhead",
-      "line": 6696,
+      "line": 6698,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metronome-track/refresh",
       "shape_sha256": "6a165ab5adaf0bdec5fa1bf0d421172ab538bf1f665ba1236ab86ba6b30d44d6",
@@ -6411,7 +6444,7 @@
     {
       "path": "app/main.py",
       "function": "shift_adaptive_metronome",
-      "line": 6715,
+      "line": 6717,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metronome-shift",
       "shape_sha256": "95b432ddd0ff904dc08d218aa9d7259c1c6f712c3aeb19adf3fe38c5d34d7889",
@@ -6425,7 +6458,7 @@
     {
       "path": "app/main.py",
       "function": "set_transport_time_mode",
-      "line": 6759,
+      "line": 6761,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/transport-time-mode",
       "shape_sha256": "80eb1e0af298dcdf30ff2e233e24b9a590ae7e5ad735b9b9a68e0f09268b1f7e",
@@ -6439,7 +6472,7 @@
     {
       "path": "app/main.py",
       "function": "create_chords_track",
-      "line": 6771,
+      "line": 6773,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/chords-track",
       "shape_sha256": "4d4fb793b0adec161469baae00179e7347505ee8ac6189867498f50762299fac",
@@ -6453,7 +6486,7 @@
     {
       "path": "app/main.py",
       "function": "refresh_chords_track",
-      "line": 6778,
+      "line": 6780,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/chords-track/refresh",
       "shape_sha256": "c495788ea72f163fca7783f36397c010f92d646316e4d8c2b518a7647223d4ed",
@@ -6467,7 +6500,7 @@
     {
       "path": "app/main.py",
       "function": "estimate_track_bpm",
-      "line": 6903,
+      "line": 6905,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/estimate-bpm",
       "shape_sha256": "88a63ddea00e6ea9f7f803322c9ea07a5ed1c30104b2b0055b28f75af680d4e0",
@@ -6481,7 +6514,7 @@
     {
       "path": "app/main.py",
       "function": "preview_track",
-      "line": 6957,
+      "line": 6959,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/preview-track/{track_id}",
       "shape_sha256": "6c2485f3c67abfd982a7183b4034c39f04e8f75827b074500de8f1b1418c5717",
@@ -6495,7 +6528,7 @@
     {
       "path": "app/main.py",
       "function": "preview_mix",
-      "line": 6999,
+      "line": 7001,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/preview-mix",
       "shape_sha256": "d16bf201799801a9d0b3cb7e98ef3e3fc3a89b13d41e458add7d41a39580c2b9",
@@ -6509,7 +6542,7 @@
     {
       "path": "app/main.py",
       "function": "clear_project_preview_cache",
-      "line": 7033,
+      "line": 7035,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/preview-cache",
       "shape_sha256": "b8313a4abbe4987fe0db362467ee4c8d12b3ca50816345ae779c1286a008a65f",
@@ -6523,7 +6556,7 @@
     {
       "path": "app/main.py",
       "function": "export_plan",
-      "line": 7039,
+      "line": 7041,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/export-plan",
       "shape_sha256": "45271874bd9aca31111b53551e6116b8ef15eef741b65ce013f3eb1759c84878",
@@ -6537,7 +6570,7 @@
     {
       "path": "app/main.py",
       "function": "get_mlive_profile",
-      "line": 7065,
+      "line": 7067,
       "kind": "http_entry",
       "route": "/api/account/m-live",
       "shape_sha256": "5f7f438456e6e6aee2b7591eca5cf94bf144de964ca99e91328068de46e85275",
@@ -6552,7 +6585,7 @@
     {
       "path": "app/main.py",
       "function": "put_mlive_profile",
-      "line": 7072,
+      "line": 7074,
       "kind": "http_entry",
       "route": "/api/account/m-live",
       "shape_sha256": "e7a62f002e8f0ad78ada04527e5238395ec9e9a062be0ed599ca69354c69069a",
@@ -6567,7 +6600,7 @@
     {
       "path": "app/main.py",
       "function": "import_mlive_profile",
-      "line": 7085,
+      "line": 7087,
       "kind": "http_entry",
       "route": "/api/account/m-live/import",
       "shape_sha256": "f3e7bfe18b606365854a7bd03578ef6ac14434dd28f4d20d5c4dbe84dba6e841",
@@ -6582,7 +6615,7 @@
     {
       "path": "app/main.py",
       "function": "export_mta_with_mapping",
-      "line": 7113,
+      "line": 7115,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/export-mta",
       "shape_sha256": "85f2647f460a75ea4a9b5a96f1aeec313582e06dcf8ea487ba574d7c150d1b75",
@@ -6596,7 +6629,7 @@
     {
       "path": "app/main.py",
       "function": "start_track_export_job",
-      "line": 7172,
+      "line": 7174,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/track-export-jobs",
       "shape_sha256": "b191f04d4ab34d62b1fb8277b5db3a56415d72fe3cd9e76fb53abb15a5d572fa",
@@ -6610,7 +6643,7 @@
     {
       "path": "app/main.py",
       "function": "media_job_download",
-      "line": 7195,
+      "line": 7197,
       "kind": "http_entry",
       "route": "/api/media-jobs/{job_id}/download",
       "shape_sha256": "808e139eeddfdb20dc879a3eddf35b11feb10f119a2abc02d47b66e751be1d91",
@@ -6624,7 +6657,7 @@
     {
       "path": "app/main.py",
       "function": "export_single_track",
-      "line": 7220,
+      "line": 7222,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/tracks/{track_id}/export",
       "shape_sha256": "4fbf479b0a287a8b5bb8a45950735fd8641fc8312ddd17654a7d4d33357b5178",
@@ -6638,7 +6671,7 @@
     {
       "path": "app/main.py",
       "function": "mta_analysis",
-      "line": 7239,
+      "line": 7241,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/mta-analysis",
       "shape_sha256": "882264dad7c0fbad22cae2da87ee1e43a814489d13cbb26a02251484665f2230",
@@ -6652,7 +6685,7 @@
     {
       "path": "app/main.py",
       "function": "mta_miditk",
-      "line": 7255,
+      "line": 7257,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/mta-miditk",
       "shape_sha256": "98cc24f2404059aea8a063f515e31593f35df301b3f1b48e37e8b2e67f8a2dfb",
@@ -6666,7 +6699,7 @@
     {
       "path": "app/main.py",
       "function": "mta_binary_diff",
-      "line": 7278,
+      "line": 7280,
       "kind": "http_entry",
       "route": "/api/mta/diff",
       "shape_sha256": "4cc0f5507b2a0fa4ddaf6b92b200f97e2d064aa77a97d22a2c764ee043510249",
@@ -6680,7 +6713,7 @@
     {
       "path": "app/main.py",
       "function": "_render_karaoke_video",
-      "line": 7335,
+      "line": 7337,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "28bba4f4c331ae2a460e30755879fb8e41f4cadb876355ef578d8fd2f362a52b",
@@ -6694,7 +6727,7 @@
     {
       "path": "app/main.py",
       "function": "upload_karaoke_background",
-      "line": 7340,
+      "line": 7342,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/karaoke-background",
       "shape_sha256": "8571e29925d6c1f2fb9c6d9f401db9375800791b7182ea72e566da6bab09b08a",
@@ -6708,7 +6741,7 @@
     {
       "path": "app/main.py",
       "function": "configured_project_export",
-      "line": 7431,
+      "line": 7433,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/configured-export",
       "shape_sha256": "6c51cdc585c6b0738a138caccc2d4a0ba45038d436c8b365463b8bd52a25c93b",
@@ -6722,7 +6755,7 @@
     {
       "path": "app/main.py",
       "function": "start_configured_project_export_job",
-      "line": 7497,
+      "line": 7499,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/configured-export-jobs",
       "shape_sha256": "36a78a55692c6522167588742d28537f6d9ffa72e412b0e22becbed4fd817289",
@@ -6736,7 +6769,7 @@
     {
       "path": "app/main.py",
       "function": "_karaoke_export_worker",
-      "line": 7554,
+      "line": 7556,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "28bba4f4c331ae2a460e30755879fb8e41f4cadb876355ef578d8fd2f362a52b",
@@ -6750,7 +6783,7 @@
     {
       "path": "app/main.py",
       "function": "start_karaoke_export_job",
-      "line": 7566,
+      "line": 7568,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/karaoke-export-jobs",
       "shape_sha256": "508ea96fbe689f6d90573bede7f2eb08d0a8e801bc7c1a7b2711c77623786b0f",
@@ -6764,7 +6797,7 @@
     {
       "path": "app/main.py",
       "function": "export",
-      "line": 7596,
+      "line": 7598,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/export",
       "shape_sha256": "c7af3b646d6cc57021ab7b0c075062b29359d21a95249d6f5db526a55b7686e3",
@@ -6778,7 +6811,7 @@
     {
       "path": "app/main.py",
       "function": "desktop_ace_status",
-      "line": 7658,
+      "line": 7660,
       "kind": "http_entry",
       "route": "/api/ai-arranger/desktop-ace/status",
       "shape_sha256": "1b01fdc8f8ee4b6d710494a93b5a890f72d1129e0242c5d3c2ad0fd9d4c743c9",
@@ -6792,7 +6825,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_settings",
-      "line": 7666,
+      "line": 7668,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/settings",
       "shape_sha256": "f9a76cffaeeb214323e4e8f904301d3877fe28ee0a9da02c44fb48af553b9981",
@@ -6806,7 +6839,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_pending",
-      "line": 7673,
+      "line": 7675,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/pending",
       "shape_sha256": "d3950191db1e1babbabfa66d7f0d0f5d1c55c499b943d69d95beff75fd802c5f",
@@ -6820,7 +6853,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_remote_history",
-      "line": 7680,
+      "line": 7682,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/remote-history/{kind}",
       "shape_sha256": "a5686a0043618d50dae15fba683217c60c567ea173700c29e928cb941c82bdb3",
@@ -6834,7 +6867,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_discovered_artifact",
-      "line": 7708,
+      "line": 7710,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/remote-history/{kind}/artifact/{request_id}",
       "shape_sha256": "4df2e557fea76bb0e3cf385acd6fa033993d36a73d4718dd5e5dc2b138a817b5",
@@ -6848,7 +6881,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_pending_status",
-      "line": 7749,
+      "line": 7751,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/pending/{request_id}/status",
       "shape_sha256": "41362d152c1953a7789c0872dc4f933f9edc27d367efc18aa1a15b1e5a69101b",
@@ -6862,7 +6895,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_pending_artifact",
-      "line": 7769,
+      "line": 7771,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/pending/{request_id}/artifact",
       "shape_sha256": "ea296bd78c9deb87016e17ca0dc08a6ef77cba73b56669d01f256b9eee982e92",
@@ -6876,7 +6909,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_import_recovered_wav",
-      "line": 7803,
+      "line": 7805,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/pending/{request_id}/import-wav/{pid}",
       "shape_sha256": "7431b70c8a6134a3a7be965940274af38522df6e79b6fd5b17c38b8463ebd9f1",
@@ -6890,7 +6923,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_import_discovered_wav",
-      "line": 7851,
+      "line": 7853,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/remote-history/{kind}/import-wav/{request_id}/{pid}",
       "shape_sha256": "30f1873c68e24f33b7575b18e05cfc1845a2ff75a0ea24dd94d172cccb30e948",
@@ -6904,7 +6937,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_import_recovered_json",
-      "line": 7890,
+      "line": 7892,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/pending/{request_id}/import-json/{pid}",
       "shape_sha256": "e9caeb213be4602c5b2ea98b84c561c45b158bcca294a5988a0c61f7dedd0e8a",
@@ -6918,7 +6951,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_import_recovered_stems",
-      "line": 7982,
+      "line": 7984,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/pending/{request_id}/import-stems/{pid}",
       "shape_sha256": "802eb56742f1cf640c2bd08da6c7531ef55e125a064910f02a840abf4a05ae9f",
@@ -6932,7 +6965,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_import_discovered_json",
-      "line": 8104,
+      "line": 8106,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/remote-history/{kind}/import-json/{request_id}/{pid}",
       "shape_sha256": "373f4dc3a186ec9c837bdb47e7d2e6a035453189615881597229d3c54654e94e",
@@ -6946,7 +6979,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_import_discovered_stems",
-      "line": 8114,
+      "line": 8116,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/remote-history/{kind}/import-stems/{request_id}/{pid}",
       "shape_sha256": "9f5a7c9d0d021264dbf86eb0bfa79c55cfada59bad28370764cea94a312fdf68",
@@ -6960,7 +6993,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_workers_configure",
-      "line": 8120,
+      "line": 8122,
       "kind": "http_entry",
       "route": "/api/native/ai-workers/settings",
       "shape_sha256": "7b2a496c35e9f5b43a49f3f317e41e5bff3e906d83879c8d55638ae5362ac766",
@@ -6974,7 +7007,7 @@
     {
       "path": "app/main.py",
       "function": "desktop_ace_connection",
-      "line": 8131,
+      "line": 8133,
       "kind": "http_entry",
       "route": "/api/ai-arranger/desktop-ace/connection",
       "shape_sha256": "d2a06e7e21673471824f1ee5d853953448db48ace3daae130f79f1dddb16496e",
@@ -6988,7 +7021,7 @@
     {
       "path": "app/main.py",
       "function": "desktop_ace_install",
-      "line": 8143,
+      "line": 8145,
       "kind": "http_entry",
       "route": "/api/ai-arranger/desktop-ace/install",
       "shape_sha256": "a9fdf2ac4b70dcf44c75c5b144b1808bc1cca729febba454f660d7b4a403771f",
@@ -7002,7 +7035,7 @@
     {
       "path": "app/main.py",
       "function": "desktop_ace_start",
-      "line": 8152,
+      "line": 8154,
       "kind": "http_entry",
       "route": "/api/ai-arranger/desktop-ace/start",
       "shape_sha256": "0763861f19727c8f93dedc28cc040aa66bceb65d38f9ea6f0aac971081be9e20",
@@ -7016,7 +7049,7 @@
     {
       "path": "app/main.py",
       "function": "desktop_ace_stop",
-      "line": 8172,
+      "line": 8174,
       "kind": "http_entry",
       "route": "/api/ai-arranger/desktop-ace/stop",
       "shape_sha256": "26ada90c20cf5278faaab001e3f00ebbf06c48d9230b989feafa2d453839a315",
@@ -7030,7 +7063,7 @@
     {
       "path": "app/main.py",
       "function": "desktop_ace_test",
-      "line": 8178,
+      "line": 8180,
       "kind": "http_entry",
       "route": "/api/ai-arranger/desktop-ace/test",
       "shape_sha256": "2b9a6849b0d56b251a885f780df8422b7d0d810f5048e221bbb3a9a31adce866",
@@ -7044,7 +7077,7 @@
     {
       "path": "app/main.py",
       "function": "recovered_stem_orphans_review",
-      "line": 8189,
+      "line": 8191,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/recovered-stem-orphans",
       "shape_sha256": "16850ae5c9c928c68837571b575b19a02d65e2e6a7e1176d1631ae343a3d9ccb",
@@ -7058,7 +7091,7 @@
     {
       "path": "app/main.py",
       "function": "recovered_stem_quarantine_review",
-      "line": 8198,
+      "line": 8200,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/recovered-stem-orphans/quarantine",
       "shape_sha256": "815eb6b32db727505f82ef2ad772871f6d7a566dd16da4a9163967abf9628b2d",
@@ -7072,7 +7105,7 @@
     {
       "path": "app/main.py",
       "function": "recovered_stem_quarantine_restore",
-      "line": 8207,
+      "line": 8209,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/recovered-stem-orphans/restore",
       "shape_sha256": "311a65085e63d60f6a5ef5658e7f257a765387cd1501fcf06c23e32483964282",
@@ -7086,7 +7119,7 @@
     {
       "path": "app/main.py",
       "function": "recovered_stem_orphans_quarantine",
-      "line": 8222,
+      "line": 8224,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/recovered-stem-orphans/quarantine",
       "shape_sha256": "8d6c6651279acc359b3ac16f742887f12dbaa5a060f3999da3f7c41a7612e304",
@@ -7100,7 +7133,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_account_status",
-      "line": 8237,
+      "line": 8239,
       "kind": "http_entry",
       "route": "/api/native/ai-account",
       "shape_sha256": "780ede864dee143a982f94c6ca40cd9b1f3cff5b49dea70f96042ff856cd8bc1",
@@ -7114,7 +7147,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_account_connect",
-      "line": 8244,
+      "line": 8246,
       "kind": "http_entry",
       "route": "/api/native/ai-account/connect",
       "shape_sha256": "181b6fa1b628c9a7ed04266fd21966ed91c2aedee55a7e363cfeed9e062d8008",
@@ -7128,7 +7161,7 @@
     {
       "path": "app/main.py",
       "function": "native_ai_account_poll",
-      "line": 8252,
+      "line": 8254,
       "kind": "http_entry",
       "route": "/api/native/ai-account/poll",
       "shape_sha256": "c103ef611b3233e61fa2a133d81879032d93d514ff9b048dd57ebf7e2b2b3fc7",
@@ -7142,7 +7175,7 @@
     {
       "path": "app/main.py",
       "function": "admin_social_login_docs",
-      "line": 8268,
+      "line": 8270,
       "kind": "http_entry",
       "route": "/docs/admin/social-login",
       "shape_sha256": "02ba275b09a6d7fc11203bf6cadf74fae939c8f0a839049802eaedf97e562da0",
@@ -7156,7 +7189,7 @@
     {
       "path": "app/main.py",
       "function": "timeline_trim",
-      "line": 8278,
+      "line": 8280,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/timeline-trim",
       "shape_sha256": "386966b9d751949e289a32b8b5ced4bac871e80afc1bb9ccc53c0522df7e83b6",
@@ -7170,7 +7203,7 @@
     {
       "path": "app/main.py",
       "function": "metronome_insert",
-      "line": 8297,
+      "line": 8299,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metronome-insert",
       "shape_sha256": "b6dab66c4a59c593a4eb46a3bf8ef852d5f37ece9ae353f899e76da1036310fe",
@@ -7184,7 +7217,7 @@
     {
       "path": "app/main.py",
       "function": "configure_metronome_grid",
-      "line": 8318,
+      "line": 8320,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/metronome-grid",
       "shape_sha256": "c68c73c36efcad807e8ca42e324805ca03118ca4fbbd2f6a00a072f0d3f6d915",
@@ -7198,7 +7231,7 @@
     {
       "path": "app/main.py",
       "function": "vst3_docs_it",
-      "line": 8368,
+      "line": 8370,
       "kind": "http_entry",
       "route": "/docs/user/vst3",
       "shape_sha256": "309dc5d2beb748cf671511af7056d9b1b25b3afe9928810fb58a63fb4e1c3407",
@@ -7212,7 +7245,7 @@
     {
       "path": "app/main.py",
       "function": "vst3_docs_en",
-      "line": 8373,
+      "line": 8375,
       "kind": "http_entry",
       "route": "/docs/user/vst3/en",
       "shape_sha256": "6adfdeb3bd846b3ee95fe19777086468ff52165a1941bc86ff7a3185838452d6",
@@ -7350,8 +7383,21 @@
     },
     {
       "path": "app/midi_routes.py",
+      "function": "arrangement_import",
+      "line": 142,
+      "kind": "http_entry",
+      "route": "/api/projects/{pid}/midi/arrangement",
+      "shape_sha256": "57b76d242876c4941938239557d90e7ce70c50a9b6874a6b0d032d88ae879a59",
+      "family": "web_project",
+      "boundary": "Authenticated and revision-bound project MIDI publication. Only client-generated notes and validated configuration are persisted.",
+      "evidence": [
+        "tests/test_arranger_blocks.py"
+      ]
+    },
+    {
+      "path": "app/midi_routes.py",
       "function": "alternatives",
-      "line": 226,
+      "line": 257,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi/alternatives",
       "shape_sha256": "9579aabe74d9ee35b63fb6ad2f945050d12adc46aafc98decb3780e90b92a6bb",
@@ -7365,7 +7411,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "import_alternative",
-      "line": 232,
+      "line": 263,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi/alternatives/{part_id}/import",
       "shape_sha256": "1e7b8666f5aa2e276ce3d4405a224a8d2b3e47072648185b8ffbcdba95ee2e29",
@@ -7379,7 +7425,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "create",
-      "line": 243,
+      "line": 274,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi",
       "shape_sha256": "5a99d426e960a322480c906c1dadfe90bfe35a4775525cb69140a4e375726fec",
@@ -7393,7 +7439,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "import_file",
-      "line": 248,
+      "line": 279,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi/import",
       "shape_sha256": "395eb1374c79050237921ca73aa5b671aa9a21f3130129f66c8b66c2405f72f1",
@@ -7407,7 +7453,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "edit",
-      "line": 284,
+      "line": 315,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi/{tid}",
       "shape_sha256": "76d2d96ae66e65b8f49b9e869686645f814c2f3eb57f1c52f33bcd78680b7cf0",
@@ -7421,7 +7467,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "export",
-      "line": 296,
+      "line": 327,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi/{tid}/export",
       "shape_sha256": "9aaaa3e0df0b8dfa5d7535e4d6f415680809aa03d975e29d15e4a77782bffc98",
@@ -7435,7 +7481,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "export_project",
-      "line": 309,
+      "line": 340,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/midi/export",
       "shape_sha256": "a570f97574fd1b0ede55ba7f074373732a6333560e4bb53dd94559750b86bd52",
@@ -7449,7 +7495,7 @@
     {
       "path": "app/midi_routes.py",
       "function": "instruments",
-      "line": 317,
+      "line": 348,
       "kind": "http_entry",
       "route": "/api/midi/instruments",
       "shape_sha256": "4364974a61ba85c4a0bab9b593cbcfd84bda1ee45955b215275a65273bd25fa5",
@@ -10744,7 +10790,7 @@
     {
       "path": "app/studio_catalog.py",
       "function": "run",
-      "line": 139,
+      "line": 148,
       "kind": "process_boundary",
       "call": "subprocess.Popen",
       "shape_sha256": "7a93b464880b132a6d4e88552f1cc11e144005f5e3cc6f2f80253b24ad7ad9a7",
@@ -10758,7 +10804,7 @@
     {
       "path": "app/studio_catalog.py",
       "function": "test_basic_pitch",
-      "line": 184,
+      "line": 193,
       "kind": "process_boundary",
       "call": "subprocess.Popen",
       "shape_sha256": "3beb6f0f0ad4be8f9efe21d5b561893683b6a64153dce9cf1f732133eba09935",
@@ -10847,7 +10893,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "capabilities",
-      "line": 284,
+      "line": 296,
       "kind": "http_entry",
       "route": "/api/ai/studio/capabilities",
       "shape_sha256": "1c7d040c55d4b8e42e07ee34db133d4577a16e6ac4a4c8bf83d7b6fc731eb9e0",
@@ -10861,8 +10907,21 @@
     },
     {
       "path": "app/studio_jobs.py",
+      "function": "vocal_score",
+      "line": 308,
+      "kind": "http_entry",
+      "route": "/api/projects/{pid}/ai-studio/vocal-score",
+      "shape_sha256": "230bab3394cac65cd668501d7754f2dda13e96ea76a25291b8dc8888b2fc8020",
+      "family": "web_project",
+      "boundary": "Authenticated project score for the vocalist editor. Reads existing project MIDI under the request actor.",
+      "evidence": [
+        "app/studio_jobs.py"
+      ]
+    },
+    {
+      "path": "app/studio_jobs.py",
       "function": "start",
-      "line": 296,
+      "line": 319,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs",
       "shape_sha256": "bdefa8ea70d0016954aa8b8be682675d8a9e128080d5d59c71ef6423722ccdc2",
@@ -10877,7 +10936,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "status",
-      "line": 421,
+      "line": 455,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}",
       "shape_sha256": "3061448761fcbbd311a96260de765b000c8fed7cae08ae0579cf3e1a6faf52f4",
@@ -10892,7 +10951,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "cancel",
-      "line": 429,
+      "line": 463,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/cancel",
       "shape_sha256": "2cfe4585f988316dc1fbbfb09c3d3196214d0daa586fe7acd61d16e46769678d",
@@ -10907,7 +10966,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "result",
-      "line": 435,
+      "line": 469,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/result",
       "shape_sha256": "11fb848c6901bdaaaaca32fc11861a50d73864a8f7b652063485b24b58c193c6",
@@ -10922,7 +10981,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "import_result",
-      "line": 441,
+      "line": 475,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/import",
       "shape_sha256": "5483a64318f6fb29c56fa60f42b25efe3a243fd7d90110f2b94ebf3fa631cf72",
@@ -10936,8 +10995,21 @@
     },
     {
       "path": "app/studio_jobs.py",
+      "function": "vocal_preview",
+      "line": 490,
+      "kind": "http_entry",
+      "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/vocal.wav",
+      "shape_sha256": "0ea511c1640b3974f535ddd35808698655be164c125f8d0c5632df01310e943f",
+      "family": "web_project",
+      "boundary": "Actor-bound job preview returns the existing rendered WAV. The preview does not dispatch a new worker.",
+      "evidence": [
+        "app/studio_jobs.py"
+      ]
+    },
+    {
+      "path": "app/studio_jobs.py",
       "function": "download_artifacts",
-      "line": 456,
+      "line": 500,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/artifacts.zip",
       "shape_sha256": "2a772298c502b10c0a27047a6a15fe05c28f3aa3bbd100748fe6af6fa059e80d",
@@ -10952,7 +11024,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "diagnostics_zip",
-      "line": 475,
+      "line": 519,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/diagnostics.zip",
       "shape_sha256": "cb3cf0cd560ba6de578509bf40a305f3b1ae30ef39b6b849a736449ce3e8ae3b",
@@ -10967,7 +11039,7 @@
     {
       "path": "app/studio_jobs.py",
       "function": "diagnostics",
-      "line": 488,
+      "line": 532,
       "kind": "http_entry",
       "route": "/api/projects/{pid}/ai-studio/jobs/{job_id}/diagnostics",
       "shape_sha256": "9310b0a17ca8c1ddad02c3956c82ae08cec29e05e71d0abfcd6c2418951cf356",
@@ -11098,9 +11170,74 @@
       ]
     },
     {
+      "path": "app/vocal_studio.py",
+      "function": "index",
+      "line": 63,
+      "kind": "http_entry",
+      "route": "/",
+      "shape_sha256": "250129b3ee218bc57ed4b0b91f222a8ac6c9dfa3439067b8e2fc927ecf155530",
+      "family": "non_inference",
+      "boundary": "Standalone session page served on loopback. No checkpoint selection or inference.",
+      "evidence": [
+        "tests/test_vocal_studio.py"
+      ]
+    },
+    {
+      "path": "app/vocal_studio.py",
+      "function": "asset",
+      "line": 67,
+      "kind": "http_entry",
+      "route": "/static/{name}",
+      "shape_sha256": "de3a702e20b79f23a2f9b2649966deff3421bf0587550507b5d6673b8b71f6ab",
+      "family": "non_inference",
+      "boundary": "Standalone static resource allowlist. No local paths, weights or model processes are supplied by the caller.",
+      "evidence": [
+        "tests/test_vocal_studio.py"
+      ]
+    },
+    {
+      "path": "app/vocal_studio.py",
+      "function": "voices",
+      "line": 81,
+      "kind": "http_entry",
+      "route": "/local/voices",
+      "shape_sha256": "49289fbd6beea1b7fd4064ee57d8ce2d252ad5a2698f01e13be95478e13bbf57",
+      "family": "native_local",
+      "boundary": "Token-protected local guide voice metadata with private profile restrictions on rendering.",
+      "evidence": [
+        "tests/test_vocal_studio.py"
+      ]
+    },
+    {
+      "path": "app/vocal_studio.py",
+      "function": "midi",
+      "line": 98,
+      "kind": "http_entry",
+      "route": "/local/midi",
+      "shape_sha256": "07fda47edf7a358712063d33af5d4b386b4ae2d58aa80aea11e3fde3f6791022",
+      "family": "native_local",
+      "boundary": "Local MIDI parsing in a token-bound Studio session, without a model backend.",
+      "evidence": [
+        "tests/test_vocal_studio.py"
+      ]
+    },
+    {
+      "path": "app/vocal_studio.py",
+      "function": "sing",
+      "line": 110,
+      "kind": "http_entry",
+      "route": "/local/render",
+      "shape_sha256": "c482bbc9ad52fa4d5a22534c33478e7eba60de3f12529d4874f89d50802f8c0c",
+      "family": "native_local",
+      "boundary": "Local guide synthesis validates the score and voice settings. Current rights checked again by the synthesis backend.",
+      "evidence": [
+        "tests/test_studio_performance.py"
+      ]
+    },
+    {
       "path": "app/vocal_synthesis.py",
       "function": "render",
-      "line": 163,
+      "line": 185,
       "kind": "inference_call",
       "call": "neural_vocal_adapter.render_neural",
       "shape_sha256": "8d2e8ca9d19bbe45254044e3cba60e9a5f79bb658fbdf547b2443dbd1747151a",
@@ -11234,7 +11371,7 @@
     {
       "path": "native/mta_audio_editor_native.py",
       "function": "read_clipboard",
-      "line": 341,
+      "line": 351,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "469d2be5e34b72655f49afd9d5c3d6e0e8c4b75f558784bc0a88c07933b1ed2e",
@@ -11248,7 +11385,7 @@
     {
       "path": "native/mta_audio_editor_native.py",
       "function": "read_clipboard",
-      "line": 372,
+      "line": 382,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "33d775d8e8c7ec12047b79a658c294c0e8c34f8cf7bad4ecfbefc789cf3c11b6",
@@ -11257,6 +11394,19 @@
       "evidence": [
         "docs/validation/r210/ci-4c3c73a-observation.json",
         "docs/security/SERVICE_ADMISSION_REVIEW_R210.json"
+      ]
+    },
+    {
+      "path": "native/nc_acceptance.py",
+      "function": "submit",
+      "line": 55,
+      "kind": "inference_call",
+      "call": "app.ai_remote_client.infer_audio",
+      "shape_sha256": "0be71ca3a42d813df4086026b56f8bea099b4a270dfd26726a223f4ff763c157",
+      "family": "native_remote",
+      "boundary": "One-use native diagnostic with a local HTTPS peer. No real account, commercial backend, paid work or automatic fallback.",
+      "evidence": [
+        ".github/rc/native_nc.py"
       ]
     },
     {

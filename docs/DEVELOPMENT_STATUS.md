@@ -1,3 +1,13 @@
+# 29 December 2026 · MTA-33–37 · 38/41 (92.7%) · PRE-RC
+
+[Baseline a336d02](https://github.com/desalvo/mta-audio-editor/commit/a336d027228297ddd19a574583d2572008d3fb53) · [Results and reproduction / Prove e ripetizione](validation/r210/rc-music/README.md) · [Roadmap](MTA_ROADMAP_IT_EN.md)
+
+819 local pytest passes. Separate IT/EN Chromium auditions verified 7/8 at 108 BPM within a 4/4 project, section regeneration, preset reload and conductor events. Source diagnostic passed eight checks. The production image workflow, installed desktop matrix and physical targets need separate evidence. Two independent AI reviews accepted the private F6 inventory only. Reopen before changing assets. No tag or deployment.
+
+I manuali utente descrivono **Metro, tempo e rigenerazione** a pagina 7 in italiano e 6 in inglese. Entrambi i manuali amministratore spiegano il profilo privato a pagina 6. Per riprendere verificare F4, F5 e G6 sul commit corrente. I resoconti sotto sono storici.
+
+---
+
 # 29 December 2026 · MTA-26/27/30/31/32 · PRE-RC
 
 [Baseline bdb6a07](https://github.com/desalvo/mta-audio-editor/commit/bdb6a0732625915dda7d4f90a670811aafecad8c) · [Instructions / Istruzioni](VOCAL_STUDIO_IT_EN.md) · [Artist comparisons / Confronto artisti](ARRANGER_ARTISTS_IT_EN.md)

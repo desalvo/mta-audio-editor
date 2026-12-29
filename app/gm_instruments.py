@@ -20,6 +20,9 @@ LIMITS = {'program': (0, 127), 'bank': (0, 16383), 'gain': (0, 5), 'polyphony': 
 
 
 def library_path():
+    from .rc_profile import locked
+    if locked() and os.getenv('MTA_FLUIDSYNTH_LIBRARY'):
+        raise ValueError('Custom libraries outside reviewed private RC profile')
     configured = os.getenv('MTA_FLUIDSYNTH_LIBRARY', '')
     if configured:
         path = Path(configured)
@@ -30,6 +33,11 @@ def library_path():
 
 
 def bank_path(bank_id):
+    from . import rc_profile
+    if rc_profile.locked():
+        rc_profile.require_private()
+        if bank_id!='fluidr3-gm':
+            raise ValueError('Unreviewed RC soundbank')
     if bank_id != 'fluidr3-gm':
         from .gm_banks import bank_path as reviewed_bank
         return reviewed_bank(bank_id)
@@ -45,6 +53,9 @@ def bank_path(bank_id):
             with path.open('rb') as stream:
                 header = stream.read(12)
             if header[:4] == b'RIFF' and header[8:] == b'sfbk':
+                if rc_profile.locked():
+                    rc_profile.verify(path.parent,rc_profile.GM)
+                    return path.resolve()
                 info=path.stat()
                 if _digest(str(path),info.st_size,info.st_mtime_ns)!='74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0':
                     raise ValueError('FluidR3 GM checksum mismatch; use the reviewed 3.1 soundbank')

@@ -308,6 +308,8 @@ def _lead_backing_catalog() -> dict:
 
 def _start_kara_checkpoint_repair() -> None:
     """Optional, licensed and non-blocking checkpoint integrity repair at startup."""
+    from .rc_profile import locked
+    if locked():return
     if os.getenv('MTA_UVR_KARA2_AUTO_REPAIR', '1').lower() in {'0', 'false', 'no', 'off'}:
         return
     def repair() -> None:

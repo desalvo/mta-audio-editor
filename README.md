@@ -2,7 +2,9 @@
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**29 December 2026 · 37/41 required criteria (90.2%).** A6 is optional for RC and production. F4, F5, F6 and G6 remain open. [Release scope and Pillow risk](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [16 December evidence](docs/RC_TARGETS_20261216_IT_EN.md).
+**29 December 2026 · 38/41 required criteria (92.7%).** A6 is optional for RC and production. F6 covers the reviewed private installation. F4, F5 and G6 remain open. [Release scope and Pillow risk](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [16 December evidence](docs/RC_TARGETS_20261216_IT_EN.md).
+
+**Project → Arrange from guide → Form → Blocks** · [Meter, local BPM, lyrics and section regeneration](docs/VOCAL_STUDIO_IT_EN.md) · [Private RC profile](docs/validation/r210/rc-music/README.md)
 
 Optional [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 integration for private local use. Disabled by default. See [setup and licensing](docs/VOCAL_STUDIO_IT_EN.md).
 

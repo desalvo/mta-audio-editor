@@ -172,12 +172,12 @@
         b.setAttribute("aria-pressed", String(b.dataset.voice === id));
       clearAudio();
     }
-    const guideBars = () =>
+    const guideBars = (meter) =>
       Math.max(
         1,
         Math.ceil(
           (((notes.at(-1)?.start_ms || 0) + (notes.at(-1)?.duration_ms || 0)) * Number($("bpm").value)) /
-            240000 -
+            (60000 * MtaSolos.meterInfo(meter).quarters) -
             1e-8,
         ),
       );
@@ -750,12 +750,20 @@
         const first = meta.blocks?.findIndex((b) => b.lead && !b.guide?.length);
         const bars =
           meta.form === "blocks"
-            ? meta.blocks.slice(0, Math.max(first, 0)).reduce((sum, b) => sum + b.units, 0)
+            ? meta.blocks
+                .slice(0, Math.max(first, 0))
+                .reduce(
+                  (sum, b) =>
+                    sum +
+                    (b.units * MtaSolos.meterInfo(b.meter).quarters * meta.bpm) / (4 * (b.tempo ?? meta.bpm)),
+                  0,
+                )
             : meta.form === "develop"
               ? 2
               : 0;
         const intro = (bars * 240000) / meta.bpm;
         const localOnly = meta.form === "blocks" && first === -1;
+        const scale = meta.bpm / (meta.blocks?.[first]?.tempo ?? meta.bpm);
         const phrase = localOnly
           ? meta.main_guide?.map(([pitch, start_ms, duration_ms]) => ({
               pitch,
@@ -768,8 +776,8 @@
           phrase?.length !== notes.length ||
           phrase.some(
             (n, i) =>
-              Math.abs(n.start_ms - meta.start - intro - notes[i].start_ms) > 0.1 ||
-              Math.abs(n.duration_ms - notes[i].duration_ms) > 0.1,
+              Math.abs(n.start_ms - meta.start - intro - notes[i].start_ms * scale) > 0.1 ||
+              Math.abs(n.duration_ms - notes[i].duration_ms * scale) > 0.1,
           )
         ) {
           status(
@@ -891,6 +899,11 @@
               s.name +
               " (" +
               s.bars +
+              " · " +
+              s.meter +
+              " · " +
+              s.tempo +
+              " BPM" +
               ")" +
               (s.method === "fallback" ? T(" [pattern fallback]", " [pattern di riserva]") : ""),
           )
@@ -953,6 +966,7 @@
             singer: voice,
             ensemble: bandReady ? Array.from({ length: 8 }, (_, i) => $("seat" + i).value) : [],
             doubled: $("double").checked,
+            lead_lyrics: songResult.leadLyrics,
             choir_lyrics: songResult.choirLyrics,
             duet_lyrics: songResult.duetLyrics,
             replace: $("action").value ? savedVersions[$("version").selectedIndex]?.music_result_id : "",
@@ -1287,7 +1301,9 @@
           Array.isArray(track.music_generation.lyrics) &&
           track.music_generation.lyrics.length
         ) {
-          const prior = track.music_generation.lyrics;
+          const prior = track.music_generation.lead_lyrics?.length
+            ? track.music_generation.lead_lyrics
+            : track.music_generation.lyrics;
           lyrics = notes.map((n, i) => prior[i % prior.length]);
           $("text").value = lyrics.join(" ");
           if (track.music_generation.singer && bandReady && !draft)

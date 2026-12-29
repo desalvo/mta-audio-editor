@@ -117,4 +117,72 @@ for (const invalid of [
   },
 ])
   assert.throws(() => run(invalid));
+const { flashScore } = require("../app/static/vocal_flash.js");
+const signatures = ["2/4", "3/4", "4/4", "5/4", "5/8", "6/8", "7/8", "9/8", "12/8"];
+const varied = signatures.map((meter, i) => ({
+  ...verse,
+  meter,
+  words: "lu " + i,
+  duet: "harmony",
+  choir: true,
+  units: 2,
+}));
+const series = develop({ ...base, blocks: varied, choir: "jazz" });
+const score = flashScore(series),
+  binary = Buffer.from(midiFile(series));
+let time = 0;
+for (const [i, m] of signatures.entries()) {
+  const [n, d] = m.split("/").map(Number);
+  assert.equal(series.sections[i].start_ms, time);
+  assert.equal(series.barStarts[2 * i], time);
+  assert.equal(series.barStarts[2 * i + 1], time + (2000 * n) / d);
+  assert.ok(score.includes("M:" + m));
+  assert.ok(binary.includes(Buffer.from([255, 88, 4, n, Math.log2(d)])));
+  assert.equal(series.leadLyrics[2 * i + 1], String(i));
+  assert.equal(series.duetLyrics[2 * i + 1], String(i));
+  time += (4000 * n) / d;
+}
+assert.equal(series.duration, time);
+for (const p of series.parts)
+  for (const n of p.notes) assert.ok(n.duration_ms > 0 && n.start_ms + n.duration_ms <= time + 0.01);
+const directed = {
+  ...verse,
+  meter: "7/8",
+  direction: "crescendo sincopato aperta",
+  units: 4,
+  chords: "Am7 D7",
+};
+const take = run(directed),
+  next = run({ ...directed, revision: 1 });
+assert.deepEqual(next.chart, take.chart);
+assert.deepEqual(next.parts[0], take.parts[0]);
+assert.notDeepEqual(next.parts, take.parts);
+assert.deepEqual(run({ ...directed, direction: "build syncopated open" }), take);
+assert.notDeepEqual(run({ ...directed, direction: "arpeggio leggero" }).parts, take.parts);
+for (const m of signatures)
+  for (const program of programs) {
+    const piece = run({ ...solo, meter: m, solo: option(program) });
+    for (const p of piece.parts)
+      for (const n of p.notes)
+        assert.ok(n.duration_ms > 0 && n.start_ms + n.duration_ms <= piece.duration + 0.01);
+  }
+for (const invalid of [{ meter: "1/0" }, { revision: -1 }, { direction: [] }, { words: "+ la" }])
+  assert.throws(() => run({ ...verse, ...invalid }));
+const moving = develop({
+  ...base,
+  blocks: [{ ...verse, tempo: 60, meter: "3/4" }, { ...verse, tempo: 150, meter: "7/8" }, verse],
+});
+assert.deepEqual(moving.barStarts, [0, 3000, 4400]);
+assert.equal(moving.duration, 6400);
+assert.deepEqual(
+  moving.sections.map((s) => s.start_quarters),
+  [0, 3, 6.5],
+);
+assert.deepEqual(
+  moving.parts.find((p) => p.id === "lead").notes.map((n) => n.duration_ms),
+  [1780, 712, 890],
+);
+assert.ok(flashScore(moving).includes("Q:1/4=150"));
+assert.ok(Buffer.from(midiFile(moving)).includes(Buffer.from([255, 81, 3, 6, 26, 128])));
+for (const tempo of [39, 241, "80", 0]) assert.throws(() => run({ ...verse, tempo }));
 console.log(JSON.stringify({ generated, programs }));

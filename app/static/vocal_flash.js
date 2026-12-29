@@ -1,20 +1,28 @@
 /* Local score interchange and song controls. No hosted provider. */
 "use strict";
 function flashScore(song) {
-  const ticks = 32;
-  const bars = song.chart.map(() => Array(ticks).fill(null));
+  const quantize = (ms) => {
+    const s = song.sections.findLast((x) => x.start_ms <= ms);
+    return Math.round(
+      8 *
+        (s?.start_quarters == null
+          ? (ms * song.bpm) / 60000
+          : s.start_quarters + ((ms - s.start_ms) * s.tempo) / 60000),
+    );
+  };
+  const offsets = song.chart.map((_, i) => quantize(song.barStarts?.[i] ?? i * song.bar));
+  const timeline = Array(quantize(song.duration ?? song.chart.length * song.bar)).fill(null);
   const lead = song.parts.find((p) => p.id === "lead");
-  const quantize = (ms) => Math.round((ms * ticks) / song.bar);
   for (const n of lead.notes) {
     const from = quantize(n.start_ms),
       end = Math.max(from + 1, quantize(n.start_ms + n.duration_ms));
-    if (end > bars.length * ticks) throw Error("ABC: note outside score");
+    if (end > timeline.length) throw Error("ABC: note outside score");
     for (let i = from; i < end; i++) {
-      const bar = bars[Math.floor(i / ticks)];
-      if (bar[i % ticks]) throw Error("ABC: increase note spacing / distanzia le note");
-      bar[i % ticks] = n;
+      if (timeline[i]) throw Error("ABC: increase note spacing / distanzia le note");
+      timeline[i] = n;
     }
   }
+  const bars = offsets.map((from, i) => timeline.slice(from, offsets[i + 1] ?? timeline.length));
   const pitch = (p) => {
     const token = ["=C", "^C", "=D", "^D", "=E", "=F", "^F", "=G", "^G", "=A", "^A", "=B"][p % 12],
       octave = Math.floor(p / 12) - 5;
@@ -22,15 +30,18 @@ function flashScore(song) {
   };
   const lines = [
     "X:1",
-    "M:4/4",
+    "M:" + (song.barMeters?.[0] ?? "4/4"),
     "L:1/32",
-    "Q:1/4=" + Math.round(song.bpm),
+    "Q:1/4=" + Math.round(song.sections[0]?.tempo ?? song.bpm),
     'V: Vocal clef=treble name="Vocal Melody"',
     "K:" + song.key,
   ];
   bars.forEach((bar, i) => {
-    const section = song.sections.find((s) => quantize(s.start_ms) === i * ticks);
+    const ticks = bar.length;
+    const section = song.sections.find((s) => quantize(s.start_ms) === offsets[i]);
     if (section) lines.push("% " + section.name, "V: Vocal");
+    if (i && song.barMeters?.[i] !== song.barMeters?.[i - 1]) lines.push("M:" + song.barMeters[i]);
+    if (i && section?.tempo) lines.push("Q:1/4=" + Math.round(section.tempo));
     let row = '"' + song.chart[i] + '"';
     for (let j = 0, k; j < ticks; j = k) {
       const note = bar[j];

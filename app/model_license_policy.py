@@ -244,6 +244,8 @@ def authorize_remote_execution(kind, plan):
 
 
 def evaluate(kind,plan):
+    from .rc_profile import check_plan
+    check_plan(kind,plan)
     from .model_selectors import validate_selection
     validate_selection(kind,plan)
     primary=evaluate_model(selected(kind,plan));decisions=[primary];asset_ids=[];inventories=[]
@@ -289,6 +291,11 @@ def evaluate_singing_components():
 
 def evaluate_model(model_id):
     if not isinstance(model_id,str) or not model_id:raise LicenseDenied('Invalid model permission identity')
+    from . import rc_profile
+    if rc_profile.locked():
+        rc_profile.require_private()
+        if model_id not in rc_profile.ALLOWED:
+            raise LicenseDenied('Model outside reviewed private RC profile: '+model_id)
     known=CATALOG.get(model_id,('Unreviewed model/weights','disabled',''))
     custom=overrides().get(model_id,{})
     if not isinstance(custom,dict):raise LicenseDenied('Invalid model license review')
@@ -319,6 +326,8 @@ def evaluate_model(model_id):
     from .service_regime import current_regime, Regime
     if current_regime() == Regime.COMMERCIAL and mode == 'free_only':
         raise LicenseDenied('Free-only model is not authorized for the commercial service: '+model_id)
+    if rc_profile.locked() and mode!='free_only':
+        raise LicenseDenied('Private RC profile requires free-only admission')
     if mode=='disabled':raise LicenseDenied('Model disabled pending license review: '+model_id+'. Contact the administrator; cost recovery alone does not grant permission.')
     if custom:_require_recorded_review(model_id,custom)
     source=custom.get('evidence_url') or known[2]

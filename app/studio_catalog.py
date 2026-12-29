@@ -36,6 +36,10 @@ def receipt():
 
 
 def python_for(kind):
+    from .rc_profile import locked
+    if locked():
+        if getattr(sys,'frozen',False) or kind not in {'vocal-synthesis','vocal-harmony'}:return None
+        return sys.executable
     if kind=='audio-to-midi-transkun':
         from .studio_asset_registry import catalog as managed
         return sys.executable if any(a.get('kind')=='transkun' and a.get('admitted') for a in managed()) else None

@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "bdb6a0732625915dda7d4f90a670811aafecad8c",
+  "baseline_source_commit": "a336d027228297ddd19a574583d2572008d3fb53",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Independent harmony and melody for all nine block types. Local statistical AI, guided solos, instrumental fills and explicit or fallback original patterns. Genre and artist controls stay independent. IT/EN manuals updated. 81 targeted checks passed including 1,848 style and instrument pairs. A6 optional. Unfixed Pillow exception remains conditional.",
-  "progress_percent": 90.2,
-  "progress_basis": "37/41 required criteria, 5/7 areas. Owner excluded A6 on 2026-12-29. No additional test credit.",
-  "ci_status": "bdb6a07 passed audit, CodeQL and eight native matrix jobs. Check full CI on the new main SHA. No releases or deployment.",
+  "summary": "Nine meters, section tempo, syllables, controlled IT/EN directions, regeneration and MIDI conductor changes. 819 local pytest passes. F6 accepted for the reviewed private inventory only. F4, F5 and G6 remain open.",
+  "progress_percent": 92.7,
+  "progress_basis": "38/41 required criteria, 5/7 areas. F6 accepted for the inspected private installation. A6 optional.",
+  "ci_status": "a336d02 passed dependency audit, CodeQL and eight offline jobs. Verify the new full CI, including Windows, macOS and Linux NC installer tests. No tag or publication.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -27,7 +27,12 @@
     "tests/test_arranger_solos.py",
     "tests/arranger_solos.cjs",
     "app/static/vocal_solos.js",
-    "https://github.com/desalvo/mta-audio-editor/actions/runs/52552858337/job/162599715408"
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52552858337/job/162599715408",
+    "docs/validation/r210/rc-music/README.md",
+    "docs/validation/r210/rc-music/F6.json",
+    "docs/validation/r210/rc-music/native-source.json",
+    "tests/test_rc_private_music.py",
+    ".github/rc/native_nc.py"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -36,7 +41,12 @@
     "docs/RC_EXECUTION_STRATEGY_R210.json",
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/ARRANGER_ARTISTS_IT_EN.md",
-    "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md"
+    "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
+    "docs/validation/r210/rc-music/README.md",
+    "docs/validation/r210/rc-music/F6.json",
+    "docs/validation/r210/rc-music/installed.json",
+    "docs/validation/r210/rc-music/f6_first.md",
+    "docs/validation/r210/rc-music/f6_second.md"
   ],
   "library_backup_filename": "MTA-Audio-Editor-HANDOFF-GitHub.md"
 }

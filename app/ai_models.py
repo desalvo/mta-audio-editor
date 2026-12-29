@@ -107,6 +107,8 @@ def _isolated_model_python(kind):
 
 
 def _isolated_model_download(python, kind, model_id, model_dir=None):
+    from .rc_profile import locked
+    if locked():raise ValueError('Unreviewed RC model download')
     import subprocess
     from .ai_execution_policy import isolated_env
     result = subprocess.run([python, '-I', str(Path(__file__).with_name('ai_model_download.py')),
@@ -163,6 +165,8 @@ def lyrics_catalog(*, native: bool = False) -> dict:
 
 
 def download_lyrics_model(model_id: str, *, native: bool = False) -> dict:
+    from .rc_profile import locked
+    if locked():raise ValueError('Unreviewed RC model download')
     if not any(x["id"]==model_id for x in LYRICS_MODELS):
         raise ValueError("unsupported lyrics model")
     python = None if native else _isolated_model_python('whisper')
@@ -296,6 +300,8 @@ def _cache_snapshot() -> set[str]:
 
 
 def download_chord_model(model_id: str, *, native: bool = False) -> dict:
+    from .rc_profile import locked
+    if locked():raise ValueError('Unreviewed RC model download')
     spec=next((x for x in CHORD_MODELS if x["id"]==model_id),None)
     if not spec: raise ValueError("unsupported chord model")
     if model_id in EXTERNAL_CHORD_MODELS:

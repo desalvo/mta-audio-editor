@@ -6,6 +6,8 @@ import subprocess
 
 
 def python_path():
+    from .rc_profile import locked
+    if locked():raise ValueError('No reviewed Demucs runtime in the private RC profile')
     from .ai_runtime_admin import override as audio_override
     managed, disabled = audio_override('demucs')
     if disabled:

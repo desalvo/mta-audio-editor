@@ -142,6 +142,11 @@ def test_project_arranger_browser(studio):  # noqa: F811
         assert page.input_value("#vs-idea") == "auto"
         page.select_option("#vs-instrument", "16")
         page.fill("#vs-changes", "Dm7 | G7")
+        page.select_option("#vs-meter", "7/8")
+        page.fill("#vs-tempo", "108")
+        page.locator("#vs-tempo").blur()
+        page.fill("#vs-direction", "crescendo, arpeggio")
+        page.fill("#vs-words", "nuo va lu ce")
         page.locator(".vs-tile").nth(1).click()
         assert page.input_value("#vs-changes") == ""
         page.click("#vs-capture")
@@ -181,6 +186,9 @@ def test_project_arranger_browser(studio):  # noqa: F811
         assert saved["reference_mode"] == "palette"
         assert saved["blocks"][1]["guide"] and "guide" not in duet.music_generation["blocks"][1]
         assert saved["blocks"][2]["chords"] == "Dm7 | G7"
+        assert saved["blocks"][2]["meter"] == "7/8"
+        assert saved["blocks"][2]["direction"] == "crescendo, arpeggio"
+        assert "nuo" in saved["lead_lyrics"]
         assert saved["blocks"][3]["solo"] == {"program": 66, "mode": "auto", "variation": 2}
         assert tracks["solo2"].midi_notes and tracks["solo3"].midi_notes
         page.click("#vs-template")
@@ -188,6 +196,10 @@ def test_project_arranger_browser(studio):  # noqa: F811
         page.click("#vs-restyle")
         page.wait_for_selector("#vs-action:has(option[value='replace']:checked)")
         assert page.locator(".vs-tile").count() == 9
+        page.locator(".vs-tile").nth(2).click()
+        assert page.input_value("#vs-meter") == "7/8"
+        assert page.input_value("#vs-tempo") == "108"
+        assert page.input_value("#vs-words") == "nuo va lu ce"
         page.locator(".vs-tile").nth(3).click()
         assert page.input_value("#vs-changes") == "Cmaj7"
         assert page.input_value("#vs-variation") == "2"

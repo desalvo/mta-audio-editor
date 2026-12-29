@@ -4,23 +4,19 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`bdb6a0732625915dda7d4f90a670811aafecad8c`](https://github.com/desalvo/mta-audio-editor/commit/bdb6a0732625915dda7d4f90a670811aafecad8c).
+Baseline source commit: [`a336d027228297ddd19a574583d2572008d3fb53`](https://github.com/desalvo/mta-audio-editor/commit/a336d027228297ddd19a574583d2572008d3fb53).
 
-**[MTA-26–32](docs/MTA_ROADMAP_IT_EN.md)** · **37/41 (90.2%)** · [Scope / Perimetro](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–37](docs/MTA_ROADMAP_IT_EN.md)** · **38/41 (92.7%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
-A6 is optional for RC and production. Risk accepted only for unfixed CVE-2026-137940 on Pillow 13.0.0. Strict audit checked against live package data. 76 focused tests passed.
+**Project → Arrange from guide → Form → Blocks** now supports 9 meters, local tempo, lyric overrides, offline IT/EN directions and section regeneration. Manual chords and explicit melodies take precedence. Check the [reproduction record](docs/validation/r210/rc-music/README.md) for 819 local pytest passes and a standalone Chromium run in both languages.
 
-A6 facoltativo e non verificato. Restano F4, F5, F6 e G6. Verificare la CI sul nuovo commit. La prova reale di pip-audit 2.10.1 ha indicato zero versioni corrette. Il rischio resta visibile e sarà rivalutato automaticamente. Nessun pagamento o rilascio attivato.
+**Progetto → Arrangia da guida → Struttura → Blocchi**. Manuali IT/EN aggiornati. F6 verificato per i soli file esaminati. Il profilo privato esclude i pesi non approvati. Nessuna equivalenza commerciale o prova ROCm fisica dichiarata. A6 facoltativo. Pillow resta soggetto alla sola eccezione condizionata già autorizzata.
 
-**Arranger → Form → Blocks** now offers manual or inferred chords, section-specific melodies and 33 instruments for solos or fills. Local statistical AI is the default. Original patterns are explicit or automatic on rejected takes. Artist production and genre are independent. Separate Arranger and Vocal Studio views share the guide. Editable blocks, duets and choirs, 56 styles, 210 optional references, version recall, 24 s previews, installable DSP modules and bilingual illustrated manuals.
-
-Apri **Progetto → Arrangia da guida** o il menu contestuale della traccia, **Audio e AI → Arrangia da guida**. Per canto e clonazione apri **MIDI → MTA Vocal Studio**. In modalità autonoma usa i due pulsanti in alto. In **Struttura → Blocchi** usa **+ Assolo** o **Fraseggio strumentale**. Lascia vuoti gli accordi per il calcolo locale senza pesi. Manuali IT/EN, utente pagine 3–6 e amministratore 3–5. [Catalogo per decennio](docs/ARRANGER_ARTISTS_IT_EN.md).
-
-In questo ciclo 81 test mirati superati. Verificate 1.848 combinazioni di strumento e stile, confronto Pop fra 210 riferimenti, ripristino di 9 blocchi in MTA e prova standalone IT/EN con 10 blocchi. Le prove precedenti con 1.354 test superati e 14 saltati appartengono alla versione precedente. Prove aggiuntive con banco GM e pesi reali OpenVoice V2 su riferimenti sintetici. Nessuna equivalenza percettiva certificata. Restano i controlli su hardware AMD e voci autorizzate.
-
-Release remains blocked. Baseline bdb6a07 passed the [audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858337/job/162599715408), [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858293) and [offline matrix](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858429). Recheck full CI on the current SHA. Flash remains opt-in and requires real weights for qualification.
+[Baseline CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52557159361) passed the dependency audit, with quality still in progress at the last observation. CodeQL and eight native offline matrix jobs passed on a336d02. Check the actual HEAD run separately. No tag, release, server or production action.
 
 ## Authoritative detailed project records
+
+- [Private music validation](docs/validation/r210/rc-music/README.md)
 - [docs/ARRANGER_ARTISTS_IT_EN.md](docs/ARRANGER_ARTISTS_IT_EN.md)
 - [docs/VOCAL_STUDIO_IT_EN.md](docs/VOCAL_STUDIO_IT_EN.md)
 - [docs/RC_TARGETS_20261216_IT_EN.md](docs/RC_TARGETS_20261216_IT_EN.md)
@@ -29,10 +25,10 @@ Release remains blocked. Baseline bdb6a07 passed the [audit](https://github.com/
 
 ## Next steps / Prossimi passi
 
-- **MTA-30** · Check the final full CI and retry only if needed. Review actual performances on authorized material. MIDI, preset and PCM comparisons establish behavior only.
-- **MTA-18, 22, 24** · Check full CI, compare singing candidates on approved IT/EN material and scope explicit meter changes. Keep the 4/4 limit visible.
-- **MTA-15/16** · Check the exact implementation SHA, verify the upstream advisory and run both HIP diagnostics before claiming hardware readiness.
-- **MTA-01:** Complete F4, F5, F6, G6 according to the existing checklist.
+- **MTA-34 / F4** · Verify outstanding external executor and backend identities, including authenticated remote checkpoint rights. The private profile denies unidentified components.
+- **MTA-35 / F5** · Check seven installed NC results in the exact HEAD workflow summaries. Source and build checks alone are insufficient.
+- **MTA-36 / F6** · Reopen on any change to the installed inventory or its license evidence. Keep unreviewed components excluded.
+- **MTA-37 / G6** · Check CI, real HIP, audio and VST hardware. Compare IT/EN synthesis and authorized voices by ear. Plugin compatibility beyond the supported module format remains a separate follow-up.
 - **MTA-02:** Check exact-commit CI, preserve early/stable publication restrictions and update IT/EN evidence.
 
 - **MTA-04:** Qualify physical ROCm, real vocal and instrumental takes, neural voices and ACE-Step XL.
