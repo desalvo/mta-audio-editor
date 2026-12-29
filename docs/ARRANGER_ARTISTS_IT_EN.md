@@ -4,7 +4,7 @@
 
 **Progetto → Arrangia da guida → Artista di riferimento.** Digita un nome o un decennio. Il profilo facoltativo modifica l’accompagnamento mantenendo la guida. Premi **Usa** per adottare anche il genere suggerito. Gli strumenti manuali hanno la precedenza. Seleziona **Nessuno** per eliminare l’influenza.
 
-[1960](#1960) · [1970](#1970) · [1980](#1980) · [1990](#1990) · [2000](#2000) · [2010](#2010) · [2020](#2020)
+[Toto · A/B](#comparison) · [1960](#1960) · [1970](#1970) · [1980](#1980) · [1990](#1990) · [2000](#2000) · [2010](#2010) · [2020](#2020)
 
 These are editorial navigation aids, with one representative period per artist. The 210 entries currently share 154 style and production combinations. They contain no artist audio or trained identities. See the [studio guide](VOCAL_STUDIO_IT_EN.md) for all 56 styles.
 
@@ -254,3 +254,29 @@ Ogni artista compare in una sola epoca indicativa. I 210 riferimenti condividono
 | Tate McRae | 2020s | Short keys, offbeat guitar / Tastiere corte e chitarra in levare |
 | Tyla | House | Wide pads / Pad tenuti |
 | Wizkid | Afrobeat | Short keys, offbeat guitar / Tastiere corte e chitarra in levare |
+
+## Comparison
+
+### Italiano
+
+Per confrontare i Toto in **Progetto → Arrangia da guida**, imposta **Pop** e ascolta **Anteprima 24 s** con **Nessuno**. Cerca `Toto` o `1980`, seleziona **Toto** e ripeti l’anteprima. Lo stile di base resta Pop. Il profilo suggerisce tastiere corte e chitarra in levare. Premi **Usa Arena Rock** solo se vuoi cambiare anche lo stile di base. Per tornare alla prima versione ripristina sia **Nessuno** sia **Pop**. Lascia gli strumenti in automatico per sentire tutte le scelte del profilo.
+
+Controllo su [3e1dd90](https://github.com/desalvo/mta-audio-editor/commit/3e1dd9092e9e2838e036160feb5d8aa80ac79073) con guida sintetica monofonica di un secondo a 220 Hz, tonalità automatica, 120 BPM, brano completo e coro disattivato. In Chromium i tre WAV di 24 secondi erano diversi. Ripetendo il secondo si è ottenuto lo stesso segnale campione per campione.
+
+Con la stessa guida Pop, il [motore di arrangiamento](../app/static/vocal_arranger.js) ha prodotto 154 accompagnamenti MIDI e 154 segnali audio distinti su 210 scelte. Per ogni scelta è cambiato l’accompagnamento rispetto a **Nessuno**. Melodia e successione degli accordi sono rimaste uguali. Lo stile globale o di sezione interviene nella scelta degli accordi. Il solo riferimento interviene su ritmo, dinamica e suoni. Cambiando forma o stile il numero di risultati distinti può variare.
+
+### English
+
+Open **Project → Arrange from guide**, choose **Pop** and play **Preview 24 s** with **None**. Search for `Toto` or `1980`, select **Toto** and preview again. This keeps Pop and applies short keys and offbeat guitar. Choose **Use Arena Rock** for a third preview. Restore both **None** and **Pop** to return to the first result. Leave instruments on automatic for the full effect.
+
+On 3e1dd90 the test used a one-second 220 Hz synthetic tone, automatic key, 120 BPM, full song and no choir. Chromium produced three different 24 s WAVs. Repeating the second choice yielded identical samples. With the same Pop settings, all 210 references changed the backing compared with **None**, yielding 154 distinct MIDI arrangements and 154 distinct audio previews. The lead and chord sequence stayed the same. Chord selection uses the global or section style. The reference adjusts rhythm, dynamics and timbre. The number of distinct results depends on the guide and settings.
+
+| Comparison / Confronto | Result / Esito |
+| --- | --- |
+| Pink Floyd → Genesis → Yes | Different / Diversi |
+| Whitney Houston → Mariah Carey | Different / Diversi |
+| Michael Jackson → Earth, Wind & Fire | Different / Diversi |
+| Led Zeppelin → Bon Jovi | Identical / Identici |
+| Pop → Pop + Toto → Arena Rock + Toto | Different / Diversi |
+
+The comparison measures digital differences. It does not rate musical quality or resemblance. / Il confronto misura le differenze nel segnale. La qualità musicale e la somiglianza richiedono un ascolto separato.

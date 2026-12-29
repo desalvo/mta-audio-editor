@@ -2,11 +2,11 @@
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
+**16 dicembre 2026 · 37/42 verifiche superate (88,1%).** Il [resoconto dei collaudi](docs/RC_TARGETS_20261216_IT_EN.md) documenta la perdita del worker, il guasto di rete, le transizioni concorrenti e la persistenza su Docker, Podman e Kubernetes. Nella [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) restano cinque criteri aperti.
+
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 
 **29 dicembre 2026** · [MTA Arranger e Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Apri **Progetto → Arrangia da guida** per una melodia strumentale, vocale o MIDI. Usa **MIDI → MTA Vocal Studio** per canto, cori e trasferimento del timbro in locale. I due ambienti condividono la partitura. Scegli fra 56 stili e 210 riferimenti facoltativi, modifica i blocchi e confronta le anteprime di 24 secondi. [Manuale utente](app/docs/MTA-Audio-Editor-User-Manual-IT.pdf) e [configurazione amministrativa](app/docs/MTA-Audio-Editor-Administrator-Manual-IT.pdf), pagine 3–5.
-
-**16 dicembre 2026 · 37/42 verifiche superate (88,1%).** Il [resoconto dei collaudi](docs/RC_TARGETS_20261216_IT_EN.md) documenta la perdita del worker, il guasto di rete, le transizioni concorrenti e la persistenza su Docker, Podman e Kubernetes. Nella [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) restano cinque criteri aperti.
 
 Nei container con filesystem di sola lettura i file audio condivisi risiedono sul volume persistente in `/data/projects/.shared-media`. Durante gli aggiornamenti conservare gli eventuali mount personalizzati di `MTA_SHARED_MEDIA_DIR`.
 

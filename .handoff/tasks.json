@@ -64,7 +64,8 @@
     "evidence": [
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52532233353/job/162528574459",
       "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
-      "https://github.com/desalvo/mta-audio-editor/actions/runs/52535183418/job/162538715155"
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52535183418/job/162538715155",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52548132901/job/162583313693"
     ]
   },
   {
@@ -225,6 +226,17 @@
     "status": "pending",
     "evidence": [
       "docs/MTA_ROADMAP_IT_EN.md"
+    ]
+  },
+  {
+    "id": "MTA-25",
+    "title": "Compare the 210 reference choices on a fixed synthetic guide, verify the Toto workflow, report RC scope and restore both README summaries.",
+    "status": "done",
+    "evidence": [
+      "docs/ARRANGER_ARTISTS_IT_EN.md",
+      "docs/DEVELOPMENT_STATUS.md",
+      "tests/test_r210_rc_progress.py",
+      "tests/vocal_arranger.cjs"
     ]
   }
 ]

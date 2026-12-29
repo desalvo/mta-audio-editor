@@ -4,9 +4,15 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`f6cd484a76d10fc7a6e53ce152016c2e682523ca`](https://github.com/desalvo/mta-audio-editor/commit/f6cd484a76d10fc7a6e53ce152016c2e682523ca).
+Baseline source commit: [`3e1dd9092e9e2838e036160feb5d8aa80ac79073`](https://github.com/desalvo/mta-audio-editor/commit/3e1dd9092e9e2838e036160feb5d8aa80ac79073).
 
-**[Roadmap · MTA-17–24](docs/MTA_ROADMAP_IT_EN.md)** · Resume with MTA-22 on the current main SHA. Check the [baseline audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52541282249/job/162559456116) before qualification. No tag, release or server changes.
+**[Roadmap · MTA-25](docs/MTA_ROADMAP_IT_EN.md)** · [Checkpoint](docs/DEVELOPMENT_STATUS.md) · [Artist A/B results](docs/ARRANGER_ARTISTS_IT_EN.md#comparison)
+
+On 3e1dd90, all 210 optional references changed the Pop backing on a fixed test tone, with 154 different 24 s results. In Chromium, selecting Toto and applying the suggested style were two separate changes verified by comparing WAV samples. No listening panel or artist recordings. Both README files now show the 37/42 summary above the studio paragraph. The 24 focused checks passed.
+
+Per provare i Toto cerca **Toto** o **1980**. Confronta Pop senza riferimento, Pop con Toto e infine **Usa Arena Rock**. Cambiano le parti di accompagnamento. A stile fisso le note della guida e gli accordi restano invariati. [Prova ripetibile](docs/ARRANGER_ARTISTS_IT_EN.md#comparison).
+
+CodeQL and all eight offline jobs passed on 3e1dd90. The [dependency audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52548132901/job/162583313693) failed. Recheck full CI and the advisory on the new main SHA under MTA-22/08. Nessuna modifica applicativa, pubblicazione o intervento sul server in questo passaggio.
 
 Separate Arranger and Vocal Studio views share the guide. Editable blocks, duets and choirs, 56 styles, 210 optional references, version recall, 24 s previews, installable DSP modules and bilingual illustrated manuals.
 

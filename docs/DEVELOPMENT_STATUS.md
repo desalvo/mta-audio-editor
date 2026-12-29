@@ -1,3 +1,37 @@
+# 29 December 2026 · MTA 0.3.0-r210 · PRE-RC
+
+[Source / Sorgenti 3e1dd90](https://github.com/desalvo/mta-audio-editor/commit/3e1dd9092e9e2838e036160feb5d8aa80ac79073) · [Roadmap](MTA_ROADMAP_IT_EN.md) · [Artist comparison / Confronto artisti](ARRANGER_ARTISTS_IT_EN.md#comparison) · [Checklist](RC_TARGETS_20261216_IT_EN.md)
+
+## Stato e prove
+
+La checklist del 16 dicembre contiene 37 verifiche superate su 42, pari all’88,1% con quattro aree complete su sette. Il controllo automatico ricalcola questo rapporto dai risultati conservati. Le prove di Arranger e Vocal Studio sono aggiuntive e non modificano il denominatore. Il comando offline `python -m app.rc_acceptance` restituisce `BLOCKED`.
+
+| Ambito | Già disponibile | Limite da considerare |
+| --- | --- | --- |
+| Editor e mixer | Tracce audio e MIDI, clip, eventi, testi e accordi, metronomo, effetti, esportazione | Prove parziali MTA8 e MTA16 su Merish5+. Restano da verificare i casi con variazioni di tempo |
+| Arranger | Guida monofonica audio o MIDI, forma a blocchi, duetti, cori, versioni, WAV e MIDI | Metro 4/4, il motivo può ripetersi. I 210 riferimenti possono condividere lo stesso accompagnamento |
+| Vocal Studio | 17 timbri di guida IT/EN, sei modi di coro fino a otto voci, trasferimento del timbro con OpenVoice V2 | Prove su CPU con sorgenti sintetiche. Restano ascolto su voci autorizzate e confronto su GPU AMD |
+| Strumenti ed estensioni | 36 timbri interni, 128 programmi GM opzionali e due moduli installabili con otto timbri | Il banco GM richiede installazione. Il supporto VST3 dipende dal sistema e dal plugin |
+| Funzioni AI | Separazione, trascrizione, collegamento ad ACE-Step e integrazione Flash locale opzionale | Trascrizione multistrumento da qualificare. Flash richiede prove con pesi effettivi. Le anteprime standard usano il sintetizzatore locale |
+| Server | Account, progetti, code e recupero dei lavori. Prove precedenti su Docker, Podman e Kubernetes | Regime privato predefinito. Nessuna modifica al server in esercizio |
+
+**Per la RC** restano A6 (cicli nelle sandbox Stripe e PayPal), F4 (identità e diritti sui percorsi di esecuzione residui), F5 (app installate in uso non commerciale locale e remoto), F6 (revisione indipendente dei diritti per i pesi opzionali installati) e G6 (app native, GPU, VST e hardware audio). Serve anche una CI completa superata sul commit candidato. I cinque criteri hanno lo stesso peso numerico e richiedono quantità di lavoro diverse.
+
+## Status and checks
+
+The 16 December checklist records 37 of 42 equally weighted checks and four complete areas out of seven. The score tracks the existing pre-commercial RC criteria. It makes no prediction about delivery time or feature parity. The offline release check still returns `BLOCKED`. See the [five remaining checks](RC_TARGETS_20261216_IT_EN.md) and the [studio workflow](VOCAL_STUDIO_IT_EN.md).
+
+Editing, mixer controls, MIDI, the guide arranger and voice tools are available in source. Use a single melody and 4/4 for arrangements. Full-band transcription, Merish tempo changes, real IT/EN singers, physical ROCm and Flash with actual weights still need qualification. Guide synthesis and timbre transfer have been exercised on CPU. The normal preview is local and synthetic. No production service was changed.
+
+## MTA-25 · Verification / Verifica
+
+- [3e1dd90 CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52548133179) and [all eight offline jobs](https://github.com/desalvo/mta-audio-editor/actions/runs/52548132899) passed. The [Python audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52548132901/job/162583313693) reported Pillow 13.0.0, CVE-2026-137940. The quality job was still running when checked. Recheck all workflows on the next commit.
+- The first local editor and RC run had 169 passes, 22 skips and one failure. Expanding the Italian introduction had moved the score beyond the first 850 characters. Both READMEs now put the RC summary directly below the roadmap. The existing test and acceptance definitions are unchanged. The focused documentation, Arranger and RC rerun passed all 24 cases.
+- Prima della correzione il riepilogo italiano risultava oltre il limite di 850 caratteri. Ora i due README mostrano lo stato subito sotto la roadmap. Superati i 24 controlli mirati. Il problema segnalato dall’audit delle dipendenze resta aperto.
+- Local repeat with Linux, CMake and Chromium on the revised tree. Editor, RC, timeline, mixer, MIDI, stems and export tests recorded 178 passes and 14 skips. The additional CHOW Tape run covered live VST3, server audio, MIDI and mixer controls with 43 passes and 4 skips (three instrument tests, one graphical editor). The expanded documentation and RC selection passed 41 checks. These sets overlap. Playwright reported a pending task at shutdown.
+- Due prove Chromium del mixer C++ su otto tracce hanno misurato 0,988 e 0,696 secondi dal fader all’indicatore del segnale. In entrambe il contatore ha registrato un esaurimento del buffer. Pausa, ripresa, pan e trascinamento hanno superato le verifiche. La misura riguarda l’indicatore a schermo. L’uscita su hardware audio fisico resta da collaudare.
+- Verificati 178 casi dell’editor e della RC, con 14 saltati. Nel collaudo aggiuntivo con l’effetto reale CHOW Tape sono passati 43 casi. Mancavano uno strumento VSTi per tre prove e un display per l’editor nativo. Verifiche estese della documentazione e della RC superate in 41 casi. Le selezioni si sovrappongono.
+
 # 29 December 2026 · [MTA Arranger, MTA-17–24](MTA_ROADMAP_IT_EN.md)
 
 Worktree based on f6cd484. [Workflow and model review](VOCAL_STUDIO_IT_EN.md) · [210 references](ARRANGER_ARTISTS_IT_EN.md). Source tree validation before commit, no deployment. Editor and standalone share guide state within a session. The new project and track commands open the arrangement workspace directly. Voice synthesis and conversion retain a separate entry point.

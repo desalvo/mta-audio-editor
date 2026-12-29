@@ -1,6 +1,6 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline f6cd484** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC](RC_TARGETS_20261216_IT_EN.md)
+**2026-12-29 · main · baseline 3e1dd90** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC](RC_TARGETS_20261216_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
@@ -61,3 +61,9 @@ Baseline f6cd484. Python audit blocked by Pillow CVE-2026-137940, CodeQL passed.
 - **MTA-24** · Add explicit meters and tempo maps for progressive arrangements. Current grooves use 4/4. Explore optional section regeneration from text and a wider plugin interface with versioned compatibility checks.
 
 Percorso verificato su account web non amministratore in un server di prova, interfaccia desktop simulata e modalità autonoma. Per iniziare aprire **Progetto → Arrangia da guida**. Per la parte vocale usare **MIDI → MTA Vocal Studio**. [Manuali e collaudi](DEVELOPMENT_STATUS.md). Nessuna pubblicazione o modifica al server. Restano aperti CI, tempi diversi da 4/4, voci reali, ROCm fisico, Flash e confronto percettivo.
+
+### 29 December 2026 · Artist preview and RC checks / Anteprime e verifica RC
+
+- **MTA-25** · [Results and reproduction steps](ARRANGER_ARTISTS_IT_EN.md#comparison). With the same synthetic guide in Pop, the 210 choices produced 154 different 24 s previews. Chromium verified Toto with the current style and with Arena Rock. The lead stayed fixed. No artist recording was used.
+- **MTA-25** · [Risultati e istruzioni](ARRANGER_ARTISTS_IT_EN.md#comparison). A parità di guida sintetica in Pop i 210 riferimenti hanno prodotto 154 anteprime diverse. Provati i Toto mantenendo lo stile e adottando Arena Rock. Melodia invariata. Nessuna registrazione di artisti.
+- **MTA-01/02/08** · [RC evidence](RC_TARGETS_20261216_IT_EN.md) unchanged at 37/42. The [Python audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52548132901/job/162583313693) failed on 3e1dd90. Review CI on the follow-up commit. La verifica del riepilogo nei README lascia invariati i criteri e il punteggio. Il rilascio resta bloccato.
