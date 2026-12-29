@@ -52,6 +52,7 @@
  <span class="vs-gap vs-help" id="vs-count"></span><button id="vs-out" aria-label="Zoom out">−</button><button id="vs-in" aria-label="Zoom in">+</button></div>
  <div id="vs-versions" class="vs-tabs" hidden><label>${T("Existing arrangement", "Arrangiamento esistente")}<select id="vs-version"></select></label>
  <button id="vs-reload">${T("Reload original guide", "Ricarica guida originale")}</button>
+ <button id="vs-restyle">${T("Change style", "Cambia stile")}</button>
  <label><select id="vs-action"><option value="">${T("New version", "Nuova versione")}</option><option value="replace">${T("Update in place", "Aggiorna in loco")}</option></select></label></div>
  <div class="vs-auto">
  <label>${T("Style", "Stile")}<select id="vs-style">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz"].map((s) => `<option value="${s.toLowerCase()}">${s}</option>`).join("")}</select></label>
@@ -118,7 +119,7 @@
       publication = "";
     function runWorker(data) {
       return new Promise((resolve, reject) => {
-        const task = new Worker("/static/vocal_arranger.js?v=1");
+        const task = new Worker("/static/vocal_arranger.js?v=2");
         worker = task;
         const finish = () => {
           task.terminate();
@@ -182,7 +183,9 @@
       $("version").selectedIndex = savedVersions.length - 1;
       $("action").value = "";
     }
-    $("reload").onclick = async () => {
+    $("reload").onclick = () => restoreVersion(false);
+    $("restyle").onclick = () => restoreVersion(true);
+    async function restoreVersion(restyle) {
       const v = savedVersions[$("version").selectedIndex],
         meta = v?.music_generation;
       if (!meta) return;
@@ -191,13 +194,47 @@
         status(T("Guide not found", "Guida non trovata"));
         return;
       }
+      $("action").value = "";
+      $("action").onchange();
       start = meta.start;
       end = meta.end;
       $("track").selectedIndex = idx;
       previous = null;
       drafts.delete(tracks[idx]);
       await load();
-      if (!active() || !notes.length || source()?.id !== meta.source) return;
+      if (
+        !active() ||
+        !notes.length ||
+        source()?.id !== meta.source ||
+        v !== savedVersions[$("version").selectedIndex]
+      )
+        return;
+      if (restyle) {
+        // The first complete lead phrase carries any piano roll corrections.
+        // Match timings before applying them to avoid changing a different take.
+        const intro = meta.form === "develop" ? (8 * 60000) / meta.bpm : 0;
+        const phrase = v.midi_notes?.slice(0, notes.length);
+        if (
+          meta.lyrics?.length !== notes.length ||
+          phrase?.length !== notes.length ||
+          phrase.some(
+            (n, i) =>
+              Math.abs(n.start_ms - meta.start - intro - notes[i].start_ms) > 0.1 ||
+              Math.abs(n.duration_ms - notes[i].duration_ms) > 0.1,
+          )
+        ) {
+          status(
+            T(
+              "Guide timing changed. Create a new version.",
+              "Tempi della guida modificati. Crea una nuova versione.",
+            ),
+          );
+          return;
+        }
+        notes.forEach((n, i) => (n.pitch = phrase[i].pitch));
+        $("action").value = "replace";
+        $("action").onchange();
+      }
       for (const field of ["bpm", "style", "choir", "form", "key"]) $(field).value = meta[field];
       $("lang").value = meta.language;
       engines();
@@ -208,13 +245,18 @@
       draw();
       status(
         T(
-          "Original guide restored. Choose a style and preview.",
-          "Guida originale ripristinata. Scegli uno stile e ascolta l’anteprima.",
+          restyle
+            ? "Arrangement loaded. Choose a style and preview."
+            : "Original guide restored. Choose a style and preview.",
+          restyle
+            ? "Arrangiamento caricato. Scegli uno stile e ascolta l’anteprima."
+            : "Guida originale ripristinata. Scegli uno stile e ascolta l’anteprima.",
         ),
       );
-    };
+    }
     $("version").onchange = () => {
       $("action").value = "";
+      $("action").onchange();
       clearAudio();
     };
     $("action").onchange = () => {
@@ -305,7 +347,11 @@
       $("publish").disabled = true;
       const previous = project;
       try {
-        if (projectDirty || autosaveBusy)
+        if (!["DAW_MIDI", "MIDI"].includes(current.target))
+          throw Error(
+            T("Choose DAW + MIDI in Project info first", "Seleziona DAW + MIDI in Informazioni progetto"),
+          );
+        if (hasUnsavedProjectChanges() || autosaveBusy)
           throw Error(T("Save and reopen the project", "Salva e riapri il progetto"));
         const data = {
           publication_id: publication,
@@ -338,8 +384,12 @@
           $("action").onchange();
           status(
             T(
-              "Tracks added. Reopen Vocal Studio to sing a choir part.",
-              "Tracce aggiunte. Riapri Vocal Studio per cantare una parte del coro.",
+              data.arrangement.replace
+                ? "Arrangement updated."
+                : "Tracks added. Reopen Vocal Studio to sing a choir part.",
+              data.arrangement.replace
+                ? "Arrangiamento aggiornato."
+                : "Tracce aggiunte. Riapri Vocal Studio per cantare una parte del coro.",
             ),
           );
         }

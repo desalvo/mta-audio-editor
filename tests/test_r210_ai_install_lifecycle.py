@@ -269,7 +269,11 @@ def test_unsaved_snapshot_changes_are_detected_without_dirty_flag():
     section = source[source.index('function hasUnsavedProjectChanges(){'):source.index('async function prepareProjectLeave(){')]
     node(r'''
 const vm=require('vm'),assert=require('assert');const ctx={current:{id:'p',title:'saved'},persistedProjectSnapshot:{id:'p',title:'saved'},projectDirty:false};vm.createContext(ctx);vm.runInContext(process.argv[1],ctx);
-assert.equal(ctx.hasUnsavedProjectChanges(),false);ctx.current.title='not saved';assert.equal(ctx.hasUnsavedProjectChanges(),true);ctx.current=null;assert.equal(ctx.hasUnsavedProjectChanges(),false);
+ctx.current.tracks=[{id:'audio',waveform_peaks:[1,2],waveform_revision:'refresh',pan:0}];
+ctx.persistedProjectSnapshot.tracks=[{id:'audio',pan:0}];
+assert.equal(ctx.hasUnsavedProjectChanges(),false);
+ctx.current.tracks[0].pan=0.25;assert.equal(ctx.hasUnsavedProjectChanges(),true);
+ctx.current.tracks[0].pan=0;assert.equal(ctx.hasUnsavedProjectChanges(),false);ctx.current.title='not saved';assert.equal(ctx.hasUnsavedProjectChanges(),true);ctx.current=null;assert.equal(ctx.hasUnsavedProjectChanges(),false);
 ''', section)
 
 

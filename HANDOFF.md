@@ -4,7 +4,7 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`39604109e9e0bcbabd53b57f2a118dd2fdff996e`](https://github.com/desalvo/mta-audio-editor/commit/39604109e9e0bcbabd53b57f2a118dd2fdff996e).
+Baseline source commit: [`894f408b6e4eb276e416e65449d979d2b8720780`](https://github.com/desalvo/mta-audio-editor/commit/894f408b6e4eb276e416e65449d979d2b8720780).
 
 0.3.0-r210 PRE-RC; 37 of 42 criteria on 16 December.
 
@@ -12,7 +12,9 @@ Progress: 88.1% — 37/42 equally weighted RC criteria; 4/7 areas; not a new ver
 
 MTA Vocal Studio preview with IT/EN guide voices, editable MIDI arrangements, six choir modes, 24 s auditions, guarded restyling and optional ACE-Step XL profiles.
 
-Guida vocale o strumentale, otto stili, anteprima di 24 secondi e aggiornamento delle parti MIDI con protezione delle modifiche manuali. Local CPU and Chromium validation passed 384 targeted checks with one optional bank skipped. Physical ROCm and XL validation are open. Check CI on the containing commit. Baseline [CI](https://github.com/desalvo/mta-audio-editor/actions/runs/50295502871) failed on four UAHP filenames now recognized by the root Markdown test.
+Guida vocale o strumentale, otto stili, anteprima di 24 secondi e aggiornamento delle parti MIDI con protezione delle modifiche manuali. Local CPU and Chromium validation passed 384 targeted checks with one optional bank skipped. Physical ROCm and XL validation are open. Check CI on the containing commit. Earlier [CI](https://github.com/desalvo/mta-audio-editor/actions/runs/50295502871) failed on four UAHP filenames now recognized by the root Markdown test.
+
+**Change style / Cambia stile** keeps lead pitch corrections. **Reload original guide / Ricarica guida originale** reads the source track. Audio and MIDI guide workflows tested in Chromium with a simulated native file bridge. A local stress run passed 800 synthetic cases. [CodeQL on 894f408](https://github.com/desalvo/mta-audio-editor/actions/runs/52530977518) passed. Verify the follow-up commit separately.
 
 ## Authoritative detailed project records
 - [docs/VOCAL_STUDIO_IT_EN.md](docs/VOCAL_STUDIO_IT_EN.md)

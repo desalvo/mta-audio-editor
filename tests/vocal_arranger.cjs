@@ -63,3 +63,31 @@ process.stdout.write(
 const preview = audition(song, null, true);
 assert.equal(preview.byteLength, 24 * 24000 * 2 + 44);
 assert.ok(new Int16Array(preview, 44 + 21 * 24000 * 2).some((x) => Math.abs(x) > 100));
+
+// Multiple repetitions with both triads and sevenths used to exhaust the key range.
+for (const style of Object.keys(styles)) {
+  for (const bpm of [50, 83, 93, 179, 240]) {
+    const notes = Array.from({ length: 48 }, (_, j) => ({
+      pitch: 36 + ((j * 7 + (bpm - 40)) % 45),
+      start_ms: (j * 60000) / bpm,
+      duration_ms: 54000 / bpm,
+      velocity: 90,
+    }));
+    const long = develop({ ...input, notes, style, bpm, choir: "jazz" });
+    assert.ok(long.parts.find((p) => p.id === "keys").notes.every((n) => n.pitch >= 48 && n.pitch <= 76));
+    assert.ok(
+      long.parts.every((p) =>
+        p.notes.every((n) => n.duration_ms > 0 && n.start_ms + n.duration_ms <= long.duration + 1e-5),
+      ),
+    );
+  }
+}
+const pickup = develop({
+  ...input,
+  notes: [{ ...guide[0], start_ms: 1600, duration_ms: 300 }],
+  form: "keep",
+  choir: "canon",
+});
+const echoes = pickup.parts.filter((p) => p.id.startsWith("choir"));
+assert.equal(echoes.length, 2);
+assert.ok(echoes[1].notes[0].start_ms > echoes[0].notes[0].start_ms);

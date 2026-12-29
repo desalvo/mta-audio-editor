@@ -28,5 +28,15 @@
     "evidence": [
       "docs/VOCAL_STUDIO_IT_EN.md"
     ]
+  },
+  {
+    "id": "MTA-05",
+    "title": "Preserve lead pitch corrections on restyling, respect audio waveform cache updates and bound keyboard inversions, canon entries and choir voicings.",
+    "status": "done",
+    "evidence": [
+      "tests/vocal_arranger.cjs",
+      "tests/test_r210_ai_install_lifecycle.py",
+      "docs/DEVELOPMENT_STATUS.md"
+    ]
   }
 ]

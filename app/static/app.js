@@ -384,7 +384,10 @@ function askProjectSave(){
   });
 }
 function hasUnsavedProjectChanges(){
-  return !!current&&(projectDirty||!!(persistedProjectSnapshot?.id===current.id&&JSON.stringify(current)!==JSON.stringify(persistedProjectSnapshot))||(typeof lyricsChordsEditorHasChanges==='function'&&lyricsChordsEditorHasChanges()));
+  // Background waveform jobs refresh derived caches during playback and imports.
+  // Ignore only those track fields, retaining the regular edit and draft guards.
+  const comparable=project=>JSON.stringify({...project,tracks:project.tracks?.map(({waveform_peaks,waveform_revision,...track})=>track)});
+  return !!current&&(projectDirty||!!(persistedProjectSnapshot?.id===current.id&&comparable(current)!==comparable(persistedProjectSnapshot))||(typeof lyricsChordsEditorHasChanges==='function'&&lyricsChordsEditorHasChanges()));
 }
 async function prepareProjectLeave(){
   if(projectLeavePending)return projectLeavePending;

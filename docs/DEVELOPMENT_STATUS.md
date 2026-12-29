@@ -4,6 +4,12 @@ Sintesi guida IT/EN, melodia vocale o strumentale, otto stili, sei modalità di 
 
 Bilingual guide synthesis, vocal or instrumental input, eight styles, six choir modes, 24-second preview and editable MIDI versions. Local targeted tests with Chromium and proxy bypass for loopback passed 384 checks and skipped one optional voicebank. Physical ROCm and XL model evaluation are pending. The historical PRE-RC score is unchanged.
 
+### 29 dicembre · Cambio di stile / Restyling
+
+In Chromium, **Cambia stile** ha mantenuto la nota corretta, **Ricarica guida originale** ha ripristinato la nota sorgente. Verificato il passaggio jazz/gospel → house in un progetto temporaneo con guida MIDI e in uno con WAV sintetico a 220 Hz, con 10 tracce prima e dopo. Il collegamento al salvataggio nativo era simulato. La cache della forma d’onda non viene più scambiata per una modifica al contenuto.
+
+Keyboard inversions and choir bounds were checked with 800 synthetic cases from 40 to 240 BPM across eight styles, with zero register errors, overruns or crossed harmony voices after correction. Local browser tests used a real project API and a simulated native file bridge. Audio quality and a physical workstation still need a separate listening test.
+
 # 15 dicembre 2026 — progetti recenti e verifica del sito dei pacchetti
 
 Apri recenti e Apri file usano la stessa procedura nativa. Con modifiche

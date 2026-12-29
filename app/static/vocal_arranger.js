@@ -143,6 +143,25 @@ function harmony(notes, bars, bar, key, style) {
   }
   return { sequence: paths.sort((a, b) => a.cost - b.cost)[0].seq.map((i) => chords[i]), chords };
 }
+// Compare every close inversion in a playable register. A root-position
+// chord built upwards from the last voicing can drift an octave on each repeat.
+function keyboardVoicing(pcs, previous) {
+  let best,
+    cost = Infinity;
+  for (let bottom = 48; bottom <= 65; bottom++) {
+    if (!pcs.includes(mod(bottom))) continue;
+    const pitches = pcs.map((pc) => bottom + mod(pc - bottom)).sort((a, b) => a - b);
+    const motion = pitches.reduce((sum, p, i) => {
+      const centre = 55 + i * 4;
+      return sum + Math.abs(p - (previous[i] ?? centre)) + 0.25 * Math.abs(p - centre);
+    }, 0);
+    if (motion < cost) {
+      cost = motion;
+      best = pitches;
+    }
+  }
+  return best;
+}
 function develop({ notes, style, choir, bpm, key, form, lyrics }) {
   if (!Object.hasOwn(styles, style) || !Number.isFinite(bpm) || bpm < 40 || bpm > 240 || !notes.length)
     throw Error("Check style, notes and BPM (40–240)");
@@ -229,29 +248,38 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
         repeats.push(offset);
         notes.forEach((n, index) => {
           const t = offset + n.start_ms,
-            chord = chart[Math.floor(t / bar)];
+            chord = chart[Math.min(chart.length - 1, Math.floor(t / bar + 1e-9))];
           put(melody, n.pitch, t, n.duration_ms, n.velocity, 0);
           leadLyrics.push(lyrics?.[index] || "la");
           if (energy < 0.9 && choir !== "harmony" && choir !== "canon") return;
           if (choir === "gospel" && index % 4 === 0 && notes.length > 2) return;
-          let floor = 40;
+          // Reserve an actual chord tone for every higher singer before
+          // choosing the next pitch. Chord tones are not equally spaced.
+          let floor = 40,
+            ceiling = 84;
+          const limits = [],
+            pitched = voices.length && !["canon", "unison"].includes(choir);
+          let pcs = chord.pcs;
+          if (pitched) {
+            if (choir === "jazz") pcs = [...pcs, mod(chord.root + 2)];
+            const alternatives = pcs.filter((p) => p !== mod(n.pitch));
+            if (alternatives.length >= 3) pcs = alternatives;
+            for (let i = voices.length - 1; i >= 0; i--) {
+              limits[i] = nearest(pcs, ceiling, floor, ceiling);
+              ceiling = limits[i] - 2;
+            }
+          }
           voices.forEach((part, i) => {
-            const at = t + (choir === "canon" ? (i + 1) * beat * 2 : 0);
             const stop = (start + bars) * bar;
+            // Keep both entries audible even for a short phrase with a pickup.
+            const delay = Math.min(beat * 2, (bars * bar - notes[0].start_ms) / 3);
+            const at = t + (choir === "canon" ? (i + 1) * delay : 0);
             if (at >= stop) return;
             let pitch = n.pitch;
-            if (!["unison", "canon"].includes(choir)) {
-              const pcs = [...chord.pcs];
-              if (choir === "jazz") pcs.push(mod(chord.root + 2));
+            if (pitched) {
               const center = Math.max(46, Math.min(62, n.pitch - 9)) + i * 5;
               const target = lastVoice[i] === undefined ? center : 0.55 * lastVoice[i] + 0.45 * center;
-              const alternatives = pcs.filter((p) => p !== mod(n.pitch));
-              pitch = nearest(
-                alternatives.length >= 3 ? alternatives : pcs,
-                target,
-                floor,
-                84 - (voices.length - 1 - i) * 3,
-              );
+              pitch = nearest(pcs, target, floor, limits[i]);
               floor = pitch + 2;
               lastVoice[i] = pitch;
             }
@@ -280,14 +308,8 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
           1,
         );
       });
-      let floor = 48;
-      const voicing = ch.pcs.map((pc, i) => {
-        const target = previousKeys[i] ?? 55 + i * 4;
-        const p = nearest([pc], target, floor, 96);
-        previousKeys[i] = p;
-        floor = p + 1;
-        return p;
-      });
+      const voicing = keyboardVoicing(ch.pcs, previousKeys);
+      previousKeys.splice(0, previousKeys.length, ...voicing);
       const stabs = ending ? [0] : energy < 0.7 ? [0, 8] : comp;
       stabs.forEach((step, i) =>
         voicing.forEach((p) =>
@@ -322,7 +344,12 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
     }
   }
   const result = parts.filter((p) => p.notes.length);
-  for (const part of result) part.notes.sort((a, b) => a.start_ms - b.start_ms || a.pitch - b.pitch);
+  for (const part of result) {
+    for (const note of part.notes) {
+      if (part.percussion) note.duration_ms = Math.min(note.duration_ms, chart.length * bar - note.start_ms);
+    }
+    part.notes.sort((a, b) => a.start_ms - b.start_ms || a.pitch - b.pitch);
+  }
   return {
     parts: result,
     sections,
