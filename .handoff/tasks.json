@@ -363,5 +363,14 @@
       "tests/test_r210_pull_lifecycle.py",
       "tests/test_r210_noncommercial_service_switch.py"
     ]
+  },
+  {
+    "id": "MTA-39",
+    "title": "Publish signed Early server packages and verify DNF upgrade paths for EL9 and EL10",
+    "status": "in_progress",
+    "evidence": [
+      "scripts/server_packages/README.md",
+      ".github/workflows/server-pages-publish.yml"
+    ]
   }
 ]

@@ -1,10 +1,18 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline ab1a163** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-29 · main · baseline 83e712e** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-39 · DNF Early · 2026-12-29
+
+[Upgrade from DNF / Aggiornamento via DNF](../scripts/server_packages/README.md) · [Baseline CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52566672261) · [Server validation](https://github.com/desalvo/mta-audio-editor/actions/workflows/server-native-runtime-validation.yml) · [Publication](https://github.com/desalvo/mta-audio-editor/actions/workflows/server-pages-publish.yml)
+
+**EN** · The owner authorized signed EL9 and EL10 Early RPMs. Verify the new run in the public signed indexes before announcing availability. No stable release or deployment. On 83e712e the full test job passed 9,350 tests, with 130 skipped and 78.27% coverage. F5 passed eight checks per installed package on Windows x64 and Linux x64 and ARM64 in DEB and RPM format. The RPM runs used Ubuntu dependencies. Apple checks remained incomplete. Recheck all installers on the candidate commit.
+
+**IT** · Il test su 56 stili e 210 profili con una nota sintetica, assolo di sax e ritornello con accordi manuali ha verificato 11.760 esportazioni. Ogni stile produce 153 o 154 sequenze MIDI distinte tra i profili. Con i Toto si ottengono 56 esecuzioni diverse sui 56 stili. Melodia guida e accordi manuali conservati. La qualità artistica richiede ascolto. F4, F5 e G6 restano aperti. Il canale Early non aggiorna automaticamente il server dell’utente.
 
 ## Vocal Studio · f6cd484
 

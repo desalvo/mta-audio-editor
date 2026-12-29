@@ -4,15 +4,23 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5`](https://github.com/desalvo/mta-audio-editor/commit/ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5).
+Baseline source commit: [`83e712e17923e25bdfdba5a0d905e351b4fb42f8`](https://github.com/desalvo/mta-audio-editor/commit/83e712e17923e25bdfdba5a0d905e351b4fb42f8).
 
-**[MTA-33–38](docs/MTA_ROADMAP_IT_EN.md)** · **38/41 (92.7%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–39](docs/MTA_ROADMAP_IT_EN.md)** · **38/41 (92.7%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 **Project → Arrange from guide → Form → Blocks** now supports 9 meters, local tempo, lyric overrides, offline IT/EN directions and section regeneration. Manual chords and explicit melodies take precedence. Check the [reproduction record](docs/validation/r210/rc-music/README.md) for 819 local pytest passes and a standalone Chromium run in both languages.
 
 **Progetto → Arrangia da guida → Struttura → Blocchi**. Manuali IT/EN aggiornati. F6 verificato per i soli file esaminati. Il profilo privato esclude i pesi non approvati. Nessuna equivalenza commerciale o prova ROCm fisica dichiarata. A6 facoltativo. Pillow resta soggetto alla sola eccezione condizionata già autorizzata.
 
 [Previous quality job](https://github.com/desalvo/mta-audio-editor/actions/runs/52557159361/job/162614744209) on a336d02 reported ten failures. Four stale inventories were refreshed on ab1a163. Six failures reproduced locally when legacy tests assumed billable work in the new private default. This checkpoint verifies all three cases through real test databases. 48 additional tests passed locally, 867 total. Verify full CI on the latest HEAD. No changes to production billing, no release or deployment.
+
+## MTA-39 · DNF Early · 2026-12-29
+
+[Upgrade from DNF / Aggiornamento via DNF](scripts/server_packages/README.md) · [Baseline CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52566672261) · [Server validation](https://github.com/desalvo/mta-audio-editor/actions/workflows/server-native-runtime-validation.yml) · [Publication](https://github.com/desalvo/mta-audio-editor/actions/workflows/server-pages-publish.yml)
+
+**EN** · The owner authorized signed EL9 and EL10 Early RPMs. Verify the new run in the public signed indexes before announcing availability. No stable release or deployment. On 83e712e the full test job passed 9,350 tests, with 130 skipped and 78.27% coverage. F5 passed eight checks per installed package on Windows x64 and Linux x64 and ARM64 in DEB and RPM format. The RPM runs used Ubuntu dependencies. Apple checks remained incomplete. Recheck all installers on the candidate commit.
+
+**IT** · Il test su 56 stili e 210 profili con una nota sintetica, assolo di sax e ritornello con accordi manuali ha verificato 11.760 esportazioni. Ogni stile produce 153 o 154 sequenze MIDI distinte tra i profili. Con i Toto si ottengono 56 esecuzioni diverse sui 56 stili. Melodia guida e accordi manuali conservati. La qualità artistica richiede ascolto. F4, F5 e G6 restano aperti. Il canale Early non aggiorna automaticamente il server dell’utente.
 
 ## Authoritative detailed project records
 

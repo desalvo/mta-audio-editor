@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5",
+  "baseline_source_commit": "83e712e17923e25bdfdba5a0d905e351b4fb42f8",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Separated default private use, explicit free-only rights and explicit cost recovery in real cutover and pull tests. 48 additional checks passed locally, bringing the cycle to 867. F4, F5 and G6 remain open.",
+  "summary": "Request signed Early server RPMs for EL9 and EL10 and document DNF upgrade and arranger checks. No change to application files or target hosts.",
   "progress_percent": 92.7,
   "progress_basis": "38/41 required criteria, 5/7 areas. F6 accepted for the inspected private installation. A6 optional.",
-  "ci_status": "a336d02 full CI reported 10 failures. Four stale inventories addressed in ab1a163. Six cost assumptions reproduced and corrected in this test checkpoint. Verify full CI on the current main SHA.",
+  "ci_status": "83e712e quality passed 9350, skipped 130, 78.27% coverage. Five of seven installed F5 targets passed. Verify new main matrix and signed public Early indexes.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -35,7 +35,9 @@
     ".github/rc/native_nc.py",
     "tests/test_r210_admin_cutover_e2e.py",
     "tests/test_r210_pull_lifecycle.py",
-    "tests/test_r210_noncommercial_service_switch.py"
+    "tests/test_r210_noncommercial_service_switch.py",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52566672261",
+    "scripts/server_packages/README.md"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -49,7 +51,8 @@
     "docs/validation/r210/rc-music/F6.json",
     "docs/validation/r210/rc-music/installed.json",
     "docs/validation/r210/rc-music/f6_first.md",
-    "docs/validation/r210/rc-music/f6_second.md"
+    "docs/validation/r210/rc-music/f6_second.md",
+    "scripts/server_packages/README.md"
   ],
   "library_backup_filename": "MTA-Audio-Editor-HANDOFF-GitHub.md"
 }
