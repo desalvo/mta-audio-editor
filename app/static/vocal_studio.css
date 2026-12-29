@@ -487,3 +487,40 @@ dialog.vs-shell::backdrop {
     padding-block: 14px;
   }
 }
+.vs .vs-credit,
+.vs .vs-flash a {
+  color: #bcd3ff;
+  font-size: 14px;
+}
+.vs .vs-flash {
+  border-bottom: 1px solid var(--line);
+  background: #191d29;
+}
+.vs .vs-flash summary {
+  cursor: pointer;
+  color: #c5d5ff;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.vs .vs-flash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px 20px;
+}
+.vs .vs-flash-grid .wide {
+  grid-column: span 2;
+}
+.vs .vs-consent {
+  display: flex;
+  align-items: center;
+}
+.vs .vs-flash-grid :is(textarea, input, select) {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 950px) {
+  .vs .vs-flash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

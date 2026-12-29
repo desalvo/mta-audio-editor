@@ -1,3 +1,11 @@
+# 29 dicembre 2026 · [ACE Music](https://acemusic.ai) V1 Flash
+
+Generazione locale opzionale da testo o partitura ABC nel desktop a utente singolo e in modalità autonoma. Disattivata per impostazione predefinita. Nessuna API commerciale. Vedi [guida IT/EN](VOCAL_STUDIO_IT_EN.md) per configurazione e termini.
+
+Tested worker planning and option validation against upstream 0.4.3 (d97b8501184b23875ed4c2020cc124cb450aef24) in 24 combinations using fixture model directories. Chromium verified a 24 s score request, a prompt request and real project WAV import using a simulated external model and native file bridge. The model weights, listening quality and hardware performance remain unverified. No model copied or installed.
+
+The [dependency audit on dc8ddf8](https://github.com/desalvo/mta-audio-editor/actions/runs/52532233353/job/162528574459) stopped on [Pillow 13.0.0](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). No patched version listed when checked. No audit exclusions added. Rerun after upstream remediation.
+
 # 29 dicembre 2026 · [MTA Vocal Studio](VOCAL_STUDIO_IT_EN.md)
 
 Sintesi guida IT/EN, melodia vocale o strumentale, otto stili, sei modalità di coro, anteprima locale di 24 secondi e versioni MIDI. Verifiche locali mirate con Chromium e loopback escluso dal proxy, 384 test superati e uno omesso per banco CC0 assente. Prova fisica ROCm e valutazione dei modelli XL ancora aperte.

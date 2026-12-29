@@ -91,3 +91,14 @@ const pickup = develop({
 const echoes = pickup.parts.filter((p) => p.id.startsWith("choir"));
 assert.equal(echoes.length, 2);
 assert.ok(echoes[1].notes[0].start_ms > echoes[0].notes[0].start_ms);
+const { flashScore } = require("../app/static/vocal_flash.js");
+const held = develop({
+  ...input,
+  form: "keep",
+  bpm: 120,
+  notes: [{ pitch: 61, start_ms: 1500, duration_ms: 1000, velocity: 80 }],
+});
+const abc = flashScore(held);
+assert.ok(abc.includes("L:1/32") && abc.includes("Q:1/4=120"));
+assert.ok(abc.includes("z24^C8-|") && abc.includes("^C8z24|"));
+assert.equal(abc.split("|").length - 1, 2);

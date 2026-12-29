@@ -66,7 +66,7 @@ def build_app(token, port):
 
     @app.get("/static/{name}")
     def asset(name: str):
-        if name not in ("vocal_studio.js", "vocal_arranger.js", "vocal_studio.css"):
+        if name not in ("vocal_flash.js", "vocal_studio.js", "vocal_arranger.js", "vocal_studio.css"):
             raise HTTPException(404)
         return FileResponse(STATIC / name)
 
@@ -112,6 +112,10 @@ def build_app(token, port):
         finally:
             busy.release()
 
+    from .flash_local import register
+
+    register(app)
+
     return app
 
 
@@ -155,7 +159,7 @@ def check_device(request):
 def main():
     import uvicorn
 
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Optional local Flash · ACE Music https://acemusic.ai")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--check", choices=["cpu", "rocm"])
     args = parser.parse_args()

@@ -4501,6 +4501,7 @@ async function showAbout(){
       <div class="about-card">
         <div class="about-photo" aria-hidden="true"></div>
         <div class="about-info-panel">
+          <a href="https://acemusic.ai" target="_blank" rel="noopener noreferrer">ACE Music</a>
           <img src="/static/logo.svg" alt="MTA Audio Editor" class="about-logo">
           <h3>${esc(info.name||'MTA Audio Editor')}</h3>
           <dl>

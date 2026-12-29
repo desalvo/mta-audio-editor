@@ -4,7 +4,7 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`894f408b6e4eb276e416e65449d979d2b8720780`](https://github.com/desalvo/mta-audio-editor/commit/894f408b6e4eb276e416e65449d979d2b8720780).
+Baseline source commit: [`dc8ddf8bcbd196b04250693e637d89c2b2af7ee2`](https://github.com/desalvo/mta-audio-editor/commit/dc8ddf8bcbd196b04250693e637d89c2b2af7ee2).
 
 0.3.0-r210 PRE-RC; 37 of 42 criteria on 16 December.
 
@@ -15,6 +15,10 @@ MTA Vocal Studio preview with IT/EN guide voices, editable MIDI arrangements, si
 Guida vocale o strumentale, otto stili, anteprima di 24 secondi e aggiornamento delle parti MIDI con protezione delle modifiche manuali. Local CPU and Chromium validation passed 384 targeted checks with one optional bank skipped. Physical ROCm and XL validation are open. Check CI on the containing commit. Earlier [CI](https://github.com/desalvo/mta-audio-editor/actions/runs/50295502871) failed on four UAHP filenames now recognized by the root Markdown test.
 
 **Change style / Cambia stile** keeps lead pitch corrections. **Reload original guide / Ricarica guida originale** reads the source track. Audio and MIDI guide workflows tested in Chromium with a simulated native file bridge. A local stress run passed 800 synthetic cases. [CodeQL on 894f408](https://github.com/desalvo/mta-audio-editor/actions/runs/52530977518) passed. Verify the follow-up commit separately.
+
+**[ACE Music](https://acemusic.ai) V1 Flash** is opt-in for private local use. Validated 24 option combinations on the 0.4.3 Python package. Browser tests used a simulated model. [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52532233315) passed on dc8ddf8. [Dependency audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52532233353/job/162528574459) failed on Pillow 13.0.0. Verify the new full CI separately.
+
+Generazione locale da descrizione o partitura, disattivata all’origine. Nessun servizio commerciale. Restano da provare i pesi reali e la GPU fisica. Il controllo Pillow rimane attivo.
 
 ## Authoritative detailed project records
 - [docs/VOCAL_STUDIO_IT_EN.md](docs/VOCAL_STUDIO_IT_EN.md)
@@ -27,6 +31,8 @@ Guida vocale o strumentale, otto stili, anteprima di 24 secondi e aggiornamento 
 - **MTA-02:** Check exact-commit CI, preserve early/stable publication restrictions and update IT/EN evidence.
 
 - **MTA-04:** Qualify physical ROCm, real vocal and instrumental takes, neural voices and ACE-Step XL.
+
+- **MTA-07/08:** Validate physical Flash runtime and resolve the upstream Pillow finding.
 
 ## Continuing work / Riprendere
 Follow [AGENTS.md](AGENTS.md), [protocol](.handoff/PROTOCOL.md), [structured state](.handoff/state.json), [tasks](.handoff/tasks.json), [history](.handoff/history.jsonl) and [resume prompts](AI_RESUME_PROMPTS.md). Always inspect current GitHub branch, commit differences and exact-commit CI before edits. In ChatGPT, refresh `MTA-Audio-Editor-HANDOFF-GitHub.md` from GitHub after verification; never treat it as the source of truth. If another model cannot access ChatGPT Library, defer this refresh and report it.

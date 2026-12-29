@@ -494,6 +494,7 @@ else
   self.onmessage = ({ data }) => {
     try {
       if (data.task === "detect") return self.postMessage({ notes: detect(data.samples) });
+      if (data.task === "score") return self.postMessage(develop(data));
       if (data.task === "preview") {
         const song = develop(data),
           wav = audition(song, data.audio, true);

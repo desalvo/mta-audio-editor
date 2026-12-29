@@ -29,6 +29,7 @@
     return `<div class="vs">
  <div class="vs-top"><div class="vs-brand"><span class="vs-logo">${[8, 19, 26, 15, 7].map((h) => `<i style="height:${h}px"></i>`).join("")}</span>MTA Vocal Studio <small>${standalone ? "STANDALONE" : "MTA"}</small></div>
  ${standalone ? `<button id="vs-audiofile">${T("Audio guide", "Guida audio")}</button><input id="vs-wave" type="file" accept="audio/*" hidden><button id="vs-file">${T("Import MIDI", "Importa MIDI")}</button><input id="vs-import" type="file" accept=".mid,.midi" hidden>` : `<button id="vs-advanced">${T("Advanced voices", "Voci avanzate")}</button>`}
+ <a class="vs-credit" href="https://acemusic.ai" target="_blank" rel="noopener noreferrer">ACE Music</a>
  <button class="vs-primary" id="vs-render">${T("Render voice", "Genera voce")}</button>
  ${standalone ? "" : `<button id="vs-close" aria-label="${T("Close", "Chiudi")}">×</button>`}</div>
  <div class="vs-body"><aside class="vs-side">
@@ -54,6 +55,7 @@
  <button id="vs-reload">${T("Reload original guide", "Ricarica guida originale")}</button>
  <button id="vs-restyle">${T("Change style", "Cambia stile")}</button>
  <label><select id="vs-action"><option value="">${T("New version", "Nuova versione")}</option><option value="replace">${T("Update in place", "Aggiorna in loco")}</option></select></label></div>
+ ${flashPanel(T)}
  <div class="vs-auto">
  <label>${T("Style", "Stile")}<select id="vs-style">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz"].map((s) => `<option value="${s.toLowerCase()}">${s}</option>`).join("")}</select></label>
  <label>BPM<input id="vs-bpm" type="number" min="40" max="240" step=".1"></label>
@@ -77,6 +79,7 @@
  <a class="vs-link" id="vs-save" download="MTA-Vocal.wav" hidden>${T("Save WAV", "Salva WAV")}</a>
  <a class="vs-link" id="vs-mid" hidden download="MTA-Arrangement.mid">MIDI</a>
  <button id="vs-publish" hidden>${T("Add tracks", "Aggiungi tracce")}</button>
+ <button id="vs-fimport" hidden>${T("Add WAV track", "Aggiungi traccia WAV")}</button>
  <button id="vs-stop" hidden>${T("Cancel", "Annulla")}</button></div></div>`;
   }
   async function mount(host, project) {
@@ -110,6 +113,180 @@
       cap = {},
       job = "",
       busy = false;
+
+    let flashController,
+      flashBlob,
+      flashOffset = 0;
+    const flashUrl = standalone ? "/local/flash" : "/api/native/vocal-flash";
+    const flashHeaders = standalone ? { "X-MTA-Vocal": key } : { "X-MTA-Request": "1" };
+    const flashOff = T(
+      "Disabled · configure local weights and runtime",
+      "Disattivato · configura pesi e runtime locali",
+    );
+    $("fstate").textContent = flashOff;
+    $("fcancel").onclick = () => flashController?.abort();
+    $("fmode").onchange = () => {
+      $("ftime").disabled = $("fmode").value !== "prompt";
+      clearAudio();
+    };
+    $("ftime").disabled = true;
+    host.querySelector(".vs-flash").ontoggle = async (event) => {
+      if (!event.target.open || busy) return;
+      try {
+        const r = await fetch(flashUrl, { headers: flashHeaders, redirect: "error", cache: "no-store" });
+        if (!r.ok) throw Error();
+        const state = await r.json();
+        $("fstate").textContent = state.configured ? "Flash 0.4.3 · " + state.backend : flashOff;
+        $("fgo").disabled = $("fdraft").disabled = !state.configured;
+      } catch {
+        $("fstate").textContent = T("Local desktop or standalone only", "Solo desktop locale o standalone");
+        $("fgo").disabled = $("fdraft").disabled = true;
+      }
+    };
+    $("fgo").onclick = () => generateSong(false);
+    $("fdraft").onclick = () => generateSong(true);
+    async function generateSong(preview) {
+      if (busy) return;
+      if (!$("fconsent").checked)
+        return status(T("Review and accept the Flash license first", "Leggi e accetta la licenza Flash"));
+      const mode = $("fmode").value,
+        style = $("style").value,
+        singer = $("fvoice").value;
+      const instrumental = singer === "instrumental";
+      const words = instrumental ? "" : $("flyrics").value.trim();
+      if (!instrumental && !words) return status(T("Enter the song lyrics", "Inserisci il testo da cantare"));
+      const prompt = $("fprompt").value.trim();
+      if (mode === "prompt" && !prompt) return status(T("Describe your song", "Descrivi il brano"));
+      if (mode !== "prompt" && !notes.length)
+        return status(T("Select a melody first", "Seleziona prima una melodia"));
+      const controls = [
+        ...host.querySelectorAll("button:not(#vs-close,#vs-fcancel),input,select,textarea"),
+      ].filter((n) => !n.disabled);
+      clearAudio();
+      controls.forEach((n) => (n.disabled = true));
+      busy = true;
+      const controller = (flashController = new AbortController());
+      $("fcancel").hidden = false;
+      const startTime = Date.now();
+      const elapsed = () =>
+        status(
+          "Flash · " +
+            T("Local synthesis", "Sintesi locale") +
+            " · " +
+            Math.floor((Date.now() - startTime) / 1000) +
+            " s",
+        );
+      elapsed();
+      const timer = setInterval(elapsed, 1000);
+      try {
+        const bpm = Number($("bpm").value),
+          choir = $("choir").value;
+        const guide =
+          mode === "prompt"
+            ? null
+            : await runWorker({
+                task: "score",
+                notes,
+                style,
+                bpm,
+                choir,
+                key: $("key").value,
+                form: $("form").value,
+              });
+        if (!active() || controller.signal.aborted) return;
+        const caption = [
+          style,
+          bpm + " BPM",
+          instrumental ? "instrumental" : singer + " lead vocals",
+          !instrumental && choir !== "none" ? choir + " backing vocals" : "",
+          prompt,
+        ]
+          .filter(Boolean)
+          .join(", ");
+        const duration = preview
+          ? 24
+          : guide
+            ? Math.min(600, guide.duration / 1000)
+            : Number($("ftime").value);
+        const body = {
+          caption,
+          duration,
+          seed: Number($("fseed").value),
+          language: $("lang").value,
+          lyrics: words,
+          instrumental,
+          accepted: true,
+          score: guide ? flashScore(guide) : "",
+          chords: mode === "score",
+        };
+        if (caption.length + words.length > 4096)
+          throw Error(
+            T("Description and lyrics exceed 4096 characters", "Descrizione e testo superano 4096 caratteri"),
+          );
+        const response = await fetch(flashUrl, {
+          method: "POST",
+          headers: { ...flashHeaders, "Content-Type": "application/json" },
+          signal: controller.signal,
+          redirect: "error",
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) throw Error((await response.json()).detail || response.statusText);
+        const blob = await response.blob();
+        if (!active()) return;
+        media = URL.createObjectURL(blob);
+        $("audio").src = $("save").href = media;
+        $("save").download = "Flash-" + style + "-" + body.seed + ".wav";
+        $("audio").hidden = $("save").hidden = false;
+        flashBlob = blob;
+        flashOffset = guide ? start : 0;
+        $("fimport").hidden = standalone || preview || current.target === "MIDI";
+        status("Flash · " + style + " · 48 kHz · " + body.seed);
+        if (preview)
+          await $("audio")
+            .play()
+            .catch(() => {});
+      } catch (err) {
+        status(controller.signal.aborted ? T("Cancelled", "Annullato") : err.message);
+      } finally {
+        clearInterval(timer);
+        busy = false;
+        flashController = null;
+        $("fcancel").hidden = true;
+        controls.forEach((n) => (n.disabled = false));
+      }
+    }
+    $("fimport").onclick = async () => {
+      if (!flashBlob || standalone || busy || !active()) return;
+      if (hasUnsavedProjectChanges() || autosaveBusy)
+        return status(T("Save changes first", "Salva prima le modifiche"));
+      const fd = new FormData();
+      fd.append("file", flashBlob, $("save").download);
+      busy = true;
+      $("fimport").disabled = true;
+      try {
+        let j = await api(
+          "/api/projects/" + project + "/track-import-jobs?sync_mode=manual&offset_ms=" + flashOffset,
+          { method: "POST", body: fd },
+        );
+        $("fimport").hidden = true;
+        while (["running", "queued"].includes(j.status)) {
+          status(T("Importing audio", "Importazione audio") + " · " + j.progress + "%");
+          await new Promise((resolve) => setTimeout(resolve, 750));
+          j = await api("/api/media-jobs/" + j.id);
+        }
+        if (j.status !== "completed") throw Error(j.message || "Import failed");
+        await reconcileAiProject(project);
+        if (active()) {
+          revision = (await api("/api/projects/" + project + "/midi/revision")).revision;
+          status(T("Audio track added", "Traccia audio aggiunta"));
+        }
+      } catch (err) {
+        status(err.message);
+      } finally {
+        busy = false;
+        $("fimport").disabled = false;
+      }
+    };
 
     let worker = null,
       midUrl = "",
@@ -426,6 +603,8 @@
     }
 
     function clearAudio() {
+      flashBlob = null;
+      $("fimport").hidden = true;
       invalidArrangement();
       $("audio").pause();
       $("audio").removeAttribute("src");
@@ -437,6 +616,7 @@
     if (!standalone) {
       host.onclose = () => {
         clearAudio();
+        flashController?.abort();
         worker?.terminate();
         host.remove();
       };
@@ -891,7 +1071,7 @@
       }
     };
     $("audio").ontimeupdate = () => {
-      if (!media || songResult || $("save").download.startsWith("Preview-")) return;
+      if (!media || flashBlob || songResult || $("save").download.startsWith("Preview-")) return;
       let line = host.querySelector(".vs-playhead");
       if (!line) {
         line = document.createElement("div");
