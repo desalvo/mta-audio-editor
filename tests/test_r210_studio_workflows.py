@@ -106,6 +106,9 @@ def test_manual_import_updates_publication_receipt(studio):
 
 
 def test_zero_credit_admission_is_actionable(studio,monkeypatch):
+    from app import model_license_policy
+    model_license_policy.configure_commercial_service(dict(enabled=True,acknowledge_impact=True,
+        confirm_risk_twice=True,reason="Explicit paid-service test account"),1)
     from app.resource_access import CreditAdmissionError
     from app import resource_access
     def reject(_owner):raise CreditAdmissionError('CREDITS_EXHAUSTED: No remaining credits')

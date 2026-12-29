@@ -115,6 +115,8 @@ def test_restored_review_must_obey_the_same_writer_contract(rights,field,value):
 def test_restored_noncommercial_context_requires_global_commercial_off(rights):
     record=synthetic_review('free_only');record['authorization_basis']='noncommercial_context'
     rights.write_text(json.dumps({'madmom':record}))
+    assert not policy.evaluate_model('madmom').billable
+    rights.with_name('commercial-service.json').write_text('{"enabled":true}')
     with pytest.raises(policy.LicenseDenied,match='entire commercial service'):policy.evaluate_model('madmom')
     rights.with_name('commercial-service.json').write_text('{"enabled":false}')
     assert not policy.evaluate_model('madmom').billable

@@ -8381,6 +8381,8 @@ from .studio_jobs import register_routes as _studio_routes
 _studio_routes(app,_project_for_actor,_actor,_midi_music_publish)
 from .flash_local import register as _flash_register
 _flash_register(app,_actor)
+from .studio_performance import register as _performance_register
+_performance_register(app,_actor)
 from .studio_admin import register_routes as _studio_admin_routes
 _studio_admin_routes(app,_actor)
 from .model_asset_admin_routes import register_routes as _model_asset_admin_routes

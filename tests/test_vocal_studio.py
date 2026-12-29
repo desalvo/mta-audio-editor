@@ -197,6 +197,9 @@ def test_regenerate_guard_and_style_change(studio):  # noqa: F811
                 form="keep",
                 lyrics=["la"],
                 language="it",
+                singer="diana",
+                ensemble=["ugo", "bruno", "mira", "elisa", "aldo", "leo", "clara", "alba"],
+                doubled=True,
                 replace=replace * 32,
             ),
         )
@@ -214,6 +217,9 @@ def test_regenerate_guard_and_style_change(studio):  # noqa: F811
     updated = storage.load_project(p.id)
     assert ids == [t.id for t in updated.tracks] and updated.tracks[2].volume_db == -4
     assert updated.tracks[1].music_generation["style"] == "jazz"
+    assert updated.tracks[1].music_generation["singer"] == "diana"
+    assert updated.tracks[1].music_generation["ensemble"][2] == "mira"
+    assert updated.tracks[1].music_generation["doubled"]
     assert updated.tracks[0].midi_notes == original.tracks[0].midi_notes
     updated.tracks[2].midi_notes[0].pitch += 1
     storage.save_project(updated)

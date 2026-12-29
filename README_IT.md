@@ -4,7 +4,7 @@
 
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 
-**29 dicembre 2026** · [MTA Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md) nel menu MIDI e in modalità autonoma. Ascolta 24 secondi dello stile prima di aggiungere o aggiornare un arrangiamento.
+**29 dicembre 2026** · [MTA Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md) nel menu MIDI e in modalità autonoma. Ascolta 24 secondi dello stile prima di aggiungere o aggiornare un arrangiamento. Scegli fra 32 stili, 17 voci guida e 36 timbri strumentali integrati. Sono disponibili 128 programmi GM opzionali, cori a più voci e trasferimento del timbro locale con OpenVoice V2.
 
 **16 dicembre 2026 · 37/42 verifiche superate (88,1%).** Il [resoconto dei collaudi](docs/RC_TARGETS_20261216_IT_EN.md) documenta la perdita del worker, il guasto di rete, le transizioni concorrenti e la persistenza su Docker, Podman e Kubernetes. Nella [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) restano cinque criteri aperti.
 

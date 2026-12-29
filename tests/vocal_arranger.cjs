@@ -38,6 +38,7 @@ for (const style of Object.keys(styles)) {
       backing.length,
       { none: 0, pop: 2, gospel: 4, harmony: 3, canon: 2, jazz: 4, unison: 2 }[choir],
     );
+    for (const v of backing) assert.equal(song.choirLyrics[v.id].length, v.notes.length);
     if (choir === "unison") assert.ok(backing.every((p) => p.notes.every((n) => n.pitch === 57)));
     if (choir === "canon") assert.ok(backing[1].notes[0].start_ms > backing[0].notes[0].start_ms);
     if (choir === "jazz")
@@ -49,7 +50,7 @@ for (const style of Object.keys(styles)) {
     );
   }
 }
-assert.equal(patterns.size, 8);
+assert.equal(patterns.size, 32);
 const song = develop({ ...input, form: "keep", choir: "gospel" });
 assert.equal(song.parts[0].notes.length, 1);
 const wav = audition(song, null);
@@ -102,3 +103,17 @@ const abc = flashScore(held);
 assert.ok(abc.includes("L:1/32") && abc.includes("Q:1/4=120"));
 assert.ok(abc.includes("z24^C8-|") && abc.includes("^C8z24|"));
 assert.equal(abc.split("|").length - 1, 2);
+
+// Optional longer waveform qualification. Keep the regular fixture fast on CI.
+if (process.env.MTA_TEST_PREVIEWS === "1") {
+  const renders = new Set();
+  for (const style of Object.keys(styles)) {
+    const take = develop({ ...input, style, form: "keep", choir: "jazz" });
+    const data = audition(take, null, true);
+    assert.equal(data.byteLength, 24 * 24000 * 2 + 44);
+    const pcm = new Int16Array(data, 44);
+    assert.ok(pcm.subarray(21 * 24000).some((x) => Math.abs(x) > 100));
+    renders.add(require("node:crypto").createHash("sha256").update(Buffer.from(data)).digest("hex"));
+  }
+  assert.equal(renders.size, 32);
+}

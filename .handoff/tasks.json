@@ -63,63 +63,90 @@
     "status": "blocked",
     "evidence": [
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52532233353/job/162528574459",
-      "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9"
+      "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52535183418/job/162538715155"
     ]
   },
   {
     "id": "MTA-09",
     "title": "ACE Studio model inventory / Inventario dei modelli. Compare official release, public checkpoints, licenses and restrictions by function",
-    "status": "in_progress",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md"
     ]
   },
   {
     "id": "MTA-10",
     "title": "Private, non-commercial defaults / Uso privato non commerciale. No automatic paid calls. Preserve explicit settings and model rights checks",
-    "status": "pending",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_r210_noncommercial_service_switch.py"
     ]
   },
   {
     "id": "MTA-11",
     "title": "Virtual instruments / Strumenti virtuali. Select, audition and export real sounds in the editor and standalone",
-    "status": "pending",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_studio_performance.py"
     ]
   },
   {
     "id": "MTA-12",
     "title": "IT/EN singers and choirs / Voci e cori. Distinct voices, ranges, polyphony and rendered waveform tests",
-    "status": "pending",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_studio_performance.py",
+      "app/voice_profiles.py"
     ]
   },
   {
     "id": "MTA-13",
     "title": "Voice cloning / Clonazione vocale. Consented local reference, timbre transfer, negative controls and usable output",
-    "status": "pending",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_studio_performance.py",
+      "app/tone_clone.py"
     ]
   },
   {
     "id": "MTA-14",
     "title": "More styles / Altri stili. Preview 24 s, regenerate, validate MIDI, melody and alternate styles",
-    "status": "pending",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/vocal_arranger.cjs",
+      "tests/test_vocal_studio.py"
     ]
   },
   {
     "id": "MTA-15",
     "title": "Integrated tests / Collaudo integrato. Record exact tests, hardware gaps, CI, backup and next steps",
-    "status": "pending",
+    "status": "in_progress",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "docs/DEVELOPMENT_STATUS.md",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52535183418/job/162538715155"
+    ]
+  },
+  {
+    "id": "MTA-16",
+    "status": "pending",
+    "title": "Assess similarity, intelligibility, pitch drift and phrasing on authorized isolated IT/EN takes. Compare CPU and HIP using the two local diagnostics. Evaluate training of persistent singing identities separately from timbre conversion.",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md"
     ]
   }
 ]

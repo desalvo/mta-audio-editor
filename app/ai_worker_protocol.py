@@ -356,7 +356,10 @@ def run_worker_with_project_audio(plan: dict, project, resolve_audio, *, timeout
         request.chmod(0o600)
         command = worker_command(worker) + ['--request', str(request), '--output', str(output)]
         from .ai_execution_policy import admitted_env,isolated_env
+        # ACE publishes its own CPU/GPU telemetry and private daemon task ID.
+        # Another writer could replace that ID before the cancellation path reads it.
         environment = isolated_env({**os.environ, **admitted_env('ace-step', decision),
+                       'MTA_AI_SUPERVISOR_CPU_PROGRESS':'0',
                        **({'MTA_AI_PROGRESS_FILE': str(progress_file)} if progress_file else {})})
         # The trusted local process is reaped with wait4, so billed CPU time
         # is observed rather than inferred from elapsed wall time. A worker

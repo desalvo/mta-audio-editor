@@ -16,7 +16,8 @@ from typing import Annotated,Literal
 class Settings(BaseModel):
     model_config=ConfigDict(extra='forbid')
     backend:Literal['oddvoices','neural-external','diffsinger','mta-guide']='oddvoices'
-    guide_voice:Literal['alba','bruno']='alba'
+    guide_voice:str='alba'
+    guide_voices:list[str]=Field(default_factory=list,max_length=8)
     guide_device:Literal['cpu','auto','rocm']='cpu'
     voicebank:Literal['air','cicada','quake']='air'
     voice_banks:list[Literal['air','cicada','quake']]=Field(default_factory=list,max_length=8)
@@ -42,6 +43,11 @@ class Settings(BaseModel):
 
     @model_validator(mode='after')
     def supported_features(self):
+        from .voice_profiles import VOICES
+        if any(v not in VOICES for v in [self.guide_voice,*self.guide_voices]):
+            raise ValueError('Unknown MTA singer')
+        if self.guide_voices and self.backend!='mta-guide':
+            raise ValueError('Select the MTA guide engine')
         if self.backend=='mta-guide':
             if (self.language not in ('it','en') or self.phonemes or self.voice_banks or self.conversion.asset_id
                     or self.formant!=1 or self.articulation!=1 or self.voicebank!='air'):
@@ -140,6 +146,8 @@ def validate_voice_lyrics(parts, cfg):
     """Validate every singer's timeline and lyric alignment before loading assets."""
     if len(parts) > 8:
         raise ValueError('At most eight vocal parts per worker')
+    if cfg.guide_voices and len(cfg.guide_voices)!=len(parts):
+        raise ValueError('Select one MTA guide profile per singer')
     if cfg.neural_banks and len(cfg.neural_banks)!=len(parts):
         raise ValueError('Provide exactly one neural bank per singer')
     if cfg.voice_banks and len(cfg.voice_banks) != len(parts):

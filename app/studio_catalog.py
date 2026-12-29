@@ -84,7 +84,8 @@ def capabilities():
     except (OSError,ValueError) as exc:error=str(exc)
     from .vocal_banks import status as voice_status
     from .studio_asset_registry import catalog as asset_catalog
-    return {'guide_languages':['it','en'],'guide_voices':['alba','bruno'],'managed_assets':asset_catalog(),'voicebanks':voice_status(),'protocol':'mta-music-1','transcriber':os.getenv('MTA_STUDIO_TRANSCRIBER','basic-pitch'),'models':[
+    from .voice_profiles import library,VOICES
+    return {'guide_languages':['it','en'],'guide_voices':list(VOICES),'singers':library(),'managed_assets':asset_catalog(),'voicebanks':voice_status(),'protocol':'mta-music-1','transcriber':os.getenv('MTA_STUDIO_TRANSCRIBER','basic-pitch'),'models':[
         {'id':'mr-mt3','kind':'audio-to-midi','version':'b8a3807e',
          'experimental':True,'display_name':'MR-MT3 (experimental)', 'available':available('audio-to-midi-mr-mt3'),
          'installed':bool(os.getenv('MTA_STUDIO_MRMT3_RUNTIME') and (Path(os.environ['MTA_STUDIO_MRMT3_RUNTIME'])/'mta-runtime.json').is_file()),

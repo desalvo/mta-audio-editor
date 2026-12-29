@@ -75,7 +75,9 @@ def build_app(token, port):
         from .vocal_banks import status
         from .studio_asset_registry import catalog
 
-        return {"voicebanks": status(), "managed_assets": catalog()}
+        from .voice_profiles import library
+
+        return {"singers": library(), "voicebanks": status(), "managed_assets": catalog()}
 
     async def bounded(request, budget):
         data = bytearray()
@@ -115,6 +117,9 @@ def build_app(token, port):
     from .flash_local import register
 
     register(app)
+    from .studio_performance import register as performance
+
+    performance(app)
 
     return app
 
@@ -133,8 +138,10 @@ def check_device(request):
         import torch
 
         report.update(hip=torch.version.hip, torch=torch.__version__, gpu=torch.cuda.get_device_name(device))
+    from .voice_profiles import VOICES
+
     for language in ("it", "en"):
-        for voice in ("alba", "bruno"):
+        for voice in VOICES:
             take = Take(
                 notes=[MidiNote(pitch=57, duration_ms=600)],
                 settings=Settings(
@@ -156,13 +163,102 @@ def check_device(request):
     return report
 
 
+def sustained_frequency(data, rate=48000):
+    """Diagnostic for the controlled repeated sustained-note fixture only."""
+    from scipy.signal import correlate, find_peaks
+    import numpy as np
+
+    frequencies = []
+    for i in range(8):
+        x = data[round((i * 0.5 + 0.16) * rate) : round((i * 0.5 + 0.38) * rate)]
+        corr = correlate(x, x, method="fft")[len(x) - 1 :]
+        peaks = find_peaks(corr)[0]
+        peaks = peaks[(peaks > rate / 400) & (peaks < rate / 115)]
+        if len(peaks):
+            frequencies.append(rate / peaks[np.argmax(corr[peaks])])
+    if len(frequencies) < 6:
+        raise RuntimeError("Too few stable test vowels")
+    return float(np.median(frequencies))
+
+
+async def check_clone(device):
+    """Use only internally synthesized test voices. No embeddings or audio are kept."""
+    import numpy as np
+    import soundfile as sf
+    from .model_license_policy import evaluate_model
+    from .service_regime import Regime, current_regime
+    from .studio_performance import _clone, _runtime
+
+    if current_regime() != Regime.NON_COMMERCIAL:
+        raise ValueError("Private non-commercial sessions only")
+    evaluate_model("openvoice-v2")
+    runtime = _runtime()
+    if not runtime:
+        raise RuntimeError("Install the local OpenVoice V2 converter first")
+
+    def test_voice(voice, pitch, words, language):
+        payload, _ = generate(
+            Take(
+                notes=[MidiNote(start_ms=i * 500, duration_ms=460, pitch=pitch) for i in range(len(words))],
+                settings=Settings(
+                    backend="mta-guide", language=language, guide_voice=voice, guide_device="cpu", syllables=words
+                ),
+            )
+        )
+        return payload
+
+    report = {"converter": "OpenVoice V2", "device": device, "renders": []}
+    with tempfile.TemporaryDirectory(prefix="mta-clone-check-") as raw:
+        folder = Path(raw)
+        for language, words in (("it", "la ne vo le mi so lu ce".split()), ("en", ["sing"] * 8)):
+            src = test_voice("bruno", 54, words * 3, language)
+            ref = test_voice("alba", 62, words, language)
+            (folder / "source.wav").write_bytes(src)
+            length = sf.info(folder / "source.wav").frames
+            waveforms = []
+            for sample in (src, ref):
+                (folder / "reference.wav").write_bytes(sample)
+                output = await _clone(folder, runtime, device, 1.0)
+                data, rate = sf.read(output, dtype="float32")
+                if (
+                    rate != 48000
+                    or abs(len(data) - length) > 3
+                    or not np.isfinite(data).all()
+                    or not 0.001 < np.max(np.abs(data)) < 1
+                ):
+                    raise RuntimeError("Invalid converter output")
+                waveforms.append(data)
+                output.unlink()
+            difference = float(np.std(waveforms[1] - waveforms[0]))
+            if difference < 0.0005:
+                raise RuntimeError("No reference response")
+            pitch = sustained_frequency(data)
+            if abs(pitch - 185) > 4:
+                raise RuntimeError("Pitch drift on sustained test note")
+            report["renders"].append(
+                dict(language=language, rate=rate, frames=len(data), reference_delta=difference, median_hz=pitch)
+            )
+    return report
+
+
 def main():
     import uvicorn
 
     parser = argparse.ArgumentParser(description=__doc__, epilog="Optional local Flash · ACE Music https://acemusic.ai")
     parser.add_argument("--no-browser", action="store_true")
-    parser.add_argument("--check", choices=["cpu", "rocm"])
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument("--check", choices=["cpu", "rocm"])
+    checks.add_argument("--check-clone", choices=["cpu", "rocm"])
     args = parser.parse_args()
+    if args.check_clone:
+        import asyncio
+
+        try:
+            print(json.dumps(asyncio.run(check_clone(args.check_clone)), indent=2))
+        except (ValueError, RuntimeError, ImportError, OSError, TimeoutError, HTTPException) as exc:
+            print(json.dumps({"device": args.check_clone, "error": str(exc)}))
+            raise SystemExit(2) from exc
+        return
     if args.check:
         try:
             print(json.dumps(check_device(args.check), indent=2))

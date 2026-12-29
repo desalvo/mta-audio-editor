@@ -10,7 +10,7 @@ def test_primary_falls_back_to_licensed_mega53(monkeypatch, tmp_path):
     monkeypatch.delenv('MTA_LEAD_BACKING_DEFAULT_MODEL', raising=False)
     assert p.effective_backing_model({}) == 'mvsep-mega53'
     assert p.evaluate('backing-vocals', {}).model_id == 'mvsep-mega53'
-    assert p.evaluate('backing-vocals', {}).billable
+    assert not p.evaluate('backing-vocals', {}).billable
 
 
 def test_approved_primary_wins(monkeypatch, tmp_path):

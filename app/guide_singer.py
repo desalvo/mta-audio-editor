@@ -11,9 +11,9 @@ import unicodedata
 import numpy as np
 
 from .vocal_expression import apply_dynamics
+from .voice_profiles import VOICES
 
 RATE = 48000
-VOICES = {"alba": ("Alba", 1.12, 1.24), "bruno": ("Bruno", 0.94, 1.04)}
 # Approximate formant centres, Hz, for a neutral tract.
 FORMANTS = {
     "a": (770, 1230, 2690),
@@ -239,7 +239,7 @@ def harmonics(phase, amps, device):
 
 
 def _envelope(f, group, voice, times, duration):
-    _, scale, slope = VOICES[voice]
+    _, scale, slope = VOICES[voice][:3]
     # Allocate short attacks and codas, sustaining the vowel nucleus.
     weight = np.array([0.0 if c in VOWELS else 0.045 if c in "ptkbdg" else 0.082 for c in group])
     weight *= min(1.0, duration * 0.52 / max(weight.sum(), 0.001))
@@ -324,7 +324,8 @@ def render_guide(score, cfg, output, progress):
     for index, part in enumerate(score.music.parts):
         lyrics = cfg.voice_syllables[index] if cfg.voice_syllables else cfg.syllables
         events = ordered_voice_events(part, lyrics)
-        audio = synthesize(events, cfg, device, progress)
+        profile = cfg.guide_voices[index] if cfg.guide_voices else cfg.guide_voice
+        audio = synthesize(events, cfg.model_copy(update={"guide_voice": profile}), device, progress)
         if not np.isfinite(audio).all():
             raise ValueError("Non-finite vocal samples")
         path = output / f"voice-{index}.wav"
@@ -332,7 +333,7 @@ def render_guide(score, cfg, output, progress):
         artifacts.append((path, "audio/wav"))
     meta = {
         "backend": "mta-guide",
-        "voice": cfg.guide_voice,
+        "voice": ", ".join(cfg.guide_voices) if cfg.guide_voices else cfg.guide_voice,
         "settings": cfg.model_dump(),
         "device": "rocm" if device is not None else "cpu",
         "version": 1,

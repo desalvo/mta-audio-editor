@@ -10,6 +10,39 @@ const styles = {
   dance: [39, 81, 89, [0, 4, 8, 12], [4, 12], [0, 2, 6, 8, 10, 14], [0, 3, 6, 8, 11, 14], 0.5],
   lounge: [32, 4, 24, [0, 10], [6, 12], [0, 7, 10], [0, 6, 11], 0.55],
   jazz: [32, 0, 66, [0, 10], [4, 12], [0, 4, 8, 12], [0, 6, 10, 14], 2 / 3],
+  "bossa-nova": [32, 24, 73, [0, 6, 8, 14], [4, 12], [0, 6, 8, 14], [0, 3, 6, 10, 13], 0.5],
+  samba: [32, 24, 56, [3, 6, 8, 11, 14], [4, 9, 12], [0, 3, 6, 8, 11, 14], [0, 2, 5, 7, 9, 12, 14], 0.5],
+  reggae: [33, 16, 26, [8], [8], [0, 3, 10, 14], [2, 6, 10, 14], 0.53],
+  ska: [33, 27, 61, [0, 8], [4, 12], [0, 2, 4, 6, 8, 10, 12, 14], [2, 6, 10, 14], 0.5],
+  disco: [33, 27, 48, [0, 4, 8, 12], [4, 12], [0, 2, 6, 8, 10, 12, 14], [1, 3, 6, 7, 9, 11, 13, 14], 0.5],
+  pop: [33, 0, 48, [0, 6, 8, 10], [4, 12], [0, 6, 8, 12], [0, 6, 8, 14], 0.5],
+  rock: [34, 29, 30, [0, 6, 8, 10], [4, 12], [0, 2, 4, 6, 8, 10, 12, 14], [0, 4, 8, 12], 0.5],
+  "hard-rock": [
+    34,
+    30,
+    29,
+    [0, 2, 8, 10, 14],
+    [4, 12],
+    [0, 2, 4, 6, 7, 8, 10, 12, 14],
+    [0, 2, 4, 8, 10, 12],
+    0.5,
+  ],
+  indie: [33, 27, 25, [0, 3, 8, 14], [4, 12], [0, 3, 6, 8, 10, 14], [0, 3, 6, 8, 11], 0.52],
+  unplugged: [32, 25, 0, [0, 8], [4, 12], [0, 8], [0, 2, 6, 8, 10, 12, 14], 0.52],
+  country: [32, 25, 105, [0, 8], [4, 12], [0, 4, 8, 12], [2, 6, 10, 14], 0.53],
+  bluegrass: [32, 105, 40, [0, 8], [4, 12], [0, 8], [2, 4, 6, 10, 12, 14], 0.54],
+  orchestral: [43, 48, 60, [0], [14], [0, 8], [0, 8], 0.5],
+  synthwave: [38, 89, 81, [0, 4, 8, 12], [4, 12], [0, 2, 4, 6, 8, 10, 12, 14], [0, 6, 10], 0.5],
+  lofi: [33, 4, 11, [0, 7, 9], [4, 13], [0, 7, 9, 14], [0, 7, 10], 0.61],
+  "neo-soul": [35, 4, 16, [0, 3, 9, 14], [4, 12], [0, 3, 7, 9, 11, 14], [0, 3, 7, 10, 14], 0.59],
+  gospel: [33, 16, 0, [0, 6, 8, 11], [4, 12], [0, 4, 6, 8, 9, 12, 14], [0, 4, 6, 8, 10, 12, 15], 0.57],
+  "latin-jazz": [32, 0, 56, [0, 6, 10], [3, 8, 12], [0, 6, 8, 14], [0, 3, 6, 9, 11, 12], 0.5],
+  fusion: [35, 5, 66, [0, 3, 7, 10], [4, 11, 12], [0, 3, 5, 7, 10, 13, 14], [2, 5, 9, 13], 0.51],
+  "hip-hop": [38, 4, 50, [0, 7, 10], [4, 12], [0, 7, 10], [0, 10], 0.56],
+  trap: [39, 10, 88, [0, 3, 6, 11, 14], [8], [0, 6, 11, 14], [0, 8], 0.5],
+  techno: [38, 81, 87, [0, 4, 8, 12], [12], [2, 3, 6, 7, 10, 11, 14, 15], [3, 7, 11, 15], 0.5],
+  "drum-and-bass": [39, 89, 81, [0, 10], [4, 12], [0, 6, 10, 13, 14], [0, 6, 11], 0.5],
+  afrobeat: [33, 27, 61, [0, 3, 7, 10], [4, 9, 14], [0, 3, 7, 10, 11, 14], [1, 3, 6, 9, 12, 14], 0.5],
 };
 const names = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 const mod = (n) => ((n % 12) + 12) % 12;
@@ -94,7 +127,18 @@ function keyFor(notes, key) {
   return found;
 }
 function harmony(notes, bars, bar, key, style) {
-  const extended = ["jazz", "soul", "lounge", "funky"].includes(style);
+  const extended = [
+    "jazz",
+    "soul",
+    "lounge",
+    "funky",
+    "neo-soul",
+    "latin-jazz",
+    "bossa-nova",
+    "fusion",
+    "lofi",
+    "gospel",
+  ].includes(style);
   const chords = key.scale.map((root, i) => {
     const pcs = [0, 2, 4, 6].map((k) => key.scale[(i + k) % 7]);
     if (i === 4 && key.minor) pcs[1] = mod(root + 4);
@@ -205,6 +249,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
   const voices = Array.from({ length: sizes[choir] }, (_, i) =>
     addPart("choir" + i, choir + " · " + (i + 1), 52, 4 + i),
   );
+  const choirLyrics = Object.fromEntries(voices.map((v) => [v.id, []]));
   const put = (part, pitch, start_ms, duration_ms, velocity, channel) =>
     part.notes.push({ pitch, start_ms, duration_ms, velocity, channel, origin: "generated" });
   const phraseBars = count < 4 ? Math.ceil(4 / count) * count : count;
@@ -274,7 +319,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
             // Keep both entries audible even for a short phrase with a pickup.
             const delay = Math.min(beat * 2, (bars * bar - notes[0].start_ms) / 3);
             const at = t + (choir === "canon" ? (i + 1) * delay : 0);
-            if (at >= stop) return;
+            if (stop - at < 1) return;
             let pitch = n.pitch;
             if (pitched) {
               const center = Math.max(46, Math.min(62, n.pitch - 9)) + i * 5;
@@ -283,6 +328,8 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
               floor = pitch + 2;
               lastVoice[i] = pitch;
             }
+            const words = choirLyrics[part.id];
+            words.push(lyrics?.[index] === "+" && !words.length ? "la" : lyrics?.[index] || "la");
             put(part, pitch, at, Math.min(n.duration_ms, stop - at), choir === "gospel" ? 84 : 64, 4 + i);
           });
         });
@@ -294,7 +341,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
         ending = name === "Outro" && j === bars - 1;
       const at = (s) => t + beat * (Math.floor(s / 4) + [0, swing / 2, swing, (1 + swing) / 2][s % 4]);
       const vel = (v) => Math.round(v * energy);
-      const walk = style === "jazz" || style === "blues";
+      const walk = ["jazz", "blues", "ska", "country", "gospel"].includes(style);
       const pulses = ending ? [0] : bline;
       pulses.forEach((step, i) => {
         const degree = walk ? i % ch.pcs.length : i % 3 === 2 ? 2 : 0;
@@ -317,7 +364,10 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
             piano,
             p,
             at(step),
-            (at(stabs[i + 1] ?? 16) - at(step)) * (style === "lounge" || ending ? 0.94 : 0.65),
+            (at(stabs[i + 1] ?? 16) - at(step)) *
+              (["lounge", "orchestral", "synthwave", "drum-and-bass"].includes(style) || ending
+                ? 0.94
+                : 0.65),
             vel(75),
             2,
           ),
@@ -328,11 +378,28 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
       for (const step of ending ? [0] : kick) put(drums, 36, at(step), 85, vel(110), 9);
       if (!ending) {
         for (const step of snare)
-          put(drums, style === "house" || style === "dance" ? 39 : 38, at(step), 90, vel(95), 9);
-        for (let s = 0; s < 16; s += style === "funky" ? 1 : 2)
           put(
             drums,
-            style === "jazz" ? 51 : s % 4 === 2 && style === "house" ? 46 : 42,
+            ["house", "dance", "trap", "techno", "disco", "gospel"].includes(style) ? 39 : 38,
+            at(step),
+            90,
+            vel(95),
+            9,
+          );
+        for (
+          let s = 0;
+          s < 16;
+          s += ["funky", "trap", "drum-and-bass", "afrobeat", "samba"].includes(style) ? 1 : 2
+        )
+          put(
+            drums,
+            style === "orchestral"
+              ? 49
+              : ["jazz", "fusion"].includes(style)
+                ? 51
+                : s % 4 === 2 && style === "house"
+                  ? 46
+                  : 42,
             at(s),
             55,
             vel(s % 4 === 0 ? 65 : 46),
@@ -358,6 +425,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
     bpm,
     key: k.name,
     leadLyrics,
+    choirLyrics,
     repeats,
     length,
     duration: chart.length * bar,

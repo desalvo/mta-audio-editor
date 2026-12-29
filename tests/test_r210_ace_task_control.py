@@ -334,7 +334,10 @@ def test_real_adapter_termination_delivers_http_cancel(monkeypatch, tmp_path):
     worker = tmp_path / 'adapter.py'
     # Match the production adapter's atomic progress publication: mere file
     # existence must not trigger cancellation while its task ID is half-written.
+    monkeypatch.setenv('MTA_AI_SUPERVISOR_CPU_PROGRESS','1')
     worker.write_text('''import json,os,pathlib,time
+assert os.environ.get('MTA_AI_SUPERVISOR_CPU_PROGRESS') == '0'
+time.sleep(.1)
 target=pathlib.Path(os.environ['MTA_AI_PROGRESS_FILE'])
 temporary=target.with_suffix('.tmp')
 temporary.write_text(json.dumps({'_ace_task_id':'remote-task'}))

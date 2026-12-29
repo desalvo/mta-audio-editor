@@ -2,17 +2,20 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "4d7abca86d9d8d6aaf1689025fe816f04de9dddf",
+  "baseline_source_commit": "f3c64e92d24352fe69f1c958a7ebf1af87e47b3f",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Track ACE Studio research, private use, virtual instruments, vocal synthesis and cloning, choir profiles and arrangement expansion in the MTA roadmap.",
+  "summary": "Private non-commercial defaults, 32 styles, 17 Italian/English guide timbres, up to 8 layered choir singers, 36 internal instruments, 128 optional GM programs and local OpenVoice V2 reference transfer. Tested in the editor and standalone on CPU.",
   "progress_percent": 88.1,
   "progress_basis": "37/42 equally weighted RC criteria; 4/7 areas; not a new verification.",
-  "ci_status": "4d7abca dependency audit failed on Pillow 13.0.0, CVE-2026-137940. Full CI requested on the implementation checkpoint.",
+  "ci_status": "f3c64e9 CodeQL passed. Python audit blocked on Pillow 13.0.0, CVE-2026-137940. Check full CI on the implementation SHA before claiming qualification.",
   "evidence": [
-    "https://github.com/desalvo/mta-audio-editor/actions/runs/52534119863/job/162535004536",
-    "docs/MTA_ROADMAP_IT_EN.md"
+    "docs/VOCAL_STUDIO_IT_EN.md",
+    "docs/MTA_ROADMAP_IT_EN.md",
+    "tests/test_studio_performance.py",
+    "tests/vocal_arranger.cjs",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52535183418/job/162538715155"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",

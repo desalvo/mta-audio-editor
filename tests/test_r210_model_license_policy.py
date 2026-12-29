@@ -20,7 +20,7 @@ def reviewed(mode='free_only'):
 def test_reimbursement_is_not_an_automatic_license_exception(rights):
     for model in ('madmom','diffsinger-qixuan','diffsinger-nishiren','diffsinger-spore','chordformer','audio-separator-weights','drumsep-weights'):
         with pytest.raises(policy.LicenseDenied):policy.evaluate_model(model)
-    assert policy.evaluate_model('oddvoices').billable
+    assert not policy.evaluate_model('oddvoices').billable
     with pytest.raises(ValueError,match='removed'):policy.evaluate('sam-audio',{})
     with pytest.raises(policy.LicenseDenied, match='pending license review'):
         policy.evaluate_model('btc-hcqt')

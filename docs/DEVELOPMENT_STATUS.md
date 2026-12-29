@@ -1,3 +1,21 @@
+# 29 dicembre 2026 · [Vocal Studio, MTA-09–15](MTA_ROADMAP_IT_EN.md)
+
+Prima verifica locale della sintesi guida in italiano e inglese, di OpenVoice V2 con pesi reali e riferimenti sintetici e dei 164 programmi con banco GM installato. Percorso browser integrato e autonomo con Chromium. Anteprima di 24 secondi e passaggio da bossa nova ad Afrobeat con 10 tracce. La sorgente conserva la nota 72 e la parte modificata conserva la nota 71. La prova integrata usa un progetto temporaneo con il salvataggio del contenitore desktop simulato.
+
+Private non-commercial defaults. Standalone and editor tests covered real guide synthesis and tone transfer, the internal violin, GM alto sax and a doubled gospel choir. The editor imported the resulting choir WAV. The full commercial voice training process and physical AMD validation remain outside this evidence. See [instructions and model comparison](VOCAL_STUDIO_IT_EN.md).
+
+Local development runs on the working tree after f3c64e9, before the implementation commit. The broad regression run completed with 1,319 passes and 14 skips. The optional real GM and OpenVoice checks passed separately with the local assets enabled. Other skips cover the optional CC0 bank, native MIDI dependencies, external VST3, default Playwright browser path and Win32. Focused runs overlap and must not be added together. The final pitch correction was checked separately with three passing tests, including actual converter inference. Ruff, the license gate and handoff validation passed. Full CI is requested with publishing excluded.
+
+Collaudo del timbro con conservazione della nota su due sorgenti di 11,99 s in italiano e inglese. Entrambe hanno restituito una frequenza mediana di 185,33 Hz. A parità di sorgente la deviazione standard della differenza fra due conversioni con riferimenti diversi è risultata pari a 0,0553 e 0,0547. È una misura del cambiamento del segnale. La qualità percepita resta da verificare. Un ulteriore collaudo con Chromium ha prodotto un coro gospel a otto voci lungo circa 62 s nella forma completa neo soul.
+
+### Pitch and controls / Intonazione e controlli
+
+A controlled 3.99 s test with Bruno on MIDI 54 and Alba on MIDI 62 found median vowel F0 of 185.33 Hz for the source, 294.48 Hz for the reference, 288.30 Hz for direct conversion and 185.33 Hz with pitch preservation. OpenVoice's own cosine measure on this fixture changed from 0.673 to 0.724 for direct conversion and 0.578 with pitch preservation. These two criteria disagree. Do not equate conversion with perceptual identity, or interpret the measures as percentages. No personal recordings were used.
+
+Sul campione sintetico l’uscita diretta ha favorito la somiglianza misurata dal modello a scapito dell’intonazione. La modalità predefinita ha mantenuto la nota originale. Confrontare entrambe le versioni su registrazioni autorizzate prima di qualificare la fedeltà della clonazione.
+
+A separate race in the ACE-Step project adapter could replace its task identifier with a CPU estimate. The adapter now owns the progress file, as in the managed worker. Ten consecutive cancellation deliveries reached the isolated HTTP fixture. The tests for private and paid jobs explicitly exercise both cases. / Corretto l’annullamento quando due processi scrivevano il medesimo file di avanzamento. I test ora distinguono gli addebiti abilitati dall’uso privato predefinito.
+
 # 29 dicembre 2026 · [ACE Music](https://acemusic.ai) V1 Flash
 
 Generazione locale opzionale da testo o partitura ABC nel desktop a utente singolo e in modalità autonoma. Disattivata per impostazione predefinita. Nessuna API commerciale. Vedi [guida IT/EN](VOCAL_STUDIO_IT_EN.md) per configurazione e termini.

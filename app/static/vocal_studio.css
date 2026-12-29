@@ -524,3 +524,30 @@ dialog.vs-shell::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.vs .vs-session summary {
+  color: #b6e0d8;
+}
+.vs .vs-session .vs-flash-grid {
+  padding-bottom: 14px;
+  align-items: end;
+}
+.vs .vs-session .vs-consent input {
+  width: 18px;
+  min-height: 18px;
+  flex: none;
+  accent-color: var(--lime);
+}
+.vs .vs-session label {
+  min-width: 0;
+  white-space: normal;
+}
+.vs .vs-session button {
+  white-space: normal;
+}
+.vs #vs-singer {
+  width: 100%;
+}
+.vs .vs-session [hidden],
+.vs #vs-voicepick[hidden] {
+  display: none;
+}

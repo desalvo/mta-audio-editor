@@ -16,6 +16,8 @@ from app.auth import db
 
 @pytest.fixture
 def isolated_api(tmp_path, monkeypatch, synthetic_worker_resolution):
+    from app import ai_arranger_runtime
+    monkeypatch.setattr(ai_arranger_runtime, '_ROOT', tmp_path / 'queue')
     monkeypatch.setenv('MTA_DATA_DIR', str(tmp_path / 'private-db'))
     monkeypatch.delenv('MTA_AI_CGROUP_PARENT', raising=False)
     monkeypatch.delenv('MTA_AI_UNIFIED_WORKERS_ENABLED', raising=False)
@@ -47,7 +49,12 @@ def isolated_api(tmp_path, monkeypatch, synthetic_worker_resolution):
     return TestClient(app), token_1, token_2
 
 
-def test_authenticated_worker_records_once_and_rejects_duplicate(isolated_api):
+@pytest.mark.parametrize("paid", [False, True])
+def test_authenticated_worker_records_once_and_rejects_duplicate(isolated_api, paid):
+    if paid:
+        from app.model_license_policy import configure_commercial_service
+        configure_commercial_service(dict(enabled=True,acknowledge_impact=True,
+            confirm_risk_twice=True,reason="Explicit paid-service test account"),1)
     client, token, other_token = isolated_api
     route = '/api/ai-jobs/execute'
     payload = {'kind': 'ace-step', 'plan': {'test': 'fixed-trusted-worker'}}
@@ -66,7 +73,7 @@ def test_authenticated_worker_records_once_and_rejects_duplicate(isolated_api):
     assert first['status'] == 'done'
     assert first['resource_source'] == 'worker'
     assert json.loads(first['usage_json'])['cpu_seconds'] >= 0
-    assert first['billable'] == 1
+    assert first['billable'] == int(paid)
     duplicate = client.post(route, headers=headers, json=payload)
     assert duplicate.status_code == 409
     status = client.get(f'/api/ai-jobs/request-status/{key}', headers=headers)

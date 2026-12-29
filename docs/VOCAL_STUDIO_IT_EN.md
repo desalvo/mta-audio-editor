@@ -5,7 +5,7 @@
 Use a **DAW + MIDI** project for combined audio and MIDI. In MTA, open **MIDI → MTA Vocal Studio**. For a local session, run `python -m app.vocal_studio` from the MTA Python environment. The browser opens on loopback with a private session URL. Save your exports before closing the session.
 
 1. Choose a solo instrument, a single sung line or a monophonic MIDI part. In standalone mode import audio or MIDI, or edit notes directly. For mixed sources isolate the melody first. Review the detected pitches, set BPM (40–240) and confirm the key. Drag notes vertically for pitch corrections.
-2. Select Funky, House, Blues, Motown, Soul, Dance, Lounge or Jazz. Keep the original form for an existing song or choose **Full song** for a short phrase. The latter builds an intro, two verse/chorus pairs, a bridge, a final chorus and an outro. The arranger scores chords against the melody and uses style-specific grooves, voicing and section dynamics in 4/4. It repeats the motif and syllables. Inspect the chord chart by ear before committing.
+2. Select one of 32 styles. Keep the original form for an existing song or choose **Full song** for a short phrase. The latter builds an intro, two verse/chorus pairs, a bridge, a final chorus and an outro. The arranger scores chords against the melody and uses style-specific grooves, voicing and section dynamics in 4/4. It repeats the motif and syllables. Inspect the chord chart by ear before committing.
 3. Choose optional pop, gospel, harmony, unison, canon or jazz backing parts. **Preview 24 s** plays a local demo without changing the project. Short forms loop. If autoplay is blocked use Play. Unedited audio is mixed with the backing. Pitch edits or MIDI use a synthetic lead. The demo uses synthesized instruments and vowel-like choir sounds.
 4. **Arrange** builds a full demo WAV and multitrack MIDI. In MTA **Add tracks** adds editable parts. Assign a playback instrument if no GM bank is available. Mute the source or the generated lead as needed to avoid doubling. For sung words, reopen the desired MIDI part, assign one syllable per note with spaces or hyphens, then render. Use + for a sustained vowel in guide mode.
 5. To regenerate, select an existing version and **Reload original guide**. This reads the linked project track and time range again, so keep that track unchanged. To reuse pitch corrections instead, select **Change style**. This loads the first lead phrase against the guide timing and preselects in-place editing. Preview another style and choose **New version** to keep both, or **Update in place** to retain track IDs and mixer settings. A stale revision, altered score, missing source or changed part set blocks an unsafe replacement. The standalone session exports files and does not edit an MTA project.
@@ -15,22 +15,81 @@ Use a **DAW + MIDI** project for combined audio and MIDI. In MTA, open **MIDI �
 Usa un progetto **DAW + MIDI** per lavorare con audio e MIDI insieme. In MTA apri **MIDI → MTA Vocal Studio**. Per la sessione autonoma esegui `python -m app.vocal_studio` nell’ambiente Python di MTA. L’indirizzo locale di sessione è privato. Salva i file prima della chiusura.
 
 1. Scegli una voce sola, una melodia strumentale o una parte MIDI monofonica. In modalità autonoma puoi importare audio o MIDI e inserire note. Se parti da un mix, isola la melodia. Verifica le note rilevate, correggile trascinandole verticalmente e imposta BPM (40–240) e tonalità.
-2. Seleziona Funky, House, Blues, Motown, Soul, Dance, Lounge o Jazz. Per un brano già strutturato usa **Originale**. Per una frase breve usa **Brano completo**. Otterrai introduzione, due coppie strofa/ritornello, ponte, ritornello finale e coda. La scelta degli accordi tiene conto delle note della guida. Ritmi, parti strumentali e dinamiche variano in 4/4. Motivo e sillabe si ripetono. Verifica all’ascolto le armonie proposte.
+2. Seleziona uno dei 32 stili. Per un brano già strutturato usa **Originale**. Per una frase breve usa **Brano completo**. Otterrai introduzione, due coppie strofa/ritornello, ponte, ritornello finale e coda. La scelta degli accordi tiene conto delle note della guida. Ritmi, parti strumentali e dinamiche variano in 4/4. Motivo e sillabe si ripetono. Verifica all’ascolto le armonie proposte.
 3. Aggiungi cori pop, gospel, armonici, all’unisono, a canone o jazz. **Anteprima 24 s** avvia l’ascolto locale senza modificare il progetto. Le forme brevi si ripetono. Se il browser blocca la riproduzione premi Play. Il mix demo usa l’audio originale della guida se le note sono invariate, altrimenti una melodia sintetica. Strumenti e cori vocalizzati sono sintetici.
 4. **Arrangia** prepara WAV dimostrativo e MIDI multitraccia. In MTA usa **Aggiungi tracce** e assegna uno strumento se manca un banco GM. Silenzia la sorgente o la melodia generata per evitare raddoppi. Per cantare le parole riapri la parte MIDI desiderata, separa le sillabe con spazi o trattini, una per nota, e premi **Genera voce**. In modalità guida usa + per prolungare la vocale.
 5. Seleziona la versione e premi **Ricarica guida originale**. MTA rilegge la traccia collegata e l’intervallo salvato, quindi conserva intatta la sorgente. Per conservare le correzioni di intonazione scegli **Cambia stile**. MTA verifica i tempi della prima frase, recupera le note corrette e preseleziona l’aggiornamento in loco. Prova lo stile, poi scegli **Nuova versione** per conservare entrambe o **Aggiorna in loco** per mantenere identificativi e mixer. Una revisione superata, modifiche alle note, sorgente mancante o organico diverso impediscono la sostituzione. La modalità autonoma esporta file.
+
+## Instruments and singers / Strumenti e voci
+
+The **Timbre** menu offers 17 original Italian and English guide profiles, from bass to soprano. The suggested range does not transpose your melody. Select **Virtual instruments & choir** to render the guide, developed lead, chords, bass or accents. Choose a patch, articulation and dynamics, then play the score. Only the selected part is bounced. The quick arrangement demo uses the lightweight browser synth. To obtain sung backing tracks select a choir mode, assign each part from low to high, optionally double it and use **Sing choir**. Two to four independent lines can use up to eight singers with different pitch offsets, vibrato and stereo positions. Export 48 kHz, 24-bit WAV or add the track to a DAW + MIDI project. Re-render after editing the score.
+
+Il menu **Timbro** offre 17 profili guida originali per italiano e inglese, dal basso al soprano. L’estensione consigliata lascia invariata la melodia. Apri **Strumenti virtuali e cori**, scegli la guida oppure melodia sviluppata, accordi, basso o accenti. Imposta strumento, articolazione e dinamica, quindi premi **Suona lo spartito**. Il WAV contiene la parte selezionata. L’anteprima rapida dell’arrangiamento usa il sintetizzatore leggero del browser. Per una traccia cantata scegli un coro nella barra degli stili, assegna le voci dal grave all’acuto, abilita gli eventuali raddoppi e premi **Genera coro**. Da due a quattro linee indipendenti possono usare fino a otto voci con accordatura fine, vibrato e posizione stereo diversi. Esporta il WAV a 48 kHz e 24 bit o aggiungilo a un progetto DAW + MIDI. Dopo una modifica allo spartito rigenera la parte.
+
+- 36 MTA patches use FM and additive synthesis. The six groups cover keyboards, strings, winds, brass, guitars and bass, synthesizers and mallets. / I 36 timbri interni usano sintesi FM e additiva. Comprendono tastiere, archi, fiati, ottoni, chitarre, bassi, sintetizzatori e percussioni intonate.
+- 128 optional General MIDI programs include effects and variants. Install the [reviewed GM bank](AI_STUDIOS_IMPLEMENTATION_R210_EN.md) and FluidSynth or the portable engine. Set `MTA_GM_SOUNDFONT_DIR` to an absolute directory containing FluidR3_GM.sf2 version 3.1. Some instruments only sound in range. / Per i 128 programmi GM opzionali, inclusi varianti ed effetti, installa il [banco verificato](AI_STUDIOS_IMPLEMENTATION_R210.md) con FluidSynth o il motore portatile. Imposta la variabile sul percorso assoluto della cartella del banco. Prova il contrabbasso nel registro grave.
+- 32 four-beat styles / 32 stili in 4/4 — funky, house, blues, Motown, soul, dance, lounge, jazz, bossa nova, samba, reggae, ska, disco, pop, rock, hard rock, indie, unplugged, country, bluegrass, orchestral, synthwave, lo-fi, neo soul, gospel, Latin jazz, fusion, hip hop, trap, techno, drum and bass, Afrobeat.
+
+The arrangement stores your singer, choir assignments, doublings and note-aligned backing lyrics. Use **Change style** to recall them. / L’arrangiamento conserva il solista, le voci assegnate al coro, i raddoppi e le sillabe associate alle note. **Cambia stile** ripristina le scelte.
+
+## Local voice cloning / Clonazione locale
+
+**OpenVoice V2** transfers the tone colour of an authorized isolated reference onto a sung or spoken source. It does not train a persistent custom singer. Run on the same machine as the standalone app or the single-user native editor. No reference upload to hosted services. Use **Voice cloning** after rendering a voice or supply a source file. Select a clean 3–30 second reference and confirm permission for this conversion. The source must be 0.3–600 seconds. Use mono or stereo WAV/FLAC at 8–96 kHz, up to 24 MiB for the reference and 150 MiB for the source. Review the WAV before importing. The worker deletes its temporary directory on completion. Exported audio and project tracks remain with you.
+
+**OpenVoice V2** trasferisce il timbro di una voce isolata autorizzata su una sorgente cantata o parlata. Non addestra un cantante permanente. La funzione è locale, nella modalità autonoma o nell’editor desktop a utente singolo. Dopo aver generato la voce apri **Clonazione vocale**, oppure seleziona un file sorgente. Fornisci un riferimento pulito di 3–30 secondi e conferma l’autorizzazione per questa conversione. La sorgente può durare da 0,3 a 600 secondi. Usa WAV/FLAC mono o stereo a 8–96 kHz, massimo 24 MiB per il riferimento e 150 MiB per la sorgente. Ascolta il WAV prima di importarlo. Il processo rimuove la cartella temporanea al termine. I file esportati e le tracce aggiunte al progetto rimangono disponibili.
+
+**Keep source pitch** is on by default. It applies the changing spectral envelope estimated from the converted signal to the source excitation. This prioritizes the melody and can reduce similarity. Switch it off for direct model output, which can shift the notes. Compare both by ear.
+
+**Mantieni l’intonazione della sorgente** è attivo per impostazione predefinita. Il programma applica alla sorgente l’inviluppo spettrale ricavato dalla conversione. Questo preserva meglio la melodia e può attenuare la somiglianza. Disattiva l’opzione per ascoltare l’uscita diretta del modello, che può modificare le note.
+
+### Install / Installazione
+
+Use the MTA environment for the commands below. Set the interpreter to a dedicated Python 3.12 environment containing NumPy, SciPy, SoundFile and the appropriate PyTorch CPU or HIP build. The external environment can differ from the one used for MTA guide synthesis. No model is downloaded when launching the editor.
+
+Usa l’ambiente di MTA per i comandi sotto. Indica un interprete Python 3.12 dedicato con NumPy, SciPy, SoundFile e PyTorch per CPU o HIP. Può essere diverso dall’ambiente della sintesi guida. L’avvio dell’editor non scarica modelli.
+
+```sh
+export MTA_OPENVOICE_PYTHON="$HOME/.venvs/openvoice/bin/python"
+export MTA_OPENVOICE_DIR="$HOME/.local/share/mta/openvoice-v2"
+python -m app.tone_clone --install
+python -m app.vocal_studio --check-clone cpu
+python -m app.vocal_studio --check-clone rocm
+python -m app.vocal_studio
+```
+
+Install once into an absent directory. The installer and worker verify the [source revision](https://github.com/myshell-ai/OpenVoice/tree/74a1d147b17a8c3092dd5430504bd83ef6c7eb23) and [converter files](https://huggingface.co/myshell-ai/OpenVoiceV2/tree/f36e7edfe1684461a8343844af60babc2efbb727/converter) by SHA-256. A detected installation still needs a successful runtime test. Each check uses synthetic IT/EN material and compares two references with identical source audio. The result measures response to the reference, not perceptual quality.
+
+Installa una sola volta in una cartella ancora inesistente. Installazione e inferenza verificano le impronte SHA-256 di codice e pesi. Il rilevamento dei file va confermato con una prova di esecuzione. Ogni controllo confronta due riferimenti diversi a parità di sorgente sintetica IT/EN. La misura indica la risposta al riferimento. Per valutare la qualità occorre una prova di ascolto.
+
+## Commercial model review / Verifica dei modelli commerciali
+
+[ACE Studio 2.3.0, 28 December 2026](https://docs.acestudio.ai/getting-started/whats-new) · [model list](https://docs.acestudio.ai/ai-vocal-synth/voice-library/vocal-synth-models) · [custom singing](https://docs.acestudio.ai/voice-cloning/cloning-a-voice-for-vocal-synth) · [voice changer](https://docs.acestudio.ai/voice-cloning/cloning-a-voice-for-voice-changer) · [instruments](https://acestudio.ai/ai-instruments/)
+
+| Function / Funzione | ACE Studio public information / Informazioni pubbliche | MTA local implementation / Soluzione locale |
+| --- | --- | --- |
+| Singing / Canto | Verse 2.7 includes IT/EN. Earlier Verse24, Verse23B and Verse23 | Formant guides IT/EN. Optional managed OddVoices and DiffSinger banks have separate language coverage |
+| Voice cloning / Clonazione | Solo24, Solo_D and Solo23 belong to V1. Custom singing and voice changer have separate workflows | [OpenVoice V2](https://github.com/myshell-ai/OpenVoice) MIT, reference-based timbre transfer |
+| Instruments / Strumenti | Chorus25 announced for strings. Wind and brass instruments also listed. Exact model per instrument not disclosed in the material reviewed | MTA synthesis and optional FluidR3 GM |
+| Songs / Brani | ACE Music V1 Flash is separately distributed | Optional explicit local activation, separate score and prompt modes |
+
+No public downloads for the exact commercial Verse, Solo or Chorus25 checkpoints were identified in the sources reviewed. New installations start with private non-commercial inference. Existing explicit operator choices, restrictions, disable switches and model reviews remain in force. No automatic hosted fallback.
+
+Nelle fonti esaminate non sono emersi pesi pubblici dei modelli commerciali Verse, Solo o Chorus25. Le installazioni senza configurazione usano l’inferenza privata non commerciale. Restano validi le scelte esplicite dell’amministratore, le restrizioni, i blocchi e le verifiche di licenza. Nessun passaggio automatico a servizi esterni.
+
 
 ## Validation / Collaudo
 
 ```sh
 python -m app.vocal_studio --check cpu
 python -m app.vocal_studio --check rocm > mta-vocal-rocm.json
-python -m pytest -q tests/test_vocal_studio.py
+python -m pytest -q tests/test_vocal_studio.py tests/test_studio_performance.py
+MTA_TEST_GM=1 MTA_TEST_OPENVOICE=1 python -m pytest -q tests/test_studio_performance.py
+MTA_TEST_PREVIEWS=1 node tests/vocal_arranger.cjs > /dev/null
 ```
 
-Alba and Bruno are original formant guide voices for IT/EN. Optional eSpeak NG pronunciation depends on the local installation. Auto selects PyTorch HIP when available for harmonic synthesis. Explicit ROCm fails if unavailable. CPU was exercised locally. Physical GPU performance, diction and production-quality neural voices need separate validation. Limits include 10 minutes for the developed score and up to 10,000 lead notes. Use a short motif for development.
+The 17 IT/EN guide voices include Alba and Bruno. Optional eSpeak NG pronunciation depends on the local installation. Auto selects PyTorch HIP when available for harmonic synthesis. Explicit ROCm fails if unavailable. CPU was exercised locally. Physical GPU performance, diction and production-quality neural voices need separate validation. Limits include 10 minutes for the developed score and up to 10,000 lead notes. Use a short motif for development.
 
-Alba e Bruno sono voci guida a formanti IT/EN. La pronuncia opzionale eSpeak NG dipende dall’installazione locale. Auto usa PyTorch HIP per la sintesi armonica quando disponibile. ROCm esplicito segnala l’assenza del dispositivo. CPU provata in locale. Restano da verificare prestazioni su GPU fisica, dizione e voci neurali da produzione. Il risultato deve rientrare in 10 minuti e 10.000 note principali. Per lo sviluppo scegli una frase breve.
+Le 17 voci guida a formanti IT/EN includono Alba e Bruno. La pronuncia opzionale eSpeak NG dipende dall’installazione locale. Auto usa PyTorch HIP per la sintesi armonica quando disponibile. ROCm esplicito segnala l’assenza del dispositivo. CPU provata in locale. Restano da verificare prestazioni su GPU fisica, dizione e voci neurali da produzione. Il risultato deve rientrare in 10 minuti e 10.000 note principali. Per lo sviluppo scegli una frase breve.
 
 ## ACE-Step
 

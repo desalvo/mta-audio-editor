@@ -39,6 +39,7 @@
  <div class="vs-voices" id="vs-profiles">
  <button data-voice="alba" aria-pressed="true">${icon(0)}Alba<small>${T("Female", "Femminile")}</small></button>
  <button data-voice="bruno" aria-pressed="false">${icon(1)}Bruno<small>${T("Male", "Maschile")}</small></button></div>
+ <label id="vs-voicepick">${T("Timbre · suggested range", "Timbro · estensione consigliata")}<select id="vs-singer"><option value="alba">Alba</option><option value="bruno">Bruno</option></select></label>
  <label id="vs-devlabel">${T("Processing", "Elaborazione")}<select id="vs-device"><option value="auto">Auto · ROCm / CPU</option><option value="cpu">CPU</option><option value="rocm">AMD ROCm</option></select></label>
  <label id="vs-pronlabel">${T("Pronunciation", "Pronuncia")}<select id="vs-pron"><option value="native">${T("Built-in rules", "Regole integrate")}</option><option value="espeak">eSpeak NG · ${T("optional", "opzionale")}</option></select></label>
  <p class="vs-help" id="vs-desc"></p>
@@ -56,8 +57,34 @@
  <button id="vs-restyle">${T("Change style", "Cambia stile")}</button>
  <label><select id="vs-action"><option value="">${T("New version", "Nuova versione")}</option><option value="replace">${T("Update in place", "Aggiorna in loco")}</option></select></label></div>
  ${flashPanel(T)}
+ <details class="vs-flash vs-session" id="vs-band"><summary>${T("Virtual instruments & choir", "Strumenti virtuali e cori")} · <span id="vs-bstate">MTA</span></summary>
+ <div class="vs-flash-grid">
+ <label class="wide">${T("Instrument", "Strumento")}<select id="vs-patch"></select></label>
+ <label>${T("Articulation", "Articolazione")}<select id="vs-art"><option value="normal">${T("Normal", "Normale")}</option><option value="staccato">Staccato</option><option value="legato">Legato</option><option value="accent">${T("Accent", "Accento")}</option></select></label>
+ <label>${T("Dynamics", "Dinamica")} %<input type="number" id="vs-dynamics" min="10" max="150" value="100"></label>
+ <button id="vs-playpatch" class="wide" disabled>▶ ${T("Play score with instrument", "Suona lo spartito")}</button>
+ <label class="wide">${T("Play part", "Esegui parte")}<select id="vs-line"><option value="score">${T("Guide", "Guida")}</option><option value="lead">${T("Developed melody", "Melodia sviluppata")}</option><option value="bass">${T("Bass", "Basso")}</option><option value="keys">${T("Chords", "Accordi")}</option><option value="accent">${T("Accents", "Accenti")}</option></select></label>
+ <span class="wide vs-help" id="vs-binfo"></span>
+ <label class="wide vs-consent"><input type="checkbox" id="vs-double">${T("Double each choir part", "Raddoppia ogni parte del coro")}</label>
+ ${Array.from({ length: 8 }, (_, i) => `<label class="vs-seat" hidden>${T(i >= 4 ? "Double" : "Voice", i >= 4 ? "Raddoppio" : "Voce")} ${(i % 4) + 1}<select id="vs-seat${i}"></select></label>`).join("")}
+ <button id="vs-singchoir" class="wide" disabled>▶ ${T("Sing choir", "Genera coro")}</button>
+ <span class="vs-help wide" id="vs-choirinfo"></span>
+ </div></details>
+ <details class="vs-flash vs-session" id="vs-transfer"><summary>${T("Voice cloning", "Clonazione vocale")} · OpenVoice V2</summary>
+ <div class="vs-flash-grid">
+ <span id="vs-cinfo" class="vs-help wide"></span>
+ <label class="wide">${T("Target voice", "Timbro di riferimento")} · 3–30 s<input id="vs-ref" type="file" accept=".wav,.flac"></label>
+ <label class="wide">${T("Source file or current vocal render", "File sorgente o voce appena generata")}<input id="vs-from" type="file" accept=".wav,.flac"></label>
+ <label>${T("Transfer", "Intensità")} %<input id="vs-strength" type="number" value="100" min="1" max="100"></label>
+ <label>${T("Device", "Dispositivo")}<select id="vs-cdevice"><option value="cpu">CPU</option><option value="rocm">AMD ROCm</option></select></label>
+ <label class="wide vs-consent"><input type="checkbox" id="vs-intonation" checked>${T("Keep source pitch", "Mantieni l’intonazione della sorgente")}</label>
+ <span class="wide vs-help">${T("Switch off to hear the raw model output. Pitch can change.", "Disattiva per ascoltare la conversione diretta. L’intonazione può cambiare.")}</span>
+ <label class="wide vs-consent"><input type="checkbox" id="vs-allow">${T("I own these voices or have permission to reproduce them.", "Sono voci mie o ho il permesso di riprodurle.")}</label>
+ <button id="vs-clone" class="wide" disabled>▶ ${T("Transfer timbre", "Trasferisci timbro")}</button>
+ </div></details>
+
  <div class="vs-auto">
- <label>${T("Style", "Stile")}<select id="vs-style">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz"].map((s) => `<option value="${s.toLowerCase()}">${s}</option>`).join("")}</select></label>
+ <label>${T("Style", "Stile")}<select id="vs-style">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz", "Bossa-Nova", "Samba", "Reggae", "Ska", "Disco", "Pop", "Rock", "Hard-Rock", "Indie", "Unplugged", "Country", "Bluegrass", "Orchestral", "Synthwave", "Lofi", "Neo-Soul", "Gospel", "Latin-Jazz", "Fusion", "Hip-Hop", "Trap", "Techno", "Drum-And-Bass", "Afrobeat"].map((s) => `<option value="${s.toLowerCase()}">${s.replaceAll("-", " ")}</option>`).join("")}</select></label>
  <label>BPM<input id="vs-bpm" type="number" min="40" max="240" step=".1"></label>
  <label>${T("Key", "Tonalità")}<select id="vs-key"><option value="auto">Auto</option></select></label>
  <label>${T("Form", "Struttura")}<select id="vs-form"><option value="keep">${T("Original", "Originale")}</option><option value="develop">${T("Full song", "Brano completo")}</option></select></label>
@@ -119,6 +146,215 @@
       flashOffset = 0;
     const flashUrl = standalone ? "/local/flash" : "/api/native/vocal-flash";
     const flashHeaders = standalone ? { "X-MTA-Vocal": key } : { "X-MTA-Request": "1" };
+    const performanceUrl = standalone ? "/local/performance" : "/api/vocal-performance";
+    let vocalBlob,
+      cloneReady = false,
+      bandReady = false;
+    function selectSinger(id) {
+      voice = id;
+      $("singer").value = id;
+      for (const b of host.querySelectorAll("[data-voice]"))
+        b.setAttribute("aria-pressed", String(b.dataset.voice === id));
+      clearAudio();
+    }
+    $("singer").onchange = () => selectSinger($("singer").value);
+    function layoutChoir() {
+      const n = { pop: 2, unison: 2, gospel: 4, canon: 2, harmony: 3, jazz: 4 }[$("choir").value] || 0;
+      for (let i = 0; i < 8; i++)
+        $("seat" + i).parentElement.hidden = i % 4 >= n || (i >= 4 && !$("double").checked);
+      $("singchoir").disabled = busy || !bandReady || !n;
+      $("choirinfo").textContent = n
+        ? String(n * ($("double").checked ? 2 : 1)) +
+          T(" voices · low to high", " voci · dal grave all’acuto")
+        : T("Select a choir in the style bar", "Seleziona un coro nella barra degli stili");
+    }
+    $("choir").addEventListener("change", layoutChoir);
+    $("double").onchange = layoutChoir;
+    function resetConsent() {
+      $("allow").checked = false;
+      $("clone").disabled = true;
+    }
+    $("ref").onchange = $("from").onchange = resetConsent;
+    $("allow").onchange = () => {
+      $("clone").disabled = !cloneReady || !$("allow").checked;
+    };
+    async function loadPerformance() {
+      try {
+        const response = await fetch(performanceUrl, {
+          headers: flashHeaders,
+          cache: "no-store",
+          redirect: "error",
+        });
+        if (!response.ok) throw Error(response.statusText);
+        const info = await response.json();
+        if (!active()) return;
+        const defaults = ["ugo", "andrea", "viola", "alba", "aldo", "leo", "mira", "iride"];
+        const options = () =>
+          info.singers.map(
+            (s) => new Option(s.name + " · " + s.register + " · " + label(s.low) + "–" + label(s.high), s.id),
+          );
+        $("singer").replaceChildren(...options());
+        $("singer").value = voice;
+        defaults.forEach((id, i) => {
+          const list = $("seat" + i);
+          list.replaceChildren(...options());
+          list.value = id;
+        });
+        const programs = $("patch");
+        for (const engine of ["mta", "gm"]) {
+          let index = 0;
+          for (const [family, names] of Object.entries(info[engine])) {
+            const group = document.createElement("optgroup");
+            group.label = engine.toUpperCase() + " · " + family;
+            group.disabled = engine === "gm" && !info.gmAvailable;
+            for (const name of names) group.append(new Option(name, engine + ":" + index++));
+            programs.append(group);
+          }
+        }
+        $("bstate").textContent = "36 MTA" + (info.gmAvailable ? " + 128 GM" : "");
+        $("binfo").textContent = info.gmAvailable
+          ? "FluidR3 GM · 48 kHz"
+          : T("Install FluidR3 GM for 128 more programs", "Installa FluidR3 GM per altri 128 programmi");
+        $("cinfo").textContent = !info.local
+          ? T("Desktop or standalone only", "Solo desktop o standalone")
+          : info.clone
+            ? T(
+                "Private · WAV or FLAC · use an isolated voice",
+                "Privato · WAV o FLAC · usa una voce isolata",
+              )
+            : T("Install OpenVoice V2 locally", "Installa OpenVoice V2 in locale");
+        cloneReady = info.clone;
+        for (const id of ["ref", "from", "allow", "strength", "cdevice", "intonation"])
+          $(id).disabled = !cloneReady;
+        bandReady = true;
+        $("playpatch").disabled = busy;
+        layoutChoir();
+      } catch {
+        $("bstate").textContent = $("cinfo").textContent = T(
+          "Private session required",
+          "Sessione privata richiesta",
+        );
+      }
+    }
+    $("playpatch").onclick = () => perform("instrument");
+    $("singchoir").onclick = () => perform("choir");
+    $("clone").onclick = () => perform("clone");
+    async function perform(kind) {
+      if (busy || !active()) return;
+      const clone = kind === "clone",
+        choir = kind === "choir";
+      if (!clone && !notes.length) return status(T("Choose a score", "Seleziona uno spartito"));
+      if (choir && !assign()) return;
+      const controls = [...host.querySelectorAll("button:not(#vs-close),input,select")].filter(
+        (n) => !n.disabled,
+      );
+      controls.forEach((n) => (n.disabled = true));
+      busy = true;
+      try {
+        const headers = { ...flashHeaders };
+        let body, name;
+        status(T("Rendering…", "Sintesi in corso…"));
+        if (clone) {
+          const ref = $("ref").files[0],
+            src = $("from").files[0] || vocalBlob;
+          if (!cloneReady || !$("allow").checked || !ref || !src)
+            throw Error(
+              T(
+                "Choose a source, a reference and confirm permission",
+                "Scegli una sorgente e un riferimento e conferma il permesso",
+              ),
+            );
+          if (ref.size > 24 * 1024 * 1024 || src.size > 150 * 1024 * 1024) throw Error("Max 24 / 150 MiB");
+          Object.assign(headers, {
+            "X-Voice-Consent": "yes",
+            "X-Reference-Bytes": String(ref.size),
+            "X-Voice-Strength": String(Number($("strength").value) / 100),
+            "X-Voice-Device": $("cdevice").value,
+            "X-Voice-Pitch": $("intonation").checked ? "guide" : "raw",
+          });
+          body = new Blob([ref, src]);
+          name = "OpenVoice-V2";
+        } else {
+          const partId = $("line").value;
+          const song =
+            choir || partId !== "score"
+              ? await runWorker({
+                  task: "score",
+                  notes,
+                  lyrics,
+                  bpm: Number($("bpm").value),
+                  key: $("key").value,
+                  style: $("style").value,
+                  choir: $("choir").value,
+                  form: $("form").value,
+                })
+              : null;
+          const [engine, program] = $("patch").value.split(":");
+          let parts;
+          if (choir) {
+            const backing = song.parts.filter((p) => p.id.startsWith("choir"));
+            const singers = (offset) =>
+              backing.map((p) => ({
+                notes: p.notes,
+                syllables: song.choirLyrics[p.id],
+                singer: $("seat" + (offset + Number(p.id.slice(5)))).value,
+              }));
+            parts = singers(0);
+            if ($("double").checked) parts.push(...singers(4));
+            if (!parts.length) throw Error(T("Select a choir", "Seleziona un coro"));
+            name = "Choir-" + $("choir").value + "-" + parts.length;
+          } else {
+            const line = song ? song.parts.find((p) => p.id === partId)?.notes : notes;
+            if (!line?.length) throw Error(T("Empty part", "Parte vuota"));
+            parts = [{ notes: line }];
+            name = $("patch").selectedOptions[0].textContent + "-" + partId;
+          }
+          headers["Content-Type"] = "application/json";
+          body = JSON.stringify({
+            engine: choir ? "choir" : engine,
+            program: choir ? 0 : Number(program),
+            parts,
+            articulation: choir ? "normal" : $("art").value,
+            dynamics: Number($("dynamics").value) / 100,
+            language: $("lang").value,
+            device: choir ? $("device").value : "cpu",
+          });
+        }
+        const res = await fetch(performanceUrl + (clone ? "/clone" : "/render"), {
+          method: "POST",
+          headers,
+          body,
+          redirect: "error",
+          cache: "no-store",
+        });
+        if (!res.ok) throw Error((await res.json().catch(() => ({}))).detail || res.statusText);
+        const blob = await res.blob();
+        if (!active()) return;
+        clearAudio();
+        media = URL.createObjectURL(blob);
+        $("audio").src = $("save").href = media;
+        $("save").download = "MTA-" + name + ".wav";
+        $("audio").hidden = $("save").hidden = false;
+        flashBlob = blob;
+        flashOffset = start;
+        $("fimport").hidden = standalone || current.target === "MIDI";
+        status(name + " · WAV · 48 kHz / 24 bit");
+        await $("audio")
+          .play()
+          .catch(() => {});
+      } catch (error) {
+        status(error.message);
+      } finally {
+        controls.forEach((n) => (n.disabled = false));
+        busy = false;
+        if (clone) {
+          $("ref").value = $("from").value = "";
+          resetConsent();
+        }
+        layoutChoir();
+      }
+    }
+
     const flashOff = T(
       "Disabled · configure local weights and runtime",
       "Disattivato · configura pesi e runtime locali",
@@ -296,7 +532,7 @@
       publication = "";
     function runWorker(data) {
       return new Promise((resolve, reject) => {
-        const task = new Worker("/static/vocal_arranger.js?v=2");
+        const task = new Worker("/static/vocal_arranger.js?v=3");
         worker = task;
         const finish = () => {
           task.terminate();
@@ -413,6 +649,13 @@
         $("action").onchange();
       }
       for (const field of ["bpm", "style", "choir", "form", "key"]) $(field).value = meta[field];
+      if (meta.singer && bandReady) selectSinger(meta.singer);
+      if (Array.isArray(meta.ensemble) && bandReady)
+        meta.ensemble.forEach((v, i) => {
+          if (i < 8) $("seat" + i).value = v;
+        });
+      $("double").checked = !!meta.doubled;
+      layoutChoir();
       $("lang").value = meta.language;
       engines();
       if (meta.lyrics?.length === notes.length) {
@@ -545,6 +788,10 @@
             key: $("key").value,
             style: $("style").value,
             choir: $("choir").value,
+            singer: voice,
+            ensemble: bandReady ? Array.from({ length: 8 }, (_, i) => $("seat" + i).value) : [],
+            doubled: $("double").checked,
+            choir_lyrics: songResult.choirLyrics,
             replace: $("action").value ? savedVersions[$("version").selectedIndex]?.music_result_id : "",
           },
         };
@@ -603,6 +850,8 @@
     }
 
     function clearAudio() {
+      if (vocalBlob) resetConsent();
+      vocalBlob = null;
       flashBlob = null;
       $("fimport").hidden = true;
       invalidArrangement();
@@ -629,7 +878,7 @@
     function profiles() {
       const type = $("engine").value.split(":")[0],
         guide = type === "guide";
-      $("profiles").hidden = $("devlabel").hidden = $("pronlabel").hidden = !guide;
+      $("voicepick").hidden = $("profiles").hidden = $("devlabel").hidden = $("pronlabel").hidden = !guide;
       for (const id of ["vib", "delay", "attack"]) $(id).disabled = type === "odd";
       $("desc").textContent = guide
         ? T("Formant guide · no recordings", "Guida a formanti · senza campioni")
@@ -654,12 +903,7 @@
     $("engine").onchange = profiles;
     engines();
     for (const button of host.querySelectorAll("[data-voice]"))
-      button.onclick = () => {
-        voice = button.dataset.voice;
-        for (const b of host.querySelectorAll("[data-voice]"))
-          b.setAttribute("aria-pressed", String(b === button));
-        clearAudio();
-      };
+      button.onclick = () => selectSinger(button.dataset.voice);
     for (const slider of host.querySelectorAll("input[type=range]")) {
       slider.oninput = () => {
         slider.previousElementSibling.textContent = slider.value + slider.dataset.unit;
@@ -825,6 +1069,9 @@
           revision,
         });
       previous = track;
+      resetConsent();
+      $("from").value = "";
+      $("ref").value = "";
       clearAudio();
       notes = [];
       selected = 0;
@@ -861,7 +1108,7 @@
           lyrics = draft.lyrics;
           $("lang").value = draft.lang;
           engines();
-          host.querySelector('[data-voice="' + draft.voice + '"]').click();
+          selectSinger(draft.voice);
         } else {
           notes = score.notes.map((n) => (standalone ? { ...n } : { ...n, sourcePitch: n.pitch }));
           lyrics = notes.map(() => "la");
@@ -876,6 +1123,8 @@
           const prior = track.music_generation.lyrics;
           lyrics = notes.map((n, i) => prior[i % prior.length]);
           $("text").value = lyrics.join(" ");
+          if (track.music_generation.singer && bandReady && !draft)
+            selectSinger(track.music_generation.singer);
           $("lang").value = track.music_generation.language;
           engines();
           draw();
@@ -1058,6 +1307,7 @@
         const blob = await response.blob();
         if (!active()) return;
         media = URL.createObjectURL(blob);
+        vocalBlob = blob;
         $("save").download = "MTA-Vocal.wav";
         $("audio").src = $("save").href = media;
         $("audio").hidden = $("save").hidden = false;
@@ -1087,6 +1337,7 @@
         : await api("/api/ai/studio/capabilities?operation=vocal-synthesis");
       engines();
       versions();
+      await loadPerformance();
       populate();
       await load();
     } catch (error) {

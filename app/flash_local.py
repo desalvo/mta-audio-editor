@@ -52,6 +52,10 @@ class Song(BaseModel):
 def config():
     if os.name != "posix" or os.getenv("MTA_FLASH_LOCAL") != "noncommercial-reviewed":
         return None
+    from .service_regime import Regime, current_regime
+
+    if current_regime() != Regime.NON_COMMERCIAL:
+        return None
     python = Path(os.getenv("MTA_FLASH_PYTHON", ""))
     models = Path(os.getenv("MTA_FLASH_MODELS", ""))
     backend = os.getenv("MTA_FLASH_BACKEND", "rocm")

@@ -5,7 +5,8 @@ import json
 from typing import Annotated, Literal
 
 from fastapi import HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from .voice_profiles import VOICES
 from .music_publication import parse_import
 
 
@@ -16,11 +17,61 @@ class Arrangement(BaseModel):
     end: int = Field(gt=0, le=86400000)
     bpm: float = Field(ge=40, le=240, allow_inf_nan=False)
     key: str = Field(pattern=r"^(auto|[A-G][#b]?m?)$")
-    style: Literal["funky", "house", "blues", "motown", "soul", "dance", "lounge", "jazz"]
+    style: Literal[
+        "funky",
+        "house",
+        "blues",
+        "motown",
+        "soul",
+        "dance",
+        "lounge",
+        "jazz",
+        "bossa-nova",
+        "samba",
+        "reggae",
+        "ska",
+        "disco",
+        "pop",
+        "rock",
+        "hard-rock",
+        "indie",
+        "unplugged",
+        "country",
+        "bluegrass",
+        "orchestral",
+        "synthwave",
+        "lofi",
+        "neo-soul",
+        "gospel",
+        "latin-jazz",
+        "fusion",
+        "hip-hop",
+        "trap",
+        "techno",
+        "drum-and-bass",
+        "afrobeat",
+    ]
     choir: Literal["none", "gospel", "canon", "pop", "harmony", "jazz", "unison"]
     form: Literal["keep", "develop"]
     language: Literal["it", "en"]
     lyrics: list[Annotated[str, Field(min_length=1, max_length=64)]] = Field(min_length=1, max_length=10000)
+    singer: str = "alba"
+    ensemble: list[str] = Field(default_factory=list, max_length=8)
+    doubled: bool = False
+    choir_lyrics: dict[str, list[Annotated[str, Field(min_length=1, max_length=64)]]] = Field(
+        default_factory=dict, max_length=4
+    )
+
+    @model_validator(mode="after")
+    def check_cast(self):
+        if (
+            self.singer not in VOICES
+            or (self.ensemble and len(self.ensemble) != 8)
+            or any(v not in VOICES for v in self.ensemble)
+        ):
+            raise ValueError("Unknown arrangement singer or incomplete cast")
+        return self
+
     replace: str = Field(default="", pattern=r"^$|^[0-9a-f]{32}$")
 
 
@@ -31,6 +82,10 @@ def parse(data):
     cfg = Arrangement.model_validate(raw.pop("arrangement", None))
     pub, expected, result = parse_import(json.dumps(raw, allow_nan=False).encode())
     ids = {p.id for p in result.parts}
+    if cfg.choir_lyrics:
+        sizes = {p.id: len(p.notes) for p in result.parts if p.id.startswith("choir")}
+        if {key: len(words) for key, words in cfg.choir_lyrics.items()} != sizes:
+            raise ValueError("Mismatched choir lyrics")
     if (
         cfg.end <= cfg.start
         or cfg.end - cfg.start > 600000
@@ -68,10 +123,14 @@ def fingerprint(track):
 
 
 def stamp(track, cfg):
-    receipt = cfg.model_dump(exclude={"replace", "lyrics"})
+    receipt = cfg.model_dump(exclude={"replace", "lyrics", "choir_lyrics"})
     receipt.update(backend="mta-arranger-1", fingerprint=fingerprint(track))
     if track.music_part_id == "lead":
         receipt["lyrics"] = cfg.lyrics
+    elif track.music_part_id in cfg.choir_lyrics:
+        receipt["lyrics"] = cfg.choir_lyrics[track.music_part_id]
+        if cfg.ensemble:
+            receipt["singer"] = cfg.ensemble[int(track.music_part_id[-1])]
     track.music_generation = receipt
 
 

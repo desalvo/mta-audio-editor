@@ -28,6 +28,7 @@ CATALOG={
     'ace-step':('Apache-2.0','cost_recovery','https://github.com/ace-step/ACE-Step/blob/main/LICENSE'),
     'whisper':('MIT','cost_recovery','https://github.com/openai/whisper/blob/main/LICENSE'),
     'demucs':('MIT','cost_recovery','https://github.com/facebookresearch/demucs/blob/main/LICENSE'),
+    'openvoice-v2':('MIT · OpenVoice V2 converter, pinned weights','free_only','https://huggingface.co/myshell-ai/OpenVoiceV2'),
     'mta-analysis':('EUPL-1.2 / dependency licenses','cost_recovery','https://github.com/desalvo/mta-audio-editor'),
     'madmom':('CC-BY-NC-SA-4.0 weights; separate code license','disabled','https://github.com/CPJKU/madmom/blob/main/LICENSE'),
     'chordmini-btc':('MIT source; exact distilled BTC checkpoint rights require review','disabled','https://github.com/ptnghia-j/ChordMini'),
@@ -69,7 +70,11 @@ def commercial_service_enabled():
     path=_path().with_name('commercial-service.json')
     if path.is_symlink() or (path.exists() and path.stat().st_size>16384):
         raise LicenseDenied('Unsafe commercial service policy')
-    data=json.loads(path.read_text()) if path.is_file() else {'enabled':True}
+    if not path.exists():
+        from .service_regime import current_regime, Regime
+        return current_regime() == Regime.COMMERCIAL
+    if not path.is_file():raise LicenseDenied('Unsafe commercial service policy')
+    data=json.loads(path.read_text())
     if not isinstance(data,dict) or type(data.get('enabled')) is not bool:
         raise LicenseDenied('Invalid commercial service policy')
     return data['enabled']
@@ -302,7 +307,11 @@ def evaluate_model(model_id):
         if commercial_service_enabled():
             raise LicenseDenied('Noncommercial-context authorization requires the entire commercial service to be disabled')
     if mode=='cost_recovery' and not commercial_service_enabled():
-        raise LicenseDenied('Commercial service is globally disabled; this model must have a reviewed free-only authorization')
+        if _path().with_name('commercial-service.json').exists():
+            raise LicenseDenied('Commercial service is globally disabled; this model must have a reviewed free-only authorization')
+        # A reviewed permission ceiling is distinct from the effective billing mode.
+        # Without an operator switch use permitted models privately, free of charge.
+        mode='free_only'
     # Enforce the active service regime at the model admission boundary, not
     # merely in the model picker. The commercial regime may not run a free-only
     # model absent a separately reviewed commercial authorization recorded as
@@ -350,7 +359,7 @@ def configure(model_id,body,actor_id):
                 raise ValueError('Noncommercial-context activation cannot be billed')
         parsed=urlsplit(body['evidence_url'])
         if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password:raise ValueError('Provide an HTTPS license/permission reference without credentials')
-        if body['mode']=='cost_recovery' and not commercial_service_enabled():
+        if body['mode']=='cost_recovery' and not commercial_service_enabled() and _path().with_name('commercial-service.json').exists():
             raise ValueError('Cannot activate paid inference when commercial service is disabled')
         if body['mode']=='free_only' and not body['free_access_confirmed']:raise ValueError('Free-only models require access without subscription, credits or model-related storage charges')
         if model_id=='diffsinger-qixuan' and body['mode']!='free_only':raise ValueError('Published Qixuan terms prohibit paid inference services, including cost recovery; free-only mode is required')
