@@ -1,13 +1,39 @@
 # Private music qualification / Collaudo musicale privato
 
-29 December 2026 · PRE-RC · base [a336d02](https://github.com/desalvo/mta-audio-editor/commit/a336d027228297ddd19a574583d2572008d3fb53) plus the changes in this checkpoint.
+29 December 2026 · PRE-RC · [a7f8026](https://github.com/desalvo/mta-audio-editor/commit/a7f80269c355e0883cc1a977f4b64c33e877cf0e) plus the changes in this checkpoint.
+
+## MTA-39–41 · Rerun / Riproduzione
+
+[EL9 and EL10 digests](dnf-52602128723.json) · [Publication](https://github.com/desalvo/mta-audio-editor/actions/runs/52604133985) · [Independent worker](basic-pitch-https.json) · [Installed packages](native-83e712e.json)
+
+**IT** · Le firme degli indici, le sei impronte dei metadati per piattaforma e i riferimenti agli RPM corrispondono alla build `r52602128723.a1` di `a7f8026`. Il codice successivo rende obbligatori identificativo della richiesta, SHA-256 e formato dell’artefatto per le risposte private, anche al recupero. Un’etichetta di licenza non autorizza componenti estranei al profilo. La disattivazione rimane possibile.
+
+**IT** · La suite locale ha superato 911 prove, comprese le verifiche di ammissione, identità dell’interprete, trasporto HTTPS e voci IT/EN. Cinque prove aggiuntive coprono catalogo, blocchi, manuali ed editor in Chromium. Il controllo desktop eseguito dai sorgenti ha superato le otto prove locali e HTTPS. Solo le installazioni possono completare F5. I quattro inventari sono aggiornati. Bandit 1.9.4 ha registrato 193 risultati già esaminati su 345 file, nessuno di gravità alta.
+
+**EN** · On Linux CPU the separate ONNX lab passed all 55 tests with a synthetic 440 Hz input. The authenticated loopback worker recovered the original response after simulated loss under both test regimes. A default worker rejected a mismatched policy before reporting CPU time or a load receipt. All authority databases and cost recovery settings were temporary. A valid remote response alone cannot identify every model or runtime. No weights or third-party licenses were added to the private installation.
+
+Use an isolated interpreter containing the verified checkpoint and runtime in [the recorded environment](basic-pitch-https.json). Run from the repository root. The CLI does not download the model.
+
+```bash
+MTA_STUDIO_PYTHON="$(command -v python)" python -m pytest -q \
+  tests/test_r210_reviewed_checkpoint.py tests/test_r210_pull_model_attestation_real.py \
+  tests/test_r210_reviewed_checkpoint_boundaries.py tests/test_r210_reviewed_remote_profile.py
+```
+
+**F5** · The read-only job saves `f5-installed.json` in the CI artifacts after Windows, macOS and Linux validation. Each record requires a frozen installed application, the exact commit, platform and architecture, distinct local and remote samples, hashes for both samples, installer and executable, and all eight checks. The CLI needs authenticated GitHub Actions read access. Replace both variables with the target push run ID and its full SHA.
+
+```bash
+python .github/rc/native_matrix.py --run "$RUN_ID" --commit "$COMMIT_SHA"
+```
+
+**IT** · Il comando restituisce 1 in caso di matrice incompleta. Nella [prova storica](https://github.com/desalvo/mta-audio-editor/actions/runs/52566672261) risultano Windows x64, Linux x64 e ARM64 con DEB e RPM, per 40 controlli. Su Ubuntu le dipendenze degli RPM erano installate via APT. Mancano entrambi i DMG. Occorrono tutti i 56 controlli sul medesimo candidato. I risultati storici non sono cumulabili con quelli del nuovo commit.
 
 ## Decision / Esito
 
 | Gate | Evidence / Prove | Scope / Perimetro |
 | --- | --- | --- |
 | F4 · open | [Admission tests](../../../../tests/test_rc_private_music.py) and [execution inventory](../../../security/AI_EXECUTION_REVIEW_R210.json) | Private allowlist and negative tests. Other runtime identities and proof of what a remote worker actually loaded remain open. |
-| F5 · open | [Source diagnostic](native-source.json) and [installer test](../../../../.github/rc/native_nc.py) | Eight successful checks in a Linux source run. Require seven installed results on the actual candidate. |
+| F5 · open | [Source diagnostic](native-source.json) and [installer test](../../../../.github/rc/native_nc.py) | [Five installed packages on 83e712e](native-83e712e.json). Require seven on the actual candidate. |
 | F6 · verified | [Review A](f6_first.md), [review B](f6_second.md), [installed files](installed.json), [review digests](F6.json) | Two independent AI reviews of the installed private test set. Reopen for a changed installation, rights or digest. |
 | G6 · open | CPU and browser measurements only | Physical audio, VST and ROCm still require target evidence. |
 

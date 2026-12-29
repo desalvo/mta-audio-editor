@@ -982,6 +982,33 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  native-nc-evidence:
+    name: Verify installed private desktop results
+    needs: [native-windows, native-macos, native-linux]
+    if: >-
+      !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+      && github.repository == 'desalvo/mta-audio-editor'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Require seven installed packages from this push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/rc/native_matrix.py --run "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" > f5-installed.json
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('f5-installed.json') != '' }}
+        with:
+          name: f5-installed-${{ github.sha }}-${{ github.run_attempt }}
+          path: f5-installed.json
+          retention-days: 30
+          if-no-files-found: error
+
   native-release:
     name: Publish desktop/mobile installers to GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')

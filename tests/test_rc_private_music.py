@@ -114,3 +114,66 @@ def test_independent_reviews_cover_the_installed_snapshot():
     for report in reports:
         for pin in (tone_clone.FILES["checkpoint.pth"], rc.GM["FluidR3_GM.sf2"]):
             assert pin in report
+
+
+@pytest.mark.parametrize("profile", [" ", "\t", " private "])
+def test_malformed_profile_never_unlocks(private, monkeypatch, profile):
+    monkeypatch.setenv("MTA_RC_PROFILE", profile)
+    assert rc.locked()
+    with pytest.raises(policy.LicenseDenied):
+        policy.evaluate_model("mta-analysis")
+
+
+@pytest.mark.parametrize("channel", [" RC ", " release-CANDIDATE\n"])
+def test_normalized_release_channel(private, monkeypatch, channel):
+    monkeypatch.delenv("MTA_RC_PROFILE")
+    monkeypatch.setenv("MTA_RELEASE_CHANNEL", channel)
+    assert rc.locked()
+    with pytest.raises(policy.LicenseDenied):
+        policy.evaluate_model("basic-pitch")
+
+
+@pytest.mark.parametrize("mode", ["", "verified-pull-v2", " verified-pull-v1 "])
+def test_unknown_attestation_mode_cannot_fall_back(private, monkeypatch, mode):
+    monkeypatch.setenv("MTA_PULL_MODEL_ATTESTATION", mode)
+    with pytest.raises(policy.LicenseDenied, match="attestation mode"):
+        policy.authorize_remote_execution("vocal-harmony", {})
+
+
+@pytest.mark.parametrize("api", ["policies", "runtime", "configure", "singer", "render"])
+def test_reviewed_policy_label_cannot_extend_installed_weights(private, monkeypatch, api):
+    from app import neural_vocal_adapter, studio_asset_registry as registry
+
+    monkeypatch.setenv("MTA_NEURAL_SINGER_POLICY_MODEL", "mta-analysis")
+    monkeypatch.setenv("MTA_DIFFSINGER_VOCODER_POLICY_MODEL", "openvoice-v2")
+    monkeypatch.setattr(registry, "manifest", lambda *a, **k: pytest.fail("unreviewed asset access"))
+    calls = {
+        "policies": lambda: registry.policies("outside"),
+        "runtime": lambda: registry.runtime("outside"),
+        "configure": lambda: registry.configure("outside", True),
+        "singer": policy.evaluate_singing_components,
+        "render": lambda: neural_vocal_adapter.render_neural(None, None, None, None),
+    }
+    with pytest.raises(policy.LicenseDenied, match="External weights"):
+        calls[api]()
+
+
+@pytest.mark.parametrize("recovery", [False, True])
+@pytest.mark.parametrize("digest,binding", [(True, True), (False, True), (True, False)])
+def test_private_result_requires_binding_and_digest_even_for_legacy_callers(private, monkeypatch, recovery, digest, binding):
+    from app import ai_remote_client as remote
+    from test_r208_strict_remote_attestation import KEY, Response
+
+    response = Response(digest=digest, binding=binding)
+    monkeypatch.setattr(remote, "https_urlopen", lambda *a, **k: response)
+
+    def call():
+        if recovery:
+            return remote.recover_audio("https://example.org", "token", KEY)
+        return remote.infer_audio("https://example.org", "token", "vocal-harmony", b"RIFF",
+                                  request_id=KEY, recover_on_failure=False)
+    if binding and digest:
+        assert call()[0] == response.payload
+    else:
+        with pytest.raises(remote.RemoteAIError):
+            call()

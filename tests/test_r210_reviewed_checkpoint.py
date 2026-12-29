@@ -116,22 +116,45 @@ def test_mode_flag_does_not_authorize_an_unreviewed_checkpoint(reviewed,kind):
     with auth.db() as c:assert c.execute('SELECT COUNT(*) FROM ai_compute_jobs').fetchone()[0]==before
 
 
+def provision_test_authority():
+    # Provision the initial empty authority before admission, without a cutover.
+    (auth.data_root()/'service-regime.json').write_text('{"regime":"COMMERCIAL","revision":0}')
+    with auth.db() as c:
+        from app.regime_operation_fence import initialize
+        initialize(c,initial_regime='COMMERCIAL')
+
+
+def test_reviewed_worker_without_matching_cost_recovery_refuses_before_loading(reviewed,https):
+    authority,node=reviewed
+    provision_test_authority()
+    job=central.enqueue(authority[0],KIND,{},source_wav=sound(),timeout_seconds=240)
+    args,env,folder=cli(authority,https,'reviewed-default-node',credential=node['credential'])
+    result=subprocess.run(args,env=env,capture_output=True,text=True,timeout=60)
+    # A rejected claim is itself delivered successfully to the authority.
+    assert result.returncode==0, result.stderr
+    assert economic(job)==('failed','finished','closed')
+    proof=json.loads(task(job)['completion_json'])
+    assert proof['cpu_seconds'] is None and not proof.get('model_receipt')
+    assert not task(job)['result'] and not list(folder.rglob('model-receipt.json'))
+
+
 @pytest.mark.skipif(not os.getenv('MTA_STUDIO_PYTHON'),reason='Explicit installed reviewed model/runtime required')
 @pytest.mark.parametrize('regime',['NON_COMMERCIAL','COMMERCIAL'])
 @pytest.mark.parametrize('lost',[False,True])
 def test_real_checkpoint_independent_worker_https_rights_receipt_and_original_replay(reviewed,https,monkeypatch,regime,lost):
     authority,node=reviewed
     if regime=='COMMERCIAL':
-        # Provision the initial empty authority before admission, not a cutover.
-        (auth.data_root()/'service-regime.json').write_text('{"regime":"COMMERCIAL","revision":0}')
-        with auth.db() as c:
-            from app.regime_operation_fence import initialize
-            initialize(c,initial_regime='COMMERCIAL')
+        provision_test_authority()
     with pytest.raises(LicenseDenied):
         authorize_remote_execution(KIND,{})
     job=central.enqueue(authority[0],KIND,{},source_wav=sound(),timeout_seconds=240)
     if lost:https['drops']['complete']=1
     config=cli(authority,https,'reviewed-real-node',credential=node['credential'])
+    if regime=='COMMERCIAL':
+        # The independent test node has its own policy and no authority database.
+        policy=Path(config[1]['MTA_DATA_DIR'])/'.studio-models'/'commercial-service.json'
+        policy.parent.mkdir(parents=True,exist_ok=True)
+        policy.write_text('{"enabled":true}')
     result=subprocess.run(config[0],env=config[1],capture_output=True,text=True,timeout=180)
     assert result.returncode==(1 if lost else 0),(result.stdout,result.stderr)
     assert economic(job)==('done','finished','closed'),result.stderr

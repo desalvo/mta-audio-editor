@@ -17,6 +17,8 @@ def checked_assets():
 
 
 def render_neural(score,cfg,output,progress):
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if cfg.backend != 'diffsinger':
         checked_assets()
     from .model_license_policy import evaluate_model

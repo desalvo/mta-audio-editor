@@ -286,6 +286,8 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
             or any(ord(ch) < 33 or ord(ch) > 126 for ch in job_id)):
         raise RemoteAIError('Remote AI response lacks a valid job identifier')
     bound_request = response.headers.get('X-MTA-AI-Request-ID')
+    from .rc_profile import locked
+    require_attestation = require_attestation or locked()
     if require_attestation and not bound_request:
         raise RemoteAIError('Remote AI result lacks required request binding')
     if bound_request is not None and (not isinstance(bound_request, str) or len(bound_request) > 128 or bound_request != expected_request_id):

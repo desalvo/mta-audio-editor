@@ -231,7 +231,10 @@ def authorize_remote_execution(kind, plan):
     """
     from .service_regime import current_regime, Regime
     import os
-    if os.getenv('MTA_PULL_MODEL_ATTESTATION','off')=='verified-pull-v1':
+    pilot=os.getenv('MTA_PULL_MODEL_ATTESTATION','off')
+    if pilot not in ('off','basic-pitch-v1','verified-pull-v1'):
+        raise LicenseDenied('Unknown remote model attestation mode')
+    if pilot=='verified-pull-v1':
         raise LicenseDenied('Reviewed remote inference requires the authenticated pull checkpoint protocol')
     decision = evaluate(kind, plan)
     if current_regime() == Regime.COMMERCIAL:
@@ -285,6 +288,8 @@ def evaluate_singing_components():
     No request field or inherited admission envelope can substitute these IDs.
     """
     import os
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     return [evaluate_model(os.getenv('MTA_NEURAL_SINGER_POLICY_MODEL','unreviewed-neural-singer')),
             evaluate_model(os.getenv('MTA_DIFFSINGER_VOCODER_POLICY_MODEL','diffsinger-vocoder'))]
 

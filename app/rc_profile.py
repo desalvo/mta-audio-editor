@@ -27,8 +27,8 @@ def locked():
     }
     return (
         packaged
-        or bool(os.getenv("MTA_RC_PROFILE", "").strip())
-        or os.getenv("MTA_RELEASE_CHANNEL", "").lower() in {"rc", "release-candidate"}
+        or bool(os.getenv("MTA_RC_PROFILE", ""))
+        or os.getenv("MTA_RELEASE_CHANNEL", "").strip().lower() in {"rc", "release-candidate"}
     )
 
 
@@ -42,6 +42,14 @@ def require_private():
         or commercial_service_enabled()
     ):
         raise LicenseDenied("Private RC profile required")
+
+
+def reject_unreviewed_weights():
+    """A managed asset or operator policy label cannot extend the reviewed installation."""
+    if locked():
+        from .model_license_policy import LicenseDenied
+
+        raise LicenseDenied("External weights outside reviewed private RC profile")
 
 
 def check_plan(kind, plan):

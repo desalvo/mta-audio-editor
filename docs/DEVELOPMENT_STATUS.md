@@ -1,3 +1,11 @@
+# MTA-39–41 · 29 December 2026 · PRE-RC · 38/41 (92.7%)
+
+[Signed Early indexes](https://github.com/desalvo/mta-audio-editor/actions/runs/52604133985) · [Server validation](https://github.com/desalvo/mta-audio-editor/actions/runs/52602128723) · [Quality](https://github.com/desalvo/mta-audio-editor/actions/runs/52602129048/job/162770768853) · [Evidence / Prove](validation/r210/rc-music/README.md)
+
+**IT** · Gli indici firmati EL9 ed EL10 offrono la build Early `r52602128723.a1` da `a7f8026`. La CI di quel commit ha superato 9.350 test, con 130 saltati e copertura del 78,27%. Questo aggiornamento successivo controlla i pesi ammessi dal profilo privato, verifica le risposte HTTPS anche durante il recupero e raccoglie i risultati degli installer per singolo commit. Il server dell’utente resta invariato.
+
+**EN** · The signed RPMs are from `a7f8026`. Later changes require the new CI results. Five installed targets on `83e712e` passed, with both macOS checks incomplete. Keep F4 open for remaining execution identities, F5 for all seven installed packages on one candidate and G6 for real ROCm, audio and VST targets. The separate ONNX test grants no additional F6 rights. A6 remains optional.
+
 # 29 December 2026 · MTA-38 · 38/41 (92.7%) · PRE-RC
 
 [Quality evidence](https://github.com/desalvo/mta-audio-editor/actions/runs/52557159361/job/162614744209) · [Test baseline](https://github.com/desalvo/mta-audio-editor/commit/ab1a163a07bceb60c024ddd59b1bf2bcb82c41f5)

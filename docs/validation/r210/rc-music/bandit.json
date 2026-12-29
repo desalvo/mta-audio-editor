@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-29T16:26:29Z",
+  "generated_at": "2026-12-29T20:40:09Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 151,
@@ -11,7 +11,7 @@
       "SEVERITY.LOW": 172,
       "SEVERITY.MEDIUM": 21,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 64999,
+      "loc": 65021,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1064,7 +1064,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 465,
+      "loc": 467,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1324,7 +1324,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 327,
+      "loc": 328,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -2143,7 +2143,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 380,
+      "loc": 385,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -2468,7 +2468,7 @@
       "SEVERITY.LOW": 2,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 107,
+      "loc": 109,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -2936,7 +2936,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 121,
+      "loc": 126,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3781,7 +3781,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 304,
+      "loc": 311,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -7183,7 +7183,7 @@
       "test_name": "blacklist"
     },
     {
-      "code": "78             command=([os.sys.executable,str(executable)] if cfg.backend=='diffsinger' else [str(executable)])\n79             subprocess.run(command+['--request',str(source),'--output',str(destination)],env=environment,\n80                            cwd=str(output),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,\n81                            stderr=subprocess.DEVNULL,timeout=600,check=True)\n82         finally:source.unlink(missing_ok=True)\n",
+      "code": "80             command=([os.sys.executable,str(executable)] if cfg.backend=='diffsinger' else [str(executable)])\n81             subprocess.run(command+['--request',str(source),'--output',str(destination)],env=environment,\n82                            cwd=str(output),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,\n83                            stderr=subprocess.DEVNULL,timeout=600,check=True)\n84         finally:source.unlink(missing_ok=True)\n",
       "col_offset": 12,
       "end_col_offset": 76,
       "filename": "app/neural_vocal_adapter.py",
@@ -7194,11 +7194,11 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 79,
+      "line_number": 81,
       "line_range": [
-        79,
-        80,
-        81
+        81,
+        82,
+        83
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",

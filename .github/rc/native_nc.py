@@ -151,6 +151,10 @@ if __name__ == "__main__":
             if hashlib.sha256(args.exe.read_bytes()).hexdigest() != outcome["executable"]:
                 raise RuntimeError("Installed executable mismatch")
         outcome.update(commit=os.environ.get("GITHUB_SHA"), installed=not args.source)
+        if not args.source and os.environ.get("GITHUB_ACTIONS") == "true":
+            from native_matrix import verify_runner
+
+            verify_runner(outcome, os.environ)
         print("MTA_NC_RESULT", json.dumps(outcome, sort_keys=True))
         if not args.source and os.environ.get("GITHUB_STEP_SUMMARY"):
             with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:

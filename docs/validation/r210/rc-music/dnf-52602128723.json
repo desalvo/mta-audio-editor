@@ -1,0 +1,37 @@
+{
+  "source_commit": "a7f80269c355e0883cc1a977f4b64c33e877cf0e",
+  "server_run": 52602128723,
+  "server_attempt": 1,
+  "publication_run": 52604133985,
+  "pages_repository": "desalvo/mta-audio-editor-packages",
+  "pages_commit": "421ad9182f8be88150553b78df3b1eae56509ed0",
+  "pages_run": 52607360859,
+  "channel": "early",
+  "review_date": "2026-12-29",
+  "repomd_signer": "0833A4FCB008ECAC9F98840B4C1D2DD95F5AEDB7",
+  "checks": [
+    "repomd.xml signature verified with configured archive key",
+    "All referenced index checksums verified",
+    "Matching sizes and SHA-256 digests in primary metadata and release assets",
+    "20 public RPM links per target matched the Pages source"
+  ],
+  "user_server_modified": false,
+  "packages": {
+    "el10": {
+      "file": "mta-audio-editor-server-0.3.0-0.210.2.early.b20261015171900.r52602128723.a1.el10.x86_64.rpm",
+      "bytes": 174560322,
+      "sha256": "d3ddbe1c97ae3ee8115f48f86749a695f3446e4da0a382997333bac76a9b5b20",
+      "repomd_sha256": "9c52e600ef0fc4f3f3a633b7c6ed084edc87771a5a13bb5aeab816ee5a99a923",
+      "index_count": 6,
+      "versions": 20
+    },
+    "el9": {
+      "file": "mta-audio-editor-server-0.3.0-0.210.2.early.b20261015171900.r52602128723.a1.el9.x86_64.rpm",
+      "bytes": 174128629,
+      "sha256": "8f2c9137da3891ac84fe862b132349b0c9a55add18f76ec21345f1f11e5a09d9",
+      "repomd_sha256": "a76dc93b2fc05eb9aa3697a949203644bb522815941d49cfa1222ae8e60d5bfd",
+      "index_count": 6,
+      "versions": 20
+    }
+  }
+}

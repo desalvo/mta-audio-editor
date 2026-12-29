@@ -75,7 +75,7 @@
       "line": 121,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "inference_guarded",
       "boundary": "Direct mutation/inference rechecks current model/regime rights before network. Commercial remote inference remains denied without authenticated checkpoint rights.",
       "verification": "tests/test_r210_remote_transport_rights.py and test_r210_remote_license_dispatch_gate.py exercise direct, gateway and standalone denial without source/network execution."
@@ -86,7 +86,7 @@
       "line": 166,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -97,7 +97,7 @@
       "line": 255,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -105,10 +105,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "cancel_remote_request",
-      "line": 424,
+      "line": 426,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -116,10 +116,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "list_remote_requests",
-      "line": 459,
+      "line": 461,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -127,10 +127,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "remote_resources",
-      "line": 493,
+      "line": 495,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "5d60bbe739e788a6c5cd92cc978cff29198989530e539f9afb25f104327eaf01",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -138,10 +138,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "studio_capabilities",
-      "line": 512,
+      "line": 514,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "c09252cdd7cc155687642807834eac7f6889cb44732a0694710fbdf4878bad1f",
-      "source_sha256": "c9a1e7ac7a6fc01af77194bef70c18a3d463ba31ca4dc17d247d02234f8a0acd",
+      "source_sha256": "b989d9cfed313fa29dbd49b3f7f51580f668feaf16f752aa96a16ed5624665e5",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."

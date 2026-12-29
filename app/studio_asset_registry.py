@@ -204,6 +204,8 @@ def manifest(asset_id,verify=False):
 
 
 def policies(asset_id,verify=False):
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from .model_license_policy import evaluate_model
     value=manifest(asset_id,verify)
     if not value['enabled']:raise ValueError('Managed model asset is disabled')
@@ -281,6 +283,9 @@ def configure(asset_id,enabled):
     from .ai_project_lock import project_publication_lock
     from .storage import _atomic_json_write
     if type(enabled) is not bool:raise ValueError('Expected enabled boolean')
+    if enabled:
+        from .rc_profile import reject_unreviewed_weights
+        reject_unreviewed_weights()
     with project_publication_lock('studio-model:managed'):
         value=manifest(asset_id,verify=enabled)
         if enabled:
@@ -303,6 +308,8 @@ def remove(asset_id):
 
 
 def runtime(asset_id,kind=None):
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     value=manifest(asset_id,verify=True)
     if kind and value['kind']!=kind:raise ValueError('Wrong managed model kind')
     policies(asset_id)

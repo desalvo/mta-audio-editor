@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "83e712e17923e25bdfdba5a0d905e351b4fb42f8",
+  "baseline_source_commit": "a7f80269c355e0883cc1a977f4b64c33e877cf0e",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Request signed Early server RPMs for EL9 and EL10 and document DNF upgrade and arranger checks. No change to application files or target hosts.",
+  "summary": "Verified signed Early EL9/EL10 server r52602128723 on a7f8026. Hardened private model admission and result checks, exercised real Basic Pitch HTTPS replay and added single-commit installer verification. No new publication or server changes.",
   "progress_percent": 92.7,
   "progress_basis": "38/41 required criteria, 5/7 areas. F6 accepted for the inspected private installation. A6 optional.",
-  "ci_status": "83e712e quality passed 9350, skipped 130, 78.27% coverage. Five of seven installed F5 targets passed. Verify new main matrix and signed public Early indexes.",
+  "ci_status": "a7f8026 passed server validation, signed publication, VST3 SDK, audit and quality (9,350 passed, 130 skipped, coverage 78.27%). Inspect full CI on the latest push. Historical F5 results from 83e712e cover five of seven installers only.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -37,7 +37,19 @@
     "tests/test_r210_pull_lifecycle.py",
     "tests/test_r210_noncommercial_service_switch.py",
     "https://github.com/desalvo/mta-audio-editor/actions/runs/52566672261",
-    "scripts/server_packages/README.md"
+    "scripts/server_packages/README.md",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52602128723",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52604133985",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52602129048",
+    "docs/validation/r210/rc-music/dnf-52602128723.json",
+    "docs/validation/r210/rc-music/native-83e712e.json",
+    "docs/validation/r210/rc-music/basic-pitch-https.json",
+    ".github/rc/native_matrix.py",
+    "tests/test_native_nc_matrix.py",
+    "app/rc_profile.py",
+    "app/studio_asset_registry.py",
+    "app/ai_remote_client.py",
+    "tests/test_r210_reviewed_checkpoint.py"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -52,7 +64,10 @@
     "docs/validation/r210/rc-music/installed.json",
     "docs/validation/r210/rc-music/f6_first.md",
     "docs/validation/r210/rc-music/f6_second.md",
-    "scripts/server_packages/README.md"
+    "scripts/server_packages/README.md",
+    "docs/validation/r210/rc-music/dnf-52602128723.json",
+    "docs/validation/r210/rc-music/native-83e712e.json",
+    "docs/validation/r210/rc-music/basic-pitch-https.json"
   ],
   "library_backup_filename": "MTA-Audio-Editor-HANDOFF-GitHub.md"
 }
