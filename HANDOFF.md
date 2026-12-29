@@ -4,7 +4,9 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`dc8ddf8bcbd196b04250693e637d89c2b2af7ee2`](https://github.com/desalvo/mta-audio-editor/commit/dc8ddf8bcbd196b04250693e637d89c2b2af7ee2).
+Baseline source commit: [`4d7abca86d9d8d6aaf1689025fe816f04de9dddf`](https://github.com/desalvo/mta-audio-editor/commit/4d7abca86d9d8d6aaf1689025fe816f04de9dddf).
+
+**[Roadmap · MTA-09 to MTA-15](docs/MTA_ROADMAP_IT_EN.md)** · Resume with MTA-09, verify public models before implementation. Uso privato non commerciale come predefinito. Il nuovo ciclo copre strumenti, sintesi, clonazione, voci, cori e stili. Baseline 4d7abca, 610 targeted tests passed, 12 skipped. The Pillow audit is still open.
 
 0.3.0-r210 PRE-RC; 37 of 42 criteria on 16 December.
 

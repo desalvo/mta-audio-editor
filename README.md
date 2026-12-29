@@ -1,5 +1,7 @@
 # MTA Audio Editor 0.3.0-r210 · PRE-RC
 
+[Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
+
 Optional [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 integration for private local use. Disabled by default. See [setup and licensing](docs/VOCAL_STUDIO_IT_EN.md).
 
 **29 December 2026** · [MTA Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md) in the MIDI menu and standalone. Try a 24-second style preview before adding or updating an arrangement.

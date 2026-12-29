@@ -2,22 +2,20 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "dc8ddf8bcbd196b04250693e637d89c2b2af7ee2",
+  "baseline_source_commit": "4d7abca86d9d8d6aaf1689025fe816f04de9dddf",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Optional non-commercial local ACE Music V1 Flash song generation from prompts, lyrics or MTA scores with WAV import. Confirmation and isolated 0.4.3 runtime required.",
+  "summary": "Track ACE Studio research, private use, virtual instruments, vocal synthesis and cloning, choir profiles and arrangement expansion in the MTA roadmap.",
   "progress_percent": 88.1,
   "progress_basis": "37/42 equally weighted RC criteria; 4/7 areas; not a new verification.",
-  "ci_status": "dc8ddf8 CodeQL passed. Python audit failed on Pillow 13.0.0 CVE-2026-137940. No waiver. Verify the containing commit separately.",
+  "ci_status": "4d7abca dependency audit failed on Pillow 13.0.0, CVE-2026-137940. Full CI requested on the implementation checkpoint.",
   "evidence": [
-    "https://github.com/desalvo/mta-audio-editor/actions/runs/52532233315",
-    "https://github.com/desalvo/mta-audio-editor/actions/runs/52532233353/job/162528574459",
-    "tests/test_vocal_flash.py",
-    "tests/vocal_arranger.cjs",
-    "docs/VOCAL_STUDIO_IT_EN.md"
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52534119863/job/162535004536",
+    "docs/MTA_ROADMAP_IT_EN.md"
   ],
   "detail_paths": [
+    "docs/MTA_ROADMAP_IT_EN.md",
     "docs/RC_TARGETS_20261216_IT_EN.md",
     "docs/DEVELOPMENT_STATUS.md",
     "docs/RC_EXECUTION_STRATEGY_R210.json",
