@@ -1,24 +1,81 @@
-# MTA Vocal Studio · 2026-12-29
+# MTA Arranger & Vocal Studio · 2026-12-29
 
 ## English
 
-Use a **DAW + MIDI** project for combined audio and MIDI. In MTA, open **MIDI → MTA Vocal Studio**. For a local session, run `python -m app.vocal_studio` from the MTA Python environment. The browser opens on loopback with a private session URL. Save your exports before closing the session.
+Use a **DAW + MIDI** project for combined audio and MIDI. In MTA, open **Project → Arrange from guide**. Use **MIDI → MTA Vocal Studio** for voices. For a local session, run `python -m app.vocal_studio` from the MTA Python environment. The browser opens on loopback with a private session URL. Save your exports before closing the session.
 
 1. Choose a solo instrument, a single sung line or a monophonic MIDI part. In standalone mode import audio or MIDI, or edit notes directly. For mixed sources isolate the melody first. Review the detected pitches, set BPM (40–240) and confirm the key. Drag notes vertically for pitch corrections.
-2. Select one of 32 styles. Keep the original form for an existing song or choose **Full song** for a short phrase. The latter builds an intro, two verse/chorus pairs, a bridge, a final chorus and an outro. The arranger scores chords against the melody and uses style-specific grooves, voicing and section dynamics in 4/4. It repeats the motif and syllables. Inspect the chord chart by ear before committing.
+2. Select one of 56 styles. Keep the original form for an existing song or choose **Full song** for a short phrase. The latter builds an intro, two verse/chorus pairs, a bridge, a final chorus and an outro. The arranger scores chords against the melody and uses style-specific grooves, voicing and section dynamics in 4/4. It repeats the motif and syllables. Inspect the chord chart by ear before committing.
 3. Choose optional pop, gospel, harmony, unison, canon or jazz backing parts. **Preview 24 s** plays a local demo without changing the project. Short forms loop. If autoplay is blocked use Play. Unedited audio is mixed with the backing. Pitch edits or MIDI use a synthetic lead. The demo uses synthesized instruments and vowel-like choir sounds.
 4. **Arrange** builds a full demo WAV and multitrack MIDI. In MTA **Add tracks** adds editable parts. Assign a playback instrument if no GM bank is available. Mute the source or the generated lead as needed to avoid doubling. For sung words, reopen the desired MIDI part, assign one syllable per note with spaces or hyphens, then render. Use + for a sustained vowel in guide mode.
 5. To regenerate, select an existing version and **Reload original guide**. This reads the linked project track and time range again, so keep that track unchanged. To reuse pitch corrections instead, select **Change style**. This loads the first lead phrase against the guide timing and preselects in-place editing. Preview another style and choose **New version** to keep both, or **Update in place** to retain track IDs and mixer settings. A stale revision, altered score, missing source or changed part set blocks an unsafe replacement. The standalone session exports files and does not edit an MTA project.
 
 ## Italiano
 
-Usa un progetto **DAW + MIDI** per lavorare con audio e MIDI insieme. In MTA apri **MIDI → MTA Vocal Studio**. Per la sessione autonoma esegui `python -m app.vocal_studio` nell’ambiente Python di MTA. L’indirizzo locale di sessione è privato. Salva i file prima della chiusura.
+Usa un progetto **DAW + MIDI** per lavorare con audio e MIDI insieme. In MTA apri **Progetto → Arrangia da guida**. Per le voci scegli **MIDI → MTA Vocal Studio**. Per la sessione autonoma esegui `python -m app.vocal_studio` nell’ambiente Python di MTA. L’indirizzo locale di sessione è privato. Salva i file prima della chiusura.
 
 1. Scegli una voce sola, una melodia strumentale o una parte MIDI monofonica. In modalità autonoma puoi importare audio o MIDI e inserire note. Se parti da un mix, isola la melodia. Verifica le note rilevate, correggile trascinandole verticalmente e imposta BPM (40–240) e tonalità.
-2. Seleziona uno dei 32 stili. Per un brano già strutturato usa **Originale**. Per una frase breve usa **Brano completo**. Otterrai introduzione, due coppie strofa/ritornello, ponte, ritornello finale e coda. La scelta degli accordi tiene conto delle note della guida. Ritmi, parti strumentali e dinamiche variano in 4/4. Motivo e sillabe si ripetono. Verifica all’ascolto le armonie proposte.
+2. Seleziona uno dei 56 stili. Per un brano già strutturato usa **Originale**. Per una frase breve usa **Brano completo**. Otterrai introduzione, due coppie strofa/ritornello, ponte, ritornello finale e coda. La scelta degli accordi tiene conto delle note della guida. Ritmi, parti strumentali e dinamiche variano in 4/4. Motivo e sillabe si ripetono. Verifica all’ascolto le armonie proposte.
 3. Aggiungi cori pop, gospel, armonici, all’unisono, a canone o jazz. **Anteprima 24 s** avvia l’ascolto locale senza modificare il progetto. Le forme brevi si ripetono. Se il browser blocca la riproduzione premi Play. Il mix demo usa l’audio originale della guida se le note sono invariate, altrimenti una melodia sintetica. Strumenti e cori vocalizzati sono sintetici.
 4. **Arrangia** prepara WAV dimostrativo e MIDI multitraccia. In MTA usa **Aggiungi tracce** e assegna uno strumento se manca un banco GM. Silenzia la sorgente o la melodia generata per evitare raddoppi. Per cantare le parole riapri la parte MIDI desiderata, separa le sillabe con spazi o trattini, una per nota, e premi **Genera voce**. In modalità guida usa + per prolungare la vocale.
 5. Seleziona la versione e premi **Ricarica guida originale**. MTA rilegge la traccia collegata e l’intervallo salvato, quindi conserva intatta la sorgente. Per conservare le correzioni di intonazione scegli **Cambia stile**. MTA verifica i tempi della prima frase, recupera le note corrette e preseleziona l’aggiornamento in loco. Prova lo stile, poi scegli **Nuova versione** per conservare entrambe o **Aggiorna in loco** per mantenere identificativi e mixer. Una revisione superata, modifiche alle note, sorgente mancante o organico diverso impediscono la sostituzione. La modalità autonoma esporta file.
+
+## Building an arrangement / Costruire un arrangiamento
+
+[User manual](../app/docs/MTA-Audio-Editor-User-Manual-EN.pdf) · [Manuale utente](../app/docs/MTA-Audio-Editor-User-Manual-IT.pdf) · [Administrator manual](../app/docs/MTA-Audio-Editor-Administrator-Manual-EN.pdf) · [Manuale amministratore](../app/docs/MTA-Audio-Editor-Administrator-Manual-IT.pdf). Pages 3–5 cover the two workspaces and optional installation. / Le pagine 3–5 illustrano i due ambienti e le installazioni facoltative.
+
+| Goal / Obiettivo | Web or desktop / Server o app | Standalone |
+| --- | --- | --- |
+| Guide to tracks / Dalla guida alle tracce | Project → Arrange from guide / Progetto → Arrangia da guida. Track context menu → Audio and AI / Menu traccia → Audio e AI | MTA Arranger → Audio guide or Import MIDI / Guida audio o Importa MIDI |
+| Voices / Voci | MIDI → MTA Vocal Studio | MTA Vocal Studio |
+| Instruments / Strumenti | Both workspaces → Virtual instruments & choir / Entrambi gli ambienti → Strumenti virtuali e cori | Same / Idem |
+| ACE-Step | AI Arranger / Remix → Execution / Esecuzione | Use the editor / Usare l’editor |
+| ACE Music V1 Flash | Local native administrator only / Solo amministratore desktop locale | MTA Arranger → ACE Music V1 Flash |
+
+### English
+
+Open **Form → Blocks**. With the default verse you can play a whole song once. For a short motif, **Build song form** replaces the sequence with eight sections. Select a tile to change its role, style or intensity. Use +, arrows, duplicate and delete to edit the order. The lead can be instrumental. A lead tile repeats the entire guide. With Lead off, length counts backing bars. At least one tile must contain the guide. The limits are 24 sections, 16 units each, 10,000 lead notes and 10 minutes. A section audition plays that tile on its own for 24 seconds, looping short material. The full preview starts at the beginning.
+
+Select **Second voice → Harmony** for a chord-based line or **Answer** for a delayed reply. Select **Timbre** and **Duet singer**, then **Sing duet** for a stereo guide render. Enable the choir in the style bar and on individual lead tiles. The quick preview uses synthesized sounds. Render the cast for syllables or use editable MIDI. Manual GM patch overrides for bass, chords and accents apply across sections.
+
+**Reference artist** is optional. Search for a name, 70s or 1970. Choose **Use** to adopt the recommended genre as well, or keep the current genre. The 210 names are editorial shortcuts, grouped by one representative decade each. They map to combinations of 56 styles and 11 production treatments. Several artists share a treatment. Suggestions affect accompaniment rhythms, articulation, instruments and dynamics. They contain no recordings, songs, voice models or artist prompts. Selecting **None** removes the influence and keeps the selected genre. **Store A → Swap A/B** exchanges settings in memory. **Save preset** writes a reusable JSON with no guide audio, lyrics or notes. A project version also stores its guide range, tempo, lyrics and pitch corrections. **Copy form to Flash brief** appends descriptive tags to the local text box. Generation still requires a separate explicit action.
+
+### Italiano
+
+Con **Struttura → Blocchi** puoi usare la strofa iniziale per l’intera guida. Se hai un motivo breve seleziona **Crea struttura brano** per sostituire la sequenza con otto sezioni. Seleziona un blocco e cambia tipo, stile o intensità. Per modificare l’ordine usa +, frecce, Duplica ed Elimina. **Solista** può essere uno strumento. Con Solista attivo si contano ripetizioni complete della guida, altrimenti battute di accompagnamento. Almeno un blocco deve includere la guida. Massimo 24 sezioni, 16 unità ciascuna, 10.000 note principali e 10 minuti. **Sezione · 24 s** isola il blocco e lo ripete se è breve. L’anteprima generale parte dall’inizio.
+
+Scegli **Seconda voce → Armonia** per una parte basata sugli accordi o **Risposta** per un ingresso ritardato. Seleziona **Timbro** e **Voce duetto**, poi **Genera duetto** per il WAV stereo delle due voci guida. Attiva il coro nella barra degli stili e nei blocchi desiderati. L’anteprima usa suoni sintetici. Per le sillabe genera le voci o usa il MIDI modificabile. I programmi GM manuali per basso, accordi e accenti valgono per tutto il brano.
+
+**Artista di riferimento** è facoltativo. Cerca un nome, 70s o 1970. Puoi mantenere il genere corrente o adottare quello suggerito con **Usa**. I 210 nomi, associati ciascuno a un decennio rappresentativo, orientano fra 56 stili e 11 combinazioni di timbri, articolazioni, accenti e dinamiche. Alcuni condividono le stesse scelte. La selezione modifica solo l’accompagnamento. Non incorpora registrazioni, brani, modelli vocali degli artisti né invia il loro nome a Flash. **Nessuno** rimuove il profilo e conserva il genere attivo. **Memorizza A → Scambia A/B** confronta due configurazioni in memoria. **Salva preset** esporta un JSON riutilizzabile privo di audio, testo e note. La versione nel progetto conserva anche l’intervallo della guida, il tempo, le sillabe e le correzioni. **Copia struttura nella descrizione Flash** aggiunge indicazioni alla casella di testo locale. Per generare il brano occorre un comando separato.
+
+![MTA Arranger](../app/static/docs-assets/arranger-it.png)
+
+### Reference choices / Esempi di riferimento
+
+| Artist / Artista | Suggested style / Stile suggerito | Production / Accompagnamento |
+| --- | --- | --- |
+| Pink Floyd | Space Rock | Wide pads / Pad tenuti |
+| Genesis | Symphonic Rock | Organ, strings / Organo, archi |
+| Yes | Progressive Rock | Guitar accents / Accenti di chitarra |
+| Whitney Houston | Power Ballad | Piano, strings / Pianoforte, archi |
+| Mariah Carey | Pop R&B | Electric piano, strings / Piano elettrico, archi |
+| Michael Jackson | Funk Pop | Short keys, offbeat guitar / Tastiere corte, chitarra in levare |
+| Earth, Wind & Fire | Soul Funk | Syncopated brass / Fiati sincopati |
+
+[Full catalog / Catalogo completo](ARRANGER_ARTISTS_IT_EN.md) · [JSON](../app/static/arranger_artists.json). Editorial selection across decades, independent of rankings or endorsements. / Selezione redazionale per epoca, senza graduatorie o affiliazioni. Context / Contesto · [IFPI](https://www.ifpi.org/our-industry/global-charts/) · [FIMI](https://www.fimi.it/wp-content/uploads/2026/03/Report-FIMI-2026.pdf).
+
+### Plugins / Plugin
+
+- **Studio DSP** · Virtual instruments & choir → Manage instrument plugins / Strumenti virtuali e cori → Gestisci plugin strumenti. Install Tines or Reeds, pick one of four patches per module, render a part, download the approved .mtaplug, uninstall and reinstall from file. A fresh worker loads the checked package on every render. Server writes require admin rights. Other clients reopen the editor. / Installa Tines o Reeds, scegli uno dei quattro timbri per modulo e suona una parte. Scarica il pacchetto .mtaplug, disinstallalo e reimportalo da file. Solo i pacchetti approvati possono essere caricati dal processo audio. Sul server installa l’amministratore. Gli altri utenti riaprono l’editor.
+- **VST3** · Separate managed binaries for MVerb, Dragonfly, CHOW Tape and Surge XT, subject to platform availability. Use the desktop VST3 manager or server administration. / Plugin binari separati secondo la piattaforma. Usa il gestore VST3 desktop o l’amministrazione server.
+- **Built-ins** · The sequencer, core filters, guide singers and 36 internal patches remain part of MTA. External weights, SoundFonts and voicebanks are data or separate runtimes. / Sequencer, filtri di base, voci guida e 36 timbri interni restano nel codice. Pesi, SoundFont e banchi usano dati o ambienti separati.
+
+### Other products and model quality / Altri prodotti e qualità dei modelli
+
+- [Mozart Studio](https://mozartai.com/studio) and [section editing](https://mozartai.com/tools/ai-music-editor). MTA implements section edits, auditions, version alternatives and MIDI from the guide. Text-driven inpainting of arbitrary mixed recordings remains separate work. / In MTA puoi modificare e ascoltare sezioni, confrontare alternative e generare MIDI dalla guida. È ancora da sviluppare la riscrittura su richiesta testuale di un segmento audio mixato.
+- [AI Music Factory](https://aimusicfactory.ai/create-music) and [tools](https://aimusicfactory.ai/more-tools). Local reusable arrangement and cast presets, Flash brief generation and existing stem tools cover parts of the workflow. No external service, proprietary persona, instrument recording or trained voice has been imported. / Preset di arrangiamento e voci, descrizione Flash e strumenti di separazione coprono parte del flusso. Nessun servizio, profilo, campione o modello vocale proprietario è stato importato.
+- [LAION MIDI Singing V2 DPO](https://huggingface.co/laion/ACE-Step-1.5-XL-25Hz-MIDI-Singing-V2-DPO) is an experimental score-conditioned candidate. Its five-language comparison includes English and excludes Italian. [SoulX-Singer](https://github.com/Soul-AILab/SoulX-Singer) reports training on Mandarin, English and Cantonese. [FreeSVC](https://huggingface.co/alefiury/free-svc) lists Italian speech but no Italian singing hours. None of these candidates has passed MTA qualification. / I tre candidati richiedono prove e revisione delle licenze. La comparazione LAION include inglese e altre quattro lingue, senza italiano. SoulX-Singer documenta addestramento in mandarino, inglese e cantonese. FreeSVC riporta parlato italiano, senza ore di canto italiano dichiarate.
+- **A/B** · Compare authorized IT/EN material with the same MIDI, text, register, tempo and loudness. Separate blinded listener ratings for identity, pronunciation and phrasing from pitch deviation, timing, failed notes and CPU/HIP runtime. / Confrontare materiale autorizzato IT/EN a parità di MIDI, testo, registro, tempo e volume percepito. Valutare alla cieca identità, pronuncia e fraseggio e misurare a parte intonazione, tempi, note mancanti e prestazioni CPU/HIP. La parità con Verse 2.7 o Solo è da dimostrare.
 
 ## Instruments and singers / Strumenti e voci
 
@@ -28,7 +85,7 @@ Il menu **Timbro** offre 17 profili guida originali per italiano e inglese, dal 
 
 - 36 MTA patches use FM and additive synthesis. The six groups cover keyboards, strings, winds, brass, guitars and bass, synthesizers and mallets. / I 36 timbri interni usano sintesi FM e additiva. Comprendono tastiere, archi, fiati, ottoni, chitarre, bassi, sintetizzatori e percussioni intonate.
 - 128 optional General MIDI programs include effects and variants. Install the [reviewed GM bank](AI_STUDIOS_IMPLEMENTATION_R210_EN.md) and FluidSynth or the portable engine. Set `MTA_GM_SOUNDFONT_DIR` to an absolute directory containing FluidR3_GM.sf2 version 3.1. Some instruments only sound in range. / Per i 128 programmi GM opzionali, inclusi varianti ed effetti, installa il [banco verificato](AI_STUDIOS_IMPLEMENTATION_R210.md) con FluidSynth o il motore portatile. Imposta la variabile sul percorso assoluto della cartella del banco. Prova il contrabbasso nel registro grave.
-- 32 four-beat styles / 32 stili in 4/4 — funky, house, blues, Motown, soul, dance, lounge, jazz, bossa nova, samba, reggae, ska, disco, pop, rock, hard rock, indie, unplugged, country, bluegrass, orchestral, synthwave, lo-fi, neo soul, gospel, Latin jazz, fusion, hip hop, trap, techno, drum and bass, Afrobeat.
+- 56 four-beat styles / 56 stili in 4/4 — funky, house, blues, Motown, soul, dance, lounge, jazz, bossa nova, samba, reggae, ska, disco, pop, rock, hard rock, indie, unplugged, country, bluegrass, orchestral, synthwave, lo-fi, neo soul, gospel, Latin jazz, fusion, hip hop, trap, techno, drum and bass, Afrobeat, progressive rock, ballad, 60s, 70s, 80s, 90s, power ballad, pop R&B, funk pop, soul funk, symphonic rock, space rock, new wave, quiet storm, adult contemporary, arena rock, 2000s, 2010s, 2020s, Latin pop, reggaeton, Italian pop, modern pop, urban R&B.
 
 The arrangement stores your singer, choir assignments, doublings and note-aligned backing lyrics. Use **Change style** to recall them. / L’arrangiamento conserva il solista, le voci assegnate al coro, i raddoppi e le sillabe associate alle note. **Cambia stile** ripristina le scelte.
 
@@ -82,7 +139,7 @@ Nelle fonti esaminate non sono emersi pesi pubblici dei modelli commerciali Vers
 ```sh
 python -m app.vocal_studio --check cpu
 python -m app.vocal_studio --check rocm > mta-vocal-rocm.json
-python -m pytest -q tests/test_vocal_studio.py tests/test_studio_performance.py
+python -m pytest -q tests/test_vocal_studio.py tests/test_studio_performance.py tests/test_arranger_blocks.py tests/test_studio_extensions.py
 MTA_TEST_GM=1 MTA_TEST_OPENVOICE=1 python -m pytest -q tests/test_studio_performance.py
 MTA_TEST_PREVIEWS=1 node tests/vocal_arranger.cjs > /dev/null
 ```
@@ -103,7 +160,7 @@ I profili XL sono selezionabili dall’operatore su un runtime predisposto. Il v
 
 ### English
 
-Open **ACE Music V1 Flash** in Vocal Studio on a local Linux or macOS workstation. Flash is optional and disabled by default. It runs only in the native single-user admin session on loopback or in local standalone. MTA does not bundle the models, sign in, call a paid API or substitute a provider. The feature is unavailable to hosted accounts. The global billing configuration for other MTA services is unchanged.
+Open **ACE Music V1 Flash** in MTA Arranger on a local Linux or macOS workstation. Flash is optional and disabled by default. It runs only in the native single-user admin session on loopback or in local standalone. MTA does not bundle the models, sign in, call a paid API or substitute a provider. The feature is unavailable to hosted accounts. The global billing configuration for other MTA services is unchanged.
 
 - **Arrangement + chords** sends the developed lead, chords, key, tempo and section names as a locally generated ABC score. **Melody, new chords** lets Flash reharmonize the lead. **Description only** works without a guide. Select style, BPM and a seed. Use a short original description and lyrics you have rights to use. For vocals choose female or male, IT or EN, and enter unsyllabified words with optional section headings. Vocal and choir attributes in Flash are prompt instructions. They do not select a guaranteed voice.
 - The regular 24 s preview is a fast local score demo. **Flash · 24 s** requests a separate 24-second neural generation. **Generate song** uses the arrangement duration or the selected prompt duration (24–600 s). Sampling can change the melody, actual duration, vocals and mix. The ABC export quantizes to 32nd notes in 4/4 and rejects colliding notes. Retain the MIDI version for precise editing.
@@ -111,7 +168,7 @@ Open **ACE Music V1 Flash** in Vocal Studio on a local Linux or macOS workstatio
 
 ### Italiano
 
-Apri **ACE Music V1 Flash** in Vocal Studio su Linux o macOS. Flash è opzionale e disattivato all’origine. Funziona in modalità autonoma locale e nella sessione nativa amministrativa a utente singolo su loopback. Non richiede chiavi API e non ha alcun passaggio automatico al servizio commerciale. Non è esposto agli account del server. La configurazione globale degli altri servizi MTA rimane invariata.
+Apri **ACE Music V1 Flash** in MTA Arranger su Linux o macOS. Flash è opzionale e disattivato all’origine. Funziona in modalità autonoma locale e nella sessione nativa amministrativa a utente singolo su loopback. Non richiede chiavi API e non ha alcun passaggio automatico al servizio commerciale. Non è esposto agli account del server. La configurazione globale degli altri servizi MTA rimane invariata.
 
 - **Arrangiamento e accordi** usa la linea sviluppata, gli accordi, la tonalità, il tempo e le sezioni della partitura ABC prodotta da MTA. **Melodia, nuovi accordi** consente la riarmonizzazione. **Solo descrizione** funziona anche senza guida. Imposta stile, BPM e seed. Usa descrizioni originali e testi per i quali hai i diritti. Per il canto seleziona voce femminile o maschile e lingua IT o EN. Inserisci il testo libero senza sillabazione, anche con titoli di sezione. La voce e i cori di Flash sono indicazioni descrittive.
 - **Anteprima 24 s** resta la simulazione immediata della partitura. **Flash · 24 s** richiede una generazione neurale separata, con tempi dipendenti dall’hardware. **Genera brano** segue la durata dell’arrangiamento o quella indicata per la descrizione (24–600 s). Durata effettiva, melodia e timbri possono variare. La conversione ABC quantizza ai trentaduesimi in 4/4 e segnala eventuali sovrapposizioni.

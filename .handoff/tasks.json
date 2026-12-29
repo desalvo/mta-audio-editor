@@ -148,5 +148,83 @@
       "docs/MTA_ROADMAP_IT_EN.md",
       "docs/VOCAL_STUDIO_IT_EN.md"
     ]
+  },
+  {
+    "id": "MTA-17",
+    "status": "done",
+    "title": "Entry points / Percorsi di accesso — Verify server, desktop, standalone, manual HTML and PDF in English and Italian",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "app/docs/user.html"
+    ]
+  },
+  {
+    "id": "MTA-18",
+    "status": "in_progress",
+    "title": "Voice quality / Qualità vocale — Compare IT/EN score synthesis, identity and available public models with evidence",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "docs/DEVELOPMENT_STATUS.md"
+    ]
+  },
+  {
+    "id": "MTA-19",
+    "status": "done",
+    "title": "Dynamic plugins / Plugin dinamici — Inventory native VST3, built-ins and external engines. Add a versioned GUI install and remove flow",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_studio_extensions.py"
+    ]
+  },
+  {
+    "id": "MTA-20",
+    "status": "done",
+    "title": "Arrangement blocks / Blocchi musicali — Editable song sequence, instruments, lead, duet and choir. Preview, export, persistence and recall",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_arranger_blocks.py"
+    ]
+  },
+  {
+    "id": "MTA-21",
+    "status": "done",
+    "title": "Mozart AI and AI Music Factory — Check public features and implement useful local equivalents without paid calls",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "app/static/vocal_blocks.js"
+    ]
+  },
+  {
+    "id": "MTA-22",
+    "status": "in_progress",
+    "title": "Validation / Collaudo — Browser workflows, regression suite, manual rendering, CI and handoff",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md",
+      "docs/VOCAL_STUDIO_IT_EN.md",
+      "tests/test_arranger_blocks.py"
+    ]
+  },
+  {
+    "id": "MTA-23",
+    "title": "56 styles, 210 optional references across seven decades, preserve guide and manual patches",
+    "status": "done",
+    "evidence": [
+      "docs/ARRANGER_ARTISTS_IT_EN.md",
+      "tests/test_arranger_blocks.py",
+      "tests/vocal_arranger.cjs"
+    ]
+  },
+  {
+    "id": "MTA-24",
+    "title": "Explore explicit meter changes, text-driven section regeneration and broader module support",
+    "status": "pending",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md"
+    ]
   }
 ]

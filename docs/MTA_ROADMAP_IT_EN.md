@@ -1,12 +1,12 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline f3c64e9** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC](RC_TARGETS_20261216_IT_EN.md)
+**2026-12-29 · main · baseline f6cd484** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC](RC_TARGETS_20261216_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
 
-## Current cycle / Ciclo corrente
+## Vocal Studio · f6cd484
 
 | ID | Deliverable / Risultato | Acceptance / Verifica | State |
 | --- | --- | --- | --- |
@@ -38,3 +38,26 @@ Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività 
 - [CI f3c64e9](https://github.com/desalvo/mta-audio-editor/actions/runs/52535183418/job/162538715155) · CodeQL passed. Python audit reported CVE-2026-137940. Recheck all workflows on the new implementation SHA. / Controllare i flussi sul commit di sviluppo. Nessuna deroga al controllo delle dipendenze.
 - Source pitch is preserved by default. Compare both conversion modes using the [pitch measurements](DEVELOPMENT_STATUS.md). / Confrontare anche il timbro a parità di intonazione.
 - MTA-16 · Compare CPU and physical ROCm with both diagnostics, then validate real authorized solo recordings, pitch retention and intelligibility. Persistent singer training remains separate. / Misurare anche intonazione, fraseggio e somiglianza con prove di ascolto. Il trasferimento del timbro non addestra un modello personale.
+
+## Current cycle · MTA Arranger / Ciclo corrente · MTA Arranger · 2026-12-29
+
+Baseline f6cd484. Python audit blocked by Pillow CVE-2026-137940, CodeQL passed. Track the [full run](https://github.com/desalvo/mta-audio-editor/actions/runs/52541282249).
+
+| ID | Deliverable / Risultato | Acceptance / Verifica | State |
+| --- | --- | --- | --- |
+| MTA-17 | Entry points / Percorsi di accesso | Verify server, desktop, standalone, manual HTML and PDF in English and Italian | Done |
+| MTA-18 | Voice quality / Qualità vocale | Compare IT/EN score synthesis, identity and available public models with evidence | In progress |
+| MTA-19 | Dynamic plugins / Plugin dinamici | Inventory native VST3, built-ins and external engines. Add a versioned GUI install and remove flow | Done |
+| MTA-20 | Arrangement blocks / Blocchi musicali | Editable song sequence, instruments, lead, duet and choir. Preview, export, persistence and recall | Done |
+| MTA-21 | Mozart AI and AI Music Factory | Check public features and implement useful local equivalents without paid calls | Done |
+| MTA-22 | Validation / Collaudo | Browser workflows, regression suite, manual rendering, CI and handoff | In progress |
+| MTA-23 | Styles and references / Stili e riferimenti | Extend arrangements from the 1960s to today. Search by decade and name, optional production changes, no artist vocal imitation | Done |
+
+### Evidence and follow-up / Evidenze e ripresa
+
+- **MTA-17, 19, 20, 21, 23** · [Instructions](VOCAL_STUDIO_IT_EN.md), [artist list](ARRANGER_ARTISTS_IT_EN.md), [browser test](../tests/test_arranger_blocks.py), [DSP modules](../tests/test_studio_extensions.py). The artist list is a set of editorial references, with no samples or impersonation. The built-in filters and sequencer remain part of MTA. Only reviewed DSP modules and supported VST3 packages have an installation lifecycle.
+- **MTA-18** · [Model review](VOCAL_STUDIO_IT_EN.md). Compare LAION MIDI Singing, SoulX-Singer and FreeSVC after license and interpreter checks. No demonstrated Verse/Solo parity. Test IT and EN on authorized recordings and physical HIP under MTA-16.
+- **MTA-22** · 1354 passed, 14 skipped locally. Two separate optional tests used real GM and OpenVoice V2 assets. Inspect the new main workflow, CodeQL and native offline jobs. [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) remains open. Check for a patched release and keep the audit enabled.
+- **MTA-24** · Add explicit meters and tempo maps for progressive arrangements. Current grooves use 4/4. Explore optional section regeneration from text and a wider plugin interface with versioned compatibility checks.
+
+Percorso verificato su account web non amministratore in un server di prova, interfaccia desktop simulata e modalità autonoma. Per iniziare aprire **Progetto → Arrangia da guida**. Per la parte vocale usare **MIDI → MTA Vocal Studio**. [Manuali e collaudi](DEVELOPMENT_STATUS.md). Nessuna pubblicazione o modifica al server. Restano aperti CI, tempi diversi da 4/4, voci reali, ROCm fisico, Flash e confronto percettivo.

@@ -4,7 +4,7 @@
 
 Optional [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 integration for private local use. Disabled by default. See [setup and licensing](docs/VOCAL_STUDIO_IT_EN.md).
 
-**29 December 2026** · [MTA Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md) in the MIDI menu and standalone. Try a 24-second style preview before adding or updating an arrangement. Choose from 32 styles, 17 guide voices and 36 built-in instrument sounds. Add 128 optional GM programs, layered choirs and local OpenVoice V2 timbre transfer.
+**29 December 2026** · [MTA Arranger and Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Go to **Project → Arrange from guide** for an instrumental, vocal or MIDI melody. Use **MIDI → MTA Vocal Studio** for singing, choirs and local timbre transfer. Both workspaces share a score. Choose from 56 styles and 210 optional references, edit blocks and compare 24-second previews. [User manual](app/docs/MTA-Audio-Editor-User-Manual-EN.pdf) and [administrator setup](app/docs/MTA-Audio-Editor-Administrator-Manual-EN.pdf), pages 3–5.
 
 **16 December 2026 · 37/42 checks passed (88.1%).** The [acceptance report](docs/RC_TARGETS_20261216_IT_EN.md) covers worker loss, network partition, concurrent regime changes and persistent deployment on Docker, Podman and Kubernetes. The [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) lists five open criteria.
 

@@ -10,7 +10,7 @@ import threading
 
 from fastapi import HTTPException, Request, Response
 
-from . import studio_instruments, tone_clone
+from . import studio_extensions, studio_instruments, tone_clone
 from .model_license_policy import LicenseDenied, evaluate_model
 from .service_regime import Regime, current_regime
 from .voice_profiles import library
@@ -19,10 +19,10 @@ _gate = threading.Lock()
 MIB = 1024**2
 
 
-def _worker(payload, folder):
+def _worker(payload, folder, standalone):
     try:
         job = studio_instruments.Render.model_validate_json(payload)
-        data = studio_instruments.bounce(job)
+        data = studio_instruments.bounce(job, standalone)
         (folder / "mix.wav").write_bytes(data)
     except (ValueError, RuntimeError, OSError):
         (folder / "failed").touch()
@@ -96,9 +96,9 @@ async def _clone(folder, runtime, device, strength, preserve_pitch=True):
     return folder / "converted.wav"
 
 
-async def _render(folder, payload):
+async def _render(folder, payload, standalone):
     # Isolate native libraries from the editor, including frozen distributions.
-    child = multiprocessing.get_context("spawn").Process(target=_worker, args=(payload, folder))
+    child = multiprocessing.get_context("spawn").Process(target=_worker, args=(payload, folder, standalone))
     child.start()
     try:
         await asyncio.to_thread(child.join, 600)
@@ -171,12 +171,59 @@ def register(app, actor=None):
         except LicenseDenied:
             return False
 
+    def manager(request):
+        return actor is None or actor(request).get("role") == "admin"
+
+    @app.get(base + "/plugins/{name}")
+    def get_package(name: str, request: Request):
+        authorize(request)
+        if name not in studio_extensions.CATALOG:
+            raise HTTPException(404, "Unknown package")
+        try:
+            raw = studio_extensions.package(name)
+        except (ValueError, OSError) as exc:
+            raise HTTPException(503, "Package unavailable") from exc
+        return Response(
+            raw,
+            media_type="application/octet-stream",
+            headers={"Content-Disposition": f'attachment; filename="{name}.mtaplug"', "Cache-Control": "no-store"},
+        )
+
+    @app.post(base + "/plugins/{name}/{action}")
+    async def manage_plugin(name: str, action: str, request: Request):
+        await asyncio.to_thread(authorize, request)
+        if not await asyncio.to_thread(manager, request):
+            raise HTTPException(403, "Administrator required")
+        if name not in studio_extensions.CATALOG or action not in ("remove", "install", "import"):
+            raise HTTPException(404, "Unknown plugin operation")
+        data = bytearray()
+        async for piece in request.stream():
+            if len(data) + len(piece) > studio_extensions.LIMIT:
+                raise HTTPException(413, "Package too large")
+            data.extend(piece)
+        if (action == "import") != bool(data):
+            raise HTTPException(422, "Invalid package body")
+        if not _gate.acquire(blocking=False):
+            raise HTTPException(409, "Rendering")
+        try:
+            standalone = actor is None
+            await asyncio.to_thread(
+                studio_extensions.update, name, "install" if action == "import" else action, standalone, bytes(data)
+            )
+            return await asyncio.to_thread(studio_extensions.inventory, standalone)
+        except (ValueError, OSError) as exc:
+            raise HTTPException(422, "Check package version, integrity and storage") from exc
+        finally:
+            _gate.release()
+
     @app.get(base)
     def performance_catalog(request: Request):
         local = authorize(request)
         return {
             **studio_instruments.catalog(),
             "singers": library(),
+            "plugins": studio_extensions.inventory(actor is None),
+            "managePlugins": manager(request),
             "local": local,
             "clone": local and permitted("openvoice-v2") and bool(_runtime()),
             "use": "private-noncommercial",
@@ -203,7 +250,7 @@ def register(app, actor=None):
                         if len(data) + len(piece) > 8 * MIB:
                             raise HTTPException(413, "Score too large")
                         data.extend(piece)
-                    result = await _render(folder, bytes(data))
+                    result = await _render(folder, bytes(data), actor is None)
                 await asyncio.to_thread(authorize, request)
                 if not await asyncio.to_thread(permitted, model):
                     raise HTTPException(403, "Model disabled")

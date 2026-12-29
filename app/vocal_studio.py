@@ -66,7 +66,14 @@ def build_app(token, port):
 
     @app.get("/static/{name}")
     def asset(name: str):
-        if name not in ("vocal_flash.js", "vocal_studio.js", "vocal_arranger.js", "vocal_studio.css"):
+        if name not in (
+            "arranger_artists.json",
+            "vocal_blocks.js",
+            "vocal_flash.js",
+            "vocal_studio.js",
+            "vocal_arranger.js",
+            "vocal_studio.css",
+        ):
             raise HTTPException(404)
         return FileResponse(STATIC / name)
 

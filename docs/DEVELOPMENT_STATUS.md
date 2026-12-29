@@ -1,3 +1,21 @@
+# 29 December 2026 · [MTA Arranger, MTA-17–24](MTA_ROADMAP_IT_EN.md)
+
+Worktree based on f6cd484. [Workflow and model review](VOCAL_STUDIO_IT_EN.md) · [210 references](ARRANGER_ARTISTS_IT_EN.md). Source tree validation before commit, no deployment. Editor and standalone share guide state within a session. The new project and track commands open the arrangement workspace directly. Voice synthesis and conversion retain a separate entry point.
+
+| Check / Verifica | Evidence / Evidenza |
+| --- | --- |
+| Local regression / Regressione locale | 1354 passed, 14 skipped across studio, worker, MIDI, publication, billing, browser, catalog, ACE and manual suites. Additional focused rerun of 27 checks passed. |
+| Chromium / Editor | Temporary web server with an authenticated non-admin, plus native mode with simulated desktop save. Bossa Nova to Afrobeat, original guide and corrected lead, cast, duet, Gospel and GM override preserved through an in-place update. 11 tracks including the source. |
+| Standalone IT/EN | Local WAV test tone at 220 Hz recognized as MIDI 57. 24 s playback advanced in Chromium. Preset round trip, section changes, duet WAV, plugin install, render, uninstall, file import and Flash brief tested. |
+| Score / Partitura | MTA_TEST_PREVIEWS=1 node tests/vocal_arranger.cjs verified 56 distinct 24 s WAV previews, 56 styles × 7 choir settings, 210 references preserving lead notes. Four beats per bar. |
+| Voices / Voci | 34 guide renders on CPU. OpenVoice V2 source-pitch check on two 11.99 s synthetic sources at 48 kHz, median 185.33 Hz for IT and EN. No claim about real singers or commercial parity. |
+| Plugins | 14 focused performance and package tests passed with optional FluidR3 and OpenVoice assets. Two reviewed DSP modules with eight timbres. Package tampering, unknown IDs, permissions and removal exercised. |
+| Manuals / Manuali | Rebuilt all four HTML/PDF manuals with real IT/EN editor screenshots. New material on pages 3–5. User manuals 35 pages IT and 33 EN, administrator manuals 22 pages each. |
+
+La prova tecnica delle voci verifica il funzionamento e l’effetto del riferimento. La somiglianza con persone reali richiede campioni autorizzati e valutazione all’ascolto. Nessuna GPU fisica in questo ambiente. Restano aperti Flash con pesi reali, confronto con Verse e Solo, tempi diversi da 4/4 e riscrittura di segmenti di audio mixato.
+
+[Baseline Python audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52541282249/job/162559456116) failed on Pillow 13.0.0. CodeQL and all eight native offline jobs passed on the baseline. Verify the new SHA independently. The 37/42 RC snapshot remains historical.
+
 # 29 dicembre 2026 · [Vocal Studio, MTA-09–15](MTA_ROADMAP_IT_EN.md)
 
 Prima verifica locale della sintesi guida in italiano e inglese, di OpenVoice V2 con pesi reali e riferimenti sintetici e dei 164 programmi con banco GM installato. Percorso browser integrato e autonomo con Chromium. Anteprima di 24 secondi e passaggio da bossa nova ad Afrobeat con 10 tracce. La sorgente conserva la nota 72 e la parte modificata conserva la nota 71. La prova integrata usa un progetto temporaneo con il salvataggio del contenitore desktop simulato.

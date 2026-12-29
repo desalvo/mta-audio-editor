@@ -551,3 +551,175 @@ dialog.vs-shell::backdrop {
 .vs #vs-voicepick[hidden] {
   display: none;
 }
+
+.vs .vs-brand button {
+  font-weight: 650;
+  letter-spacing: -0.25px;
+  padding: 7px 10px;
+}
+.vs .vs-brand button[aria-pressed="true"] {
+  border-color: #bcf08d;
+  color: #d5ffb1;
+  background: #283831;
+}
+.vs.vs-vocals :is(.vs-path, .vs-blocks, .vs-chart, #vs-versions, .vs-flash:not(.vs-session)),
+.vs.vs-vocals .vs-auto > :not(label:has(#vs-choir)),
+.vs.vs-arranging
+  :is(
+    #vs-render,
+    #vs-advanced,
+    #vs-transfer,
+    #vs-profiles,
+    #vs-desc,
+    #vs-pronlabel,
+    .vs-slider,
+    .vs-side hr,
+    .vs-side hr ~ .vs-title,
+    .vs-side label:has(#vs-engine)
+  ) {
+  display: none;
+}
+.vs .vs-path {
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.vs .vs-path strong {
+  color: var(--lime);
+}
+.vs .vs-path ol {
+  padding-left: 19px;
+  margin: 12px 0 4px;
+  color: #c5ccde;
+}
+.vs .vs-path li {
+  padding: 0 0 9px 3px;
+}
+.vs .vs-path li::marker {
+  color: var(--lime);
+}
+.vs .vs-blocks {
+  padding: 10px 20px 14px;
+  background: #191e2a;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.vs .vs-sequence {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: thin;
+}
+.vs .vs-tile {
+  --ink: #87c5ee;
+  padding: 9px 12px;
+  flex: 1 0 auto;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  font-size: 12px;
+  border-top: 3px solid var(--ink);
+}
+.vs .vs-tile[data-kind="chorus"] {
+  --ink: #c2ee93;
+}
+.vs .vs-tile:is([data-kind="bridge"], [data-kind="pre"], [data-kind="solo"]) {
+  --ink: #c5abfc;
+}
+.vs .vs-tile:is([data-kind="intro"], [data-kind="outro"]) {
+  --ink: #f7bd83;
+}
+.vs .vs-tile strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.vs .vs-tile small {
+  color: #bfc7db;
+  font-size: 12px;
+}
+.vs .vs-tile[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #343d51;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.vs .vs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: end;
+  font-size: 12px;
+}
+.vs .vs-tools strong {
+  align-self: center;
+  color: var(--lime);
+  margin-right: auto;
+}
+.vs .vs-tools label {
+  flex: 1 1 124px;
+  font-size: 12px;
+  gap: 3px;
+}
+.vs .vs-tools :is(button, input, select) {
+  min-height: 31px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.vs .vs-tools label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+}
+.vs .vs-tools label:has(input[type="number"]) {
+  flex: 0 1 96px;
+}
+.vs .vs-tools input[type="checkbox"] {
+  width: 17px;
+  margin: 0;
+  accent-color: var(--lime);
+}
+.vs .vs-tools .vs-help {
+  flex: 1 1 190px;
+  font-size: 12px;
+  margin: 0;
+  align-self: center;
+}
+.vs .vs-brand {
+  flex-wrap: wrap;
+}
+.vs .vs-tools label:has(#vs-partner) {
+  flex: 1.6 1 175px;
+}
+
+.vs.vs-vocals .vs-reference {
+  display: none;
+}
+.vs .vs-reference {
+  background: #171c28;
+  padding: 10px 20px 2px;
+}
+.vs .vs-reference label {
+  flex: 1 1 176px;
+}
+.vs .vs-reference .vs-help {
+  flex: 1.6 1 154px;
+}
+.vs .vs-reference #vs-suggest {
+  color: var(--lime);
+}
+.vs .vs-reference #vs-suggest:disabled {
+  color: var(--muted);
+}
+.vs .vs-packages {
+  grid-column: 1/-1;
+}
+.vs .vs-packages .vs-tools {
+  align-items: center;
+  margin: 8px 0;
+}
+.vs .vs-packages .vs-tools span {
+  min-width: 180px;
+}

@@ -2,12 +2,86 @@
 
 import hashlib
 import json
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .voice_profiles import VOICES
 from .music_publication import parse_import
+
+
+ARTISTS = json.loads((Path(__file__).parent / "static" / "arranger_artists.json").read_text(encoding="utf-8"))
+
+Style = Literal[
+    "funky",
+    "house",
+    "blues",
+    "motown",
+    "soul",
+    "dance",
+    "lounge",
+    "jazz",
+    "bossa-nova",
+    "samba",
+    "reggae",
+    "ska",
+    "disco",
+    "pop",
+    "rock",
+    "hard-rock",
+    "indie",
+    "unplugged",
+    "country",
+    "bluegrass",
+    "orchestral",
+    "synthwave",
+    "lofi",
+    "neo-soul",
+    "gospel",
+    "latin-jazz",
+    "fusion",
+    "hip-hop",
+    "trap",
+    "techno",
+    "drum-and-bass",
+    "afrobeat",
+    "progressive-rock",
+    "ballad",
+    "60s",
+    "70s",
+    "80s",
+    "90s",
+    "power-ballad",
+    "pop-rnb",
+    "funk-pop",
+    "soul-funk",
+    "symphonic-rock",
+    "space-rock",
+    "new-wave",
+    "quiet-storm",
+    "adult-contemporary",
+    "arena-rock",
+    "2000s",
+    "2010s",
+    "2020s",
+    "latin-pop",
+    "reggaeton",
+    "italian-pop",
+    "modern-pop",
+    "urban-rnb",
+]
+
+
+class Section(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    kind: Literal["intro", "verse", "pre", "chorus", "bridge", "solo", "outro"]
+    units: int = Field(ge=1, le=16)
+    energy: int = Field(ge=30, le=100)
+    style: Style | Literal[""] = ""
+    lead: bool
+    choir: bool
+    duet: Literal["off", "harmony", "answer"]
 
 
 class Arrangement(BaseModel):
@@ -17,42 +91,18 @@ class Arrangement(BaseModel):
     end: int = Field(gt=0, le=86400000)
     bpm: float = Field(ge=40, le=240, allow_inf_nan=False)
     key: str = Field(pattern=r"^(auto|[A-G][#b]?m?)$")
-    style: Literal[
-        "funky",
-        "house",
-        "blues",
-        "motown",
-        "soul",
-        "dance",
-        "lounge",
-        "jazz",
-        "bossa-nova",
-        "samba",
-        "reggae",
-        "ska",
-        "disco",
-        "pop",
-        "rock",
-        "hard-rock",
-        "indie",
-        "unplugged",
-        "country",
-        "bluegrass",
-        "orchestral",
-        "synthwave",
-        "lofi",
-        "neo-soul",
-        "gospel",
-        "latin-jazz",
-        "fusion",
-        "hip-hop",
-        "trap",
-        "techno",
-        "drum-and-bass",
-        "afrobeat",
-    ]
+    style: Style
+    artist: str = Field(default="", max_length=64)
     choir: Literal["none", "gospel", "canon", "pop", "harmony", "jazz", "unison"]
-    form: Literal["keep", "develop"]
+    form: Literal["keep", "develop", "blocks"]
+    blocks: list[Section] = Field(default_factory=list, max_length=24)
+    programs: dict[Literal["bass", "keys", "accent"], Annotated[int, Field(ge=0, le=127, strict=True)]] = Field(
+        default_factory=dict
+    )
+    duet_singer: str = "leo"
+    duet_lyrics: list[Annotated[str, Field(min_length=1, max_length=64)]] = Field(
+        default_factory=list, max_length=10000
+    )
     language: Literal["it", "en"]
     lyrics: list[Annotated[str, Field(min_length=1, max_length=64)]] = Field(min_length=1, max_length=10000)
     singer: str = "alba"
@@ -64,8 +114,13 @@ class Arrangement(BaseModel):
 
     @model_validator(mode="after")
     def check_cast(self):
+        if self.artist and self.artist not in ARTISTS:
+            raise ValueError("Unknown arrangement reference")
+        if (self.form == "blocks") != bool(self.blocks) or self.blocks and not any(b.lead for b in self.blocks):
+            raise ValueError("Invalid arrangement form")
         if (
-            self.singer not in VOICES
+            self.duet_singer not in VOICES
+            or self.singer not in VOICES
             or (self.ensemble and len(self.ensemble) != 8)
             or any(v not in VOICES for v in self.ensemble)
         ):
@@ -82,6 +137,11 @@ def parse(data):
     cfg = Arrangement.model_validate(raw.pop("arrangement", None))
     pub, expected, result = parse_import(json.dumps(raw, allow_nan=False).encode())
     ids = {p.id for p in result.parts}
+    duet = next((p for p in result.parts if p.id == "duet"), None)
+    if bool(duet) != any(b.lead and b.duet != "off" for b in cfg.blocks) or len(cfg.duet_lyrics) != (
+        len(duet.notes) if duet else 0
+    ):
+        raise ValueError("Mismatched duet")
     if cfg.choir_lyrics:
         sizes = {p.id: len(p.notes) for p in result.parts if p.id.startswith("choir")}
         if {key: len(words) for key, words in cfg.choir_lyrics.items()} != sizes:
@@ -92,7 +152,7 @@ def parse(data):
         or result.offset_ms != cfg.start
         or result.alternatives
         or not {"lead", "drums", "bass", "keys"} <= ids
-        or ids - {"lead", "drums", "bass", "keys", "accent", "choir0", "choir1", "choir2", "choir3"}
+        or ids - {"lead", "duet", "drums", "bass", "keys", "accent", "choir0", "choir1", "choir2", "choir3"}
         or any(
             p.source_model != "mta-arranger-1" or not p.notes or p.controls or p.program is None for p in result.parts
         )
@@ -123,10 +183,13 @@ def fingerprint(track):
 
 
 def stamp(track, cfg):
-    receipt = cfg.model_dump(exclude={"replace", "lyrics", "choir_lyrics"})
+    receipt = cfg.model_dump(exclude={"replace", "lyrics", "choir_lyrics", "duet_lyrics"})
     receipt.update(backend="mta-arranger-1", fingerprint=fingerprint(track))
     if track.music_part_id == "lead":
         receipt["lyrics"] = cfg.lyrics
+    elif track.music_part_id == "duet":
+        receipt["lyrics"] = cfg.duet_lyrics
+        receipt["singer"] = cfg.duet_singer
     elif track.music_part_id in cfg.choir_lyrics:
         receipt["lyrics"] = cfg.choir_lyrics[track.music_part_id]
         if cfg.ensemble:

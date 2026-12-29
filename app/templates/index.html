@@ -7,7 +7,7 @@
   <title>MTA Audio Editor</title>
   <link rel="icon" href="/static/logo.svg">
   <link rel="stylesheet" href="/static/app.css?v=0.3.0-r210-lyrics-button-contrast">
-<link rel="stylesheet" href="/static/ai_jobs.css?v=r210-media-stems"><link rel="stylesheet" href="/static/optional_plugins.css?v=r210-vst3-uninstall"><link rel="stylesheet" href="/static/editor_layout.css?v=0.3.0-r210-studio-midi-workflows"><link rel="stylesheet" href="/static/ai_studio.css?v=0.3.0-r210-studio-workflows"><link rel="stylesheet" href="/static/project_collaboration.css?v=r210-shared"><link rel="stylesheet" href="/static/percussion_benchmark.css?v=r210-benchmark"><link rel="stylesheet" href="/static/direct_messaging.css?v=1"><link rel="stylesheet" href="/static/vocal_studio.css?v=4"><script defer src="/static/vocal_flash.js?v=1"></script><script defer src="/static/vocal_studio.js?v=4"></script></head>
+<link rel="stylesheet" href="/static/ai_jobs.css?v=r210-media-stems"><link rel="stylesheet" href="/static/optional_plugins.css?v=r210-vst3-uninstall"><link rel="stylesheet" href="/static/editor_layout.css?v=0.3.0-r210-studio-midi-workflows"><link rel="stylesheet" href="/static/ai_studio.css?v=0.3.0-r210-studio-workflows"><link rel="stylesheet" href="/static/project_collaboration.css?v=r210-shared"><link rel="stylesheet" href="/static/percussion_benchmark.css?v=r210-benchmark"><link rel="stylesheet" href="/static/direct_messaging.css?v=1"><link rel="stylesheet" href="/static/vocal_studio.css?v=5"><script defer src="/static/vocal_flash.js?v=1"></script><script defer src="/static/vocal_blocks.js?v=1"></script><script defer src="/static/vocal_studio.js?v=5"></script></head>
 <body class="__BODY_CLASS__">
 <div class="app-shell">
   <header class="topbar">
@@ -46,6 +46,7 @@
           <div class="sidebar-tools-body" id="projectToolsBody">
             <button class="nav-item" onclick="newProject()">＋ <span>New project</span></button>
             <button class="nav-item" onclick="openExportPanel()">⇧ <span>Export</span></button>
+            <button id="openGuideArranger" class="nav-item" onclick="openMtaArranger()">▦ <span>Arrange from guide</span></button>
             <button class="nav-item" onclick="openAiRemixPanel()">♫ <span>AI Arranger / Remix</span></button>
             <button id="saveProjectManualNav" class="nav-item native-project-action native-only-action" onclick="save()" hidden>💾 <span>Save project</span></button>
             <button id="saveProjectLocalNav" class="nav-item web-project-action" onclick="saveProjectLocal()">⬇ <span>Save project locally</span></button>
@@ -139,7 +140,7 @@
 <script src="/static/user_preferences.js?v=r210-studio-midi-workflows"></script>
 <script src="/static/project_collaboration.js?v=r210-shared"></script><script src="/static/percussion_benchmark.js?v=r210-benchmark"></script>
 <script src="/static/lyrics_timing.js?v=0.3.0-r210-fix"></script>
-<script src="/static/app.js?v=0.3.0-r210-recent-vocal3"></script>
+<script src="/static/app.js?v=0.3.0-r210-recent-vocal4"></script>
 <script src="/static/midi_editing.js?v=r210-studio-midi-workflows"></script>
 <script src="/static/midi.js?v=r210-studio-midi-workflows"></script><script src="/static/midi_advanced.js?v=r210-studio-midi-workflows"></script>
 <script src="/static/ai_jobs.js?v=r210-gpu-job-statistics"></script><script src="/static/resource_access.js?v=r210-credit-access"></script><script src="/static/credit_notice.js?v=r210-credit-refusal"></script><script src="/static/native_transport.js?v=0.3.0-r210-device-yourmt3"></script><script src="/static/server_vst3.js?v=0.3.0-r210-studio-midi-workflows"></script>

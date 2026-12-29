@@ -1343,6 +1343,7 @@ function openTrackContextMenuAt(id,clientX,clientY,fromTimeline=false){
     <button type="button" aria-keyshortcuts="B" onclick="closeTrackContextMenu();bounceToTrack('${id}')">⇥ <span class="context-menu-label">${tr('Bounce to track','Bounce su traccia')}</span><kbd class="context-shortcut">B</kbd></button>
     </div></details><details class="context-category"><summary>${tr('Audio and AI','Audio e AI')}</summary><div role="group">
     <button type="button" ${disabled} onclick="closeTrackContextMenu();openTrackStemWorkflow('${id}')">▥ <span>Separa</span></button>
+    ${['audio','midi'].includes(track.kind)?`<button type="button" onclick="closeTrackContextMenu();openMtaArranger('${id}')">▦ <span>${tr('Arrange from guide','Arrangia da guida')}</span></button>`:''}
     <button type="button" onclick="closeTrackContextMenu();openAiRemixPanel('${id}')">✧ <span>AI Arranger / Remix · traccia</span></button>
     <button type="button" onclick="closeTrackContextMenu();openSampleEditor('${id}')">⌁ <span>Editor waveform / campioni</span></button>
     <button type="button" onclick="closeTrackContextMenu();openTrackMatchDialog('${id}')">♬ <span>Allinea BPM e tonalità…</span></button>

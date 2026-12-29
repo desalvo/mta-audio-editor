@@ -50,7 +50,7 @@ for (const style of Object.keys(styles)) {
     );
   }
 }
-assert.equal(patterns.size, 32);
+assert.equal(patterns.size, 56);
 const song = develop({ ...input, form: "keep", choir: "gospel" });
 assert.equal(song.parts[0].notes.length, 1);
 const wav = audition(song, null);
@@ -115,5 +115,68 @@ if (process.env.MTA_TEST_PREVIEWS === "1") {
     assert.ok(pcm.subarray(21 * 24000).some((x) => Math.abs(x) > 100));
     renders.add(require("node:crypto").createHash("sha256").update(Buffer.from(data)).digest("hex"));
   }
-  assert.equal(renders.size, 32);
+  assert.equal(renders.size, 56);
 }
+
+const block = { kind: "verse", lead: true, energy: 78, style: "", units: 2, choir: false, duet: "off" };
+const blockSong = {
+  ...input,
+  form: "blocks",
+  choir: "gospel",
+  lyrics: ["lu"],
+  programs: { bass: 35, keys: 10, accent: 40 },
+  blocks: [
+    { ...block, kind: "intro", lead: false, units: 5 },
+    block,
+    { ...block, kind: "chorus", style: "jazz", choir: true, duet: "answer", energy: 98 },
+    { ...block, kind: "outro", lead: false, units: 3 },
+  ],
+};
+const custom = develop(blockSong);
+const part = (id) => custom.parts.find((p) => p.id === id);
+assert.equal(custom.sections.length, 4);
+assert.equal(custom.repeats.length, 4);
+assert.equal(part("lead").notes[0].start_ms, 5 * custom.bar + guide[0].start_ms);
+assert.equal(part("duet").notes.length, 2);
+assert.ok(part("duet").notes[0].start_ms > part("lead").notes[2].start_ms);
+assert.equal(part("duet").notes[0].channel, 8);
+assert.equal(part("keys").program, 10);
+assert.equal(part("bass").program, 35);
+assert.deepEqual(custom.duetLyrics, ["lu", "lu"]);
+assert.equal(custom.choirLyrics.choir0.length, 2);
+assert.equal(develop({ ...blockSong, section: 0 }).repeats.length, 0);
+assert.deepEqual(develop({ ...blockSong, section: 1 }).choirLyrics, {});
+assert.ok(midiFile(custom).length > 300);
+assert.notDeepEqual(
+  audition(custom, null, true),
+  audition(develop({ ...blockSong, programs: {} }), null, true),
+);
+assert.throws(() => develop({ ...blockSong, blocks: [] }));
+assert.throws(() => develop({ ...blockSong, blocks: [{ ...block, lead: false }] }));
+assert.throws(() => develop({ ...blockSong, blocks: [{ ...block, units: 17 }] }));
+assert.throws(() => develop({ ...blockSong, programs: { bass: 128 } }));
+assert.throws(() => develop({ ...blockSong, blocks: Array(25).fill(block) }));
+
+const artists = require("../app/static/arranger_artists.json");
+assert.equal(Object.keys(artists).length, 210);
+const source = develop({ ...input, form: "keep", choir: "none" });
+for (const { style, character, name } of Object.values(artists)) {
+  const withReference = develop({ ...input, form: "keep", choir: "none", reference: { style, character } });
+  assert.deepEqual(withReference.parts[0], source.parts[0]);
+  assert.notDeepEqual(withReference.parts.slice(1), source.parts.slice(1));
+  assert.ok(!JSON.stringify(withReference).includes(name));
+  assert.ok(
+    withReference.parts.every((p) =>
+      p.notes.every(
+        (n) =>
+          n.duration_ms > 0 &&
+          n.velocity <= 127 &&
+          n.start_ms + n.duration_ms <= withReference.duration + 1e-4,
+      ),
+    ),
+  );
+}
+assert.throws(() => develop({ ...input, reference: { style: "rock", character: "unknown" } }));
+const manual = develop({ ...blockSong, reference: artists["pink-floyd"] });
+assert.equal(manual.parts.find((p) => p.id === "keys").program, 10);
+assert.equal(manual.parts.find((p) => p.id === "bass").program, 35);

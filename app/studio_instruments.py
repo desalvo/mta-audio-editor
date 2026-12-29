@@ -99,7 +99,8 @@ class Part(BaseModel):
 
 class Render(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    engine: Literal["mta", "gm", "choir"]
+    engine: Literal["mta", "gm", "choir", "plugin"]
+    plugin: str = Field(default="", max_length=32)
     program: int = Field(default=0, ge=0, le=127)
     parts: list[Part] = Field(min_length=1, max_length=8)
     articulation: Literal["normal", "staccato", "legato", "accent"] = "normal"
@@ -215,12 +216,16 @@ def ensemble(request):
     return mix
 
 
-def bounce(request):
+def bounce(request, standalone=False):
     import soundfile as sf
 
     request.prepare()
     if request.engine == "choir":
         mix = ensemble(request)
+    elif request.engine == "plugin":
+        from .studio_extensions import render
+
+        mix = render(request.plugin, request.program, request.parts[0].notes, RATE, standalone)
     else:
         mix = (gm if request.engine == "gm" else dsp)(request.parts[0].notes, request.program)
     peak = float(np.max(np.abs(mix)))

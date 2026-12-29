@@ -43,6 +43,54 @@ const styles = {
   techno: [38, 81, 87, [0, 4, 8, 12], [12], [2, 3, 6, 7, 10, 11, 14, 15], [3, 7, 11, 15], 0.5],
   "drum-and-bass": [39, 89, 81, [0, 10], [4, 12], [0, 6, 10, 13, 14], [0, 6, 11], 0.5],
   afrobeat: [33, 27, 61, [0, 3, 7, 10], [4, 9, 14], [0, 3, 7, 10, 11, 14], [1, 3, 6, 9, 12, 14], 0.5],
+  "progressive-rock": [34, 16, 30, [0, 3, 6, 10, 13], [4, 12], [0, 3, 6, 8, 11, 14], [0, 3, 6, 10, 13], 0.5],
+  ballad: [33, 0, 48, [0, 10], [4, 12], [0, 8, 14], [0, 6, 8, 12], 0.51],
+  "60s": [32, 26, 16, [0, 8, 10], [4, 12], [0, 4, 8, 10, 12], [2, 6, 10, 14], 0.56],
+  "70s": [33, 4, 48, [0, 4, 8, 12], [4, 12], [0, 3, 6, 8, 11, 14], [2, 4, 7, 10, 12, 15], 0.52],
+  "80s": [38, 88, 81, [0, 6, 8, 14], [4, 12], [0, 2, 6, 8, 10, 14], [0, 6, 10, 12], 0.5],
+  "90s": [39, 4, 89, [0, 3, 9, 10], [4, 12], [0, 3, 7, 10, 14], [0, 3, 8, 11], 0.57],
+  "power-ballad": [33, 0, 49, [0, 6, 8, 11], [4, 12], [0, 6, 8, 12], [0, 4, 6, 8, 12, 14], 0.51],
+  "pop-rnb": [35, 4, 48, [0, 3, 7, 10, 14], [4, 12], [0, 3, 7, 10, 13], [0, 3, 6, 11, 14], 0.58],
+  "funk-pop": [38, 7, 61, [0, 3, 6, 8, 11, 14], [4, 12], [0, 3, 5, 7, 8, 11, 14], [1, 3, 6, 9, 11, 14], 0.52],
+  "soul-funk": [36, 4, 61, [0, 3, 8, 10, 13], [4, 12], [0, 3, 6, 7, 10, 13, 15], [2, 5, 7, 10, 13, 15], 0.55],
+  "symphonic-rock": [34, 19, 48, [0, 6, 9, 14], [4, 12], [0, 3, 6, 9, 12], [0, 6, 8, 11, 14], 0.5],
+  "space-rock": [33, 89, 29, [0, 9], [4, 12], [0, 6, 8, 14], [0, 8], 0.53],
+  "new-wave": [34, 81, 27, [0, 4, 8, 11, 14], [4, 12], [0, 2, 4, 6, 8, 11, 14], [0, 3, 6, 8, 12], 0.5],
+  "quiet-storm": [35, 4, 65, [0, 7, 10], [4, 12], [0, 7, 10, 14], [0, 6, 11], 0.59],
+  "adult-contemporary": [33, 0, 65, [0, 6, 8, 14], [4, 12], [0, 6, 8, 10, 14], [0, 6, 8, 14], 0.52],
+  "arena-rock": [
+    34,
+    29,
+    30,
+    [0, 2, 6, 8, 10, 14],
+    [4, 12],
+    [0, 2, 4, 6, 8, 10, 12, 14],
+    [0, 4, 6, 8, 12],
+    0.5,
+  ],
+  "2000s": [38, 27, 80, [0, 3, 8, 11], [4, 12], [0, 3, 6, 8, 11], [0, 3, 6, 8, 11, 14], 0.52],
+  "2010s": [39, 0, 81, [0, 4, 8, 12], [4, 12], [0, 6, 8, 14], [0, 3, 6, 8, 11, 14], 0.5],
+  "2020s": [39, 89, 27, [0, 5, 7, 11, 14], [4, 12], [0, 5, 7, 11, 14], [0, 5, 8, 14], 0.54],
+  "latin-pop": [33, 24, 61, [0, 6, 8, 14], [3, 7, 11, 15], [0, 6, 8, 11, 14], [0, 3, 6, 10, 12, 14], 0.51],
+  reggaeton: [39, 25, 81, [0, 4, 8, 12], [3, 6, 11, 14], [0, 3, 6, 8, 11, 14], [2, 6, 10, 14], 0.5],
+  "italian-pop": [33, 0, 48, [0, 6, 8, 10], [4, 12], [0, 4, 8, 14], [0, 3, 6, 8, 12], 0.52],
+  "modern-pop": [38, 4, 88, [0, 4, 7, 10, 12], [4, 12], [0, 3, 7, 10, 12, 15], [0, 3, 6, 10, 14], 0.5],
+  "urban-rnb": [39, 4, 91, [0, 3, 7, 10, 15], [4, 12], [0, 3, 7, 10, 15], [0, 3, 7, 11], 0.6],
+};
+// Generic production choices. No artist identifiers or recordings are needed by the worker.
+// Keys, accents, gate, dynamics, accent positions (sixteenths).
+const textures = {
+  ambient: [89, 29, 0.97, 0.8, [0]],
+  organ: [16, 48, 0.85, 0.96, [0, 10]],
+  drive: [29, 30, 0.76, 1.08, [0, 6, 12]],
+  sync: [7, 27, 0.42, 0.99, [3, 7, 14]],
+  guitar: [27, 26, 0.6, 0.95, [2, 6, 10, 14]],
+  acoustic: [24, 25, 0.86, 0.78, [0, 8]],
+  piano: [0, 48, 0.91, 0.93, [6, 12]],
+  lush: [4, 49, 0.97, 0.84, [0, 11]],
+  electro: [81, 88, 0.58, 0.98, [0, 3, 8, 11]],
+  brass: [4, 61, 0.54, 1.03, [3, 6, 11, 14]],
+  strings: [48, 40, 0.98, 0.89, [0, 12]],
 };
 const names = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 const mod = (n) => ((n % 12) + 12) % 12;
@@ -138,6 +186,12 @@ function harmony(notes, bars, bar, key, style) {
     "fusion",
     "lofi",
     "gospel",
+    "soul-funk",
+    "quiet-storm",
+    "pop-rnb",
+    "urban-rnb",
+    "90s",
+    "adult-contemporary",
   ].includes(style);
   const chords = key.scale.map((root, i) => {
     const pcs = [0, 2, 4, 6].map((k) => key.scale[(i + k) % 7]);
@@ -206,7 +260,7 @@ function keyboardVoicing(pcs, previous) {
   }
   return best;
 }
-function develop({ notes, style, choir, bpm, key, form, lyrics }) {
+function develop({ notes, style, choir, bpm, key, form, lyrics, blocks, programs, section, reference }) {
   if (!Object.hasOwn(styles, style) || !Number.isFinite(bpm) || bpm < 40 || bpm > 240 || !notes.length)
     throw Error("Check style, notes and BPM (40–240)");
   if (
@@ -223,14 +277,24 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
     )
   )
     throw Error("Use a monophonic guide / Usa una guida monofonica");
-  const [bass, keys, accent, kick, snare, bline, comp, swing] = styles[style];
+  if (reference && (!Object.hasOwn(styles, reference.style) || !Object.hasOwn(textures, reference.character)))
+    throw Error("Invalid reference");
+  const texture = reference && textures[reference.character],
+    influence = reference && styles[reference.style];
+  const [bass, keys, accent] = styles[style];
+  const custom = form === "blocks";
+  const patch = (role, defaultPatch) => {
+    const value = (custom && programs ? programs[role] : null) ?? defaultPatch;
+    if (!Number.isInteger(value) || value < 0 || value > 127) throw Error("Invalid MIDI program");
+    return value;
+  };
   const beat = 60000 / bpm,
     bar = beat * 4,
     length = notes.at(-1).start_ms + notes.at(-1).duration_ms;
   const count = Math.ceil(length / bar - 1e-8);
   if (count < 1 || length > 600000) throw Error("Select a shorter guide");
-  const k = keyFor(notes, key),
-    { sequence, chords } = harmony(notes, count, bar, k, style);
+  const k = keyFor(notes, key);
+  const harmonies = new Map();
   const sections = [],
     chart = [],
     parts = [];
@@ -240,10 +304,10 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
     return p;
   };
   const melody = addPart("lead", "Lead · " + style, 53, 0),
-    low = addPart("bass", "Bass · " + style, bass, 1),
-    piano = addPart("keys", "Keys · " + style, keys, 2),
+    low = addPart("bass", "Bass · " + style, patch("bass", influence?.[0] ?? bass), 1),
+    piano = addPart("keys", "Keys · " + style, patch("keys", texture?.[0] ?? keys), 2),
     drums = addPart("drums", "Drums · " + style, 0, 9),
-    hits = addPart("accent", "Accents · " + style, accent, 3);
+    hits = addPart("accent", "Accents · " + style, patch("accent", texture?.[1] ?? accent), 3);
   const sizes = { none: 0, unison: 2, pop: 2, harmony: 3, gospel: 4, canon: 2, jazz: 4 };
   if (!Object.hasOwn(sizes, choir)) throw Error("Invalid choir");
   const voices = Array.from({ length: sizes[choir] }, (_, i) =>
@@ -253,8 +317,43 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
   const put = (part, pitch, start_ms, duration_ms, velocity, channel) =>
     part.notes.push({ pitch, start_ms, duration_ms, velocity, channel, origin: "generated" });
   const phraseBars = count < 4 ? Math.ceil(4 / count) * count : count;
-  const plan =
-    form === "develop"
+  const names = {
+    intro: "Intro",
+    verse: "Verse",
+    pre: "Pre-chorus",
+    chorus: "Chorus",
+    bridge: "Bridge",
+    solo: "Instrumental",
+    outro: "Outro",
+  };
+  if (
+    custom &&
+    (!Array.isArray(blocks) ||
+      !blocks.length ||
+      blocks.length > 24 ||
+      blocks.some(
+        (b) =>
+          !b ||
+          !Object.hasOwn(names, b.kind) ||
+          !Number.isInteger(b.units) ||
+          b.units < 1 ||
+          b.units > 16 ||
+          !Number.isInteger(b.energy) ||
+          b.energy < 30 ||
+          b.energy > 100 ||
+          typeof b.lead !== "boolean" ||
+          typeof b.choir !== "boolean" ||
+          !["off", "harmony", "answer"].includes(b.duet) ||
+          (b.style && !Object.hasOwn(styles, b.style)),
+      ))
+  )
+    throw Error("Invalid blocks / Blocchi non validi");
+  const isolate = custom && Number.isInteger(section);
+  const plan = custom
+    ? blocks
+        .filter((_, i) => !isolate || i === section)
+        .map((b) => [names[b.kind], b.units * (b.lead ? count : 1), b.energy / 100, b])
+    : form === "develop"
       ? [
           ["Intro", 2, 0.52],
           ["Verse", phraseBars, 0.68],
@@ -266,9 +365,21 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
           ["Outro", 2, 0.55],
         ]
       : [["Guide", count, 1]];
+  if (!plan.length || (custom && !isolate && !plan.some((row) => row[3].lead)))
+    throw Error("Enable a lead block / Abilita la voce principale in almeno un blocco");
+  const duet = plan.some((row) => row[3]?.lead && row[3].duet !== "off")
+    ? addPart("duet", "Duet · " + style, 54, 8)
+    : null;
+  const duetLyrics = [];
   if (
     plan.reduce((s, item) => s + item[1], 0) * bar > 600000 ||
-    notes.length * (form === "develop" ? (5 * phraseBars) / count : 1) > 10000
+    notes.length *
+      (custom
+        ? plan.reduce((sum, row) => sum + (row[3].lead ? row[3].units : 0), 0)
+        : form === "develop"
+          ? (5 * phraseBars) / count
+          : 1) >
+      10000
   )
     throw Error(
       "Use the original form or select a shorter motif / Usa la forma originale o una frase più breve",
@@ -277,14 +388,28 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
     repeats = [],
     lastVoice = [],
     previousKeys = [];
-  for (const [name, bars, energy] of plan) {
+  const defaultStyle = style;
+  for (const [name, bars, energy, block] of plan) {
+    const style = block?.style || defaultStyle;
+    const [, , , kick, snare, bline, comp, ratio] = styles[style];
+    const swing = influence ? (3 * ratio + influence[7]) / 4 : ratio;
+    const progressive = ["progressive-rock", "symphonic-rock"].includes(style);
+    if (!harmonies.has(style)) harmonies.set(style, harmony(notes, count, bar, k, style));
+    const { sequence, chords } = harmonies.get(style);
     const start = chart.length,
-      active = !["Intro", "Outro", "Bridge"].includes(name);
+      active = block ? block.lead : !["Intro", "Outro", "Bridge"].includes(name);
     sections.push({ name, start_ms: start * bar, bars });
     for (let j = 0; j < bars; j++) {
       let chord = sequence[j % count];
       if (!active)
-        chord = chords[name === "Intro" ? [0, 4][j] : name === "Outro" ? [4, 0][j] : [5, 3, 1, 4][j]];
+        chord =
+          chords[
+            name === "Intro"
+              ? [0, 4][j % 2]
+              : name === "Outro"
+                ? [4, 0][(bars - j + 1) % 2]
+                : [5, 3, 1, 4][j % 4]
+          ];
       chart.push(chord);
     }
     if (active)
@@ -296,7 +421,20 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
             chord = chart[Math.min(chart.length - 1, Math.floor(t / bar + 1e-9))];
           put(melody, n.pitch, t, n.duration_ms, n.velocity, 0);
           leadLyrics.push(lyrics?.[index] || "la");
-          if (energy < 0.9 && choir !== "harmony" && choir !== "canon") return;
+          if (duet && block.duet !== "off") {
+            const answer = block.duet === "answer";
+            const at = t + (answer ? Math.min(beat, (count * bar - notes[0].start_ms) / 3) : 0);
+            const duration = Math.min(n.duration_ms, offset + count * bar - at);
+            if (duration >= 1) {
+              const alt = chart[Math.min(chart.length - 1, Math.floor(at / bar))].pcs.filter(
+                (p) => p !== mod(n.pitch),
+              );
+              const pitch = nearest(alt, n.pitch + (answer ? 4 : -4), 40, 84);
+              put(duet, pitch, at, duration, Math.round(88 * energy), 8);
+              duetLyrics.push(lyrics?.[index] === "+" && !duetLyrics.length ? "la" : lyrics?.[index] || "la");
+            }
+          }
+          if (block ? !block.choir : energy < 0.9 && choir !== "harmony" && choir !== "canon") return;
           if (choir === "gospel" && index % 4 === 0 && notes.length > 2) return;
           // Reserve an actual chord tone for every higher singer before
           // choosing the next pitch. Chord tones are not equally spaced.
@@ -340,9 +478,16 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
         ch = chart[idx],
         ending = name === "Outro" && j === bars - 1;
       const at = (s) => t + beat * (Math.floor(s / 4) + [0, swing / 2, swing, (1 + swing) / 2][s % 4]);
-      const vel = (v) => Math.round(v * energy);
+      const lift = texture ? texture[3] * (name.includes("Chorus") ? 1.09 : 1) : 1;
+      const vel = (v) => Math.min(127, Math.round(v * energy * lift));
       const walk = ["jazz", "blues", "ska", "country", "gospel"].includes(style);
-      const pulses = ending ? [0] : bline;
+      const pulses = ending
+        ? [0]
+        : progressive && j % 2
+          ? [0, 2, 5, 8, 10, 13]
+          : influence && j % 2
+            ? influence[5]
+            : bline;
       pulses.forEach((step, i) => {
         const degree = walk ? i % ch.pcs.length : i % 3 === 2 ? 2 : 0;
         const pitch = nearest([ch.pcs[degree]], degree === 0 ? 39 : 45, 30, 54);
@@ -357,7 +502,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
       });
       const voicing = keyboardVoicing(ch.pcs, previousKeys);
       previousKeys.splice(0, previousKeys.length, ...voicing);
-      const stabs = ending ? [0] : energy < 0.7 ? [0, 8] : comp;
+      const stabs = ending ? [0] : energy < 0.7 ? [0, 8] : influence && !(j % 2) ? influence[6] : comp;
       stabs.forEach((step, i) =>
         voicing.forEach((p) =>
           put(
@@ -365,16 +510,34 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
             p,
             at(step),
             (at(stabs[i + 1] ?? 16) - at(step)) *
-              (["lounge", "orchestral", "synthwave", "drum-and-bass"].includes(style) || ending
-                ? 0.94
-                : 0.65),
+              (texture?.[2] ??
+                ([
+                  "lounge",
+                  "orchestral",
+                  "synthwave",
+                  "drum-and-bass",
+                  "space-rock",
+                  "ballad",
+                  "power-ballad",
+                ].includes(style) || ending
+                  ? 0.94
+                  : 0.65)),
             vel(75),
             2,
           ),
         ),
       );
-      if (energy > 0.9 || !active)
-        for (const p of voicing.slice(-2)) put(hits, p + 12, at(ending ? 0 : 12), beat * 0.8, vel(64), 3);
+      if (energy > 0.9 || !active || (texture && energy >= 0.65))
+        for (const step of ending ? [0] : (texture?.[4] ?? [12]))
+          for (const p of voicing.slice(-2))
+            put(
+              hits,
+              p + 12,
+              at(step),
+              Math.min(beat * (texture ? 0.68 : 0.8), t + bar - at(step)),
+              vel(64),
+              3,
+            );
       for (const step of ending ? [0] : kick) put(drums, 36, at(step), 85, vel(110), 9);
       if (!ending) {
         for (const step of snare)
@@ -389,7 +552,18 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
         for (
           let s = 0;
           s < 16;
-          s += ["funky", "trap", "drum-and-bass", "afrobeat", "samba"].includes(style) ? 1 : 2
+          s += [
+            "funky",
+            "trap",
+            "drum-and-bass",
+            "afrobeat",
+            "samba",
+            "funk-pop",
+            "soul-funk",
+            "urban-rnb",
+          ].includes(style)
+            ? 1
+            : 2
         )
           put(
             drums,
@@ -405,7 +579,7 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
             vel(s % 4 === 0 ? 65 : 46),
             9,
           );
-        if (j === bars - 1 && form === "develop")
+        if (j === bars - 1 && (form === "develop" || custom))
           for (const s of [14, 15]) put(drums, 47, at(s), 80, vel(85), 9);
       }
     }
@@ -425,7 +599,8 @@ function develop({ notes, style, choir, bpm, key, form, lyrics }) {
     bpm,
     key: k.name,
     leadLyrics,
-    choirLyrics,
+    choirLyrics: Object.fromEntries(Object.entries(choirLyrics).filter(([, words]) => words.length)),
+    duetLyrics,
     repeats,
     length,
     duration: chart.length * bar,
@@ -471,6 +646,8 @@ function midiFile(song) {
     p.notes.forEach((n, i) => {
       const at = time(n.start_ms);
       if (p.id === "lead") events.push(text(n.start_ms, 5, song.leadLyrics[i]));
+      if (p.id === "duet") events.push(text(n.start_ms, 5, song.duetLyrics[i]));
+      if (song.choirLyrics[p.id]) events.push(text(n.start_ms, 5, song.choirLyrics[p.id][i]));
       events.push(
         [at, 2, [144 | n.channel, n.pitch, n.velocity]],
         [Math.max(at + 1, time(n.start_ms + n.duration_ms)), 0, [128 | n.channel, n.pitch, 0]],
@@ -496,6 +673,10 @@ function audition(song, audio, preview = false) {
         inc = (tau * freq) / sr;
       const gain = n.velocity / 127;
       const choir = part.id.startsWith("choir");
+      // Sketch GM families locally. The MIDI file carries the exact programs.
+      const family = Math.floor(part.program / 8),
+        brightness = 0.1 + (part.program % 8) * 0.045;
+      const decay = [0, 1, 3, 4, 11, 12, 14, 15].includes(family) ? 3.4 : 0.65;
       for (let i = 0; i < samples; i++) {
         const t = i / sr,
           x = i * inc;
@@ -511,13 +692,16 @@ function audition(song, audio, preview = false) {
                 ? 0.35 * Math.sin(138 * tau * t) * Math.exp(-24 * t)
                 : noise * (n.pitch === 38 || n.pitch === 39 ? 0.5 : 0.23) * Math.exp(-45 * t);
         } else if (part.id === "bass")
-          value = 0.34 * (Math.sin(x) + 0.3 * Math.sin(x * 2)) * Math.exp(-2 * t);
+          value = 0.34 * (Math.sin(x) + brightness * Math.sin(x * (2 + (family % 3)))) * Math.exp(-decay * t);
         else if (part.id === "keys" || part.id === "accent")
-          value = 0.13 * (Math.sin(x + 0.55 * Math.sin(x * 2)) + 0.23 * Math.sin(x * 3)) * Math.exp(-3.2 * t);
+          value =
+            0.13 *
+            (Math.sin(x + brightness * Math.sin(x * (1 + (family % 4)))) + 0.23 * Math.sin(x * 3)) *
+            Math.exp(-decay * t);
         else {
           const y = x + 0.11 * Math.sin(5.2 * tau * t);
           value =
-            (choir ? 0.105 : 0.29) *
+            (choir ? 0.105 : part.id === "duet" ? 0.18 : 0.29) *
             (Math.sin(y) + 0.55 * Math.sin(2 * y) + 0.35 * Math.sin(3 * y) + 0.15 * Math.sin(5 * y));
         }
         mix[idx + i] += value * fade * gain;

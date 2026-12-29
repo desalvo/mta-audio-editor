@@ -27,12 +27,18 @@
   }
   function build() {
     return `<div class="vs">
- <div class="vs-top"><div class="vs-brand"><span class="vs-logo">${[8, 19, 26, 15, 7].map((h) => `<i style="height:${h}px"></i>`).join("")}</span>MTA Vocal Studio <small>${standalone ? "STANDALONE" : "MTA"}</small></div>
+ <div class="vs-top"><div class="vs-brand"><span class="vs-logo">${[8, 19, 26, 15, 7].map((h) => `<i style="height:${h}px"></i>`).join("")}</span><button id="vs-work-arranger">MTA Arranger</button><button id="vs-work-voice">MTA Vocal Studio</button> <small>${standalone ? "STANDALONE" : "MTA"}</small></div>
  ${standalone ? `<button id="vs-audiofile">${T("Audio guide", "Guida audio")}</button><input id="vs-wave" type="file" accept="audio/*" hidden><button id="vs-file">${T("Import MIDI", "Importa MIDI")}</button><input id="vs-import" type="file" accept=".mid,.midi" hidden>` : `<button id="vs-advanced">${T("Advanced voices", "Voci avanzate")}</button>`}
+ ${standalone ? "" : `<a class="vs-credit" href="${T("/docs/user/en", "/docs/user")}#arranger" target="_blank" rel="noopener">${T("Guide", "Guida")}</a>`}
  <a class="vs-credit" href="https://acemusic.ai" target="_blank" rel="noopener noreferrer">ACE Music</a>
  <button class="vs-primary" id="vs-render">${T("Render voice", "Genera voce")}</button>
  ${standalone ? "" : `<button id="vs-close" aria-label="${T("Close", "Chiudi")}">×</button>`}</div>
  <div class="vs-body"><aside class="vs-side">
+ <div class="vs-path"><strong>${T("Arrange from guide", "Arrangia da guida")}</strong>
+ <ol><li>${T("Choose a solo voice, instrument or MIDI melody in Source.", "In Sorgente scegli una voce, uno strumento solista o una melodia MIDI.")}</li>
+ <li>${T("Check pitches, BPM and key. Pick a style and form.", "Verifica note, BPM e tonalità. Scegli stile e struttura.")}</li>
+ <li>${T("Try a 24 s preview, then Arrange.", "Ascolta 24 s di anteprima e premi Arrangia.")}</li>
+ <li>${standalone ? T("Save WAV and MIDI.", "Salva WAV e MIDI.") : T("Add tracks to a DAW + MIDI project.", "Premi Aggiungi tracce in un progetto DAW + MIDI.")}</li></ol></div>
  <p class="vs-title">${T("Voice library", "Libreria voci")}</p>
  <label>${T("Singing language", "Lingua del canto")}<select id="vs-lang"><option value="it">Italiano</option><option value="en">English</option></select></label>
  <label>${T("Engine", "Motore")}<select id="vs-engine"></select></label>
@@ -50,7 +56,7 @@
  ${slider("attack", T("Attack", "Attacco"), 120, 8, " ms")}
  </aside>
  <section class="vs-editor">
- <div class="vs-tabs"><span class="vs-title">${T("Source", "Sorgente")}</span><select id="vs-track" aria-label="MIDI"></select>
+ <div class="vs-tabs"><span class="vs-title">${T("Source", "Sorgente")}</span><select id="vs-track" aria-label="${T("Source", "Sorgente")}"></select>
  <span class="vs-gap vs-help" id="vs-count"></span><button id="vs-out" aria-label="Zoom out">−</button><button id="vs-in" aria-label="Zoom in">+</button></div>
  <div id="vs-versions" class="vs-tabs" hidden><label>${T("Existing arrangement", "Arrangiamento esistente")}<select id="vs-version"></select></label>
  <button id="vs-reload">${T("Reload original guide", "Ricarica guida originale")}</button>
@@ -65,6 +71,7 @@
  <button id="vs-playpatch" class="wide" disabled>▶ ${T("Play score with instrument", "Suona lo spartito")}</button>
  <label class="wide">${T("Play part", "Esegui parte")}<select id="vs-line"><option value="score">${T("Guide", "Guida")}</option><option value="lead">${T("Developed melody", "Melodia sviluppata")}</option><option value="bass">${T("Bass", "Basso")}</option><option value="keys">${T("Chords", "Accordi")}</option><option value="accent">${T("Accents", "Accenti")}</option></select></label>
  <span class="wide vs-help" id="vs-binfo"></span>
+ <details class="wide vs-packages"><summary>${T("Manage instrument plugins", "Gestisci plugin strumenti")}</summary><div id="vs-packages"></div><div class="vs-help" role="status" id="vs-packstatus"></div></details>
  <label class="wide vs-consent"><input type="checkbox" id="vs-double">${T("Double each choir part", "Raddoppia ogni parte del coro")}</label>
  ${Array.from({ length: 8 }, (_, i) => `<label class="vs-seat" hidden>${T(i >= 4 ? "Double" : "Voice", i >= 4 ? "Raddoppio" : "Voce")} ${(i % 4) + 1}<select id="vs-seat${i}"></select></label>`).join("")}
  <button id="vs-singchoir" class="wide" disabled>▶ ${T("Sing choir", "Genera coro")}</button>
@@ -83,15 +90,22 @@
  <button id="vs-clone" class="wide" disabled>▶ ${T("Transfer timbre", "Trasferisci timbro")}</button>
  </div></details>
 
+ <div class="vs-reference vs-tools" id="vs-refbar" hidden>
+ <label>${T("Find by name or decade", "Cerca per nome o decennio")}<input type="search" id="vs-filter" placeholder="1970 · Genesis"></label>
+ <label>${T("Reference artist · optional", "Artista di riferimento · facoltativo")}<select id="vs-artist" translate="no"></select></label>
+ <button id="vs-suggest" disabled></button><span id="vs-traits" class="vs-help"></span>
+ </div>
  <div class="vs-auto">
- <label>${T("Style", "Stile")}<select id="vs-style">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz", "Bossa-Nova", "Samba", "Reggae", "Ska", "Disco", "Pop", "Rock", "Hard-Rock", "Indie", "Unplugged", "Country", "Bluegrass", "Orchestral", "Synthwave", "Lofi", "Neo-Soul", "Gospel", "Latin-Jazz", "Fusion", "Hip-Hop", "Trap", "Techno", "Drum-And-Bass", "Afrobeat"].map((s) => `<option value="${s.toLowerCase()}">${s.replaceAll("-", " ")}</option>`).join("")}</select></label>
+ <label>${T("Style", "Stile")}<select id="vs-style" translate="no">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz", "Bossa-Nova", "Samba", "Reggae", "Ska", "Disco", "Pop", "Rock", "Hard-Rock", "Indie", "Unplugged", "Country", "Bluegrass", "Orchestral", "Synthwave", "Lofi", "Neo-Soul", "Gospel", "Latin-Jazz", "Fusion", "Hip-Hop", "Trap", "Techno", "Drum-And-Bass", "Afrobeat", "Progressive-Rock", "Ballad", "60s", "70s", "80s", "90s", "Power-Ballad", "Pop-R&B", "Funk-Pop", "Soul-Funk", "Symphonic-Rock", "Space-Rock", "New-Wave", "Quiet-Storm", "Adult-Contemporary", "Arena-Rock", "2000s", "2010s", "2020s", "Latin-Pop", "Reggaeton", "Italian-Pop", "Modern-Pop", "Urban-R&B"].map((s) => `<option value="${s.toLowerCase().replace("r&b", "rnb")}">${s.replaceAll("-", " ")}</option>`).join("")}</select></label>
  <label>BPM<input id="vs-bpm" type="number" min="40" max="240" step=".1"></label>
  <label>${T("Key", "Tonalità")}<select id="vs-key"><option value="auto">Auto</option></select></label>
- <label>${T("Form", "Struttura")}<select id="vs-form"><option value="keep">${T("Original", "Originale")}</option><option value="develop">${T("Full song", "Brano completo")}</option></select></label>
+ <label>${T("Form", "Struttura")}<select id="vs-form"><option value="blocks">${T("Blocks", "Blocchi")}</option><option value="keep" selected>${T("Original", "Originale")}</option><option value="develop">${T("Full song", "Brano completo")}</option></select></label>
  <label>${T("Choir", "Cori")}<select id="vs-choir"><option value="none">—</option><option value="pop">Pop</option><option value="gospel">Gospel</option><option value="harmony">${T("Harmony", "Armonici")}</option><option value="unison">${T("Unison", "Unisono")}</option><option value="canon">${T("Canon", "Canone")}</option><option value="jazz">Jazz</option></select></label>
  <button id="vs-preview">▶ ${T("Preview", "Anteprima")} 24 s</button>
  <button id="vs-arrange">${T("Arrange", "Arrangia")}</button>
- </div><div class="vs-chart" id="vs-map" hidden></div>
+ </div>
+ ${blockPanel(T)}
+ <div class="vs-chart" id="vs-map" hidden></div>
  <div class="vs-roll"><div class="vs-grid" id="vs-grid"></div></div>
  <div class="vs-strip"><span class="vs-noteinfo" id="vs-note"></span>
  <label>${T("Pitch", "Nota")}<input type="number" step="1" min="16" max="111" id="vs-pitch"></label>
@@ -109,7 +123,7 @@
  <button id="vs-fimport" hidden>${T("Add WAV track", "Aggiungi traccia WAV")}</button>
  <button id="vs-stop" hidden>${T("Cancel", "Annulla")}</button></div></div>`;
   }
-  async function mount(host, project) {
+  async function mount(host, project, arranger = false, sourceId = null) {
     host.innerHTML = build();
     const $ = (name) => host.querySelector("#vs-" + name);
     const status = (text) => ($("status").textContent = text);
@@ -157,6 +171,22 @@
         b.setAttribute("aria-pressed", String(b.dataset.voice === id));
       clearAudio();
     }
+    const board = editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perform });
+    function workspace(isArranger) {
+      const shell = host.querySelector(".vs");
+      shell.classList.toggle("vs-arranging", isArranger);
+      shell.classList.toggle("vs-vocals", !isArranger);
+      const title = isArranger ? "MTA Arranger" : "MTA Vocal Studio";
+      if (standalone) document.title = title;
+      else host.setAttribute("aria-label", title);
+      $("work-arranger").setAttribute("aria-pressed", String(isArranger));
+      $("work-voice").setAttribute("aria-pressed", String(!isArranger));
+      board.draw();
+    }
+    $("work-arranger").onclick = () => workspace(true);
+    $("work-voice").onclick = () => workspace(false);
+    if (arranger) $("form").value = "blocks";
+    workspace(arranger);
     $("singer").onchange = () => selectSinger($("singer").value);
     function layoutChoir() {
       const n = { pop: 2, unison: 2, gospel: 4, canon: 2, harmony: 3, jazz: 4 }[$("choir").value] || 0;
@@ -193,6 +223,7 @@
           info.singers.map(
             (s) => new Option(s.name + " · " + s.register + " · " + label(s.low) + "–" + label(s.high), s.id),
           );
+        board.catalog(info, options);
         $("singer").replaceChildren(...options());
         $("singer").value = voice;
         defaults.forEach((id, i) => {
@@ -211,6 +242,7 @@
             programs.append(group);
           }
         }
+        instrumentPlugins($, T, info, performanceUrl, flashHeaders, active);
         $("bstate").textContent = "36 MTA" + (info.gmAvailable ? " + 128 GM" : "");
         $("binfo").textContent = info.gmAvailable
           ? "FluidR3 GM · 48 kHz"
@@ -242,7 +274,7 @@
     async function perform(kind) {
       if (busy || !active()) return;
       const clone = kind === "clone",
-        choir = kind === "choir";
+        choir = kind === "choir" || kind === "duet";
       if (!clone && !notes.length) return status(T("Choose a score", "Seleziona uno spartito"));
       if (choir && !assign()) return;
       const controls = [...host.querySelectorAll("button:not(#vs-close),input,select")].filter(
@@ -287,11 +319,28 @@
                   style: $("style").value,
                   choir: $("choir").value,
                   form: $("form").value,
+                  ...board.config(),
+                  reference: board.reference(),
                 })
               : null;
-          const [engine, program] = $("patch").value.split(":");
+          const [engine, program, plugin] = $("patch").value.split(":");
           let parts;
-          if (choir) {
+          if (kind === "duet") {
+            const duet = song.parts.find((p) => p.id === "duet");
+            if (!duet)
+              throw Error(
+                T("Enable a second voice on a lead block", "Attiva la seconda voce in un blocco con solista"),
+              );
+            parts = [
+              {
+                notes: song.parts.find((p) => p.id === "lead").notes,
+                syllables: song.leadLyrics,
+                singer: voice,
+              },
+              { notes: duet.notes, syllables: song.duetLyrics, singer: $("partner").value },
+            ];
+            name = "Duet-" + voice + "-" + $("partner").value;
+          } else if (choir) {
             const backing = song.parts.filter((p) => p.id.startsWith("choir"));
             const singers = (offset) =>
               backing.map((p) => ({
@@ -313,6 +362,7 @@
           body = JSON.stringify({
             engine: choir ? "choir" : engine,
             program: choir ? 0 : Number(program),
+            ...(engine === "plugin" && !choir ? { plugin } : {}),
             parts,
             articulation: choir ? "normal" : $("art").value,
             dynamics: Number($("dynamics").value) / 100,
@@ -428,6 +478,8 @@
                 choir,
                 key: $("key").value,
                 form: $("form").value,
+                ...board.config(),
+                reference: board.reference(),
               });
         if (!active() || controller.signal.aborted) return;
         const caption = [
@@ -532,7 +584,7 @@
       publication = "";
     function runWorker(data) {
       return new Promise((resolve, reject) => {
-        const task = new Worker("/static/vocal_arranger.js?v=3");
+        const task = new Worker("/static/vocal_arranger.js?v=4");
         worker = task;
         const finish = () => {
           task.terminate();
@@ -625,7 +677,14 @@
       if (restyle) {
         // The first complete lead phrase carries any piano roll corrections.
         // Match timings before applying them to avoid changing a different take.
-        const intro = meta.form === "develop" ? (8 * 60000) / meta.bpm : 0;
+        const first = meta.blocks?.findIndex((b) => b.lead);
+        const bars =
+          meta.form === "blocks"
+            ? meta.blocks.slice(0, first).reduce((sum, b) => sum + b.units, 0)
+            : meta.form === "develop"
+              ? 2
+              : 0;
+        const intro = (bars * 240000) / meta.bpm;
         const phrase = v.midi_notes?.slice(0, notes.length);
         if (
           meta.lyrics?.length !== notes.length ||
@@ -649,6 +708,7 @@
         $("action").onchange();
       }
       for (const field of ["bpm", "style", "choir", "form", "key"]) $(field).value = meta[field];
+      board.restore(meta);
       if (meta.singer && bandReady) selectSinger(meta.singer);
       if (Array.isArray(meta.ensemble) && bandReady)
         meta.ensemble.forEach((v, i) => {
@@ -686,7 +746,7 @@
     };
     $("preview").onclick = () => arrange(true);
     $("arrange").onclick = () => arrange(false);
-    async function arrange(preview) {
+    async function arrange(preview, section) {
       if (busy || !assign()) return;
       clearAudio();
       busy = true;
@@ -707,6 +767,7 @@
           );
         const result = await runWorker({
           task: preview ? "preview" : "full",
+          section,
           notes,
           lyrics,
           bpm: Number($("bpm").value),
@@ -714,6 +775,8 @@
           style: $("style").value,
           choir: $("choir").value,
           form: $("form").value,
+          ...board.config(),
+          reference: board.reference(),
           audio: original ? sourceAudio : null,
         });
         if (!active()) return;
@@ -723,7 +786,13 @@
           $("save").download = "Preview-" + $("style").value + ".wav";
           $("audio").hidden = $("save").hidden = false;
           status(
-            $("style").selectedOptions[0].textContent +
+            (Number.isInteger(section)
+              ? T("Section", "Sezione") +
+                " " +
+                (section + 1) +
+                " · " +
+                ($("groove").value || $("style").value)
+              : $("style").selectedOptions[0].textContent) +
               " · 24 s" +
               (result.looped ? T(" · looped guide", " · guida ripetuta") : ""),
           );
@@ -784,6 +853,7 @@
             lyrics,
             language: $("lang").value,
             form: $("form").value,
+            ...board.config(),
             bpm: Number($("bpm").value),
             key: $("key").value,
             style: $("style").value,
@@ -792,6 +862,7 @@
             ensemble: bandReady ? Array.from({ length: 8 }, (_, i) => $("seat" + i).value) : [],
             doubled: $("double").checked,
             choir_lyrics: songResult.choirLyrics,
+            duet_lyrics: songResult.duetLyrics,
             replace: $("action").value ? savedVersions[$("version").selectedIndex]?.music_result_id : "",
           },
         };
@@ -850,6 +921,7 @@
     }
 
     function clearAudio() {
+      if (media) status(T("Settings changed. Preview again.", "Impostazioni cambiate. Ripeti l’anteprima."));
       if (vocalBlob) resetConsent();
       vocalBlob = null;
       flashBlob = null;
@@ -1050,7 +1122,7 @@
     function populate() {
       $("track").replaceChildren(...tracks.map((t, i) => new Option(t.name, String(i))));
       if (!standalone) {
-        const i = tracks.findIndex((t) => t.id === selectedTrackId);
+        const i = tracks.findIndex((t) => t.id === (sourceId || selectedTrackId));
         if (i >= 0) $("track").selectedIndex = i;
       }
     }
@@ -1077,7 +1149,9 @@
       selected = 0;
       draw();
       if (!track) {
-        status(T("Create a MIDI track first", "Crea prima una traccia MIDI"));
+        status(
+          T("Import audio or a MIDI melody first", "Importa prima una traccia audio o una melodia MIDI"),
+        );
         return;
       }
       try {
@@ -1135,12 +1209,14 @@
                 "Check detected pitches and BPM before arranging. Import MIDI to edit individual choir parts.",
                 "Controlla note e BPM prima di arrangiare. Importa il MIDI per modificare le singole voci.",
               )
-            : standalone
-              ? T("Local session", "Sessione locale")
-              : T(
-                  "Rendering will add audio and an editable MIDI copy",
-                  "Il rendering aggiungerà audio e una copia MIDI modificabile",
-                ),
+            : host.querySelector(".vs-arranging")
+              ? T("Choose a style and preview the arrangement", "Scegli lo stile e ascolta l’anteprima")
+              : standalone
+                ? T("Local session", "Sessione locale")
+                : T(
+                    "Rendering will add audio and an editable MIDI copy",
+                    "Il rendering aggiungerà audio e una copia MIDI modificabile",
+                  ),
         );
       } catch (error) {
         status(error.message);
@@ -1338,6 +1414,7 @@
       engines();
       versions();
       await loadPerformance();
+      await board.initArtists();
       populate();
       await load();
     } catch (error) {
@@ -1345,8 +1422,10 @@
     }
   }
   if (standalone) mount(standalone, null);
-  else
-    window.openMtaVocalStudio = async () => {
+  else {
+    window.openMtaArranger = (id) => openScore(true, id);
+    window.openMtaVocalStudio = () => openScore(false);
+    async function openScore(arranger, sourceId) {
       if (!current) return toast(T("Open a project", "Apri un progetto"));
       const id = current.id;
       try {
@@ -1358,9 +1437,10 @@
         dialog.setAttribute("aria-label", "MTA Vocal Studio");
         document.body.append(dialog);
         dialog.showModal();
-        await mount(dialog, id);
+        await mount(dialog, id, arranger, sourceId);
       } catch (error) {
         toast(error.message);
       }
-    };
+    }
+  }
 })();
