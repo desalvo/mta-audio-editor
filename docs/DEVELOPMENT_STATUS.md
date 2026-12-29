@@ -1,6 +1,16 @@
+# 29 December 2026 · MTA-26/27/30/31/32 · PRE-RC
+
+[Baseline bdb6a07](https://github.com/desalvo/mta-audio-editor/commit/bdb6a0732625915dda7d4f90a670811aafecad8c) · [Instructions / Istruzioni](VOCAL_STUDIO_IT_EN.md) · [Artist comparisons / Confronto artisti](ARRANGER_ARTISTS_IT_EN.md)
+
+- 81 targeted checks passed with local Chromium, the GM soundfont and CPU OpenVoice V2 on synthetic references. The integrated browser test caught a lost click after chord entry. Updated the selected tile in place and verified the corrected workflow, including replacing the form in memory and recalling nine blocks from the saved project.
+- Standalone IT/EN in Chromium with a synthetic source, separate MIDI and audio section guides, organ fill, automatic sax, guided electric guitar, Toto, Ballad and Arena Rock. Verified 24 s section audio, version swap, preset reload and exported MIDI pitches. User PDFs 36 pages IT and 34 EN. Both administrator PDFs 22 pages.
+- 33 instruments × 56 styles yielded 1,848 bounded automatic takes. Verified forced pattern and automatic fallback on a sustained line, one chord per bar, isolated and full solo timing, four automatic candidates per take. No external samples or third-party phrases. These checks cover mechanics and reproducibility. Listening quality is ungraded.
+- Prove locali superate con 81 test mirati. Il calcolo di accordi e fraseggi usa modelli statistici locali. Gli accordi manuali prevalgono su ogni sezione. Guida monofonica, metro 4/4 e una sigla per battuta. Il confronto sui 210 riferimenti con la stessa guida Pop ha restituito 154 anteprime diverse e 8 sequenze armoniche. I preset contengono le note locali. Nessun caricamento di pesi per queste funzioni.
+- Baseline [audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858337/job/162599715408), [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858293) and [native offline matrix](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858429) passed. Check full CI on the commit containing these changes.
+
 # 29 December 2026 · [MTA-28/29 · RC and production](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
-A6 is optional for RC and production. Risk accepted only for unfixed CVE-2026-137940 on Pillow 13.0.0. Strict audit checked against live package data. 76 focused tests passed. Solo sections in progress.
+A6 is optional for RC and production. Risk accepted only for unfixed CVE-2026-137940 on Pillow 13.0.0. Strict audit checked against live package data. 76 focused tests passed on the release scope changes.
 
 37/41 (90,2%) per modifica del perimetro. I quattro criteri aperti sono F4, F5, F6, G6. A6 resta disponibile ma facoltativo. Provato pip-audit 2.10.1 su Pillow 13.0.0 con riscontro reale. Conservati il risultato storico del 16 dicembre e il blocco in presenza di una correzione, altri problemi o errori. Nessun cambio di regime.
 
@@ -10,22 +20,22 @@ A6 is optional for RC and production. Risk accepted only for unfixed CVE-2026-13
 
 ## Stato e prove
 
-La checklist del 16 dicembre contiene 37 verifiche superate su 42, pari all’88,1% con quattro aree complete su sette. Il controllo automatico ricalcola questo rapporto dai risultati conservati. Le prove di Arranger e Vocal Studio sono aggiuntive e non modificano il denominatore. Il comando offline `python -m app.rc_acceptance` restituisce `BLOCKED`.
+La checklist del 16 dicembre contiene 37 verifiche superate su 42, pari all’88,1% con quattro aree complete su sette. Con A6 facoltativo la verifica attuale riporta 37/41 e 5 aree complete su 7. Le prove di Arranger e Vocal Studio sono aggiuntive. Il comando offline `python -m app.rc_acceptance` restituisce `BLOCKED`.
 
 | Ambito | Già disponibile | Limite da considerare |
 | --- | --- | --- |
 | Editor e mixer | Tracce audio e MIDI, clip, eventi, testi e accordi, metronomo, effetti, esportazione | Prove parziali MTA8 e MTA16 su Merish5+. Restano da verificare i casi con variazioni di tempo |
-| Arranger | Guida monofonica audio o MIDI, forma a blocchi, duetti, cori, versioni, WAV e MIDI | Metro 4/4, il motivo può ripetersi. I 210 riferimenti possono condividere lo stesso accompagnamento |
+| Arranger | Guida monofonica audio o MIDI, forma a blocchi, accordi e linee locali, assoli, fraseggi, duetti, cori, versioni, WAV e MIDI | Metro 4/4, il motivo può ripetersi. I 210 riferimenti possono condividere lo stesso accompagnamento |
 | Vocal Studio | 17 timbri di guida IT/EN, sei modi di coro fino a otto voci, trasferimento del timbro con OpenVoice V2 | Prove su CPU con sorgenti sintetiche. Restano ascolto su voci autorizzate e confronto su GPU AMD |
 | Strumenti ed estensioni | 36 timbri interni, 128 programmi GM opzionali e due moduli installabili con otto timbri | Il banco GM richiede installazione. Il supporto VST3 dipende dal sistema e dal plugin |
 | Funzioni AI | Separazione, trascrizione, collegamento ad ACE-Step e integrazione Flash locale opzionale | Trascrizione multistrumento da qualificare. Flash richiede prove con pesi effettivi. Le anteprime standard usano il sintetizzatore locale |
 | Server | Account, progetti, code e recupero dei lavori. Prove precedenti su Docker, Podman e Kubernetes | Regime privato predefinito. Nessuna modifica al server in esercizio |
 
-**Per la RC** restano A6 (cicli nelle sandbox Stripe e PayPal), F4 (identità e diritti sui percorsi di esecuzione residui), F5 (app installate in uso non commerciale locale e remoto), F6 (revisione indipendente dei diritti per i pesi opzionali installati) e G6 (app native, GPU, VST e hardware audio). Serve anche una CI completa superata sul commit candidato. I cinque criteri hanno lo stesso peso numerico e richiedono quantità di lavoro diverse.
+**Per la RC** restano F4 (identità e diritti sui percorsi di esecuzione residui), F5 (app installate in uso non commerciale locale e remoto), F6 (revisione indipendente dei diritti per i pesi opzionali installati) e G6 (app native, GPU, VST e hardware audio). Serve anche una CI completa superata sul commit candidato. I quattro criteri hanno lo stesso peso numerico e richiedono quantità di lavoro diverse.
 
 ## Status and checks
 
-The 16 December checklist records 37 of 42 equally weighted checks and four complete areas out of seven. The score tracks the existing pre-commercial RC criteria. It makes no prediction about delivery time or feature parity. The offline release check still returns `BLOCKED`. See the [five remaining checks](RC_TARGETS_20261216_IT_EN.md) and the [studio workflow](VOCAL_STUDIO_IT_EN.md).
+The 16 December checklist records 37 of 42 equally weighted checks and four complete areas out of seven. Excluding optional A6 now gives 37/41 and 5/7 complete areas. It makes no prediction about delivery time or feature parity. The offline release check still returns `BLOCKED`. See the [current scope](R210_RELEASE_CANDIDATE_GATE_IT_EN.md) and the [studio workflow](VOCAL_STUDIO_IT_EN.md).
 
 Editing, mixer controls, MIDI, the guide arranger and voice tools are available in source. Use a single melody and 4/4 for arrangements. Full-band transcription, Merish tempo changes, real IT/EN singers, physical ROCm and Flash with actual weights still need qualification. Guide synthesis and timbre transfer have been exercised on CPU. The normal preview is local and synthetic. No production service was changed.
 

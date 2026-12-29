@@ -69,6 +69,7 @@ def build_app(token, port):
         if name not in (
             "arranger_artists.json",
             "vocal_blocks.js",
+            "vocal_solos.js",
             "vocal_flash.js",
             "vocal_studio.js",
             "vocal_arranger.js",

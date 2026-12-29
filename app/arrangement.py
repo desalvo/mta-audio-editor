@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -73,15 +74,97 @@ Style = Literal[
 ]
 
 
+class Solo(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    program: int
+    mode: Literal["auto", "motif", "pattern", "improv", "guide"]
+    variation: int = Field(ge=1, le=32)
+
+
+SOLO_PROGRAMS = {
+    0,
+    4,
+    7,
+    11,
+    16,
+    18,
+    21,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    32,
+    33,
+    35,
+    36,
+    40,
+    42,
+    56,
+    57,
+    60,
+    64,
+    65,
+    66,
+    67,
+    68,
+    70,
+    71,
+    73,
+    81,
+    128,
+    129,
+}
+CHORD = re.compile(r"[A-G][b#]?(?:m|7|maj7|m7|dim|m7b5|sus2|sus4|6|m6|add9|9|m9|maj9)?")
+
+
 class Section(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    kind: Literal["intro", "verse", "pre", "chorus", "bridge", "solo", "outro"]
+    kind: Literal["intro", "verse", "pre", "chorus", "bridge", "break", "instrumental", "solo", "outro"]
     units: int = Field(ge=1, le=16)
     energy: int = Field(ge=30, le=100)
     style: Style | Literal[""] = ""
     lead: bool
     choir: bool
     duet: Literal["off", "harmony", "answer"]
+
+    chords: str = Field(default="", max_length=4800)
+    guide: list[Annotated[list[int], Field(min_length=4, max_length=4)]] = Field(default_factory=list, max_length=1024)
+    solo: Solo | None = None
+
+    @model_validator(mode="after")
+    def check_section(self):
+        symbols = [v for v in re.split(r"[\s,|]+", self.chords) if v]
+        limit = self.units if not self.lead or self.guide else 600
+        if (
+            (self.chords.strip() and not symbols)
+            or len(symbols) > limit
+            or any(not CHORD.fullmatch(v) for v in symbols)
+        ):
+            raise ValueError("Invalid section chords")
+        if self.solo is not None:
+            if (
+                (self.kind == "solo" and (self.lead or self.choir or self.duet != "off"))
+                or (self.kind != "solo" and self.solo.mode == "guide")
+                or self.solo.program not in SOLO_PROGRAMS
+                or (self.solo.mode == "guide" and not self.guide)
+            ):
+                raise ValueError("Invalid solo settings")
+        if self.guide and not self.lead and (self.kind != "solo" or self.solo is None):
+            raise ValueError("Inactive section melody")
+        end = 0
+        for pitch, start, duration, velocity in self.guide:
+            if not (
+                0 <= pitch <= 127
+                and end <= start
+                and duration > 0
+                and start + duration <= 96000
+                and 1 <= velocity <= 127
+            ):
+                raise ValueError("Invalid monophonic section guide")
+            end = start + duration
+        return self
 
 
 class Arrangement(BaseModel):
@@ -92,6 +175,14 @@ class Arrangement(BaseModel):
     bpm: float = Field(ge=40, le=240, allow_inf_nan=False)
     key: str = Field(pattern=r"^(auto|[A-G][#b]?m?)$")
     style: Style
+    reference_mode: Literal["blend", "palette"] = "blend"
+    main_guide: list[
+        tuple[
+            Annotated[int, Field(strict=True, ge=16, le=111)],
+            Annotated[float, Field(ge=0, lt=600000)],
+            Annotated[float, Field(gt=0, le=600000)],
+        ]
+    ] = Field(default_factory=list, max_length=10000)
     artist: str = Field(default="", max_length=64)
     choir: Literal["none", "gospel", "canon", "pop", "harmony", "jazz", "unison"]
     form: Literal["keep", "develop", "blocks"]
@@ -114,6 +205,14 @@ class Arrangement(BaseModel):
 
     @model_validator(mode="after")
     def check_cast(self):
+        if sum(len(b.guide) for b in self.blocks) > 4096:
+            raise ValueError("Too many local notes")
+        if self.main_guide and (
+            not self.blocks
+            or any(b.lead and not b.guide for b in self.blocks)
+            or len(self.main_guide) != len(self.lyrics)
+        ):
+            raise ValueError("Unexpected main guide")
         if self.artist and self.artist not in ARTISTS:
             raise ValueError("Unknown arrangement reference")
         if (self.form == "blocks") != bool(self.blocks) or self.blocks and not any(b.lead for b in self.blocks):
@@ -137,6 +236,19 @@ def parse(data):
     cfg = Arrangement.model_validate(raw.pop("arrangement", None))
     pub, expected, result = parse_import(json.dumps(raw, allow_nan=False).encode())
     ids = {p.id for p in result.parts}
+    solos = {f"solo{i}": (i, b.solo) for i, b in enumerate(cfg.blocks) if b.solo}
+    if {key for key in ids if key.startswith("solo")} != set(solos):
+        raise ValueError("Mismatched solo tracks")
+    for p in result.parts:
+        if p.id in solos:
+            slot, solo = solos[p.id]
+            kit = solo.program >= 128
+            if (
+                p.percussion != kit
+                or p.program != (0 if kit else solo.program)
+                or any(n.channel != (9 if kit else 10 + slot % 6) for n in p.notes)
+            ):
+                raise ValueError("Mismatched solo instrument")
     duet = next((p for p in result.parts if p.id == "duet"), None)
     if bool(duet) != any(b.lead and b.duet != "off" for b in cfg.blocks) or len(cfg.duet_lyrics) != (
         len(duet.notes) if duet else 0
@@ -152,7 +264,9 @@ def parse(data):
         or result.offset_ms != cfg.start
         or result.alternatives
         or not {"lead", "drums", "bass", "keys"} <= ids
-        or ids - {"lead", "duet", "drums", "bass", "keys", "accent", "choir0", "choir1", "choir2", "choir3"}
+        or ids
+        - set(solos)
+        - {"lead", "duet", "drums", "bass", "keys", "accent", "choir0", "choir1", "choir2", "choir3"}
         or any(
             p.source_model != "mta-arranger-1" or not p.notes or p.controls or p.program is None for p in result.parts
         )
@@ -184,6 +298,10 @@ def fingerprint(track):
 
 def stamp(track, cfg):
     receipt = cfg.model_dump(exclude={"replace", "lyrics", "choir_lyrics", "duet_lyrics"})
+    if track.music_part_id != "lead":
+        receipt.pop("main_guide", None)
+        for block in receipt["blocks"]:
+            block.pop("guide", None)
     receipt.update(backend="mta-arranger-1", fingerprint=fingerprint(track))
     if track.music_part_id == "lead":
         receipt["lyrics"] = cfg.lyrics

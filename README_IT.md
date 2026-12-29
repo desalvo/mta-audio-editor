@@ -6,7 +6,9 @@
 
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 
-**29 dicembre 2026** · [MTA Arranger e Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Apri **Progetto → Arrangia da guida** per una melodia strumentale, vocale o MIDI. Usa **MIDI → MTA Vocal Studio** per canto, cori e trasferimento del timbro in locale. I due ambienti condividono la partitura. Scegli fra 56 stili e 210 riferimenti facoltativi, modifica i blocchi e confronta le anteprime di 24 secondi. [Manuale utente](app/docs/MTA-Audio-Editor-User-Manual-IT.pdf) e [configurazione amministrativa](app/docs/MTA-Audio-Editor-Administrator-Manual-IT.pdf), pagine 3–5.
+**29 dicembre 2026** · [MTA Arranger e Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Apri **Progetto → Arrangia da guida** per una melodia strumentale, vocale o MIDI. Usa **MIDI → MTA Vocal Studio** per canto, cori e trasferimento del timbro in locale. I due ambienti condividono la partitura. Scegli fra 56 stili e 210 riferimenti facoltativi, modifica i blocchi e confronta le anteprime di 24 secondi.
+
+In **Struttura → Blocchi** cambia guida e accordi di ogni sezione. Con **+ Assolo** e **Fraseggio strumentale** hai 33 strumenti e AI statistica locale, senza scaricare pesi. [Manuale utente, pagine 3–6](app/docs/MTA-Audio-Editor-User-Manual-IT.pdf) · [Configurazione amministrativa, pagine 3–5](app/docs/MTA-Audio-Editor-Administrator-Manual-IT.pdf).
 
 Nei container con filesystem di sola lettura i file audio condivisi risiedono sul volume persistente in `/data/projects/.shared-media`. Durante gli aggiornamenti conservare gli eventuali mount personalizzati di `MTA_SHARED_MEDIA_DIR`.
 

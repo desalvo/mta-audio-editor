@@ -8,7 +8,7 @@ function blockPanel(T) {
     <button id="vs-left" aria-label="${T("Move earlier", "Sposta prima")}">←</button>
     <button id="vs-right" aria-label="${T("Move later", "Sposta dopo")}">→</button>
     <button id="vs-new">＋ ${T("Section", "Sezione")}</button>
-    <button id="vs-copy">${T("Duplicate", "Duplica")}</button><button id="vs-drop">${T("Delete", "Elimina")}</button>
+    <button id="vs-addsolo">＋ ${T("Solo", "Assolo")}</button><button id="vs-copy">${T("Duplicate", "Duplica")}</button><button id="vs-drop">${T("Delete", "Elimina")}</button>
     <button id="vs-listen">▶ ${T("Section", "Sezione")} · 24 s</button>
     </div>
     <div id="vs-lane" class="vs-sequence" role="group" aria-label="${T("Song structure", "Struttura del brano")}"></div>
@@ -19,7 +19,27 @@ function blockPanel(T) {
       <label>${T("Intensity", "Intensità")} %<input id="vs-energy" type="number" min="30" max="100"></label>
       <label><input id="vs-lead" type="checkbox">${T("Lead", "Solista")}</label>
       ${field("duet", "Second voice", "Seconda voce")}
+      <label><input id="vs-fill" type="checkbox">${T("Instrumental fill", "Fraseggio strumentale")}</label>
       <label><input id="vs-backing" type="checkbox">${T("Choir", "Coro")}</label>
+    </div>
+    <div class="vs-tools">
+      <label class="vs-chordfield">${T("Section chords · one per bar", "Accordi sezione · uno per battuta")}<input type="text" id="vs-changes" maxlength="4800" autocomplete="off" spellcheck="false" placeholder="${T("AI or e.g. Dm7 G7 Cmaj7", "AI o ad es. Dm7 G7 Cmaj7")}"></label>
+      <button id="vs-detectchords">${T("Edit suggestion", "Modifica proposta")}</button>
+      <button id="vs-autochords">${T("AI chords", "Accordi AI")}</button>
+      <span class="vs-help" id="vs-chordinfo" aria-live="polite"></span>
+    </div>
+    <div class="vs-tools vs-solo" id="vs-solo" hidden>
+      ${field("instrument", "Solo instrument", "Strumento solista")}${field("idea", "Phrasing", "Fraseggio")}
+      <label>${T("Variation", "Variante")}<input id="vs-variation" type="number" min="1" max="32"></label>
+      <button id="vs-another">${T("New take", "Nuova frase")}</button>
+    </div>
+    <div class="vs-tools vs-take">
+      ${field("sectiontrack", "Section melody", "Melodia sezione")}
+      <button id="vs-capture">${T("Use line", "Usa linea")}</button>
+      <button id="vs-openline">${T("Audio / MIDI file", "File audio / MIDI")}</button>
+      <input id="vs-takefile" type="file" accept="audio/*,.mid,.midi" hidden>
+      <button id="vs-resetline">${T("Remove line", "Rimuovi linea")}</button>
+      <span class="vs-help" id="vs-lineinfo"></span>
     </div>
     <div class="vs-tools">
       ${field("bass", "Bass", "Basso")}${field("keys", "Chords", "Accordi")}${field("accent", "Accents", "Accenti")}
@@ -35,21 +55,37 @@ function blockPanel(T) {
     </div>
   </section>`;
 }
-function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perform }) {
+function editBlocks({
+  $,
+  T,
+  clearAudio,
+  selectSinger,
+  layoutChoir,
+  arrange,
+  perform,
+  readSection,
+  autoChords,
+  guideBars,
+}) {
   const titles = {
     intro: "Intro",
     verse: T("Verse", "Strofa"),
     pre: T("Pre-chorus", "Pre-ritornello"),
     chorus: T("Chorus", "Ritornello"),
     bridge: T("Bridge", "Ponte"),
-    solo: T("Instrumental", "Strumentale"),
+    break: "Break",
+    instrumental: T("Instrumental", "Strumentale"),
+    solo: T("Solo", "Assolo"),
     outro: T("Outro", "Coda"),
   };
   const roles = ["bass", "keys", "accent"],
     seats = Array.from({ length: 8 }, (_, i) => "seat" + i);
   const make = (kind) => ({
     kind,
-    units: ["intro", "outro"].includes(kind) ? 2 : 1,
+    ...(kind === "solo" ? { solo: { program: 66, mode: "auto", variation: 1 } } : {}),
+    chords: "",
+    guide: [],
+    units: kind === "solo" ? 4 : ["intro", "outro"].includes(kind) ? 2 : 1,
     energy: kind === "chorus" ? 100 : kind === "verse" ? 76 : 60,
     style: "",
     lead: ["pre", "verse", "chorus"].includes(kind),
@@ -62,6 +98,154 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
   const entries = (id, map) => Object.entries(map).forEach(([v, label]) => $(id).add(new Option(label, v)));
   const hint = (text) => ($("hint").textContent = text);
   entries("kind", titles);
+  const labelFor = (p) => T(...MtaSolos.instruments[p].slice(0, 2));
+  for (const id of Object.keys(MtaSolos.instruments)) $("instrument").add(new Option(labelFor(id), id));
+  entries("idea", {
+    auto: T("Automatic AI", "AI automatica"),
+    motif: T("Develop song melody", "Sviluppa melodia"),
+    pattern: T("Rhythmic pattern", "Pattern ritmico"),
+    improv: T("Improvise on chords", "Improvvisa sugli accordi"),
+    guide: T("Dedicated guide", "Guida dedicata"),
+  });
+  function refreshSources(tracks) {
+    $("sectiontrack").replaceChildren(
+      new Option(T("Current notes", "Note attuali"), "score"),
+      ...tracks.map((t, i) => new Option(t.name, String(i))),
+    );
+  }
+  function chordInfo(b, expand = false) {
+    try {
+      const names = MtaSolos.parseChords(b.chords || "");
+      const unit = b.lead && !b.guide?.length ? guideBars() : 1;
+      if (expand && names.length > unit * b.units && names.length <= unit * 16)
+        b.units = Math.ceil(names.length / unit);
+      if (names.length > unit * b.units)
+        throw Error(T("Increase section length", "Aumenta la durata della sezione"));
+      $("chordinfo").textContent = names.length
+        ? names.length + T(" bars · loop", " batt. · ripeti")
+        : T("AI · melody and section", "AI · melodia e sezione");
+      $("changes").removeAttribute("aria-invalid");
+    } catch (error) {
+      $("chordinfo").textContent = error.message;
+      $("changes").setAttribute("aria-invalid", "true");
+    }
+  }
+  $("changes").oninput = () => {
+    const b = blocks[cursor];
+    b.chords = $("changes").value;
+    clearAudio();
+    chordInfo(b);
+    refreshTile(b, cursor);
+  };
+  $("changes").onchange = () => {
+    const b = blocks[cursor];
+    chordInfo(b, true);
+    $("units").value = b.units;
+    refreshTile(b, cursor);
+  };
+  $("autochords").onclick = () => {
+    blocks[cursor].chords = "";
+    changed();
+  };
+  async function sectionAction(action) {
+    const b = blocks[cursor];
+    const controls = [
+      ...$("blocks").closest(".vs").querySelectorAll("button:not(#vs-close),input,select"),
+    ].filter((n) => !n.disabled);
+    controls.forEach((n) => (n.disabled = true));
+    let error;
+    try {
+      await action(b);
+    } catch (e) {
+      error = e.message;
+    } finally {
+      controls.forEach((n) => (n.disabled = false));
+      changed();
+      if (error) hint(error);
+    }
+  }
+  $("detectchords").onclick = async () => {
+    let proposed;
+    await sectionAction(async () => {
+      proposed = (await autoChords(cursor)).join(" ");
+    });
+    if (proposed) {
+      $("changes").value = proposed;
+      $("changes").select();
+      $("chordinfo").textContent = T("AI draft · edit to apply", "Proposta AI · modifica per applicare");
+    }
+  };
+  $("changes").onblur = () => {
+    $("changes").value = blocks[cursor].chords || "";
+    chordInfo(blocks[cursor]);
+  };
+  $("fill").onchange = () => {
+    const b = blocks[cursor];
+    if ($("fill").checked) b.solo = { program: 66, mode: "auto", variation: 1 };
+    else delete b.solo;
+    changed();
+  };
+  function take(file) {
+    return sectionAction(async (b) => {
+      const line = await readSection(file, $("sectiontrack").value);
+      if (!line.length || line.length > 1024) throw Error(T("Select 1–1024 notes", "Seleziona 1–1024 note"));
+      const time = line[0].start_ms;
+      const guide = line.map((n) => [
+        n.pitch,
+        Math.round(n.start_ms - time),
+        Math.max(1, Math.round(n.start_ms - time + n.duration_ms) - Math.round(n.start_ms - time)),
+        n.velocity ?? 96,
+      ]);
+      const next = { ...b, guide, lead: b.kind !== "solo" };
+      if (b.kind === "solo") next.solo = { ...b.solo, mode: "guide" };
+      const length = MtaSolos.validate(next);
+      if (blocks.reduce((sum, o) => sum + (o === b ? guide.length : o.guide?.length || 0), 0) > 4096)
+        throw Error("Max 4096 notes");
+      next.units = Math.min(16, Math.max(1, Math.ceil((length * Number($("bpm").value)) / 240000)));
+      chordInfo(next, true);
+      Object.assign(b, next);
+    });
+  }
+  $("capture").onclick = () => take();
+  $("openline").onclick = () => $("takefile").click();
+  $("takefile").onchange = () => {
+    const f = $("takefile").files[0];
+    $("takefile").value = "";
+    if (f) take(f);
+  };
+  $("resetline").onclick = () => {
+    const b = blocks[cursor];
+    b.guide = [];
+    if (b.solo?.mode === "guide") b.solo.mode = "auto";
+    if (b.kind !== "solo") b.lead = make(b.kind).lead;
+    if (!b.lead) {
+      b.duet = "off";
+      b.choir = false;
+    }
+    changed();
+  };
+  for (const [id, k] of [
+    ["instrument", "program"],
+    ["idea", "mode"],
+    ["variation", "variation"],
+  ]) {
+    $(id).onchange = () => {
+      const v = $(id).value;
+      blocks[cursor].solo[k] =
+        id === "idea" ? v : id === "variation" ? Math.max(1, Math.min(32, Math.round(+v) || 1)) : +v;
+      changed();
+    };
+  }
+  $("another").onclick = () => {
+    const s = blocks[cursor].solo;
+    s.variation = 1 + (s.variation % 32);
+    changed();
+  };
+  $("addsolo").onclick = () => {
+    blocks.splice(++cursor, 0, make("solo"));
+    changed();
+  };
+
   entries("duet", { off: "—", harmony: T("Harmony", "Armonia"), answer: T("Answer", "Risposta") });
   $("groove").add(new Option(T("Follow style", "Segui stile"), ""));
   for (const opt of $("style").options) $("groove").add(opt.cloneNode(true));
@@ -76,19 +260,17 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
       names.forEach((name, program) => $(role).add(new Option(name, String(program))));
     }
   }
-  function draw(scroll = false) {
-    $("blocks").hidden = $("form").value !== "blocks";
-    if ($("blocks").hidden) return;
-    const b = blocks[cursor];
-    const tiles = blocks.map((row, i) => {
-      const tile = document.createElement("button"),
-        title = document.createElement("strong"),
-        sub = document.createElement("span");
-      tile.className = "vs-tile";
-      tile.dataset.kind = row.kind;
-      tile.setAttribute("aria-pressed", String(i === cursor));
-      title.textContent = i + 1 + " · " + titles[row.kind];
-      const cast = row.lead
+  function refreshTile(row, i) {
+    const tile = $("lane").children[i] || document.createElement("button"),
+      title = document.createElement("strong"),
+      sub = document.createElement("span");
+    tile.className = "vs-tile";
+    tile.dataset.kind = row.kind;
+    tile.setAttribute("aria-pressed", String(i === cursor));
+    title.textContent = i + 1 + " · " + titles[row.kind];
+    const cast = row.solo
+      ? (row.lead ? T("Lead + ", "Solista + ") : "") + labelFor(row.solo.program)
+      : row.lead
         ? [
             row.duet !== "off" ? T("Duet", "Duetto") : T("Lead", "Solista"),
             row.choir && $("choir").value !== "none" ? $("choir").value : "",
@@ -96,31 +278,69 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
             .filter(Boolean)
             .join(" + ")
         : T("Band", "Strumenti");
-      sub.textContent = (row.lead ? "×" + row.units : row.units + T(" bars", " batt.")) + " · " + cast;
-      const style = document.createElement("small");
-      style.textContent = (row.style || $("style").value) + " · " + row.energy + "%";
-      tile.append(title, sub, style);
-      tile.onclick = () => {
-        cursor = i;
-        draw();
-        $("lane").children[i].focus({ preventScroll: true });
-      };
-      return tile;
-    });
+    sub.textContent =
+      (row.lead && !row.guide?.length ? "×" + row.units : row.units + T(" bars", " batt.")) + " · " + cast;
+    const style = document.createElement("small");
+    style.textContent = (row.style || $("style").value) + " · " + row.energy + "%";
+    tile.replaceChildren(title, sub, style);
+    if (row.chords?.trim() || row.guide?.length) {
+      const detail = document.createElement("small");
+      detail.textContent = (row.guide?.length ? "♫ " : "") + (row.chords || T("Auto", "Auto"));
+      detail.title = detail.textContent;
+      tile.append(detail);
+    }
+    tile.onclick = () => {
+      cursor = i;
+      draw();
+      $("lane").children[i].focus({ preventScroll: true });
+    };
+    return tile;
+  }
+  function draw(scroll = false) {
+    $("blocks").hidden = $("form").value !== "blocks";
+    if ($("blocks").hidden) return;
+    const b = blocks[cursor];
+    const tiles = blocks.map(refreshTile);
     const pos = $("lane").scrollLeft;
-    $("lane").replaceChildren(...tiles);
+    if ($("lane").children.length !== tiles.length) $("lane").replaceChildren(...tiles);
     $("lane").scrollLeft = pos;
     if (scroll) tiles[cursor].scrollIntoView({ block: "nearest", inline: "nearest" });
     $("left").disabled = cursor === 0;
     $("right").disabled = cursor === blocks.length - 1;
     $("drop").disabled = blocks.length === 1;
-    $("new").disabled = $("copy").disabled = blocks.length >= 24;
+    $("addsolo").disabled = $("new").disabled = $("copy").disabled = blocks.length >= 24;
     for (const k of ["kind", "energy", "units", "duet"]) $(k).value = b[k];
     $("groove").value = b.style;
     $("lead").checked = b.lead;
     $("backing").checked = b.choir;
     $("backing").disabled = $("duet").disabled = !b.lead;
-    $("measure").textContent = b.lead ? T("Guide repeats", "Ripetizioni guida") : T("Bars", "Battute");
+    $("changes").value = b.chords || "";
+    chordInfo(b);
+    $("fill").parentElement.hidden = b.kind === "solo";
+    $("fill").checked = !!b.solo && b.kind !== "solo";
+    $("idea").querySelector('option[value="guide"]').disabled = b.kind !== "solo";
+    $("solo").hidden = !b.solo;
+    if (b.solo) {
+      $("instrument").value = b.solo.program;
+      $("idea").value = b.solo.mode;
+      $("variation").value = b.solo.variation;
+      $("another").disabled = $("variation").disabled = b.solo.mode === "guide";
+    }
+    $("lead").disabled = b.kind === "solo" || !!b.guide?.length;
+    $("resetline").disabled = !b.guide?.length;
+    $("lineinfo").textContent = b.guide?.length
+      ? b.guide.length +
+        T(" local notes", " note locali") +
+        (b.kind === "solo" && b.solo && b.solo.mode !== "guide" ? T(" · inactive", " · inattive") : "")
+      : b.solo?.mode === "guide"
+        ? T("Import a melody", "Importa una melodia")
+        : b.kind === "solo" && b.solo
+          ? T("Generated solo", "Assolo generato")
+          : b.lead
+            ? T("Main guide", "Guida principale")
+            : T("Backing only", "Solo accompagnamento");
+    $("measure").textContent =
+      b.lead && !b.guide?.length ? T("Guide repeats", "Ripetizioni guida") : T("Bars", "Battute");
     hint(
       b.lead && b.choir && $("choir").value === "none"
         ? T("Select a choir above to hear it.", "Scegli un coro nella barra degli stili per ascoltarlo.")
@@ -139,8 +359,17 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
   for (const id of ["units", "energy", "lead", "backing", "duet", "groove", "kind"])
     $(id).onchange = () => {
       const b = blocks[cursor];
-      if (id === "kind") Object.assign(b, make($("kind").value));
-      else if (id === "units" || id === "energy")
+      if (id === "kind") {
+        const next = make($("kind").value);
+        next.chords = b.chords || "";
+        if (b.guide?.length) {
+          next.guide = b.guide;
+          next.lead = !next.solo;
+          if (next.solo) next.solo.mode = "guide";
+        }
+        if (next.chords || next.guide.length) next.units = b.units;
+        blocks[cursor] = next;
+      } else if (id === "units" || id === "energy")
         b[id] = Math.max(+$(id).min, Math.min(+$(id).max, Math.round(+$(id).value)));
       else if (id === "lead" || id === "backing") b[id === "lead" ? "lead" : "choir"] = $(id).checked;
       else b[id === "groove" ? "style" : id] = $(id).value;
@@ -169,7 +398,7 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
   };
   for (const op of ["new", "copy"])
     $(op).onclick = () => {
-      const next = op === "copy" ? { ...blocks[cursor] } : make("chorus");
+      const next = op === "copy" ? structuredClone(blocks[cursor]) : make("chorus");
       blocks.splice(++cursor, 0, next);
       changed();
     };
@@ -191,11 +420,11 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
   };
   function reference() {
     const a = artists[$("artist").value];
-    return a ? { style: a.style, character: a.character } : null;
+    return a ? { style: a.style, character: a.character, mode: $("refmode").value } : null;
   }
   function describe() {
     const ref = reference();
-    $("suggest").disabled = !ref;
+    $("refmode").disabled = $("suggest").disabled = !ref;
     $("suggest").textContent = ref
       ? T("Use ", "Usa ") + [...$("style").options].find((o) => o.value === ref.style)?.textContent
       : T("Use suggested style", "Usa stile suggerito");
@@ -245,6 +474,7 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
     }
   }
   $("filter").oninput = () => listArtists($("artist").value);
+  $("refmode").onchange = clearAudio;
   $("artist").onchange = () => {
     clearAudio();
     describe();
@@ -256,18 +486,21 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
 
   const config = () =>
     $("form").value !== "blocks"
-      ? { artist: $("artist").value }
+      ? { artist: $("artist").value, reference_mode: $("refmode").value }
       : {
           artist: $("artist").value,
-          blocks: blocks.map((b) => ({ ...b })),
+          reference_mode: $("refmode").value,
+          blocks: structuredClone(blocks),
           duet_singer: $("partner").value,
           programs: Object.fromEntries(roles.filter((r) => $(r).value !== "").map((r) => [r, +$(r).value])),
         };
   function restore(meta) {
     $("filter").value = "";
+    $("refmode").value = meta.reference_mode || "blend";
     listArtists(meta.artist || "");
     if (meta.form === "blocks") {
-      blocks = meta.blocks.map((b) => ({ ...b }));
+      blocks = structuredClone(meta.blocks);
+      for (const b of blocks) if (b.kind === "solo" && !b.solo) b.kind = "instrumental";
       cursor = 0;
       $("partner").value = meta.duet_singer;
       for (const r of roles) $(r).value = String(meta.programs?.[r] ?? "");
@@ -287,6 +520,7 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
     const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
     if (
       data?.version !== 1 ||
+      (data.reference_mode !== undefined && !valid("refmode", data.reference_mode)) ||
       (data.artist !== undefined &&
         data.artist !== "" &&
         (typeof data.artist !== "string" || !Object.hasOwn(artists, data.artist))) ||
@@ -305,7 +539,12 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
       !data.blocks.every(
         (b) =>
           b &&
-          Object.keys(b).length === 7 &&
+          Object.keys(b).every((k) =>
+            ["kind", "style", "lead", "choir", "duet", "energy", "units", "solo", "chords", "guide"].includes(
+              k,
+            ),
+          ) &&
+          MtaSolos.validate(b, false) >= 0 &&
           valid("kind", b.kind) &&
           int(b.units, 1, 16) &&
           int(b.energy, 30, 100) &&
@@ -316,6 +555,7 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
       )
     )
       throw Error(T("Incompatible arrangement preset", "Preset di arrangiamento incompatibile"));
+    if (data.blocks.reduce((n, b) => n + (b.guide?.length || 0), 0) > 4096) throw Error("Max 4096 notes");
     for (const k of fields) $(k).value = data[k];
     $("double").checked = data.double;
     selectSinger(data.singer);
@@ -349,7 +589,7 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
   $("preset").onchange = async () => {
     try {
       const file = $("preset").files[0];
-      if (!file || file.size > 32768) throw Error();
+      if (!file || file.size > 1024 * 1024) throw Error();
       const data = JSON.parse(await file.text());
       if ($("form").value === "blocks" && !$("loadpreset").disabled) recall(data);
     } catch {
@@ -366,6 +606,8 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
       ...blocks.map((b) =>
         [
           b.kind,
+          b.solo ? MtaSolos.instruments[b.solo.program][0] : "",
+          b.chords,
           b.style,
           b.lead ? "lead" : "instrumental",
           b.lead && b.duet !== "off" ? "duet " + b.duet : "",
@@ -382,7 +624,7 @@ function editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perf
     field.closest("details").open = true;
     field.focus();
   };
-  return { config, catalog, restore, draw, reference, initArtists };
+  return { config, refreshSources, catalog, restore, draw, reference, initArtists };
 }
 
 function instrumentPlugins($, T, info, base, headers, active) {

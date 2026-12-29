@@ -133,6 +133,25 @@ def test_project_arranger_browser(studio):  # noqa: F811
         page.select_option("#vs-partner", "bruno")
         page.select_option("#vs-choir", "pop")
         page.select_option("#vs-keys", "4")
+        page.select_option("#vs-refmode", "palette")
+        page.click("#vs-detectchords")
+        page.wait_for_selector("#vs-changes:enabled")
+        assert page.input_value("#vs-changes")
+        page.check("#vs-fill")
+        assert page.input_value("#vs-changes") == ""
+        assert page.input_value("#vs-idea") == "auto"
+        page.select_option("#vs-instrument", "16")
+        page.fill("#vs-changes", "Dm7 | G7")
+        page.locator(".vs-tile").nth(1).click()
+        assert page.input_value("#vs-changes") == ""
+        page.click("#vs-capture")
+        page.wait_for_selector("#vs-resetline:enabled")
+        page.locator(".vs-tile").nth(2).click()
+        assert page.input_value("#vs-changes") == "Dm7 | G7"
+        page.click("#vs-addsolo")
+        assert page.input_value("#vs-idea") == "auto"
+        page.click("#vs-another")
+        page.fill("#vs-changes", "Cmaj7")
         page.click("#vs-hold")
         page.select_option("#vs-artist", "")
         page.click("#vs-swap")
@@ -156,6 +175,23 @@ def test_project_arranger_browser(studio):  # noqa: F811
         assert len(duet.music_generation["lyrics"]) == len(duet.midi_notes)
         assert duet.music_generation["artist"] == "genesis"
         assert duet.music_generation["programs"] == {"keys": 4}
-        assert len(duet.music_generation["blocks"]) == 8
+        assert len(duet.music_generation["blocks"]) == 9
+        tracks = {t.music_part_id: t for t in updated.tracks}
+        saved = tracks["lead"].music_generation
+        assert saved["reference_mode"] == "palette"
+        assert saved["blocks"][1]["guide"] and "guide" not in duet.music_generation["blocks"][1]
+        assert saved["blocks"][2]["chords"] == "Dm7 | G7"
+        assert saved["blocks"][3]["solo"] == {"program": 66, "mode": "auto", "variation": 2}
+        assert tracks["solo2"].midi_notes and tracks["solo3"].midi_notes
+        page.click("#vs-template")
+        assert page.locator(".vs-tile").count() == 8
+        page.click("#vs-restyle")
+        page.wait_for_selector("#vs-action:has(option[value='replace']:checked)")
+        assert page.locator(".vs-tile").count() == 9
+        page.locator(".vs-tile").nth(3).click()
+        assert page.input_value("#vs-changes") == "Cmaj7"
+        assert page.input_value("#vs-variation") == "2"
+        page.click("#vs-autochords")
+        assert not page.input_value("#vs-changes")
         assert not errors
         browser.close()

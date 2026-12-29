@@ -174,6 +174,28 @@ def register(app, actor=None):
     def manager(request):
         return actor is None or actor(request).get("role") == "admin"
 
+    @app.post(base + "/section-midi")
+    async def section_midi(request: Request):
+        from .midi_smf import read_parts
+
+        await asyncio.to_thread(authorize, request)
+        data = bytearray()
+        async for piece in request.stream():
+            if len(data) + len(piece) > 8 * MIB:
+                raise HTTPException(413, "MIDI exceeds 8 MiB")
+            data.extend(piece)
+        try:
+            parts = await asyncio.to_thread(read_parts, bytes(data))
+            lines = [p["notes"] for p in parts if p["notes"]]
+            if len(lines) != 1 or len(lines[0]) > 1024:
+                raise ValueError("Select one part")
+            line = sorted(lines[0], key=lambda n: n.start_ms)
+            if any(a.start_ms + a.duration_ms > b.start_ms + 0.01 for a, b in zip(line, line[1:])):
+                raise ValueError("Select one melodic line")
+            return line
+        except (ValueError, TypeError, EOFError, OSError, IndexError, KeyError) as exc:
+            raise HTTPException(422, "Invalid section MIDI") from exc
+
     @app.get(base + "/plugins/{name}")
     def get_package(name: str, request: Request):
         authorize(request)

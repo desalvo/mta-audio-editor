@@ -6,7 +6,9 @@
 
 Optional [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 integration for private local use. Disabled by default. See [setup and licensing](docs/VOCAL_STUDIO_IT_EN.md).
 
-**29 December 2026** · [MTA Arranger and Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Go to **Project → Arrange from guide** for an instrumental, vocal or MIDI melody. Use **MIDI → MTA Vocal Studio** for singing, choirs and local timbre transfer. Both workspaces share a score. Choose from 56 styles and 210 optional references, edit blocks and compare 24-second previews. [User manual](app/docs/MTA-Audio-Editor-User-Manual-EN.pdf) and [administrator setup](app/docs/MTA-Audio-Editor-Administrator-Manual-EN.pdf), pages 3–5.
+**29 December 2026** · [MTA Arranger and Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Go to **Project → Arrange from guide** for an instrumental, vocal or MIDI melody. Use **MIDI → MTA Vocal Studio** for singing, choirs and local timbre transfer. Both workspaces share a score. Choose from 56 styles and 210 optional references, edit blocks and compare 24-second previews.
+
+**Form → Blocks** lets you change the guide or chords of each section. **+ Solo** and **Instrumental fill** offer 33 instruments and local statistical AI. No weights needed. [User manual, pp. 3–6](app/docs/MTA-Audio-Editor-User-Manual-EN.pdf) · [Administrator setup, pp. 3–5](app/docs/MTA-Audio-Editor-Administrator-Manual-EN.pdf).
 
 Read-only containers now keep the shared audio store under `/data/projects/.shared-media` on the persistent volume. Preserve any custom `MTA_SHARED_MEDIA_DIR` mount during upgrades.
 

@@ -1,6 +1,6 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline 6cc18f4** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 37/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-29 · main · baseline bdb6a07** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 37/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
@@ -71,7 +71,15 @@ Percorso verificato su account web non amministratore in un server di prova, int
 ## 29 December 2026 · Solo sections and release scope / Assoli e requisiti di rilascio
 
 - **MTA-26** · Instrument solos with optional dedicated guide, original generator, per-section chords and MIDI tracks. Assoli con guida facoltativa, generatore originale, accordi per sezione e tracce MIDI.
-- **MTA-27** · Keep the selected artist across global and local styles. Verificare lo stesso artista in Ballad e Arena Rock.
+- **MTA-27** · Keep the selected artist across global and local styles. Verificati i Toto in Ballad e Arena Rock, con ritmica del genere o combinata.
 - **MTA-28** · A6 sandbox testing is optional for RC and production. Keep the payment integrations and account controls. A6 facoltativo per RC e produzione. Mantenere i controlli sui pagamenti.
 - **MTA-29** · Conditional risk acceptance for the unpatched Pillow advisory only. Rivalutare a ogni audit e bloccare nuovamente quando è disponibile una correzione.
 - **MTA-30** · IT/EN manuals, project and standalone tests, CI and handoff. Manuali IT/EN, collaudo nel progetto e in modalità autonoma, CI e ripresa.
+- **MTA-31** · Editable chords and optional independent melody on every section, including Break. Accordi e melodia facoltativa su ogni blocco, inclusi introduzione, strofa, pre-ritornello, ritornello, ponte, break, strumentale, assolo e coda.
+- **MTA-32** · Default local statistical AI for harmonic inference and original phrases, guided by the section, melody, artist profile and style. Automatic quality checks with explicit or fallback original patterns. IA statistica locale per armonie e frasi originali, con controllo del risultato e pattern espliciti o di riserva.
+
+### MTA-26–32 · Local verification / Verifiche locali
+
+- **MTA-26, 27, 31, 32** · Implemented in both views. [Worker tests](../tests/arranger_solos.cjs) cover 33 instruments × 56 styles, 9 section roles, manual overrides, guidance, generative fallback and MIDI. [Project tests](../tests/test_arranger_blocks.py) cover publication and recall. Modifiche indipendenti in ogni blocco, con 32 varianti per assoli e fraseggi. [Istruzioni IT/EN](VOCAL_STUDIO_IT_EN.md).
+- **MTA-28/29** · [Scope and risk](R210_RELEASE_CANDIDATE_GATE_IT_EN.md) on bdb6a07. [Dependency audit passed](https://github.com/desalvo/mta-audio-editor/actions/runs/52552858337/job/162599715408). Quattro criteri ancora aperti. Il 37/42 sopra è il dato storico prima del cambio di perimetro.
+- **MTA-30** · IT/EN HTML and PDF updated, user p. 5 and administrator p. 3. 81 targeted checks passed locally. Resta da controllare la CI sul commit finale. Valutazione di ascolto, ROCm fisico, metrica diversa da 4/4 e prove Flash con pesi reali restano separati.

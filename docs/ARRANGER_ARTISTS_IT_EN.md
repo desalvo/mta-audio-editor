@@ -263,13 +263,13 @@ Per confrontare i Toto in **Progetto → Arrangia da guida**, imposta **Pop** e 
 
 Controllo su [3e1dd90](https://github.com/desalvo/mta-audio-editor/commit/3e1dd9092e9e2838e036160feb5d8aa80ac79073) con guida sintetica monofonica di un secondo a 220 Hz, tonalità automatica, 120 BPM, brano completo e coro disattivato. In Chromium i tre WAV di 24 secondi erano diversi. Ripetendo il secondo si è ottenuto lo stesso segnale campione per campione.
 
-Con la stessa guida Pop, il [motore di arrangiamento](../app/static/vocal_arranger.js) ha prodotto 154 accompagnamenti MIDI e 154 segnali audio distinti su 210 scelte. Per ogni scelta è cambiato l’accompagnamento rispetto a **Nessuno**. Melodia e successione degli accordi sono rimaste uguali. Lo stile globale o di sezione interviene nella scelta degli accordi. Il solo riferimento interviene su ritmo, dinamica e suoni. Cambiando forma o stile il numero di risultati distinti può variare.
+Con la stessa guida Pop, il [motore di arrangiamento](../app/static/vocal_arranger.js) ha prodotto 154 accompagnamenti MIDI e 154 segnali audio distinti su 210 scelte. Per ogni scelta è cambiato l’accompagnamento rispetto a **Nessuno**. In 3e1dd90 melodia e accordi restavano invariati. Cambiando forma o stile il numero di risultati distinti può variare.
 
 ### English
 
 Open **Project → Arrange from guide**, choose **Pop** and play **Preview 24 s** with **None**. Search for `Toto` or `1980`, select **Toto** and preview again. This keeps Pop and applies short keys and offbeat guitar. Choose **Use Arena Rock** for a third preview. Restore both **None** and **Pop** to return to the first result. Leave instruments on automatic for the full effect.
 
-On 3e1dd90 the test used a one-second 220 Hz synthetic tone, automatic key, 120 BPM, full song and no choir. Chromium produced three different 24 s WAVs. Repeating the second choice yielded identical samples. With the same Pop settings, all 210 references changed the backing compared with **None**, yielding 154 distinct MIDI arrangements and 154 distinct audio previews. The lead and chord sequence stayed the same. Chord selection uses the global or section style. The reference adjusts rhythm, dynamics and timbre. The number of distinct results depends on the guide and settings.
+On 3e1dd90 the test used a one-second 220 Hz synthetic tone, automatic key, 120 BPM, full song and no choir. Chromium produced three different 24 s WAVs. Repeating the second choice yielded identical samples. With the same Pop settings, all 210 references changed the backing compared with **None**, yielding 154 distinct MIDI arrangements and 154 distinct audio previews. On 3e1dd90 the lead and chord sequence stayed the same. The number of distinct results depends on the guide and settings.
 
 | Comparison / Confronto | Result / Esito |
 | --- | --- |
@@ -280,3 +280,10 @@ On 3e1dd90 the test used a one-second 220 Hz synthetic tone, automatic key, 120 
 | Pop → Pop + Toto → Arena Rock + Toto | Different / Diversi |
 
 The comparison measures digital differences. It does not rate musical quality or resemblance. / Il confronto misura le differenze nel segnale. La qualità musicale e la somiglianza richiedono un ascolto separato.
+
+
+## MTA-27/32 · Section harmony / Armonia per sezione
+
+Nel nuovo motore, ripetendo la prova Pop con il profilo completo, i 210 riferimenti hanno prodotto 154 arrangiamenti MIDI, 154 anteprime PCM distinte di 24 s e 8 sequenze di accordi. La guida è rimasta identica. Una singola nota sintetica serve per isolare i parametri, la prova non misura la somiglianza con l’artista. Ogni blocco accetta anche accordi manuali.
+
+The same full-song Pop test now gives 154 distinct MIDI results, 154 distinct 24 s PCM previews and eight chord sequences across 210 references. Every reference changed the backing relative to None. The lead stayed identical. Manual chords take precedence in each block. See [the workflow](VOCAL_STUDIO_IT_EN.md) and [worker comparisons](../tests/arranger_solos.cjs) for Toto with Ballad and Arena Rock.

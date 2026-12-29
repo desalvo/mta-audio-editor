@@ -723,3 +723,37 @@ dialog.vs-shell::backdrop {
 .vs .vs-packages .vs-tools span {
   min-width: 180px;
 }
+.vs .vs-tools .vs-chordfield {
+  flex: 3 1 270px;
+}
+.vs .vs-chordfield input {
+  font: 14px ui-monospace, monospace;
+  color: #d3efb1;
+}
+.vs #vs-changes[aria-invalid="true"] {
+  border-color: #ff9988;
+}
+.vs .vs-tile small {
+  max-width: 185px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vs .vs-tile[data-kind="solo"] {
+  --ink: #ffb987;
+}
+.vs .vs-solo {
+  padding: 9px;
+  background: #272335;
+  border-left: 3px solid #ffb987;
+}
+.vs #vs-addsolo {
+  color: #ffca9d;
+}
+.vs .vs-take label {
+  flex: 2 1 200px;
+  min-width: 0;
+}
+.vs .vs-take select {
+  max-width: 100%;
+}

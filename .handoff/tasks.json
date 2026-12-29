@@ -242,17 +242,21 @@
   {
     "id": "MTA-26",
     "title": "Guided and generated instrumental solos with section chords",
-    "status": "in_progress",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "tests/arranger_solos.cjs",
+      "tests/test_arranger_blocks.py",
+      "docs/VOCAL_STUDIO_IT_EN.md"
     ]
   },
   {
     "id": "MTA-27",
     "title": "Keep artist treatment independent of global and local genre",
-    "status": "in_progress",
+    "status": "done",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "tests/arranger_solos.cjs",
+      "tests/test_arranger_blocks.py",
+      "docs/VOCAL_STUDIO_IT_EN.md"
     ]
   },
   {
@@ -275,10 +279,31 @@
   },
   {
     "id": "MTA-30",
-    "title": "Test, document and verify solo sections, artist combinations and CI",
+    "title": "Local checks and IT/EN solo manuals complete. Verify final full CI on main.",
     "status": "in_progress",
     "evidence": [
-      "docs/MTA_ROADMAP_IT_EN.md"
+      "app/docs/user.html",
+      "app/docs/user-en.html",
+      "docs/DEVELOPMENT_STATUS.md"
+    ]
+  },
+  {
+    "id": "MTA-31",
+    "title": "Editable independent chords and optional melody for each section",
+    "status": "done",
+    "evidence": [
+      "tests/test_arranger_blocks.py",
+      "tests/test_arranger_solos.py"
+    ]
+  },
+  {
+    "id": "MTA-32",
+    "title": "Infer harmony and original solo or fill candidates locally, reserve patterns for explicit choice or quality fallback",
+    "status": "done",
+    "evidence": [
+      "app/static/vocal_arranger.js",
+      "app/static/vocal_solos.js",
+      "tests/arranger_solos.cjs"
     ]
   }
 ]

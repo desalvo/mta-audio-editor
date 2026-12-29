@@ -93,6 +93,7 @@
  <div class="vs-reference vs-tools" id="vs-refbar" hidden>
  <label>${T("Find by name or decade", "Cerca per nome o decennio")}<input type="search" id="vs-filter" placeholder="1970 · Genesis"></label>
  <label>${T("Reference artist · optional", "Artista di riferimento · facoltativo")}<select id="vs-artist" translate="no"></select></label>
+ <label>${T("Artist influence", "Influenza artista")}<select id="vs-refmode"><option value="blend">${T("Rhythm and sound", "Ritmo e suoni")}</option><option value="palette">${T("Keep genre rhythm", "Mantieni ritmo del genere")}</option></select></label>
  <button id="vs-suggest" disabled></button><span id="vs-traits" class="vs-help"></span>
  </div>
  <div class="vs-auto">
@@ -171,7 +172,76 @@
         b.setAttribute("aria-pressed", String(b.dataset.voice === id));
       clearAudio();
     }
-    const board = editBlocks({ $, T, clearAudio, selectSinger, layoutChoir, arrange, perform });
+    const guideBars = () =>
+      Math.max(
+        1,
+        Math.ceil(
+          (((notes.at(-1)?.start_ms || 0) + (notes.at(-1)?.duration_ms || 0)) * Number($("bpm").value)) /
+            240000 -
+            1e-8,
+        ),
+      );
+    async function readSection(file, index) {
+      if (file) {
+        if (/\.midi?$/i.test(file.name)) {
+          if (file.size > 8 * 1024 * 1024) throw Error("Max 8 MiB");
+          const response = await fetch(performanceUrl + "/section-midi", {
+            method: "POST",
+            headers: flashHeaders,
+            body: file,
+            redirect: "error",
+          });
+          if (!response.ok) throw Error(T("Select a single MIDI melody", "Seleziona una sola melodia MIDI"));
+          return await response.json();
+        }
+        if (file.size > 150 * 1024 * 1024) throw Error("Max 150 MiB");
+        return (await decode(await file.arrayBuffer())).notes;
+      }
+      if (index === "score") return notes;
+      const t = tracks[Number(index)];
+      if (standalone) return t.notes;
+      const data =
+        t.kind === "audio"
+          ? await analyzeTrack(t)
+          : await api(
+              root + "/vocal-score?" + new URLSearchParams({ track_id: t.id, start_ms: start, end_ms: end }),
+            );
+      if (data.revision !== revision)
+        throw Error(T("Project changed. Reload the guide.", "Progetto modificato. Ricarica la guida."));
+      return data.notes;
+    }
+    async function autoChords(section) {
+      const cfg = board.config();
+      const block = cfg.blocks[section];
+      block.chords = "";
+      if (block.solo?.mode === "guide" && !block.guide?.length) block.solo.mode = "auto";
+      const song = await runWorker({
+        task: "score",
+        notes,
+        lyrics,
+        section,
+        ...cfg,
+        form: "blocks",
+        key: $("key").value,
+        bpm: Number($("bpm").value),
+        style: $("style").value,
+        choir: $("choir").value,
+        reference: board.reference(),
+      });
+      return song.chart;
+    }
+    const board = editBlocks({
+      $,
+      T,
+      clearAudio,
+      selectSinger,
+      layoutChoir,
+      arrange,
+      perform,
+      readSection,
+      autoChords,
+      guideBars,
+    });
     function workspace(isArranger) {
       const shell = host.querySelector(".vs");
       shell.classList.toggle("vs-arranging", isArranger);
@@ -584,7 +654,7 @@
       publication = "";
     function runWorker(data) {
       return new Promise((resolve, reject) => {
-        const task = new Worker("/static/vocal_arranger.js?v=4");
+        const task = new Worker("/static/vocal_arranger.js?v=5");
         worker = task;
         const finish = () => {
           task.terminate();
@@ -677,15 +747,22 @@
       if (restyle) {
         // The first complete lead phrase carries any piano roll corrections.
         // Match timings before applying them to avoid changing a different take.
-        const first = meta.blocks?.findIndex((b) => b.lead);
+        const first = meta.blocks?.findIndex((b) => b.lead && !b.guide?.length);
         const bars =
           meta.form === "blocks"
-            ? meta.blocks.slice(0, first).reduce((sum, b) => sum + b.units, 0)
+            ? meta.blocks.slice(0, Math.max(first, 0)).reduce((sum, b) => sum + b.units, 0)
             : meta.form === "develop"
               ? 2
               : 0;
         const intro = (bars * 240000) / meta.bpm;
-        const phrase = v.midi_notes?.slice(0, notes.length);
+        const localOnly = meta.form === "blocks" && first === -1;
+        const phrase = localOnly
+          ? meta.main_guide?.map(([pitch, start_ms, duration_ms]) => ({
+              pitch,
+              start_ms: start_ms + meta.start + intro,
+              duration_ms,
+            }))
+          : v.midi_notes?.filter((n) => n.start_ms >= meta.start + intro - 0.01).slice(0, notes.length);
         if (
           meta.lyrics?.length !== notes.length ||
           phrase?.length !== notes.length ||
@@ -794,7 +871,8 @@
                 ($("groove").value || $("style").value)
               : $("style").selectedOptions[0].textContent) +
               " · 24 s" +
-              (result.looped ? T(" · looped guide", " · guida ripetuta") : ""),
+              (result.looped ? T(" · looped guide", " · guida ripetuta") : "") +
+              (result.fallback ? T(" · pattern fallback", " · pattern di riserva") : ""),
           );
           try {
             await $("audio").play();
@@ -807,7 +885,16 @@
         publication = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
           b.toString(16).padStart(2, "0"),
         ).join("");
-        const summary = songResult.sections.map((s) => s.name + " (" + s.bars + ")").join(" → ");
+        const summary = songResult.sections
+          .map(
+            (s) =>
+              s.name +
+              " (" +
+              s.bars +
+              ")" +
+              (s.method === "fallback" ? T(" [pattern fallback]", " [pattern di riserva]") : ""),
+          )
+          .join(" → ");
         $("map").textContent = songResult.key + " · " + summary + "\n" + songResult.chart.join("  ·  ");
         $("map").hidden = false;
         midUrl = URL.createObjectURL(new Blob([result.midi], { type: "audio/midi" }));
@@ -821,7 +908,9 @@
         status(
           songResult.parts.length +
             T(" tracks · demo mix · ", " tracce · mix demo · ") +
-            (original ? T("original guide", "guida originale") : T("synthesized guide", "guida sintetica")),
+            (original && songResult.repeats.length
+              ? T("original guide", "guida originale")
+              : T("synthesized guide", "guida sintetica")),
         );
       } catch (error) {
         status(error.message);
@@ -854,6 +943,9 @@
             language: $("lang").value,
             form: $("form").value,
             ...board.config(),
+            ...($("form").value === "blocks" && !board.config().blocks.some((b) => b.lead && !b.guide?.length)
+              ? { main_guide: notes.map((n) => [n.pitch, n.start_ms, n.duration_ms]) }
+              : {}),
             bpm: Number($("bpm").value),
             key: $("key").value,
             style: $("style").value,
@@ -1120,6 +1212,7 @@
     $("text").oninput = clearAudio;
 
     function populate() {
+      board.refreshSources(tracks);
       $("track").replaceChildren(...tracks.map((t, i) => new Option(t.name, String(i))));
       if (!standalone) {
         const i = tracks.findIndex((t) => t.id === (sourceId || selectedTrackId));
