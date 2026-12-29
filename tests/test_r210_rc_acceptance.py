@@ -11,7 +11,14 @@ def test_no_evidence_is_blocked():
     result = evaluate()
     assert result['status'] == 'BLOCKED'
     assert not result['candidate'] and not result['release_authorized']
-    assert len(result['checks']) == 8
+    assert len(result['checks']) == 6
+    assert set(result['optional_checks']) == {
+        'stripe_authenticated_sandbox_reconciliation', 'paypal_authenticated_sandbox_reconciliation'
+    }
+    for key, check in result['optional_checks'].items():
+        assert check['criterion'] == 'A6' and check['blocking'] is False
+        assert key not in result['blockers']
+    assert {'webhook_retry_and_pending_inbox_e2e', 'commercial_noncommercial_billing_e2e'} <= set(result['blockers'])
 
 
 def test_forged_evidence_cannot_authorize_rc():

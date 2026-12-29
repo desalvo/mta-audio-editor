@@ -195,9 +195,9 @@ jobs:
           # actual ALSA/JACK build prerequisites; never skip native packages.
           bash .github/scripts/ubuntu-apt.sh update
           bash .github/scripts/ubuntu-apt.sh install -y g++ pkg-config libasound2-dev libjack-jackd2-dev
-          pip-audit -r requirements.txt --strict
-          pip-audit -r requirements-native.txt --strict
-          pip-audit -r requirements-lyrics.txt --strict
+          python app/dependency_audit.py pip-audit -r requirements.txt --strict
+          python app/dependency_audit.py pip-audit -r requirements-native.txt --strict
+          python app/dependency_audit.py pip-audit -r requirements-lyrics.txt --strict
           # requirements-chords uses a commit-pinned direct URL because the latest PyPI
           # release predates the chord/chroma modules. Install that reviewed commit in
           # an isolated environment, then audit every PyPI-resolvable dependency from
@@ -209,13 +209,13 @@ jobs:
           "$CHORDS_VENV/bin/python" -m pip install -r requirements-chords.txt
           "$CHORDS_VENV/bin/python" -m pip freeze | grep -v '^madmom-infer @' > "$CHORDS_AUDIT_REQ"
           cat "$CHORDS_AUDIT_REQ"
-          pip-audit -r "$CHORDS_AUDIT_REQ" --strict
+          python app/dependency_audit.py pip-audit -r "$CHORDS_AUDIT_REQ" --strict
           # pip-audit/PyPI cannot identify PyTorch local-version wheels such as
           # 2.14.1+cpu. Audit the equivalent upstream public version instead.
           STEMS_AUDIT_REQ="$RUNNER_TEMP/requirements-stems-audit.txt"
           sed '/^--extra-index-url /d; s/^torch==\(.*\)+cpu$/torch==\1/; s/^torchvision==\(.*\)+cpu$/torchvision==\1/' requirements-stems.txt > "$STEMS_AUDIT_REQ"
           cat "$STEMS_AUDIT_REQ"
-          pip-audit -r "$STEMS_AUDIT_REQ" --strict
+          python app/dependency_audit.py pip-audit -r "$STEMS_AUDIT_REQ" --strict
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v3
         env:
@@ -322,7 +322,7 @@ jobs:
             # Audit production requirements using the public torch release that
             # corresponds to the installed 2.14.1+cpu wheel.
             sed "/^--extra-index-url /d; s/^torch==\(.*\)+cpu$/torch==\1/; s/^torchvision==\(.*\)+cpu$/torchvision==\1/" requirements-stems.txt > /tmp/stems-audit.txt
-            python -m pip_audit -r requirements.txt -r /tmp/stems-audit.txt --strict
+            python app/dependency_audit.py pip-audit -r requirements.txt -r /tmp/stems-audit.txt --strict
           '
       - name: Trivy image OS scan
         uses: aquasecurity/trivy-action@v0.36.0

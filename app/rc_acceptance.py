@@ -14,9 +14,11 @@ from pathlib import Path
 
 from .regime_readiness_cli import inspect_snapshot
 
-_REQUIRED = (
+_A6 = (
     'stripe_authenticated_sandbox_reconciliation',
     'paypal_authenticated_sandbox_reconciliation',
+)
+_REQUIRED = (
     'webhook_retry_and_pending_inbox_e2e',
     'distributed_ai_workers_quiescence_e2e',
     'administrative_cutover_and_rollback_e2e',
@@ -40,6 +42,8 @@ def evaluate(*, db: str | None = None, current: str = 'NON_COMMERCIAL',
         checks[key] = {'status': 'unverified', 'provided': isinstance(item, dict),
                        'claimed_pass': isinstance(item, dict) and item.get('status') == 'passed',
                        'requires_independent_validation': True}
+    advisory = {key: {'criterion': 'A6', 'status': 'unverified', 'blocking': False,
+                      'provided': isinstance(evidence.get(key), dict)} for key in _A6}
     report = None
     if db:
         try:
@@ -55,9 +59,9 @@ def evaluate(*, db: str | None = None, current: str = 'NON_COMMERCIAL',
         blockers.append('offline_snapshot_cannot_certify_live_readiness')
     return {'version': '0.3.0-r210', 'candidate': False, 'release_authorized': False,
             'cutover_authorized': False, 'status': 'BLOCKED',
-            'checks': checks, 'database_diagnostic': report,
+            'checks': checks, 'optional_checks': advisory, 'database_diagnostic': report,
             'blockers': sorted(set(blockers)),
-            'reason': 'Provider settlement and distributed execution require independent end-to-end verification'}
+            'reason': 'Offline diagnostics cannot authorize a release or a change to live billing'}
 
 
 def main(argv: list[str] | None = None) -> int:

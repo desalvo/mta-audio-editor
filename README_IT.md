@@ -2,7 +2,7 @@
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**16 dicembre 2026 · 37/42 verifiche superate (88,1%).** Il [resoconto dei collaudi](docs/RC_TARGETS_20261216_IT_EN.md) documenta la perdita del worker, il guasto di rete, le transizioni concorrenti e la persistenza su Docker, Podman e Kubernetes. Nella [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) restano cinque criteri aperti.
+**29 dicembre 2026 · 37/41 criteri vincolanti (90,2%).** A6 è facoltativo per RC e produzione. Restano F4, F5, F6 e G6. [Criteri e gestione del rischio Pillow](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Prove del 16 dicembre](docs/RC_TARGETS_20261216_IT_EN.md).
 
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 

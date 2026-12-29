@@ -1,7 +1,7 @@
 [
   {
     "id": "MTA-01",
-    "title": "Complete A6, F4, F5, F6, G6 according to the existing checklist.",
+    "title": "Complete F4, F5, F6 and G6. A6 is an optional unverified sandbox campaign.",
     "status": "pending",
     "evidence": []
   },
@@ -59,8 +59,8 @@
   },
   {
     "id": "MTA-08",
-    "title": "Resolve the Pillow ImageMath advisory and rerun the full dependency audit.",
-    "status": "blocked",
+    "title": "Monitor Pillow and apply the fix when available. MTA-29 conditionally accepts the current advisory.",
+    "status": "pending",
     "evidence": [
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52532233353/job/162528574459",
       "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
@@ -237,6 +237,48 @@
       "docs/DEVELOPMENT_STATUS.md",
       "tests/test_r210_rc_progress.py",
       "tests/vocal_arranger.cjs"
+    ]
+  },
+  {
+    "id": "MTA-26",
+    "title": "Guided and generated instrumental solos with section chords",
+    "status": "in_progress",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md"
+    ]
+  },
+  {
+    "id": "MTA-27",
+    "title": "Keep artist treatment independent of global and local genre",
+    "status": "in_progress",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md"
+    ]
+  },
+  {
+    "id": "MTA-28",
+    "title": "Make sandbox checks optional for RC and production",
+    "status": "done",
+    "evidence": [
+      "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
+      "tests/test_r210_rc_progress.py"
+    ]
+  },
+  {
+    "id": "MTA-29",
+    "title": "Re-evaluate the single unpatched Pillow risk at every audit",
+    "status": "done",
+    "evidence": [
+      "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
+      "tests/test_dependency_audit.py"
+    ]
+  },
+  {
+    "id": "MTA-30",
+    "title": "Test, document and verify solo sections, artist combinations and CI",
+    "status": "in_progress",
+    "evidence": [
+      "docs/MTA_ROADMAP_IT_EN.md"
     ]
   }
 ]

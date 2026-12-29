@@ -12,11 +12,16 @@ def test_original_criteria_and_published_percentage_are_consistent():
     plan = json.loads(PLAN.read_bytes())
     rows = plan["original_criteria"]
     assert sorted(row["id"] for row in rows) == [f"{area}{i}" for area in "ABCDEFG" for i in range(1, 7)]
-    assert all(row["weight"] == 1 for row in rows)
+    assert all(row["weight"] == (0 if row["id"] == "A6" else 1) for row in rows)
+    assert plan["scope_revision"]["optional"] == ["A6"]
+    assert plan["scope_revision"]["applies_to"] == ["RC", "production"]
+    assert next(row for row in rows if row["id"] == "A6")["state"] == "optional_unverified"
     # Detect accidental edits to the agreed 42 definitions independently of their status.
     scope = [[row["id"], row["criterion"]] for row in sorted(rows, key=lambda row: row["id"])]
     digest = hashlib.sha256(json.dumps(scope, ensure_ascii=False).encode()).hexdigest()
     assert digest == "d4d7b7efd51226a16d70415cb88563f48c8d03d1895b76a05148cb5d35e1d1a0"
+    rows = [row for row in rows if row["weight"]]
+    required = Counter(row["id"][0] for row in rows)
     accepted = {row["id"] for row in rows if row["state"] == "verified"}
     assert all(row["evidence"] for row in rows if row["id"] in accepted)
     counts = Counter(key[0] for key in accepted)
@@ -24,7 +29,7 @@ def test_original_criteria_and_published_percentage_are_consistent():
         "verified": len(accepted),
         "total": len(rows),
         "percent": round(100 * len(accepted) / len(rows), 1),
-        "whole_macroareas_accepted": sum(total == 6 for total in counts.values()),
+        "whole_macroareas_accepted": sum(counts[group] == total for group, total in required.items()),
     }
     assert sorted(plan["remaining_original_criteria"]) == sorted(row["id"] for row in rows if row["id"] not in accepted)
     assert set(plan["accepted_this_cycle"]) <= accepted
@@ -33,9 +38,13 @@ def test_original_criteria_and_published_percentage_are_consistent():
 def test_pre_rc_public_summary_matches_evidence():
     plan = json.loads(PLAN.read_bytes())
     proof = json.loads((ROOT / plan["latest_proof"]).read_bytes())
-    assert proof["progress"] == plan["progress"]
-    assert proof["remaining"] == plan["remaining_original_criteria"]
-    assert sorted(proof["accepted"]) == sorted(plan["accepted_this_cycle"])
+    # The evidence and the original 42 definitions stay immutable across the scope change.
+    assert proof["progress"] == {"verified": 37, "total": 42, "percent": 88.1, "whole_macroareas_accepted": 4}
+    assert proof["progress"]["verified"] == plan["progress"]["verified"]
+    assert plan["progress"]["total"] == proof["progress"]["total"] - 1
+    assert proof["remaining"] == ["A6"] + plan["remaining_original_criteria"]
+    assert sorted(proof["accepted"]) == ["B6", "C6", "G5"]
+    assert plan["accepted_this_cycle"] == []
     assert proof["release_candidate"] is False
     for criterion in proof["accepted"]:
         records = proof["accepted"][criterion]
@@ -48,7 +57,7 @@ def test_pre_rc_public_summary_matches_evidence():
     percent = f'{plan["progress"]["percent"]:.1f}'
     for name in ("README.md", "README_IT.md", plan["latest_handoff"]):
         summary = (ROOT / name).read_text(encoding="utf-8")[:850]
-        assert f"{count}/42" in summary and f"{percent}%" in summary.replace(",", ".")
+        assert f"{count}/{plan['progress']['total']}" in summary and f"{percent}%" in summary.replace(",", ".")
 
 
 def test_december_target_evidence_has_independent_runs_and_recovered_audio():

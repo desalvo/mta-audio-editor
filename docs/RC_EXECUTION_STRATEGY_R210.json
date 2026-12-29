@@ -1,25 +1,20 @@
 {
   "schema": "mta-rc-delivery-plan-2",
-  "date": "2026-12-16",
+  "date": "2026-12-29",
   "release": "0.3.0-r210 PRE-RC",
-  "measure": "Equal-weight RC checklist revision precommercial-20261030; no legacy monetary migration. Not directly comparable to v1 and not full-product completion.",
+  "measure": "37 of 41 required criteria. A6 optional for RC and production by owner decision on 2026-12-29. No new test credit.",
   "progress": {
     "verified": 37,
-    "total": 42,
-    "percent": 88.1,
-    "whole_macroareas_accepted": 4
+    "total": 41,
+    "percent": 90.2,
+    "whole_macroareas_accepted": 5
   },
-  "accepted_this_cycle": [
-    "B6",
-    "C6",
-    "G5"
-  ],
-  "latest_handoff": "docs/RC_TARGETS_20261216_IT_EN.md",
+  "accepted_this_cycle": [],
+  "latest_handoff": "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
   "latest_proof": "docs/validation/r210/targets-20261216/result.json",
-  "code_resume_handoff": "docs/RC_TARGETS_20261216_IT_EN.md",
+  "code_resume_handoff": "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
   "code_resume_archive": null,
   "remaining_original_criteria": [
-    "A6",
     "F4",
     "F5",
     "F6",
@@ -66,9 +61,9 @@
     {
       "id": "A6",
       "criterion": "Actual Stripe and PayPal sandbox readback and lifecycle verification",
-      "state": "environment_blocked",
+      "state": "optional_unverified",
       "evidence": "tests/test_r210_real_provider_sandbox.py",
-      "weight": 1
+      "weight": 0
     },
     {
       "id": "B1",
@@ -328,8 +323,7 @@
   ],
   "critical_path": [
     "F4/F6 interpreter, backend and checkpoint rights",
-    "F5/G6 installed native and physical targets",
-    "A6 isolated payment providers"
+    "F5/G6 installed native and physical targets"
   ],
   "workstreams": [
     {
@@ -337,7 +331,8 @@
       "criteria": [
         "A6"
       ],
-      "next": "Run actual isolated Stripe/PayPal sandbox campaign when prerequisites are supplied. A4/A5 software accepted; do not recreate them."
+      "next": "Optional sandbox integration check. Payment support remains available. Activation is independent of release.",
+      "blocking": false
     },
     {
       "id": "rights",
@@ -364,7 +359,7 @@
     "No pre-release commercial history migration or fee reconstruction. Unexpected financial history blocks activation.",
     "New payments use immutable quote/target receipts. Uncertain dispatch never automatically repeats.",
     "Keep original NC usage, balances, periods and statements. No financial reset or automatic cleanup.",
-    "Report current v2 RC and retain v1 comparison; scope reductions are not original-scope implementation gains.",
+    "Preserve the 16 December test snapshot separately. The revised score changes scope only.",
     "Run affected checks; commit/push/tag/CI dispatch and real provider/server actions stay user-controlled."
   ],
   "delivery": "GitHub main. Test revisions and commands are recorded with their results. Keep stable unchanged.",
@@ -389,55 +384,6 @@
     "release_candidate": false,
     "commit_deferred": false,
     "new_remote_ci": true
-  },
-  "scope_revision": {
-    "id": "precommercial-20261030",
-    "authorized_by_user": true,
-    "changes": [
-      {
-        "id": "A4",
-        "v1_criterion": "Complete PayPal historical discovery, refunded initial captures, ambiguous payout and multicapture dispute allocation",
-        "v1_state": "implementation_pending",
-        "v2_criterion": "Canonical history for payments created by this release, refunded initial captures, exact multicapture attribution and unresolved ambiguous PayPal dispute/payout movements; no import of pre-release merchant history",
-        "v2_state": "implementation_pending",
-        "weight_unchanged": 1
-      },
-      {
-        "id": "A5",
-        "v1_criterion": "Complete legacy obligations, all terminal/uncertain checkout outcomes and subscription reversal repayment",
-        "v1_state": "implementation_pending",
-        "v2_criterion": "New checkout/refund/reversal lifecycle with immutable original quotes, terminal and uncertain response recovery and subscription repayment; no adoption of pre-release financial obligations",
-        "v2_state": "implementation_pending",
-        "weight_unchanged": 1
-      },
-      {
-        "id": "C3",
-        "v1_criterion": "Resolve every financial obligation before cutover",
-        "v1_state": "implementation_pending",
-        "v2_criterion": "Transactional absence of monetary checkout/refund/history and unknown financial schemas before pre-commercial activation; no legacy financial migration",
-        "v2_state": "verified",
-        "weight_unchanged": 1
-      },
-      {
-        "id": "C5",
-        "v1_criterion": "Enabled safe transition in both directions through actual administrator API",
-        "v1_state": "implementation_pending",
-        "v2_criterion": "Enabled local-authority administrator API activation and two-way mode changes before commercial checkout starts, with exact preview, drain, replay and forward crash recovery; post-checkout migration unsupported",
-        "v2_state": "verified",
-        "weight_unchanged": 1
-      },
-      {
-        "id": "D6",
-        "v1_criterion": "Account balances and periods across enabled administrative cutover",
-        "v1_state": "implementation_pending",
-        "v2_criterion": "Preserve balances, periods and measured non-commercial statements across pre-commercial administrator activation and recovery",
-        "v2_state": "verified",
-        "weight_unchanged": 1
-      }
-    ],
-    "legacy_migration_required": false,
-    "post_checkout_regime_migration_supported": false,
-    "comparison": "docs/validation/r210/precommercial-model/scope-comparison.json"
   },
   "acceleration_20261101": {
     "plan": "docs/RC_ACCELERATION_20261101_R210.md",
@@ -591,5 +537,67 @@
       "browser_prerequisite_skips": 20
     },
     "parent_code_archive_sha256": "a6f9809c8a53c23196e5ee6255d919e7b39771d73f8d015fe00758162ef7f651"
+  },
+  "previous_scope_revision": {
+    "id": "precommercial-20261030",
+    "authorized_by_user": true,
+    "changes": [
+      {
+        "id": "A4",
+        "v1_criterion": "Complete PayPal historical discovery, refunded initial captures, ambiguous payout and multicapture dispute allocation",
+        "v1_state": "implementation_pending",
+        "v2_criterion": "Canonical history for payments created by this release, refunded initial captures, exact multicapture attribution and unresolved ambiguous PayPal dispute/payout movements; no import of pre-release merchant history",
+        "v2_state": "implementation_pending",
+        "weight_unchanged": 1
+      },
+      {
+        "id": "A5",
+        "v1_criterion": "Complete legacy obligations, all terminal/uncertain checkout outcomes and subscription reversal repayment",
+        "v1_state": "implementation_pending",
+        "v2_criterion": "New checkout/refund/reversal lifecycle with immutable original quotes, terminal and uncertain response recovery and subscription repayment; no adoption of pre-release financial obligations",
+        "v2_state": "implementation_pending",
+        "weight_unchanged": 1
+      },
+      {
+        "id": "C3",
+        "v1_criterion": "Resolve every financial obligation before cutover",
+        "v1_state": "implementation_pending",
+        "v2_criterion": "Transactional absence of monetary checkout/refund/history and unknown financial schemas before pre-commercial activation; no legacy financial migration",
+        "v2_state": "verified",
+        "weight_unchanged": 1
+      },
+      {
+        "id": "C5",
+        "v1_criterion": "Enabled safe transition in both directions through actual administrator API",
+        "v1_state": "implementation_pending",
+        "v2_criterion": "Enabled local-authority administrator API activation and two-way mode changes before commercial checkout starts, with exact preview, drain, replay and forward crash recovery; post-checkout migration unsupported",
+        "v2_state": "verified",
+        "weight_unchanged": 1
+      },
+      {
+        "id": "D6",
+        "v1_criterion": "Account balances and periods across enabled administrative cutover",
+        "v1_state": "implementation_pending",
+        "v2_criterion": "Preserve balances, periods and measured non-commercial statements across pre-commercial administrator activation and recovery",
+        "v2_state": "verified",
+        "weight_unchanged": 1
+      }
+    ],
+    "legacy_migration_required": false,
+    "post_checkout_regime_migration_supported": false,
+    "comparison": "docs/validation/r210/precommercial-model/scope-comparison.json"
+  },
+  "scope_revision": {
+    "id": "optional-sandbox-20261229",
+    "authorized_by_user": true,
+    "optional": [
+      "A6"
+    ],
+    "applies_to": [
+      "RC",
+      "production"
+    ],
+    "previous": "precommercial-20261030",
+    "pillow": "Only CVE-2026-137940 on Pillow 13.0.0 without a fix reported by the current audit"
   }
 }

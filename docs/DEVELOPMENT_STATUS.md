@@ -1,3 +1,9 @@
+# 29 December 2026 · [MTA-28/29 · RC and production](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+A6 is optional for RC and production. Risk accepted only for unfixed CVE-2026-137940 on Pillow 13.0.0. Strict audit checked against live package data. 76 focused tests passed. Solo sections in progress.
+
+37/41 (90,2%) per modifica del perimetro. I quattro criteri aperti sono F4, F5, F6, G6. A6 resta disponibile ma facoltativo. Provato pip-audit 2.10.1 su Pillow 13.0.0 con riscontro reale. Conservati il risultato storico del 16 dicembre e il blocco in presenza di una correzione, altri problemi o errori. Nessun cambio di regime.
+
 # 29 December 2026 · MTA 0.3.0-r210 · PRE-RC
 
 [Source / Sorgenti 3e1dd90](https://github.com/desalvo/mta-audio-editor/commit/3e1dd9092e9e2838e036160feb5d8aa80ac79073) · [Roadmap](MTA_ROADMAP_IT_EN.md) · [Artist comparison / Confronto artisti](ARRANGER_ARTISTS_IT_EN.md#comparison) · [Checklist](RC_TARGETS_20261216_IT_EN.md)

@@ -1,6 +1,6 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline 3e1dd90** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC](RC_TARGETS_20261216_IT_EN.md)
+**2026-12-29 · main · baseline 6cc18f4** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 37/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
@@ -20,7 +20,7 @@ Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività 
 
 ## Still open / Restano aperti
 
-- MTA-01/02 · A6, F4, F5, F6, G6 and exact-commit CI. No release without separate authorization.
+- MTA-01/02 · F4, F5, F6, G6 and exact-commit CI. No release without separate authorization.
 - MTA-04/07 · Physical ROCm, neural singing, Flash and XL listening tests. The earlier Flash integration used a simulated model and real API option validation.
 - MTA-08 · [Pillow audit on 4d7abca](https://github.com/desalvo/mta-audio-editor/actions/runs/52534119863/job/162535004536). Keep the security check active.
 - Verify voices using authorized reference audio. Never store personal voice data in Git or the handoff. / Usare solo riferimenti autorizzati. Escludere dati vocali personali da Git e dall’handoff.
@@ -67,3 +67,11 @@ Percorso verificato su account web non amministratore in un server di prova, int
 - **MTA-25** · [Results and reproduction steps](ARRANGER_ARTISTS_IT_EN.md#comparison). With the same synthetic guide in Pop, the 210 choices produced 154 different 24 s previews. Chromium verified Toto with the current style and with Arena Rock. The lead stayed fixed. No artist recording was used.
 - **MTA-25** · [Risultati e istruzioni](ARRANGER_ARTISTS_IT_EN.md#comparison). A parità di guida sintetica in Pop i 210 riferimenti hanno prodotto 154 anteprime diverse. Provati i Toto mantenendo lo stile e adottando Arena Rock. Melodia invariata. Nessuna registrazione di artisti.
 - **MTA-01/02/08** · [RC evidence](RC_TARGETS_20261216_IT_EN.md) unchanged at 37/42. The [Python audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52548132901/job/162583313693) failed on 3e1dd90. Review CI on the follow-up commit. La verifica del riepilogo nei README lascia invariati i criteri e il punteggio. Il rilascio resta bloccato.
+
+## 29 December 2026 · Solo sections and release scope / Assoli e requisiti di rilascio
+
+- **MTA-26** · Instrument solos with optional dedicated guide, original generator, per-section chords and MIDI tracks. Assoli con guida facoltativa, generatore originale, accordi per sezione e tracce MIDI.
+- **MTA-27** · Keep the selected artist across global and local styles. Verificare lo stesso artista in Ballad e Arena Rock.
+- **MTA-28** · A6 sandbox testing is optional for RC and production. Keep the payment integrations and account controls. A6 facoltativo per RC e produzione. Mantenere i controlli sui pagamenti.
+- **MTA-29** · Conditional risk acceptance for the unpatched Pillow advisory only. Rivalutare a ogni audit e bloccare nuovamente quando è disponibile una correzione.
+- **MTA-30** · IT/EN manuals, project and standalone tests, CI and handoff. Manuali IT/EN, collaudo nel progetto e in modalità autonoma, CI e ripresa.
