@@ -2,6 +2,24 @@
 
 29 December 2026 · PRE-RC · [a7f8026](https://github.com/desalvo/mta-audio-editor/commit/a7f80269c355e0883cc1a977f4b64c33e877cf0e) plus the changes in this checkpoint.
 
+## MTA-42 · PortAudio and VST3 / Audio desktop
+
+[Measurements / Misure](native-audio.json) · [Source / Sorgenti](https://github.com/desalvo/mta-audio-editor/commit/c734c4b49bbe6b5c48a70eea8b129ca855bffec4) · [Package identity / Identità RPM](dnf-52602128723.json)
+
+**IT** · La verifica della versione nell’app desktop bloccava la selezione delle periferiche prima dell’apertura del flusso. Confrontate le due librerie, risultano invariate le interfacce usate da MTA per il callback, le interrogazioni dei dispositivi e ASIO. Provati il flusso C++ da 4.096 frame, pausa e riposizionamento. Le prove con strumento ed effetto VST3 hanno esercitato sintesi, rendering, parametri, sessioni server e desktop. Nessun plugin incluso nei pacchetti.
+
+**EN** · Run the following on an isolated Linux test machine with native requirements, CMake, a C++20 compiler and PortAudio. The explicit local ALSA configuration keeps the test off physical outputs. Keep ASIO, real capture and physical playback pending. The 62 focused regression tests include the native audio test suite. The two plugin runs use independently installed plugins and a virtual transport.
+
+```bash
+(
+  set -eu
+  conf=$(mktemp)
+  trap 'rm -f "$conf"' EXIT
+  printf '%s\n' 'pcm.!default { type null hint { show on description "MTA virtual default" } }' > "$conf"
+  ALSA_CONFIG_PATH="$conf" MTA_TEST_PORTAUDIO_NULL=1 python -m pytest -q tests/test_r210_native_device_io.py
+)
+```
+
 ## MTA-39–41 · Rerun / Riproduzione
 
 [EL9 and EL10 digests](dnf-52602128723.json) · [Publication](https://github.com/desalvo/mta-audio-editor/actions/runs/52604133985) · [Independent worker](basic-pitch-https.json) · [Installed packages](native-83e712e.json)

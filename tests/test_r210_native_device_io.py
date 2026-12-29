@@ -151,3 +151,19 @@ def test_capture_cleanup_resets_owner_after_driver_failure(monkeypatch):
     monkeypatch.setattr(native_capture,'_EXTERNAL',Broken())
     with pytest.raises(RuntimeError,match='disconnected'):native_capture.stop()
     assert native_capture._EXTERNAL is None
+
+
+def test_packaged_sounddevice_version_is_supported(monkeypatch):
+    from pathlib import Path
+    from types import SimpleNamespace
+    import sys
+
+    requirements = (Path(__file__).resolve().parents[1] / 'requirements-native.txt').read_text()
+    version, = [line.split('==', 1)[1] for line in requirements.splitlines() if line.startswith('sounddevice==')]
+    for release in (version, '0.5.5'):
+        package = SimpleNamespace(__version__=release)
+        monkeypatch.setitem(sys.modules, 'sounddevice', package)
+        assert io.sounddevice() is package
+    monkeypatch.setitem(sys.modules, 'sounddevice', SimpleNamespace(__version__='0.5.99'))
+    with pytest.raises(RuntimeError, match='sounddevice'):
+        io.sounddevice()

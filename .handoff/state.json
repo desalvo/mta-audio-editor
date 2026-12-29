@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "a7f80269c355e0883cc1a977f4b64c33e877cf0e",
+  "baseline_source_commit": "c734c4b49bbe6b5c48a70eea8b129ca855bffec4",
   "status": "active",
   "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "Verified signed Early EL9/EL10 server r52602128723 on a7f8026. Hardened private model admission and result checks, exercised real Basic Pitch HTTPS replay and added single-commit installer verification. No new publication or server changes.",
+  "summary": "Restored native PortAudio compatibility with packaged sounddevice 0.5.6, retained 0.5.5 and added Linux virtual callback checks. Verified both signed RPM downloads and exercised their VST3 hosts with a real effect and instrument. No publication or deployment.",
   "progress_percent": 92.7,
   "progress_basis": "38/41 required criteria, 5/7 areas. F6 accepted for the inspected private installation. A6 optional.",
-  "ci_status": "a7f8026 passed server validation, signed publication, VST3 SDK, audit and quality (9,350 passed, 130 skipped, coverage 78.27%). Inspect full CI on the latest push. Historical F5 results from 83e712e cover five of seven installers only.",
+  "ci_status": "c734c4b passed all eight server jobs, CodeQL, SDK, dependency and SAST checks. Pillow 13.0.0 accepted only while no fix is listed. Inspect the new full CI and the seven installed F5 targets on the final push. Signed Early remains r52602128723.a1.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -49,7 +49,12 @@
     "app/rc_profile.py",
     "app/studio_asset_registry.py",
     "app/ai_remote_client.py",
-    "tests/test_r210_reviewed_checkpoint.py"
+    "tests/test_r210_reviewed_checkpoint.py",
+    "docs/validation/r210/rc-music/native-audio.json",
+    "tests/test_r210_native_device_io.py",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52610260497",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52610260477",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52610260505"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -67,7 +72,8 @@
     "scripts/server_packages/README.md",
     "docs/validation/r210/rc-music/dnf-52602128723.json",
     "docs/validation/r210/rc-music/native-83e712e.json",
-    "docs/validation/r210/rc-music/basic-pitch-https.json"
+    "docs/validation/r210/rc-music/basic-pitch-https.json",
+    "docs/validation/r210/rc-music/native-audio.json"
   ],
   "library_backup_filename": "MTA-Audio-Editor-HANDOFF-GitHub.md"
 }

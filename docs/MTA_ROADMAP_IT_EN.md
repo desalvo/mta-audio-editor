@@ -1,10 +1,18 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline a7f8026** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-29 · main · baseline c734c4b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-42 · Audio desktop / Desktop audio · 29 December 2026
+
+[Audio tests / Prove audio](validation/r210/rc-music/native-audio.json) · [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260497) · [Server](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260477) · [Audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260505/job/162798563239)
+
+**IT** · Il desktop rifiutava la versione 0.5.6 di sounddevice inclusa nell’installer. Il controllo ora ammette 0.5.5 e 0.5.6. Il motore C++ ha completato tre cicli per versione a 48 kHz con PortAudio e ALSA virtuale. La CI Linux verifica il flusso su x64 e ARM64. Il server Early resta alla build firmata `r52602128723.a1`.
+
+**EN** · The Linux lab loaded CHOW Tape Model and Surge XT using the VST3 hosts extracted from the two verified server RPMs. The EL9 host suite passed 68 tests and the EL10 host suite passed 44. Each skipped the native plugin window. Both ran on Debian. Results overlap and cover different selections. G6 still needs physical targets.
 
 ## MTA-39–41 · 29 December 2026 · PRE-RC · 38/41 (92.7%)
 

@@ -1,6 +1,6 @@
 """Explicit PortAudio/ASIO output; PortAudio invokes a compiled C++ callback.
 
-The sounddevice library-author API (_StreamBase) is pinned to 0.5.5. Its raw
+The sounddevice _StreamBase API was checked on 0.5.5 and 0.5.6. Its raw
 callback and userdata are native pointers, never Python functions. No ASIO SDK
 or driver is downloaded by this module.
 """
@@ -59,7 +59,7 @@ def sounddevice():
         if any(list((__import__('pathlib').Path(folder)/'portaudio-binaries').glob('*-asio.dll')) for folder in folders):
             os.environ.setdefault('SD_ENABLE_ASIO','1')
     import sounddevice as sd
-    if sd.__version__!='0.5.5':raise RuntimeError('Native device backend requires sounddevice 0.5.5')
+    if sd.__version__ not in ('0.5.5','0.5.6'):raise RuntimeError('Native device backend requires sounddevice 0.5.5 or 0.5.6')
     return sd
 
 

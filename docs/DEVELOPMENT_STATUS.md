@@ -1,3 +1,11 @@
+# MTA-42 · Audio desktop / Desktop audio · 29 December 2026
+
+[Audio tests / Prove audio](validation/r210/rc-music/native-audio.json) · [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260497) · [Server](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260477) · [Audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260505/job/162798563239)
+
+**IT** · Il desktop rifiutava la versione 0.5.6 di sounddevice inclusa nell’installer. Il controllo ora ammette 0.5.5 e 0.5.6. Il motore C++ ha completato tre cicli per versione a 48 kHz con PortAudio e ALSA virtuale. La CI Linux verifica il flusso su x64 e ARM64. Il server Early resta alla build firmata `r52602128723.a1`.
+
+**EN** · The Linux lab loaded CHOW Tape Model and Surge XT using the VST3 hosts extracted from the two verified server RPMs. The EL9 host suite passed 68 tests and the EL10 host suite passed 44. Each skipped the native plugin window. Both ran on Debian. Results overlap and cover different selections. G6 still needs physical targets.
+
 # MTA-39–41 · 29 December 2026 · PRE-RC · 38/41 (92.7%)
 
 [Signed Early indexes](https://github.com/desalvo/mta-audio-editor/actions/runs/52604133985) · [Server validation](https://github.com/desalvo/mta-audio-editor/actions/runs/52602128723) · [Quality](https://github.com/desalvo/mta-audio-editor/actions/runs/52602129048/job/162770768853) · [Evidence / Prove](validation/r210/rc-music/README.md)

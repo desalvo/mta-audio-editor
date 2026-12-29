@@ -187,7 +187,7 @@
     "app/native_ai_account.py": "sha256:2883d422e7098469f7a9464d5652f26a7600288dfe29f448165e4cfc2fe60f63",
     "app/native_ai_routing.py": "sha256:057d4ddad0af00f205414c4609d707bb348e4baaad2dbe4d9ac4e2412f1cbb0d",
     "app/native_capture.py": "sha256:b07c3a0311fc9146ba795d7066d8a8b86ddb018c7296affbeb314be8ea05dc72",
-    "app/native_device_io.py": "sha256:ff53d69372d2eac53edfd49a52adab34c3fd475dfa7d761149e7d056450540ba",
+    "app/native_device_io.py": "sha256:36ff22aaa1da301430f2c583c1099cd9f0262d6c7ce2f251b3cc9929de33395a",
     "app/native_dsp.py": "sha256:de96e9e6a81b9af61e83d10eb666e382235ea646b0e85bf5abaa60a11178d1ae",
     "app/native_midi.py": "sha256:250b4fd5d76c4947520ed787343d69dd0574ba939f7e0be28fb560ce047166e2",
     "app/native_transport.py": "sha256:5afb6d300825eb62aa949e8ee7cf79e8fddb1c6e7ae351a6eac6f8c50e5e95bb",

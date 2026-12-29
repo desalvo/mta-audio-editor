@@ -975,6 +975,15 @@ jobs:
           # Dependencies on this Ubuntu runner come from apt, not the RPM database.
           sudo rpm -ivh --nodeps dist-installer/*.rpm
           python .github/rc/native_nc.py --installer dist-installer/*.rpm --exe "/opt/mta-audio-editor/MTA Audio Editor"
+      - name: Exercise the packaged sounddevice version with the C++ callback
+        env:
+          MTA_TEST_PORTAUDIO_NULL: '1'
+        run: |
+          set -euo pipefail
+          python -m pip install pytest==9.2.0
+          export ALSA_CONFIG_PATH="$RUNNER_TEMP/mta-asound.conf"
+          printf '%s\n' 'pcm.!default { type null hint { show on description "MTA virtual default" } }' > "$ALSA_CONFIG_PATH"
+          python -m pytest -q tests/test_r210_native_device_io.py
       - uses: actions/upload-artifact@v7
         with:
           name: native-linux-${{ matrix.arch }}
