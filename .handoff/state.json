@@ -2,21 +2,25 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "6d20f903e6c245819ca0bd35e6ab10fcdaddb50c",
+  "baseline_source_commit": "39604109e9e0bcbabd53b57f2a118dd2fdff996e",
   "status": "active",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-29",
   "last_agent": "ChatGPT",
-  "summary": "0.3.0-r210 PRE-RC; 37 of 42 criteria on 16 December.",
+  "summary": "MTA Vocal Studio preview with IT/EN guide voices, editable MIDI arrangements, six choir modes, 24 s auditions, guarded restyling and optional ACE-Step XL profiles.",
   "progress_percent": 88.1,
   "progress_basis": "37/42 equally weighted RC criteria; 4/7 areas; not a new verification.",
-  "ci_status": "Not re-run by protocol-only migration; inspect exact source and current run(s).",
+  "ci_status": "Baseline CI run 50295502871 failed the root Markdown allowlist, corrected for the four UAHP files. Check full CI on the containing commit before claiming success.",
   "evidence": [
-    "https://github.com/desalvo/mta-audio-editor/commit/6d20f903e6c245819ca0bd35e6ab10fcdaddb50c"
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/50295502871",
+    "tests/test_vocal_studio.py",
+    "tests/vocal_arranger.cjs",
+    "docs/VOCAL_STUDIO_IT_EN.md"
   ],
   "detail_paths": [
     "docs/RC_TARGETS_20261216_IT_EN.md",
     "docs/DEVELOPMENT_STATUS.md",
-    "docs/RC_EXECUTION_STRATEGY_R210.json"
+    "docs/RC_EXECUTION_STRATEGY_R210.json",
+    "docs/VOCAL_STUDIO_IT_EN.md"
   ],
   "library_backup_filename": "MTA-Audio-Editor-HANDOFF-GitHub.md"
 }

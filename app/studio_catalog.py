@@ -40,11 +40,15 @@ def python_for(kind):
         from .studio_asset_registry import catalog as managed
         return sys.executable if any(a.get('kind')=='transkun' and a.get('admitted') for a in managed()) else None
     if kind=='vocal-synthesis':
-        from .vocal_banks import status
-        from .studio_asset_registry import catalog as managed
-        has_neural=any(v.get('admitted') and v.get('kind')=='diffsinger' for v in managed())
-        if not has_neural and not any(v['installed'] for v in status()) and not os.getenv('MTA_DIFFSINGER_ROOT'):return None
-        return sys.executable if not getattr(sys,'frozen',False) else os.getenv('MTA_AI_DEFAULT_PYTHON')
+        if os.getenv('MTA_NEURAL_SINGER_EXECUTABLE') and not os.getenv('MTA_DIFFSINGER_ROOT'):
+            # Reject ambiguous legacy configurations with an unreviewed runner.
+            from .vocal_banks import status
+            from .studio_asset_registry import catalog
+            if not any(v['installed'] for v in status()) and not any(
+                    a.get('admitted') and a.get('kind')=='diffsinger' for a in catalog()):return None
+        # MTA guide voices have no optional checkpoint or voicebank.
+        if not getattr(sys,'frozen',False):return sys.executable
+        return os.getenv('MTA_AI_WORKER_VOCAL_SYNTHESIS_PYTHON') or os.getenv('MTA_AI_DEFAULT_PYTHON')
     if kind=='vocal-harmony':
         if not getattr(sys,'frozen',False):return sys.executable
         configured=os.getenv('MTA_AI_WORKER_VOCAL_HARMONY_PYTHON') or os.getenv('MTA_AI_DEFAULT_PYTHON')
@@ -80,7 +84,7 @@ def capabilities():
     except (OSError,ValueError) as exc:error=str(exc)
     from .vocal_banks import status as voice_status
     from .studio_asset_registry import catalog as asset_catalog
-    return {'managed_assets':asset_catalog(),'voicebanks':voice_status(),'protocol':'mta-music-1','transcriber':os.getenv('MTA_STUDIO_TRANSCRIBER','basic-pitch'),'models':[
+    return {'guide_languages':['it','en'],'guide_voices':['alba','bruno'],'managed_assets':asset_catalog(),'voicebanks':voice_status(),'protocol':'mta-music-1','transcriber':os.getenv('MTA_STUDIO_TRANSCRIBER','basic-pitch'),'models':[
         {'id':'mr-mt3','kind':'audio-to-midi','version':'b8a3807e',
          'experimental':True,'display_name':'MR-MT3 (experimental)', 'available':available('audio-to-midi-mr-mt3'),
          'installed':bool(os.getenv('MTA_STUDIO_MRMT3_RUNTIME') and (Path(os.environ['MTA_STUDIO_MRMT3_RUNTIME'])/'mta-runtime.json').is_file()),

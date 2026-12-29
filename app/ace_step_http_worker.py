@@ -245,6 +245,18 @@ def run(plan_path: Path, output: Path) -> None:
         _ACTIVE_TASK_ID = None
 
 
+def dit_fields():
+    """Only operator-selected ACE-Step 1.5 cover models, never arbitrary client paths."""
+    name = os.environ.get('MTA_ACE_STEP_DIT', '').strip()
+    if not name:
+        return {}
+    steps = {'acestep-v15-turbo': 8, 'acestep-v15-xl-turbo': 8,
+             'acestep-v15-sft': 50, 'acestep-v15-xl-sft': 50}
+    if name not in steps:
+        raise ValueError('Unsupported MTA ACE-Step cover profile')
+    return {'model': name, 'inference_steps': str(steps[name])}
+
+
 def _run(plan_path: Path, output: Path) -> None:
     global _ACTIVE_TASK_ID
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
@@ -265,6 +277,7 @@ def _run(plan_path: Path, output: Path) -> None:
         raise ValueError('empty arranger prompt')
     fields = {'prompt': prompt, 'task_type': 'cover', 'audio_format': 'wav',
               'audio_cover_strength': str(1.0 - max(0, min(100, int(plan.get('strength', 60)))) / 100)}
+    fields.update(dit_fields())
     _progress('uploading', 'Uploading source audio to ACE-Step')
     body, content_type = _multipart(fields, source.read_bytes())
     base = endpoint_base()

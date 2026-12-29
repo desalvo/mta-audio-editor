@@ -17,6 +17,12 @@ InputSource = Literal['master', 'track']
 
 
 PRESETS = {
+    'funky': {'en': 'Funky', 'it': 'Funky', 'prompt': 'Tight syncopated bass, muted rhythm guitar, clavinet and crisp live drums'},
+    'house': {'en': 'House', 'it': 'House', 'prompt': 'Steady kick, offbeat hats, warm bass and syncopated piano stabs'},
+    'blues': {'en': 'Blues', 'it': 'Blues', 'prompt': 'Shuffled rhythm section, blues guitar responses and a rolling piano'},
+    'motown': {'en': 'Motown', 'it': 'Motown', 'prompt': 'Vintage soul rhythm section, melodic electric bass, tambourine and brass responses'},
+    'soul': {'en': 'Soul', 'it': 'Soul', 'prompt': 'Warm electric piano, laid-back bass, organ and expressive soul drums'},
+    'lounge': {'en': 'Lounge', 'it': 'Lounge', 'prompt': 'Soft percussion, airy electric piano, acoustic bass and nylon guitar'},
     'jazz-swing': {'en': 'Jazz / Swing', 'it': 'Jazz / Swing', 'prompt': 'Piano trio, walking double bass and swinging acoustic drums'},
     'orchestral': {'en': 'Orchestral', 'it': 'Orchestrale', 'prompt': 'Symphonic strings, woodwinds, brass and cinematic percussion'},
     'synthwave': {'en': '1980s Synthwave', 'it': 'Synthwave anni 80', 'prompt': 'Analog synthesizers, gated snare and retro electronic bass'},

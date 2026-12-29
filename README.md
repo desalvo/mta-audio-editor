@@ -1,5 +1,7 @@
 # MTA Audio Editor 0.3.0-r210 · PRE-RC
 
+**29 December 2026** · [MTA Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md) in the MIDI menu and standalone. Try a 24-second style preview before adding or updating an arrangement.
+
 **16 December 2026 · 37/42 checks passed (88.1%).** The [acceptance report](docs/RC_TARGETS_20261216_IT_EN.md) covers worker loss, network partition, concurrent regime changes and persistent deployment on Docker, Podman and Kubernetes. The [checklist](docs/RC_EXECUTION_STRATEGY_R210.json) lists five open criteria.
 
 Read-only containers now keep the shared audio store under `/data/projects/.shared-media` on the persistent volume. Preserve any custom `MTA_SHARED_MEDIA_DIR` mount during upgrades.

@@ -1,3 +1,9 @@
+# 29 dicembre 2026 · [MTA Vocal Studio](VOCAL_STUDIO_IT_EN.md)
+
+Sintesi guida IT/EN, melodia vocale o strumentale, otto stili, sei modalità di coro, anteprima locale di 24 secondi e versioni MIDI. Verifiche locali mirate con Chromium e loopback escluso dal proxy, 384 test superati e uno omesso per banco CC0 assente. Prova fisica ROCm e valutazione dei modelli XL ancora aperte.
+
+Bilingual guide synthesis, vocal or instrumental input, eight styles, six choir modes, 24-second preview and editable MIDI versions. Local targeted tests with Chromium and proxy bypass for loopback passed 384 checks and skipped one optional voicebank. Physical ROCm and XL model evaluation are pending. The historical PRE-RC score is unchanged.
+
 # 15 dicembre 2026 — progetti recenti e verifica del sito dei pacchetti
 
 Apri recenti e Apri file usano la stessa procedura nativa. Con modifiche

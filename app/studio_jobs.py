@@ -44,6 +44,8 @@ class StudioRequest(BaseModel):
     mode:Literal['fast','accurate','maximum']='fast'
     transcriber:Literal['default','basic-pitch','yourmt3','mr-mt3','transkun']='default'
     specialist_asset:str=Field(default='',pattern=r'^$|^[a-z][a-z0-9-]{0,63}$')
+    vocal_pitches:list[int]=Field(default_factory=list,max_length=10000)
+    vocal_revision:str=Field(default='',pattern=r'^$|^[0-9a-f]{64}$')
     auto_import:bool=True
     retry_of:str|None=Field(default=None,pattern=r'^[a-f0-9]{32}$')
 
@@ -123,6 +125,16 @@ def midi_region(track,start,end):
     return notes
 
 
+def vocal_notes(track,body):
+    notes=midi_region(track,body.start_ms,body.end_ms)
+    if body.vocal_pitches:
+        notes.sort(key=lambda n:(n.start_ms,n.pitch))
+        if len(notes)!=len(body.vocal_pitches) or any(not 16<=p<=111 for p in body.vocal_pitches):
+            raise ValueError('Invalid guide pitch edits')
+        notes=[n.model_copy(update={'pitch':p}) for n,p in zip(notes,body.vocal_pitches)]
+    return notes
+
+
 def executor(pid,payload,job_id,publish):
     request=StudioRequest.model_validate(payload['request']);owner=payload['actor_user_id']
     def run(progress,stop):
@@ -156,7 +168,7 @@ def executor(pid,payload,job_id,publish):
                         result=parse_result(cache.read_bytes())
                     elif request.operation in ('vocal-harmony','vocal-synthesis'):
                         from .studio_score import Score
-                        notes=midi_region(track,request.start_ms,request.end_ms)
+                        notes=vocal_notes(track,request)
                         score=Score(music=MusicResult(parts=[MusicPart(id='melody',name=track.name,notes=notes)]),
                             chords=[c.model_copy(update={'time_ms':max(0,c.time_ms-request.start_ms),
                              'end_ms':max(0,c.end_ms-request.start_ms) if c.end_ms is not None else None})
@@ -293,12 +305,28 @@ def register_routes(app,project_for_actor,actor,publish):
             except (RemoteAIError,ValueError) as exc:raise HTTPException(503,str(exc)) from exc
         return capabilities()
 
+    @app.get('/api/projects/{pid}/ai-studio/vocal-score')
+    def vocal_score(pid:str,track_id:str,start_ms:int,end_ms:int,request:Request):
+        project=project_for_actor(request,pid)
+        track=next((t for t in project.tracks if t.kind=='midi' and t.id==track_id),None)
+        if not track or not 0<=start_ms<end_ms<=86400000 or end_ms-start_ms>600000:
+            raise HTTPException(422,'Select a MIDI track and up to ten minutes')
+        stamp=revision(project)
+        notes=sorted(midi_region(track,start_ms,end_ms),key=lambda n:(n.start_ms,n.pitch))
+        if not 1<=len(notes)<=10000:raise HTTPException(422,'Select 1–10000 notes')
+        return {'notes':notes,'revision':stamp}
+
     @app.post('/api/projects/{pid}/ai-studio/jobs')
     def start(pid:str,body:StudioRequest,request:Request):
         project=project_for_actor(request,pid);user=actor(request)
         from .project_kinds import require_kind
         require_kind(project, "midi")
         if body.operation == "vocal-synthesis":require_kind(project, "audio")
+        if body.vocal_pitches or body.vocal_revision:
+            if body.operation!='vocal-synthesis' or len(body.track_ids)!=1 or not body.vocal_pitches:
+                raise HTTPException(422,'Select one singer for pitch editing')
+            if body.vocal_revision!=revision(project):
+                raise HTTPException(409,'Project changed. Reload the vocal score.')
         if body.end_ms<=body.start_ms or body.end_ms-body.start_ms>600000:raise HTTPException(422,'Select a region of 1 ms to 10 minutes')
         if len(set(body.track_ids))!=len(body.track_ids):raise HTTPException(422,'Duplicate source tracks')
         tracks=[next((t for t in project.tracks if t.id==tid),None) for tid in body.track_ids]
@@ -344,16 +372,22 @@ def register_routes(app,project_for_actor,actor,publish):
                         else:
                             from .diffsinger_bridge import safe_file
                             safe_file(os.environ.get('MTA_NEURAL_SINGER_CHECKPOINT',''),os.environ.get('MTA_NEURAL_SINGER_SHA256',''))
-                    else:
+                    elif cfg.backend=='oddvoices':
                         for voice in (cfg.voice_banks or [cfg.voicebank]):bank(voice)
                 if len(project.tracks)+len(tracks)*2>64:raise ValueError('Audio plus editable MIDI would exceed the 64-track project limit')
                 expected_bytes=0
                 for track in tracks:
-                    notes=sorted(midi_region(track,body.start_ms,body.end_ms),key=lambda n:n.start_ms)
+                    notes=sorted(vocal_notes(track,body),key=lambda n:n.start_ms)
+                    if cfg.backend=='mta-guide':
+                        from .guide_singer import pronounce
+                        if cfg.voice_syllables:raise ValueError('Use singer_lyrics for per-track guide lyrics')
+                        # Optional eSpeak lives in the worker, potentially on another host.
+                        if cfg.pronunciation=='native':
+                            list(pronounce(body.singer_lyrics.get(track.id,cfg.syllables),cfg.language))
                     if not notes:raise ValueError('Selected region contains empty vocal parts')
                     if any(n.duration_ms>30000 or not 16<=n.pitch<=111 for n in notes):raise ValueError('Singing requires pitches 16–111 and notes up to 30 seconds; split longer notes')
                     if any(b.start_ms<a.start_ms+a.duration_ms-.01 for a,b in zip(notes,notes[1:])):raise ValueError('Split polyphonic MIDI into monophonic singer parts')
-                    if cfg.language!='vocalise' and not (cfg.lyric_text or body.singer_texts) and len(body.singer_lyrics.get(track.id,cfg.syllables))!=len(notes):raise ValueError('Assign one English syllable per note in each selected part')
+                    if cfg.language!='vocalise' and not (cfg.lyric_text or body.singer_texts) and len(body.singer_lyrics.get(track.id,cfg.syllables))!=len(notes):raise ValueError('Assign one syllable per note in each selected part')
                     expected_bytes+=int((max(n.start_ms+n.duration_ms for n in notes)+300)*48)*3+44
                 if expected_bytes>queue.artifact_limit_mib()*1024*1024:
                     raise ValueError('Vocal audio exceeds the configured artifact budget; reduce the region/parts or ask the administrator to raise the maximum artifact size')
@@ -452,6 +486,16 @@ def register_routes(app,project_for_actor,actor,publish):
             from .storage import _atomic_json_write
             _atomic_json_write(folder(job_id)/'publication.json',{'imported':True,'reason':'Musical results saved in the project','created_at':time.time()})
             return published
+
+    @app.get('/api/projects/{pid}/ai-studio/jobs/{job_id}/vocal.wav')
+    def vocal_preview(pid:str,job_id:str,request:Request):
+        authorized(pid,job_id,request)
+        from fastapi.responses import Response
+        if not result_file(job_id).is_file() or not (folder(job_id)/'audio.json').is_file():
+            raise HTTPException(404,'No vocal result')
+        audio=load_audio(job_id)
+        if len(audio)!=1:raise HTTPException(422,'Use the multitrack archive')
+        return Response(next(iter(audio.values())),media_type='audio/wav',headers={'Cache-Control':'private, no-store'})
 
     @app.get('/api/projects/{pid}/ai-studio/jobs/{job_id}/artifacts.zip')
     def download_artifacts(pid:str,job_id:str,request:Request):

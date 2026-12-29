@@ -177,6 +177,7 @@ def selected(kind,plan):
         if kind.endswith('-mr-mt3') or (kind=='audio-to-midi' and os.getenv('MTA_STUDIO_TRANSCRIBER')=='mr-mt3'):return 'mr-mt3-assets'
         return 'yourmt3' if kind.endswith('-yourmt3') or (kind=='audio-to-midi' and os.getenv('MTA_STUDIO_TRANSCRIBER')=='yourmt3') else 'basic-pitch'
     if kind=='vocal-synthesis':
+        if plan.get('settings',{}).get('backend')=='mta-guide':return 'mta-analysis'
         if plan.get('settings',{}).get('backend','oddvoices')=='neural-external':
             from .ai_adapter_identity import deny_opaque_executor
             deny_opaque_executor()

@@ -139,7 +139,23 @@ def register_routes(app,project_for_actor,mutation,quota):
             return publish_music(project_for_actor(request,pid),publication,expected,result)
         return await run_in_threadpool(commit,pid,request)
 
-    def publish_music(project,publication,expected,result,audio=None,generation=None):
+    @app.post('/api/projects/{pid}/midi/arrangement')
+    async def arrangement_import(pid:str,request:Request):
+        from .arrangement import parse
+        from starlette.concurrency import run_in_threadpool
+        project_for_actor(request,pid)
+        data=bytearray()
+        async for chunk in request.stream():
+            if len(data)+len(chunk)>16*1024*1024:raise HTTPException(413,'Arrangement too large')
+            data.extend(chunk)
+        try:pub,stamp,result,cfg=await run_in_threadpool(parse,bytes(data))
+        except (ValueError,TypeError,RecursionError) as exc:raise HTTPException(422,'Invalid arrangement') from exc
+        @mutation
+        def commit(pid,request):
+            return publish_music(project_for_actor(request,pid),pub,stamp,result,arrangement=cfg)
+        return await run_in_threadpool(commit,pid,request)
+
+    def publish_music(project,publication,expected,result,audio=None,generation=None,arrangement=None):
         from .project_kinds import require_kind
         require_kind(project, "midi")
         if audio:require_kind(project, "audio")
@@ -152,17 +168,23 @@ def register_routes(app,project_for_actor,mutation,quota):
             digest=hashlib.sha256((digest+json.dumps(generation or {},sort_keys=True)+''.join(key+hashlib.sha256(value).hexdigest() for key,value in sorted(audio.items()))).encode()).hexdigest()
             if set(audio)!={part.id for part in result.parts}:raise HTTPException(422,'Incomplete vocal audio/MIDI result')
         pid=project.id
+        if arrangement:
+            from .arrangement import prior_parts,stamp
+            import hashlib
+            digest=hashlib.sha256((digest+arrangement.model_dump_json()).encode()).hexdigest()
         previous=project.music_imports.get(publication)
         if previous:
             if previous!=digest:raise HTTPException(409,'Publication identifier already used for different results')
             return {'project':project,'replayed':True}
         if revision(project)!=expected:raise HTTPException(409,'Project changed during processing; review the result before importing against the current revision')
         if len(project.music_imports)>=1024:raise HTTPException(422,'Musical publication history is full')
-        if len(project.tracks)+len(result.parts)*(2 if audio else 1)>64:raise HTTPException(422,'Maximum 64 tracks for live playback')
+        prior=prior_parts(project,arrangement,result) if arrangement else {}
+        if len(project.tracks)-len(prior)+len(result.parts)*(2 if audio else 1)>64:raise HTTPException(422,'Maximum 64 tracks for live playback')
         if len(project.music_alternatives)+len(result.alternatives)>128:raise HTTPException(422,'Maximum 128 alternative musical parts')
         from .gm_instruments import status as gm_status
         gm_available=bool(gm_status()['available']) if not audio else False
         original=len(project.tracks);size=len(project.model_dump_json(indent=2).encode());names={t.name for t in project.tracks}
+        if prior:names={t.name for t in project.tracks if t.music_result_id!=arrangement.replace}
         try:
             for part in result.parts:
                 from .music_publication import generation_for_part
@@ -178,8 +200,17 @@ def register_routes(app,project_for_actor,mutation,quota):
                 tid=uuid.uuid5(uuid.UUID(publication),part.id).hex[:12]
                 if any(t.id==tid for t in project.tracks):raise HTTPException(409,'Musical track identifier collision')
                 instrument=InsertPlugin(id='instrument',plugin='gm_soundfont',params={'program':part.program if part.program is not None else 0}) if gm_available else None
-                add(project,Edit(name=name,notes=notes,controls=controls,duration_ms=1000,instrument=instrument,midi_route='instrument' if instrument else 'none'),publish=False,track_id=tid)
-                track=project.tracks[-1];track.music_result_id=publication;track.music_part_id=part.id;track.music_source_model=part.source_model
+                edit=Edit(name=name,notes=notes,controls=controls,duration_ms=1000,instrument=instrument,midi_route='instrument' if instrument else 'none')
+                if prior:
+                    track=prior[part.id]
+                    if bool(track.instrument)!=bool(instrument):
+                        raise HTTPException(409,'Instrument configuration changed. Save a new version.')
+                    apply(track,edit)
+                else:
+                    add(project,edit,publish=False,track_id=tid)
+                    track=project.tracks[-1]
+                track.music_result_id=publication;track.music_part_id=part.id;track.music_source_model=part.source_model
+                if arrangement:stamp(track,arrangement)
                 if part_generation:track.music_generation=part_generation
                 if audio:
                     import io
@@ -216,7 +247,7 @@ def register_routes(app,project_for_actor,mutation,quota):
                     'controls':[c.model_copy(update={'time_ms':c.time_ms+result.offset_ms}) for c in part.controls]}))
             project.music_imports[publication]=digest
             project.ai_publication_token=publication
-            quota(project.owner_user_id,sum(len(v) for v in audio.values())+4096*len(result.parts)+len(project.model_dump_json(indent=2).encode())-size)
+            quota(project.owner_user_id,sum(len(v) for v in audio.values())+4096*(len(result.parts)-len(prior))+len(project.model_dump_json(indent=2).encode())-size)
             save_project(project)
         except BaseException:
             cleanup_unpublished(pid,project.tracks[original:])

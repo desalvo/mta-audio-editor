@@ -1,0 +1,885 @@
+/* Shared, dependency-free MTA score editor. All user strings use DOM properties. */
+(() => {
+  "use strict";
+  const standalone = document.querySelector("#vocal-standalone");
+  const key = standalone ? location.hash.slice(1) : "";
+  const T = standalone ? (en, it) => (navigator.language.startsWith("it") ? it : en) : (en, it) => tr(en, it);
+  const label = (p) =>
+    ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][p % 12] + (Math.floor(p / 12) - 1);
+  async function local(path, body) {
+    const response = await fetch("/local/" + path, {
+      method: body ? "POST" : "GET",
+      headers: { "X-MTA-Vocal": key },
+      body,
+    });
+    if (!response.ok) throw Error((await response.json().catch(() => ({}))).detail || response.statusText);
+    return path === "render" ? response : response.json();
+  }
+  function icon(shift) {
+    const bars = Array.from({ length: 25 }, (_, i) => {
+      const h = 3 + Math.abs(Math.sin(i * 0.8 + shift)) * Math.sin((i / 25) * Math.PI) * 23;
+      return `<rect x="${3 * i}" y="${14 - h / 2}" width="1.7" height="${h}" rx="1"/>`;
+    }).join("");
+    return `<svg aria-hidden="true" viewBox="0 0 75 28" fill="${shift ? "#c2b3ff" : "#b0e8ce"}">${bars}</svg>`;
+  }
+  function slider(id, title, max, value, unit) {
+    return `<label class="vs-slider">${title}<output></output><input type="range" min="0" max="${max}" value="${value}" data-unit="${unit}" id="vs-${id}"></label>`;
+  }
+  function build() {
+    return `<div class="vs">
+ <div class="vs-top"><div class="vs-brand"><span class="vs-logo">${[8, 19, 26, 15, 7].map((h) => `<i style="height:${h}px"></i>`).join("")}</span>MTA Vocal Studio <small>${standalone ? "STANDALONE" : "MTA"}</small></div>
+ ${standalone ? `<button id="vs-audiofile">${T("Audio guide", "Guida audio")}</button><input id="vs-wave" type="file" accept="audio/*" hidden><button id="vs-file">${T("Import MIDI", "Importa MIDI")}</button><input id="vs-import" type="file" accept=".mid,.midi" hidden>` : `<button id="vs-advanced">${T("Advanced voices", "Voci avanzate")}</button>`}
+ <button class="vs-primary" id="vs-render">${T("Render voice", "Genera voce")}</button>
+ ${standalone ? "" : `<button id="vs-close" aria-label="${T("Close", "Chiudi")}">×</button>`}</div>
+ <div class="vs-body"><aside class="vs-side">
+ <p class="vs-title">${T("Voice library", "Libreria voci")}</p>
+ <label>${T("Singing language", "Lingua del canto")}<select id="vs-lang"><option value="it">Italiano</option><option value="en">English</option></select></label>
+ <label>${T("Engine", "Motore")}<select id="vs-engine"></select></label>
+ <div class="vs-voices" id="vs-profiles">
+ <button data-voice="alba" aria-pressed="true">${icon(0)}Alba<small>${T("Female", "Femminile")}</small></button>
+ <button data-voice="bruno" aria-pressed="false">${icon(1)}Bruno<small>${T("Male", "Maschile")}</small></button></div>
+ <label id="vs-devlabel">${T("Processing", "Elaborazione")}<select id="vs-device"><option value="auto">Auto · ROCm / CPU</option><option value="cpu">CPU</option><option value="rocm">AMD ROCm</option></select></label>
+ <label id="vs-pronlabel">${T("Pronunciation", "Pronuncia")}<select id="vs-pron"><option value="native">${T("Built-in rules", "Regole integrate")}</option><option value="espeak">eSpeak NG · ${T("optional", "opzionale")}</option></select></label>
+ <p class="vs-help" id="vs-desc"></p>
+ <hr><p class="vs-title">${T("Expression", "Espressione")}</p>
+ ${slider("gain", T("Level", "Livello"), 100, 75, "%")}
+ ${slider("vib", "Vibrato", 100, 24, " ct")}
+ ${slider("delay", T("Vibrato delay", "Ritardo vibrato"), 600, 180, " ms")}
+ ${slider("attack", T("Attack", "Attacco"), 120, 8, " ms")}
+ </aside>
+ <section class="vs-editor">
+ <div class="vs-tabs"><span class="vs-title">${T("Source", "Sorgente")}</span><select id="vs-track" aria-label="MIDI"></select>
+ <span class="vs-gap vs-help" id="vs-count"></span><button id="vs-out" aria-label="Zoom out">−</button><button id="vs-in" aria-label="Zoom in">+</button></div>
+ <div id="vs-versions" class="vs-tabs" hidden><label>${T("Existing arrangement", "Arrangiamento esistente")}<select id="vs-version"></select></label>
+ <button id="vs-reload">${T("Reload original guide", "Ricarica guida originale")}</button>
+ <label><select id="vs-action"><option value="">${T("New version", "Nuova versione")}</option><option value="replace">${T("Update in place", "Aggiorna in loco")}</option></select></label></div>
+ <div class="vs-auto">
+ <label>${T("Style", "Stile")}<select id="vs-style">${["Funky", "House", "Blues", "Motown", "Soul", "Dance", "Lounge", "Jazz"].map((s) => `<option value="${s.toLowerCase()}">${s}</option>`).join("")}</select></label>
+ <label>BPM<input id="vs-bpm" type="number" min="40" max="240" step=".1"></label>
+ <label>${T("Key", "Tonalità")}<select id="vs-key"><option value="auto">Auto</option></select></label>
+ <label>${T("Form", "Struttura")}<select id="vs-form"><option value="keep">${T("Original", "Originale")}</option><option value="develop">${T("Full song", "Brano completo")}</option></select></label>
+ <label>${T("Choir", "Cori")}<select id="vs-choir"><option value="none">—</option><option value="pop">Pop</option><option value="gospel">Gospel</option><option value="harmony">${T("Harmony", "Armonici")}</option><option value="unison">${T("Unison", "Unisono")}</option><option value="canon">${T("Canon", "Canone")}</option><option value="jazz">Jazz</option></select></label>
+ <button id="vs-preview">▶ ${T("Preview", "Anteprima")} 24 s</button>
+ <button id="vs-arrange">${T("Arrange", "Arrangia")}</button>
+ </div><div class="vs-chart" id="vs-map" hidden></div>
+ <div class="vs-roll"><div class="vs-grid" id="vs-grid"></div></div>
+ <div class="vs-strip"><span class="vs-noteinfo" id="vs-note"></span>
+ <label>${T("Pitch", "Nota")}<input type="number" step="1" min="16" max="111" id="vs-pitch"></label>
+ <label>${T("Syllable", "Sillaba")}<input id="vs-syl" maxlength="32"></label>
+ ${standalone ? `<label>${T("Length", "Durata")} (ms)<input id="vs-length" type="number" min="10" max="30000"></label><button id="vs-add">+ ${T("Note", "Nota")}</button><button id="vs-remove">${T("Delete", "Elimina")}</button>` : ""}
+ </div>
+ <div class="vs-lyrics"><div class="vs-title">${T("Lyrics", "Testo")}</div>
+ <div class="vs-row"><input id="vs-text" aria-label="${T("Lyrics", "Testo")}" maxlength="10000"><button id="vs-assign">${T("Assign", "Assegna")}</button></div>
+ <p class="vs-help">${T("One syllable per note. Separate with spaces or hyphens. Use + to extend a vowel in guide mode.", "Una sillaba per nota. Separa con spazi o trattini. Usa + per prolungare una vocale in modalità guida.")}</p>
+ </div></section></div>
+ <div class="vs-foot"><span id="vs-status" role="status"></span><audio controls hidden id="vs-audio"></audio>
+ <a class="vs-link" id="vs-save" download="MTA-Vocal.wav" hidden>${T("Save WAV", "Salva WAV")}</a>
+ <a class="vs-link" id="vs-mid" hidden download="MTA-Arrangement.mid">MIDI</a>
+ <button id="vs-publish" hidden>${T("Add tracks", "Aggiungi tracce")}</button>
+ <button id="vs-stop" hidden>${T("Cancel", "Annulla")}</button></div></div>`;
+  }
+  async function mount(host, project) {
+    host.innerHTML = build();
+    const $ = (name) => host.querySelector("#vs-" + name);
+    const status = (text) => ($("status").textContent = text);
+    const active = () => host.isConnected && (standalone || current?.id === project);
+    const root = "/api/projects/" + project + "/ai-studio";
+    const area = standalone ? null : currentExtractionRange();
+    let start = Math.max(0, Math.floor(area?.start_ms || 0)),
+      end = Math.min(
+        start + 600000,
+        Math.ceil(area?.end_ms || (!standalone && projectDurationMs()) || 600000),
+      );
+    let tracks = standalone
+      ? [
+          {
+            name: T("New voice", "Nuova voce"),
+            notes: [{ pitch: 60, start_ms: 0, duration_ms: 650, velocity: 96 }],
+          },
+        ]
+      : current.tracks.filter((t) => ["midi", "audio"].includes(t.kind));
+    let notes = [],
+      lyrics = [],
+      voice = "alba",
+      selected = 0,
+      zoom = 165,
+      revision = "",
+      media = "",
+      sequence = 0,
+      cap = {},
+      job = "",
+      busy = false;
+
+    let worker = null,
+      midUrl = "",
+      songResult = null,
+      sourceAudio = null,
+      detected = null,
+      publication = "";
+    function runWorker(data) {
+      return new Promise((resolve, reject) => {
+        const task = new Worker("/static/vocal_arranger.js?v=1");
+        worker = task;
+        const finish = () => {
+          task.terminate();
+          if (worker === task) worker = null;
+        };
+        task.onmessage = ({ data }) => {
+          finish();
+          if (data.error) reject(Error(data.error));
+          else resolve(data);
+        };
+        task.onerror = (e) => {
+          finish();
+          reject(Error(e.message || "Arranger error"));
+        };
+        task.postMessage(data);
+      });
+    }
+    function invalidArrangement() {
+      if (midUrl) URL.revokeObjectURL(midUrl);
+      midUrl = "";
+      songResult = null;
+      $("mid").hidden = $("publish").hidden = $("map").hidden = true;
+    }
+    async function decode(data, from = 0, to = 600000) {
+      if (data.byteLength > 150 * 1024 * 1024) throw Error(T("Audio exceeds 150 MiB", "Audio oltre 150 MiB"));
+      const ctx = new OfflineAudioContext(1, 1, 24000);
+      const decoded = await ctx.decodeAudioData(data);
+      const left = Math.round(from * 24),
+        right = Math.min(decoded.length, Math.round(to * 24));
+      if (right <= left || right - left > 14400000)
+        throw Error(T("Select up to ten minutes", "Seleziona fino a dieci minuti"));
+      const mono = new Float32Array(right - left);
+      for (let i = 0; i < decoded.numberOfChannels; i++) {
+        const channel = decoded.getChannelData(i);
+        for (let j = 0; j < mono.length; j++) mono[j] += channel[left + j] / decoded.numberOfChannels;
+      }
+      const short = new Float32Array(Math.floor(mono.length / 3));
+      for (let i = 0; i < short.length; i++) short[i] = (mono[3 * i] + mono[3 * i + 1] + mono[3 * i + 2]) / 3;
+      const { notes } = await runWorker({ task: "detect", samples: short });
+      return { notes, audio: mono };
+    }
+    async function analyzeTrack(track) {
+      status(T("Detecting melody…", "Rilevamento melodia…"));
+      const stamp = (await api("/api/projects/" + project + "/midi/revision")).revision;
+      const response = await api(
+        "/api/projects/" + project + "/preview-track/" + encodeURIComponent(track.id) + "?render=false",
+      );
+      const data = await decode(await response.arrayBuffer(), start, end);
+      return { ...data, revision: stamp };
+    }
+    let savedVersions = [];
+    function versions() {
+      if (standalone) return;
+      savedVersions = current.tracks.filter(
+        (t) => t.music_part_id === "lead" && t.music_generation?.backend === "mta-arranger-1",
+      );
+      $("versions").hidden = !savedVersions.length;
+      $("version").replaceChildren(
+        ...savedVersions.map((v, i) => new Option(v.name + " · " + v.music_result_id.slice(0, 6), String(i))),
+      );
+      $("version").selectedIndex = savedVersions.length - 1;
+      $("action").value = "";
+    }
+    $("reload").onclick = async () => {
+      const v = savedVersions[$("version").selectedIndex],
+        meta = v?.music_generation;
+      if (!meta) return;
+      const idx = tracks.findIndex((t) => t.id === meta.source);
+      if (idx < 0) {
+        status(T("Guide not found", "Guida non trovata"));
+        return;
+      }
+      start = meta.start;
+      end = meta.end;
+      $("track").selectedIndex = idx;
+      previous = null;
+      drafts.delete(tracks[idx]);
+      await load();
+      if (!active() || !notes.length || source()?.id !== meta.source) return;
+      for (const field of ["bpm", "style", "choir", "form", "key"]) $(field).value = meta[field];
+      $("lang").value = meta.language;
+      engines();
+      if (meta.lyrics?.length === notes.length) {
+        lyrics = [...meta.lyrics];
+        $("text").value = lyrics.join(" ");
+      }
+      draw();
+      status(
+        T(
+          "Original guide restored. Choose a style and preview.",
+          "Guida originale ripristinata. Scegli uno stile e ascolta l’anteprima.",
+        ),
+      );
+    };
+    $("version").onchange = () => {
+      $("action").value = "";
+      clearAudio();
+    };
+    $("action").onchange = () => {
+      $("publish").textContent = $("action").value
+        ? T("Update tracks", "Aggiorna tracce")
+        : T("Add tracks", "Aggiungi tracce");
+    };
+    $("preview").onclick = () => arrange(true);
+    $("arrange").onclick = () => arrange(false);
+    async function arrange(preview) {
+      if (busy || !assign()) return;
+      clearAudio();
+      busy = true;
+      const controls = [...host.querySelectorAll("button:not(#vs-close),input,select")].filter(
+        (n) => !n.disabled,
+      );
+      controls.forEach((n) => (n.disabled = true));
+      try {
+        status(T("Building arrangement…", "Arrangiamento in corso…"));
+        const original =
+          sourceAudio &&
+          detected?.length === notes.length &&
+          notes.every(
+            (n, i) =>
+              n.pitch === detected[i].pitch &&
+              n.start_ms === detected[i].start_ms &&
+              n.duration_ms === detected[i].duration_ms,
+          );
+        const result = await runWorker({
+          task: preview ? "preview" : "full",
+          notes,
+          lyrics,
+          bpm: Number($("bpm").value),
+          key: $("key").value,
+          style: $("style").value,
+          choir: $("choir").value,
+          form: $("form").value,
+          audio: original ? sourceAudio : null,
+        });
+        if (!active()) return;
+        if (preview) {
+          media = URL.createObjectURL(new Blob([result.wav], { type: "audio/wav" }));
+          $("audio").src = $("save").href = media;
+          $("save").download = "Preview-" + $("style").value + ".wav";
+          $("audio").hidden = $("save").hidden = false;
+          status(
+            $("style").selectedOptions[0].textContent +
+              " · 24 s" +
+              (result.looped ? T(" · looped guide", " · guida ripetuta") : ""),
+          );
+          try {
+            await $("audio").play();
+          } catch {
+            status(T("Press Play for the 24 s preview", "Premi Play per l’anteprima di 24 s"));
+          }
+          return;
+        }
+        songResult = result.song;
+        publication = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+          b.toString(16).padStart(2, "0"),
+        ).join("");
+        const summary = songResult.sections.map((s) => s.name + " (" + s.bars + ")").join(" → ");
+        $("map").textContent = songResult.key + " · " + summary + "\n" + songResult.chart.join("  ·  ");
+        $("map").hidden = false;
+        midUrl = URL.createObjectURL(new Blob([result.midi], { type: "audio/midi" }));
+        $("mid").href = midUrl;
+        $("mid").hidden = false;
+        $("publish").hidden = !!standalone;
+        media = URL.createObjectURL(new Blob([result.wav], { type: "audio/wav" }));
+        $("audio").src = $("save").href = media;
+        $("save").download = "MTA-" + $("style").value + ".wav";
+        $("audio").hidden = $("save").hidden = false;
+        status(
+          songResult.parts.length +
+            T(" tracks · demo mix · ", " tracce · mix demo · ") +
+            (original ? T("original guide", "guida originale") : T("synthesized guide", "guida sintetica")),
+        );
+      } catch (error) {
+        status(error.message);
+      } finally {
+        controls.forEach((n) => (n.disabled = false));
+        busy = false;
+      }
+    }
+    $("publish").onclick = async () => {
+      if (standalone || !active() || !songResult || busy) return;
+      busy = true;
+      $("publish").disabled = true;
+      const previous = project;
+      try {
+        if (projectDirty || autosaveBusy)
+          throw Error(T("Save and reopen the project", "Salva e riapri il progetto"));
+        const data = {
+          publication_id: publication,
+          expected_revision: revision,
+          result: { parts: songResult.parts, offset_ms: start },
+          arrangement: {
+            source: source().id,
+            start,
+            end,
+            lyrics,
+            language: $("lang").value,
+            form: $("form").value,
+            bpm: Number($("bpm").value),
+            key: $("key").value,
+            style: $("style").value,
+            choir: $("choir").value,
+            replace: $("action").value ? savedVersions[$("version").selectedIndex]?.music_result_id : "",
+          },
+        };
+        await api("/api/projects/" + previous + "/midi/arrangement", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        await reconcileAiProject(previous);
+        if (active()) {
+          $("publish").hidden = true;
+          revision = (await api("/api/projects/" + project + "/midi/revision")).revision;
+          versions();
+          $("action").onchange();
+          status(
+            T(
+              "Tracks added. Reopen Vocal Studio to sing a choir part.",
+              "Tracce aggiunte. Riapri Vocal Studio per cantare una parte del coro.",
+            ),
+          );
+        }
+      } catch (error) {
+        status(error.message);
+      } finally {
+        busy = false;
+        $("publish").disabled = false;
+      }
+    };
+    for (const setting of ["style", "bpm", "choir", "form", "key"]) $(setting).onchange = clearAudio;
+    $("bpm").value = standalone ? 100 : Math.max(40, Math.min(240, current.bpm || 120));
+    for (const name of ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"])
+      for (const suffix of ["", "m"]) $("key").add(new Option(name + suffix, name + suffix));
+    if (standalone) {
+      $("audiofile").onclick = () => $("wave").click();
+      $("wave").onchange = async () => {
+        const file = $("wave").files[0];
+        if (!file) return;
+        try {
+          if (file.size > 150 * 1024 * 1024) throw Error("Max 150 MiB");
+          status(T("Detecting melody…", "Rilevamento melodia…"));
+          const parsed = await decode(await file.arrayBuffer());
+          tracks.push({ ...parsed, name: file.name });
+          populate();
+          $("track").selectedIndex = tracks.length - 1;
+          await load();
+        } catch (error) {
+          status(error.message);
+        } finally {
+          $("wave").value = "";
+        }
+      };
+    }
+
+    function clearAudio() {
+      invalidArrangement();
+      $("audio").pause();
+      $("audio").removeAttribute("src");
+      $("audio").hidden = $("save").hidden = true;
+      if (media) URL.revokeObjectURL(media);
+      media = "";
+      host.querySelector(".vs-playhead")?.remove();
+    }
+    if (!standalone) {
+      host.onclose = () => {
+        clearAudio();
+        worker?.terminate();
+        host.remove();
+      };
+      $("close").onclick = () => host.close();
+      $("advanced").onclick = () => {
+        host.close();
+        openVocalSynthesis();
+      };
+    }
+    function profiles() {
+      const type = $("engine").value.split(":")[0],
+        guide = type === "guide";
+      $("profiles").hidden = $("devlabel").hidden = $("pronlabel").hidden = !guide;
+      for (const id of ["vib", "delay", "attack"]) $(id).disabled = type === "odd";
+      $("desc").textContent = guide
+        ? T("Formant guide · no recordings", "Guida a formanti · senza campioni")
+        : type === "odd"
+          ? "OddVoices · CPU"
+          : "DiffSinger · " + T("managed bank", "banco gestito");
+      clearAudio();
+    }
+    function engines() {
+      const lang = $("lang").value;
+      $("engine").replaceChildren(new Option(T("MTA · Guide", "MTA · Guida"), "guide"));
+      if (lang === "en")
+        for (const v of cap.voicebanks || [])
+          if (v.installed) $("engine").add(new Option("OddVoices · " + v.name, "odd:" + v.id));
+      for (const v of cap.managed_assets || [])
+        if (v.kind === "diffsinger" && v.admitted && v.languages?.includes(lang))
+          $("engine").add(new Option("DiffSinger · " + v.name, "neural:" + v.id));
+      profiles();
+    }
+    $("pron").onchange = $("device").onchange = clearAudio;
+    $("lang").onchange = engines;
+    $("engine").onchange = profiles;
+    engines();
+    for (const button of host.querySelectorAll("[data-voice]"))
+      button.onclick = () => {
+        voice = button.dataset.voice;
+        for (const b of host.querySelectorAll("[data-voice]"))
+          b.setAttribute("aria-pressed", String(b === button));
+        clearAudio();
+      };
+    for (const slider of host.querySelectorAll("input[type=range]")) {
+      slider.oninput = () => {
+        slider.previousElementSibling.textContent = slider.value + slider.dataset.unit;
+        clearAudio();
+      };
+      slider.oninput();
+    }
+    function choose(i) {
+      selected = i;
+      const n = notes[i];
+      if (!n) return;
+      $("note").textContent = label(n.pitch) + " · " + ((start + n.start_ms) / 1000).toFixed(2) + " s";
+      $("pitch").value = n.pitch;
+      $("syl").value = lyrics[i];
+      if (standalone) $("length").value = Math.round(n.duration_ms);
+      const last = host.querySelector(".vs-cell[aria-pressed=true]");
+      last?.setAttribute("aria-pressed", "false");
+      $("grid")
+        .querySelector('[data-index="' + i + '"]')
+        ?.setAttribute("aria-pressed", "true");
+    }
+    function draw() {
+      const g = $("grid");
+      g.replaceChildren();
+      $("render").disabled = busy || !notes.length || (!standalone && source()?.kind === "audio");
+      $("preview").disabled = $("arrange").disabled = busy || !notes.length;
+      $("count").textContent = notes.length + T(" notes", " note");
+      if (!notes.length) return;
+      const max = Math.min(127, Math.max(...notes.map((n) => n.pitch), notes[0].pitch + 5) + 2);
+      const min = Math.max(0, Math.min(...notes.map((n) => n.pitch), max - 11) - 2);
+      const total = Math.max(...notes.map((n) => n.start_ms + n.duration_ms)) / 1000;
+      const w = Math.max(g.parentElement.clientWidth, Math.ceil((total + 0.5) * zoom) + 60);
+      g.style.width = w + "px";
+      g.style.height = 29 + 24 * (max - min + 1) + 69 + "px";
+      const add = (cls, x, y, text = "", tag = "div") => {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.style.left = x + "px";
+        if (y != null) el.style.top = y + "px";
+        el.textContent = text;
+        g.append(el);
+        return el;
+      };
+      for (let p = max; p >= min; p--) {
+        const row = add("vs-key" + (label(p).includes("♯") ? " sharp" : ""), 0, 29 + (max - p) * 24);
+        const k = document.createElement("span");
+        k.textContent = label(p);
+        row.append(k);
+      }
+      for (let j = 0; (j * zoom) / 2 + 57 < w; j++) {
+        const x = 57 + (j * zoom) / 2;
+        add("vs-beat", x, null);
+        if (!(j % (zoom < 95 ? 4 : 2))) add("vs-tick", x, 0, (start / 1000 + j / 2).toFixed(1) + "s");
+      }
+      const lane = add("vs-lane", 0, null);
+      lane.append(document.createElement("small"));
+      lane.firstChild.textContent = "Vel.";
+      notes.forEach((n, i) => {
+        const x = 57 + (n.start_ms * zoom) / 1000,
+          width = Math.max(5, (n.duration_ms * zoom) / 1000 - 2);
+        const b = add("vs-cell", x, 30 + (max - n.pitch) * 24, lyrics[i], "button");
+        b.dataset.index = i;
+        b.title = label(n.pitch) + " · " + lyrics[i];
+        b.style.width = width + "px";
+        b.onclick = () => choose(i);
+        b.onpointerdown = (event) => {
+          if (busy || event.button !== 0) return;
+          const y = event.clientY;
+          b.setPointerCapture(event.pointerId);
+          b.onpointermove = (move) => {
+            b.style.transform = "translateY(" + Math.round((move.clientY - y) / 24) * 24 + "px)";
+          };
+          b.onlostpointercapture = () => {
+            b.onpointermove = null;
+            b.style.transform = "";
+          };
+          b.onpointerup = (up) => {
+            b.onpointermove = null;
+            const steps = Math.round((y - up.clientY) / 24);
+            if (steps) {
+              choose(i);
+              changePitch(n.pitch + steps);
+            }
+          };
+        };
+        b.ondblclick = () => {
+          $("syl").select();
+        };
+        b.onkeydown = (e) => {
+          if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+            e.preventDefault();
+            choose(i);
+            changePitch(n.pitch + (e.key === "ArrowUp" ? 1 : -1));
+            g.querySelector('[data-index="' + i + '"]').focus();
+          }
+        };
+        const v = document.createElement("span");
+        v.style.cssText = `left:${x}px;width:${width}px;height:${(n.velocity / 127) * 56}px`;
+        lane.append(v);
+      });
+      choose(selected);
+    }
+    function changePitch(p) {
+      if (!notes.length) return;
+      notes[selected].pitch = Math.min(111, Math.max(16, Math.round(p)));
+      clearAudio();
+      draw();
+    }
+    $("pitch").onchange = () => changePitch(Number($("pitch").value));
+    $("syl").onchange = () => {
+      if (!notes.length) return;
+      lyrics[selected] = $("syl").value.trim();
+      $("text").value = lyrics.join(" ");
+      clearAudio();
+      draw();
+    };
+    $("in").onclick = () => {
+      zoom = Math.min(640, zoom * 1.25);
+      draw();
+    };
+    $("out").onclick = () => {
+      zoom = Math.max(40, zoom / 1.25);
+      draw();
+    };
+    function assign() {
+      const values = $("text")
+        .value.trim()
+        .split(/[\s|-]+/u)
+        .filter(Boolean);
+      if (!notes.length || values.length !== notes.length) {
+        status(T("Syllables / notes", "Sillabe / note") + " · " + values.length + " / " + notes.length);
+        return false;
+      }
+      if (values.some((v, i) => v !== lyrics[i])) clearAudio();
+      lyrics = values;
+      draw();
+      return true;
+    }
+    $("assign").onclick = () => {
+      if (assign()) status(T("Lyrics aligned", "Testo allineato"));
+    };
+    $("text").oninput = clearAudio;
+
+    function populate() {
+      $("track").replaceChildren(...tracks.map((t, i) => new Option(t.name, String(i))));
+      if (!standalone) {
+        const i = tracks.findIndex((t) => t.id === selectedTrackId);
+        if (i >= 0) $("track").selectedIndex = i;
+      }
+    }
+    const source = () => tracks[$("track").selectedIndex];
+    const drafts = new Map();
+    let previous = null;
+    async function load() {
+      const id = ++sequence,
+        track = source();
+      if (previous && notes.length)
+        drafts.set(previous, {
+          lyrics: [...lyrics],
+          notes: notes.map((n) => ({ ...n })),
+          lang: $("lang").value,
+          voice,
+          revision,
+        });
+      previous = track;
+      clearAudio();
+      notes = [];
+      selected = 0;
+      draw();
+      if (!track) {
+        status(T("Create a MIDI track first", "Crea prima una traccia MIDI"));
+        return;
+      }
+      try {
+        const score = standalone
+          ? track
+          : track.kind === "audio"
+            ? await analyzeTrack(track)
+            : await api(
+                root +
+                  "/vocal-score?" +
+                  new URLSearchParams({ track_id: track.id, start_ms: start, end_ms: end }),
+              );
+        if (id !== sequence || !active()) return;
+        if (
+          !score.notes.length ||
+          score.notes.length > 10000 ||
+          score.notes.some((n) => n.duration_ms + n.start_ms > 600000)
+        )
+          throw Error(
+            T("Select 1–10000 notes, up to 10 minutes", "Seleziona 1–10000 note, massimo 10 minuti"),
+          );
+        const draft = drafts.get(track);
+        sourceAudio = score.audio || null;
+        detected = score.notes;
+        revision = score.revision;
+        if (draft && draft.revision === revision) {
+          notes = draft.notes;
+          lyrics = draft.lyrics;
+          $("lang").value = draft.lang;
+          engines();
+          host.querySelector('[data-voice="' + draft.voice + '"]').click();
+        } else {
+          notes = score.notes.map((n) => (standalone ? { ...n } : { ...n, sourcePitch: n.pitch }));
+          lyrics = notes.map(() => "la");
+        }
+        $("text").value = lyrics.join(" ");
+        draw();
+        if (
+          track.music_generation?.backend === "mta-arranger-1" &&
+          Array.isArray(track.music_generation.lyrics) &&
+          track.music_generation.lyrics.length
+        ) {
+          const prior = track.music_generation.lyrics;
+          lyrics = notes.map((n, i) => prior[i % prior.length]);
+          $("text").value = lyrics.join(" ");
+          $("lang").value = track.music_generation.language;
+          engines();
+          draw();
+        }
+        status(
+          sourceAudio
+            ? T(
+                "Check detected pitches and BPM before arranging. Import MIDI to edit individual choir parts.",
+                "Controlla note e BPM prima di arrangiare. Importa il MIDI per modificare le singole voci.",
+              )
+            : standalone
+              ? T("Local session", "Sessione locale")
+              : T(
+                  "Rendering will add audio and an editable MIDI copy",
+                  "Il rendering aggiungerà audio e una copia MIDI modificabile",
+                ),
+        );
+      } catch (error) {
+        status(error.message);
+      }
+    }
+    $("track").onchange = load;
+    if (standalone) {
+      $("file").onclick = () => $("import").click();
+      $("import").onchange = async () => {
+        const file = $("import").files[0];
+        if (!file) return;
+        try {
+          const parsed = await local("midi", file);
+          if (!parsed.length) throw Error(T("No notes", "Nessuna nota"));
+          tracks.push(...parsed);
+          populate();
+          $("track").selectedIndex = tracks.length - parsed.length;
+          await load();
+        } catch (error) {
+          status(error.message);
+        } finally {
+          $("import").value = "";
+        }
+      };
+      $("add").onclick = () => {
+        if (!notes.length || notes.length >= 10000) return;
+        const n = notes.at(-1),
+          start_ms = n.start_ms + n.duration_ms;
+        if (start_ms + 500 > 600000) return;
+        notes.push({ pitch: n.pitch, velocity: 96, start_ms, duration_ms: 500 });
+        lyrics.push("la");
+        selected = notes.length - 1;
+        $("text").value = lyrics.join(" ");
+        clearAudio();
+        draw();
+        $("grid").parentElement.scrollLeft = $("grid").scrollWidth;
+      };
+      $("remove").onclick = () => {
+        if (notes.length <= 1) return;
+        notes.splice(selected, 1);
+        lyrics.splice(selected, 1);
+        selected = Math.max(0, selected - 1);
+        $("text").value = lyrics.join(" ");
+        clearAudio();
+        draw();
+      };
+      $("length").onchange = () => {
+        if (!notes.length) return;
+        const n = notes[selected];
+        const value = Math.min(30000, Math.max(10, Number($("length").value)));
+        const shift = value - n.duration_ms;
+        if (notes.at(-1).start_ms + notes.at(-1).duration_ms + shift > 600000) {
+          choose(selected);
+          return;
+        }
+        n.duration_ms = value;
+        for (const after of notes.slice(selected + 1)) after.start_ms += shift;
+        clearAudio();
+        draw();
+      };
+    }
+    function options() {
+      const [type, bank] = $("engine").value.split(":");
+      const base = { language: $("lang").value, syllables: lyrics, gain: Number($("gain").value) / 100 };
+      if (type === "odd") return { ...base, backend: "oddvoices", voicebank: bank };
+      base.expression = {
+        vibrato_cents: Number($("vib").value),
+        vibrato_delay_ms: Number($("delay").value),
+        attack_ms: Number($("attack").value),
+      };
+      if (type === "neural")
+        return { ...base, backend: "diffsinger", neural_bank: bank, pronunciation: "espeak" };
+      return {
+        ...base,
+        backend: "mta-guide",
+        pronunciation: $("pron").value,
+        guide_voice: voice,
+        guide_device: $("device").value,
+      };
+    }
+    async function integrated(settings) {
+      if (projectDirty || autosaveBusy)
+        throw Error(T("Save changes and reload the score", "Salva le modifiche e riapri la partitura"));
+      if (!active()) throw Error(T("Project closed", "Progetto chiuso"));
+      const body = {
+        operation: "vocal-synthesis",
+        track_ids: [source().id],
+        start_ms: start,
+        end_ms: end,
+        settings,
+        vocal_pitches: notes.map((n) => n.pitch),
+        vocal_revision: revision,
+        auto_import: true,
+      };
+      const accepted = await api(root + "/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!accepted.accepted)
+        throw Error(accepted.job?.message || T("Job not accepted", "Lavoro non accettato"));
+      job = root + "/jobs/" + accepted.job_id;
+      $("stop").hidden = false;
+      while (active()) {
+        const state = await api(job),
+          j = state.job;
+        if (j.state === "completed") {
+          if (state.imported && active()) {
+            await reconcileAiProject(project);
+            if (active()) {
+              const score = await api(
+                root +
+                  "/vocal-score?" +
+                  new URLSearchParams({ track_id: source().id, start_ms: start, end_ms: end }),
+              );
+              if (
+                score.notes.length === notes.length &&
+                score.notes.every(
+                  (n, i) =>
+                    n.id === notes[i].id &&
+                    n.start_ms === notes[i].start_ms &&
+                    n.duration_ms === notes[i].duration_ms &&
+                    n.pitch === notes[i].sourcePitch,
+                )
+              )
+                revision = score.revision;
+            }
+          }
+          const result = await api(job + "/result");
+          return [await api(job + "/vocal.wav"), state.reason + " · " + (result.warnings?.at(-1) || "")];
+        }
+        if (["failed", "cancelled", "interrupted"].includes(j.state)) throw Error(j.message || j.state);
+        status(j.phase + " · " + Number(j.elapsed_seconds || 0).toFixed(1) + " s");
+        await new Promise((resolve) => setTimeout(resolve, 750));
+      }
+    }
+    $("stop").onclick = async () => {
+      try {
+        await api(job + "/cancel", { method: "POST" });
+      } catch (e) {
+        status(e.message);
+      }
+    };
+    $("render").onclick = async () => {
+      if (busy || !assign()) return;
+      const cfg = options();
+      clearAudio();
+      busy = true;
+      const controls = [...host.querySelectorAll("button:not(#vs-close,#vs-stop),input,select")].filter(
+        (n) => !n.disabled,
+      );
+      controls.forEach((n) => (n.disabled = true));
+      status(T("Rendering…", "Sintesi in corso…"));
+      try {
+        let response, message;
+        if (standalone) {
+          response = await local("render", JSON.stringify({ settings: cfg, notes }));
+          message = "WAV · 48 kHz / 24 bit · " + response.headers.get("X-MTA-Device").toUpperCase();
+        } else {
+          const result = await integrated(cfg);
+          if (!result || !active()) return;
+          [response, message] = result;
+        }
+        const blob = await response.blob();
+        if (!active()) return;
+        media = URL.createObjectURL(blob);
+        $("save").download = "MTA-Vocal.wav";
+        $("audio").src = $("save").href = media;
+        $("audio").hidden = $("save").hidden = false;
+        status(message);
+      } catch (error) {
+        status(error.message);
+      } finally {
+        controls.forEach((n) => (n.disabled = false));
+        $("stop").hidden = true;
+        busy = false;
+      }
+    };
+    $("audio").ontimeupdate = () => {
+      if (!media || songResult || $("save").download.startsWith("Preview-")) return;
+      let line = host.querySelector(".vs-playhead");
+      if (!line) {
+        line = document.createElement("div");
+        line.className = "vs-playhead";
+        $("grid").append(line);
+      }
+      line.style.left = 57 + zoom * $("audio").currentTime + "px";
+    };
+    $("render").disabled = $("arrange").disabled = true;
+    try {
+      cap = standalone
+        ? await local("voices")
+        : await api("/api/ai/studio/capabilities?operation=vocal-synthesis");
+      engines();
+      versions();
+      populate();
+      await load();
+    } catch (error) {
+      status(error.message);
+    }
+  }
+  if (standalone) mount(standalone, null);
+  else
+    window.openMtaVocalStudio = async () => {
+      if (!current) return toast(T("Open a project", "Apri un progetto"));
+      const id = current.id;
+      try {
+        if (hasUnsavedProjectChanges()) await flushAutosave(true);
+        if (projectDirty || autosaveBusy) throw Error(T("Save the project first", "Salva prima il progetto"));
+        if (current?.id !== id) return;
+        const dialog = document.createElement("dialog");
+        dialog.className = "vs-shell";
+        dialog.setAttribute("aria-label", "MTA Vocal Studio");
+        document.body.append(dialog);
+        dialog.showModal();
+        await mount(dialog, id);
+      } catch (error) {
+        toast(error.message);
+      }
+    };
+})();

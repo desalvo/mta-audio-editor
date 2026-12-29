@@ -47,4 +47,5 @@ def test_audio_decode_failure_blocks_publication(monkeypatch):
 
 
 def test_root_markdown_policy():
-    assert all(p.name.upper().startswith('README') for p in ROOT.glob('*.md'))
+    handoff = {'AGENTS.md', 'AI_RESUME_PROMPTS.md', 'CLAUDE.md', 'HANDOFF.md'}
+    assert all(p.name in handoff or p.name.upper().startswith('README') for p in ROOT.glob('*.md'))

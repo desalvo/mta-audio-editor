@@ -1,6 +1,6 @@
-"""Real, deterministic CPU singing from managed CC0 diphone voicebanks.
+"""Vocal Studio routing, including MTA guide voices and managed CC0 diphone banks.
 
-This is concatenative synthesis, not a neural DiffSinger implementation.
+OddVoices is concatenative synthesis, not a neural DiffSinger implementation.
 English syllables or explicit phonemes/vocalises are accepted; other languages
 are refused rather than silently substituted.
 """
@@ -15,7 +15,9 @@ from typing import Annotated,Literal
 
 class Settings(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    backend:Literal['oddvoices','neural-external','diffsinger']='oddvoices'
+    backend:Literal['oddvoices','neural-external','diffsinger','mta-guide']='oddvoices'
+    guide_voice:Literal['alba','bruno']='alba'
+    guide_device:Literal['cpu','auto','rocm']='cpu'
     voicebank:Literal['air','cicada','quake']='air'
     voice_banks:list[Literal['air','cicada','quake']]=Field(default_factory=list,max_length=8)
     neural_bank:Annotated[str,Field(pattern=r'^$|^[a-z][a-z0-9-]{0,63}$')]=''
@@ -40,6 +42,14 @@ class Settings(BaseModel):
 
     @model_validator(mode='after')
     def supported_features(self):
+        if self.backend=='mta-guide':
+            if (self.language not in ('it','en') or self.phonemes or self.voice_banks or self.conversion.asset_id
+                    or self.formant!=1 or self.articulation!=1 or self.voicebank!='air'):
+                raise ValueError('Guide voices require Italian or English syllables without bank options')
+            if (set(self.expression.curves)-{'dynamics','pitch_cents'} or any(
+                    getattr(self.expression,k) is not None for k in ('gender','speed','energy_db',
+                    'breathiness_db','tension_db','voicing_db'))):
+                raise ValueError('Unsupported guide voice expression')
         if self.explicit_phones and (self.backend!='diffsinger' or self.pronunciation!='native' or self.lyric_text):
             raise ValueError('Explicit bank phones require DiffSinger native pronunciation without full text')
         if any(not 1<=len(row)<=64 for row in self.explicit_phones):raise ValueError('Invalid per-note phoneme sequence')
@@ -55,7 +65,7 @@ class Settings(BaseModel):
             raise ValueError('Independent CC0 bank selections apply to OddVoices; neural singers use the configured experiment')
         if self.backend in ('diffsinger','neural-external') and (self.formant!=1 or self.articulation!=1):
             raise ValueError('Neural banks use expression gender/speed controls; OddVoices formant/articulation do not apply')
-        if self.backend != 'diffsinger' and self.pronunciation != 'native':
+        if self.backend != 'diffsinger' and self.pronunciation != 'native' and not (self.backend=='mta-guide' and self.pronunciation=='espeak'):
             raise ValueError('Bank lexicon/G2P profiles require DiffSinger')
         if self.backend == 'oddvoices' and self.expression != Expression():
             raise ValueError('Score expression controls currently require DiffSinger or neural-external')
@@ -145,7 +155,8 @@ def validate_voice_lyrics(parts, cfg):
     for index, part in enumerate(parts):
         syllables = cfg.voice_syllables[index] if cfg.voice_syllables else cfg.syllables
         if cfg.language != 'vocalise' and not cfg.lyric_text and len(syllables) != len(part.notes):
-            raise ValueError('Assign exactly one English syllable or phoneme group to each note and singer; use repeated vowels for melismas')
+            language = 'English ' if cfg.language=='en' else ''
+            raise ValueError(f'Assign exactly one {language}syllable or phoneme group to each note and singer; use repeated vowels for melismas')
         ordered_voice_events(part, syllables if cfg.language != 'vocalise' else [])
 
 
@@ -158,6 +169,9 @@ def render(score,settings,output,progress=lambda phase,message:None):
     import numpy as np
     import soundfile as sf
     validate_voice_lyrics(score.music.parts,cfg)
+    if cfg.backend=='mta-guide':
+        from .guide_singer import render_guide
+        return render_guide(score,cfg,output,progress)
     if cfg.backend in ('neural-external','diffsinger'):
         from .neural_vocal_adapter import render_neural
         return render_neural(score,cfg,output,progress)

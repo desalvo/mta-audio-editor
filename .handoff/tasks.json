@@ -10,5 +10,23 @@
     "title": "Check exact-commit CI, preserve early/stable publication restrictions and update IT/EN evidence.",
     "status": "pending",
     "evidence": []
+  },
+  {
+    "id": "MTA-03",
+    "title": "MTA Vocal Studio preview with IT/EN guide voices, editable MIDI arrangements, six choir modes, 24 s auditions, guarded restyling and optional ACE-Step XL profiles.",
+    "status": "done",
+    "evidence": [
+      "tests/test_vocal_studio.py",
+      "tests/vocal_arranger.cjs",
+      "docs/VOCAL_STUDIO_IT_EN.md"
+    ]
+  },
+  {
+    "id": "MTA-04",
+    "title": "Qualify physical ROCm, neural IT/EN voices and ACE-Step XL cover fidelity, licensing and memory. Evaluate melody and backing vocals on real solo takes.",
+    "status": "pending",
+    "evidence": [
+      "docs/VOCAL_STUDIO_IT_EN.md"
+    ]
   }
 ]

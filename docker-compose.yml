@@ -13,6 +13,7 @@ services:
       MTA_SHARED_MEDIA_DIR: /data/projects/.shared-media
       MTA_AI_WORKER_ENABLED: "true"
       MTA_AI_WORKER_EXECUTABLE: /app/app/ace_step_http_worker.py
+      MTA_ACE_STEP_DIT: "${MTA_ACE_STEP_DIT:-}"
       MTA_ACE_STEP_URL: http://ace-step:8001
       MTA_ACE_STEP_TRUSTED_HOST: ace-step
       MTA_ACE_MODEL_CACHE: /models/checkpoints
@@ -53,7 +54,7 @@ services:
       ACESTEP_MODE: api
       ACESTEP_INIT_SERVICE: "true"
       ACESTEP_LLM_BACKEND: pt
-      ACESTEP_CONFIG_PATH: acestep-v15-turbo
+      ACESTEP_CONFIG_PATH: ${MTA_ACE_STEP_DIT:-acestep-v15-turbo}
       ACESTEP_LM_MODEL_PATH: acestep-5Hz-lm-1.7B
       HF_HOME: /root/.cache/huggingface
     volumes:
