@@ -6,7 +6,9 @@
 
 **RC1 privata · Early** · Sono verificati 40/40 criteri software. La qualifica finale resta a 40/41 (97,6%). Dalla RC1 si verificano audio e MIDI su dispositivi fisici, inferenza ROCm e qualità d’ascolto. Ogni candidata richiede la CI completa con [esecutori privati](docs/validation/r210/rc-music/F4.md), [prove software G6](docs/validation/r210/rc-music/G6.md) e 56 controlli su sette pacchetti installati. [Criteri RC](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Pacchetti server firmati e DNF](scripts/server_packages/README.md)
 
-Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
+**Progetto → Arrangia da guida → [ACE Music](https://acemusic.ai) V1 Flash → Installa Flash**. Su server privato e desktop Early il pannello installa il runtime isolato 0.4.3 e i pesi. Gli utenti approvati condividono l’installazione sul server. [Dispositivi e licenza](docs/VOCAL_STUDIO_IT_EN.md).
+
+Stile e artista compilano il prompt di Flash. Modifica il suggerimento, scegli una delle quattro varianti o usa **Testo libero**. Le bozze restano separate per la sessione.
 
 **29 dicembre 2026** · [MTA Arranger e Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Apri **Progetto → Arrangia da guida** per una melodia strumentale, vocale o MIDI. Usa **MIDI → MTA Vocal Studio** per canto, cori e trasferimento del timbro in locale. I due ambienti condividono la partitura. Scegli fra 56 stili e 210 riferimenti facoltativi, modifica i blocchi e confronta le anteprime di 24 secondi.
 

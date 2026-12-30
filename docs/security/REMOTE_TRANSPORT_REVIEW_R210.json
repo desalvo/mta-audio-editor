@@ -1,6 +1,6 @@
 {
   "schema": "mta-remote-transport-review-1",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "scope": "Explicit app-owned Python HTTP/client/openers and socket constructors. Opaque operator commands, native libraries and dynamic code are separate trust boundaries; this inventory never grants rights or proves a remote checkpoint.",
   "sites": [
     {
@@ -211,6 +211,17 @@
       "category": "payment_provider",
       "boundary": "Authenticated Stripe readback uses the fixed provider host with redirects disabled; webhook signatures are checked before the client is created.",
       "verification": "Stripe paid-history tests verify exact merchant, original checkout, stable refund and dispute snapshots; network is simulated and provider target remains unverified."
+    },
+    {
+      "path": "app/flash_install.py",
+      "function": "fetch",
+      "line": 147,
+      "call": "urllib.request.build_opener().open",
+      "call_sha256": "da4416f62d44f88b0c0a835bfd56dfd7368cd3a6f46c80ab69b263a6ee04863d",
+      "source_sha256": "04ae4f0048b7de1b992f8e6326099c8dc1296af111efc41754887c76e79a7ccd",
+      "category": "asset_download",
+      "boundary": "Administrator-initiated package and weight downloads. Check HTTPS hosts and redirects, exact byte limits and SHA-256 before use. No uploads, audio, prompts or session credentials.",
+      "verification": "Inspected check(), HTTPSOnly and fetch(). See tests/test_flash_install.py for host, redirect, integrity and partial download checks. Separate uv child uses the built-in Python catalogue and hash-locked binary dependency URLs."
     },
     {
       "path": "app/gm_installer.py",

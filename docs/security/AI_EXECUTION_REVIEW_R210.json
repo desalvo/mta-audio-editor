@@ -1,6 +1,6 @@
 {
   "schema": "mta-execution-entry-review-1",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "baseline_commit": "a336d027228297ddd19a574583d2572008d3fb53",
   "source_sha256": {
     "app/__init__.py": "sha256:eb3205cb75b2a7474361060d9b8d89329c29272cd8978ba62b6290b9a29b7550",
@@ -133,8 +133,9 @@
     "app/direct_messaging.py": "sha256:55e8e015120d7221be6e27bbe3b9f6141262f3b3ce53703eb82f20fc42dbd69d",
     "app/drumsep_onnx_worker.py": "sha256:0858dd1b003942654ae0da859fa36e26a3d646e8bf0afffc4a4b595e90e07412",
     "app/editor_layout.py": "sha256:ebab4f9c61dfde7f105c8ba9a30025029a4ef96af772137b0a32ca4d1ff1e5a6",
-    "app/flash_local.py": "sha256:8644802be4e84feddcc9408babb1638d1109bab90db4bf2e677c626375105e65",
-    "app/flash_worker.py": "sha256:716d0bd2037b30bb6876049e59c6803acd0b5139e24ed83f46ab95d66a44383a",
+    "app/flash_install.py": "sha256:04ae4f0048b7de1b992f8e6326099c8dc1296af111efc41754887c76e79a7ccd",
+    "app/flash_local.py": "sha256:4d8cddd0fdc653a434dbf390ffeca72efe3c0a45fe86d2b98c867916f70e05fb",
+    "app/flash_worker.py": "sha256:cf8500cf612716afd2e8ace8b107cf5012e83e5266225a9ff21a6f4a0951cf5b",
     "app/fs_durability.py": "sha256:2d8f75d663a856c15c278e41ad0eb08ce26a0fef9dea43dbbabc16670928aa62",
     "app/gm_banks.py": "sha256:8f5519646655b7ded5b9df77acda9c0820c2aa1d5650b6ff4fe90e4fea46be66",
     "app/gm_installer.py": "sha256:7e8ad61776b4464883028e482af2b2ad97424f445a64bd261fcf43f0fee08890",
@@ -348,10 +349,10 @@
     "app/static/timeline_rules.js": "sha256:a28080b2d310a171e26a1f30161b38e35ba1a9a0947481b5242efeda51863594",
     "app/static/user_preferences.js": "sha256:5e0e536df912d82feffeba360c4d6e072f8ee7f0ee2f47a2e2b5bdfda8c60e7c",
     "app/static/vocal_arranger.js": "sha256:c016bae35d9bd132cb201fa1b607d13079d0f63f94e08c0abbb1779c5b82ef94",
-    "app/static/vocal_blocks.js": "sha256:067cb9730b472244627266ef3e75e4fcfb2b43e1302aac5a7c70b38f737c80a1",
-    "app/static/vocal_flash.js": "sha256:93d41a53c973d616526f17efc1758263662f0db5bb5185cc2d09bfb70d762230",
+    "app/static/vocal_blocks.js": "sha256:964091dbefd0a98b62e3d603822208ca9457a600609fc596d6677409e2087d63",
+    "app/static/vocal_flash.js": "sha256:5fb0b70f0df41547b3a9ade6c4508c0a81adcaed5527a3c66b03dc62923bb8cc",
     "app/static/vocal_solos.js": "sha256:7ef906bbc8e2e2f3cb0516a0e684035f0cb050175ef58be4043f24c8bcba4fb6",
-    "app/static/vocal_studio.js": "sha256:206016bac9d379b937af5ada5dcf1548c15ac5688d43f30d0ec1e073777aba4e",
+    "app/static/vocal_studio.js": "sha256:cf7ebf6a4e1bb85bced949928d10395ef2b9a3e060f1ad504208f62766528300",
     "app/static/worker_loss_admin.js": "sha256:71986d0c229ff55a95988d165f450f8e561587d851d3cba5169cda9e1fe8bdc8",
     "app/static/worker_loss_history.js": "sha256:657afc8cd509fdce9cd1a67c52507512412460cbad82441fac46c77c972de6da",
     "app/static/worker_recovery_admin.js": "sha256:ce399ee76535e44c54076e18ff6de10ad948accfaba2d48ba7264f745f3e3419",
@@ -3117,6 +3118,22 @@
       "evidence": [
         "docs/validation/r210/ci-4c3c73a-observation.json",
         "docs/security/SERVICE_ADMISSION_REVIEW_R210.json"
+      ]
+    },
+    {
+      "path": "app/flash_install.py",
+      "function": "run",
+      "line": 228,
+      "kind": "process_boundary",
+      "call": "subprocess.Popen",
+      "shape_sha256": "b5e876f4d34a0a4f613c61f0576b7b1e5d11379fc094df538d43394878ed7c1a",
+      "family": "non_inference",
+      "boundary": "Private Early administrator installer and offline import probe. Fixed argument vectors, checked bootstrap and wheels, no user command or inference. Excluded from the locked profile.",
+      "evidence": [
+        "app/flash_install.py",
+        "app/flash_local.py",
+        "tests/test_flash_install.py",
+        "tests/test_vocal_flash.py"
       ]
     },
     {
@@ -13325,5 +13342,6 @@
       "tests/test_r210_midi_clip_chase.py",
       ".github/rc/midi_pcm.py"
     ]
-  }
+  },
+  "flash_early_review": "The dynamic /local/flash, /api/native/vocal-flash and /api/vocal-flash handlers share a checked submission path. Server rendering requires active approved sessions, private non-commercial mode, consent and verified managed assets. Request data uses stdin and the subprocess has no session secrets. Prompt presets use production attributes locally. No paid adapter or private RC grant."
 }

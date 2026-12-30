@@ -41,6 +41,23 @@ def main():
     from acemusic.pipeline import Pipeline
     from acemusic.session import Session
 
+    if sys.argv[1] == "--check":
+        from importlib import import_module
+
+        for name in (
+            ["mlx.core", "mlx_lm", "mlx_dspark"]
+            if backend == "mlx"
+            else [
+                "torch",
+                "transformers",
+                "acemusic.backend.pytorch.worker",
+                "acemusic.backend.pytorch.lm_" + ("nanovllm" if backend == "rocm" else "transformers"),
+            ]
+        ):
+            import_module(name)
+        if backend != "mlx":
+            getattr(import_module("transformers"), "Qwen3_5ForCausalLM")
+        return
     commands, options = plan(Path(sys.argv[1]), backend, json.loads(sys.stdin.buffer.read()))
     take = Session(Path.cwd(), options)
     engine = Pipeline(commands, take.directory / "logs", staged=False, quiet=True)

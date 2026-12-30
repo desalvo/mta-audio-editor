@@ -6,7 +6,9 @@
 
 **Project → Arrange from guide → Form → Blocks** · [Meter, local BPM, lyrics and section regeneration](docs/VOCAL_STUDIO_IT_EN.md) · [Private RC profile](docs/validation/r210/rc-music/README.md)
 
-Optional [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 integration for private local use. Disabled by default. See [setup and licensing](docs/VOCAL_STUDIO_IT_EN.md).
+**Project → Arrange from guide → [ACE Music](https://acemusic.ai) V1 Flash → Install Flash**. Private server and desktop Early installations can fetch the isolated 0.4.3 runtime and weights from the panel. Approved users share the server installation. [Supported devices and license](docs/VOCAL_STUDIO_IT_EN.md).
+
+Style and artist choices fill in the Flash prompt. Edit it, choose one of four variations or use **Free text**. Drafts remain separate for the session.
 
 **29 December 2026** · [MTA Arranger and Vocal Studio](docs/VOCAL_STUDIO_IT_EN.md). Go to **Project → Arrange from guide** for an instrumental, vocal or MIDI melody. Use **MIDI → MTA Vocal Studio** for singing, choirs and local timbre transfer. Both workspaces share a score. Choose from 56 styles and 210 optional references, edit blocks and compare 24-second previews.
 

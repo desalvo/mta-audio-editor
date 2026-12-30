@@ -1,3 +1,11 @@
+# MTA-55 · Private Early · 31 December 2026
+
+**IT** · Da MTA Arranger, aprire **ACE Music V1 Flash**. L’amministratore installa, aggiorna, disattiva o rimuove il runtime con i pesi. Gli account privati confermati, attivi e approvati possono generare. I 56 stili e i 210 riferimenti compilano il prompt in inglese. I cinque preset modificabili e il testo libero conservano bozze distinte nella sessione. **Arrangia** continua a usare il motore MIDI interno.
+
+**EN** · Verified Linux CPU bootstrap and isolated imports, four F4 adapters, authenticated HTTPS replay, eight native source checks, 433 distinct targeted tests including IT/EN Chromium, security inventories and all 11,760 style/reference pairs. Three optional local checks skipped (FluidR3, OpenVoice and eSpeak loader). Browser generation used fixture weights and a capture worker. MTA-07 real weights and G6 hardware/listening remain open. No new locked RC grants or paid use.
+
+[Previous CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470826) lacked the cancelled Apple Silicon installer. [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470783), [native server](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470820) and [Early](https://github.com/desalvo/mta-audio-editor/actions/runs/52837146970) passed on ab30a3c. Check the new main SHA, seven installed results and signed Early indexes independently. Keep desktop artifacts in Actions. No tag, stable publication or deployment.
+
 # MTA-54 · RC1 · PortAudio · 30 December 2026
 
 **IT** · Corretto l’arresto nel rilevamento dei dispositivi ALSA. Il dispositivo predefinito del laboratorio usa lo stesso cavo virtuale. Superate 12 prove su ciascuna delle due versioni di PortAudio. Restano 40/40 criteri software e 40/41 (97,6%) per la qualifica finale.

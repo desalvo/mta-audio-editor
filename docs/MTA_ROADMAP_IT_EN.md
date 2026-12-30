@@ -1,10 +1,18 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-30 · main · baseline ba7d31b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-31 · main · baseline ab30a3c** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-55 · Private Early · 31 December 2026
+
+**IT** · Da MTA Arranger, aprire **ACE Music V1 Flash**. L’amministratore installa, aggiorna, disattiva o rimuove il runtime con i pesi. Gli account privati confermati, attivi e approvati possono generare. I 56 stili e i 210 riferimenti compilano il prompt in inglese. I cinque preset modificabili e il testo libero conservano bozze distinte nella sessione. **Arrangia** continua a usare il motore MIDI interno.
+
+**EN** · Verified Linux CPU bootstrap and isolated imports, four F4 adapters, authenticated HTTPS replay, eight native source checks, 433 distinct targeted tests including IT/EN Chromium, security inventories and all 11,760 style/reference pairs. Three optional local checks skipped (FluidR3, OpenVoice and eSpeak loader). Browser generation used fixture weights and a capture worker. MTA-07 real weights and G6 hardware/listening remain open. No new locked RC grants or paid use.
+
+[Previous CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470826) lacked the cancelled Apple Silicon installer. [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470783), [native server](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470820) and [Early](https://github.com/desalvo/mta-audio-editor/actions/runs/52837146970) passed on ab30a3c. Check the new main SHA, seven installed results and signed Early indexes independently. Keep desktop artifacts in Actions. No tag, stable publication or deployment.
 
 ## MTA-54 · RC1 · PortAudio · 30 December 2026
 

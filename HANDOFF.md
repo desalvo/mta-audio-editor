@@ -1,12 +1,20 @@
 # mta-audio-editor — portable handoff
 
-**UAHP v1.0 • 2026-12-30**
+**UAHP v1.0 • 2026-12-31**
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`ba7d31bf5f2a22b343f277756505eb7dc3af0f88`](https://github.com/desalvo/mta-audio-editor/commit/ba7d31bf5f2a22b343f277756505eb7dc3af0f88).
+Baseline source commit: [`ab30a3c4eeccf3b34e9407d707dda02db2447c90`](https://github.com/desalvo/mta-audio-editor/commit/ab30a3c4eeccf3b34e9407d707dda02db2447c90).
 
-**[MTA-33–54](docs/MTA_ROADMAP_IT_EN.md)** · **Private RC1 · 40/40 software · Final 40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–55](docs/MTA_ROADMAP_IT_EN.md)** · **Private RC1 · 40/40 software · Final 40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+## MTA-55 · Private Early · 31 December 2026
+
+**IT** · Da MTA Arranger, aprire **ACE Music V1 Flash**. L’amministratore installa, aggiorna, disattiva o rimuove il runtime con i pesi. Gli account privati confermati, attivi e approvati possono generare. I 56 stili e i 210 riferimenti compilano il prompt in inglese. I cinque preset modificabili e il testo libero conservano bozze distinte nella sessione. **Arrangia** continua a usare il motore MIDI interno.
+
+**EN** · Verified Linux CPU bootstrap and isolated imports, four F4 adapters, authenticated HTTPS replay, eight native source checks, 433 distinct targeted tests including IT/EN Chromium, security inventories and all 11,760 style/reference pairs. Three optional local checks skipped (FluidR3, OpenVoice and eSpeak loader). Browser generation used fixture weights and a capture worker. MTA-07 real weights and G6 hardware/listening remain open. No new locked RC grants or paid use.
+
+[Previous CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470826) lacked the cancelled Apple Silicon installer. [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470783), [native server](https://github.com/desalvo/mta-audio-editor/actions/runs/52834470820) and [Early](https://github.com/desalvo/mta-audio-editor/actions/runs/52837146970) passed on ab30a3c. Check the new main SHA, seven installed results and signed Early indexes independently. Keep desktop artifacts in Actions. No tag, stable publication or deployment.
 
 ## MTA-54 · RC1 · PortAudio · 30 December 2026
 

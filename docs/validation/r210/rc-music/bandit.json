@@ -1,17 +1,17 @@
 {
   "errors": [],
-  "generated_at": "2026-12-30T17:41:57Z",
+  "generated_at": "2026-12-30T23:40:37Z",
   "metrics": {
     "_totals": {
-      "CONFIDENCE.HIGH": 151,
+      "CONFIDENCE.HIGH": 153,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 42,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 172,
+      "SEVERITY.LOW": 174,
       "SEVERITY.MEDIUM": 21,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 65548,
+      "loc": 66104,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1705,6 +1705,19 @@
       "nosec": 0,
       "skipped_tests": 0
     },
+    "app/flash_install.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 421,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
     "app/flash_local.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
@@ -1714,7 +1727,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 189,
+      "loc": 308,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1727,7 +1740,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 46,
+      "loc": 62,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -6547,6 +6560,54 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
+      "code": "13 import stat\n14 import subprocess\n15 import tarfile\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "app/flash_install.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 14,
+      "line_range": [
+        14
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "227         def run(*cmd):\n228             with subprocess.Popen(\n229                 cmd,\n230                 cwd=stage,\n231                 env=env,\n232                 stdin=subprocess.DEVNULL,\n233                 stdout=subprocess.DEVNULL,\n234                 stderr=subprocess.DEVNULL,\n235                 creationflags=getattr(subprocess, \"CREATE_NO_WINDOW\", 0),\n236             ) as proc:\n237                 try:\n",
+      "col_offset": 17,
+      "end_col_offset": 13,
+      "filename": "app/flash_install.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 228,
+      "line_range": [
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
       "code": "14 import shutil\n15 import subprocess\n16 import tempfile\n",
       "col_offset": 0,
       "end_col_offset": 17,
@@ -6588,7 +6649,7 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "981 @app.get(\"/verify-email\", response_class=HTMLResponse)\n982 def verify_email_page(token: str = \"\"):\n983     ok = bool(token) and confirm_email(token)\n984     if ok:\n985         from . import account_lifecycle as life\n986         with __import__('app.auth',fromlist=['db']).db() as con:\n987             row=con.execute('SELECT user_id FROM email_tokens WHERE token_hash=?',(__import__('app.auth',fromlist=['_token_hash'])._token_hash(token),)).fetchone()\n988         if row and life.info(row[0])['state']=='enrolling':\n989             from .account_routes import enrollment\n990             return RedirectResponse(enrollment(row[0]),status_code=303)\n991         if row:life.ready(row[0])\n992     return _template(\n993         \"message.html\",\n994         title=\"Email confermata\" if ok else \"Link non valido\",\n995         message=\"La tua email \u00e8 stata confermata. Il tuo account \u00e8 ora in attesa di approvazione.\" if ok else \"Il link \u00e8 scaduto, non valido o gi\u00e0 utilizzato.\",\n996         extra=\"\",\n997     )\n998 \n",
+      "code": "981 @app.get(\"/verify-email\", response_class=HTMLResponse)\n982 def verify_email_page(token: str = \"\"):\n983     ok = bool(token) and confirm_email(token)\n984     if ok:\n985         from . import account_lifecycle as life\n986         with __import__('app.auth',fromlist=['db']).db() as con:\n987             row=con.execute('SELECT user_id FROM email_tokens WHERE token_hash=?',(__import__('app.auth',fromlist=['_token_hash'])._token_hash(token),)).fetchone()\n988         if row and life.info(row[0])['state']=='enrolling':\n989             from .account_routes import enrollment\n990             return RedirectResponse(enrollment(row[0]),status_code=303)\n991         if row:life.ready(row[0])\n992     return _template(\n993         \"message.html\",\n994         title=\"Email confermata\" if ok else \"Link non valido\",\n995         message=\"La tua email è stata confermata. Il tuo account è ora in attesa di approvazione.\" if ok else \"Il link è scaduto, non valido o già utilizzato.\",\n996         extra=\"\",\n997     )\n998 \n",
       "col_offset": 0,
       "end_col_offset": 5,
       "filename": "app/main.py",

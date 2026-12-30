@@ -156,10 +156,11 @@
       job = "",
       busy = false;
 
-    let flashController,
+    let syncPrompt,
+      flashController,
       flashBlob,
       flashOffset = 0;
-    const flashUrl = standalone ? "/local/flash" : "/api/native/vocal-flash";
+    const flashUrl = standalone ? "/local/flash" : "/api/vocal-flash";
     const flashHeaders = standalone ? { "X-MTA-Vocal": key } : { "X-MTA-Request": "1" };
     const performanceUrl = standalone ? "/local/performance" : "/api/vocal-performance";
     let vocalBlob,
@@ -475,30 +476,13 @@
       }
     }
 
-    const flashOff = T(
-      "Disabled · configure local weights and runtime",
-      "Disattivato · configura pesi e runtime locali",
-    );
-    $("fstate").textContent = flashOff;
+    const refreshFlash = setupFlash($, T, flashUrl, flashHeaders, active, () => busy);
     $("fcancel").onclick = () => flashController?.abort();
     $("fmode").onchange = () => {
       $("ftime").disabled = $("fmode").value !== "prompt";
       clearAudio();
     };
     $("ftime").disabled = true;
-    host.querySelector(".vs-flash").ontoggle = async (event) => {
-      if (!event.target.open || busy) return;
-      try {
-        const r = await fetch(flashUrl, { headers: flashHeaders, redirect: "error", cache: "no-store" });
-        if (!r.ok) throw Error();
-        const state = await r.json();
-        $("fstate").textContent = state.configured ? "Flash 0.4.3 · " + state.backend : flashOff;
-        $("fgo").disabled = $("fdraft").disabled = !state.configured;
-      } catch {
-        $("fstate").textContent = T("Local desktop or standalone only", "Solo desktop locale o standalone");
-        $("fgo").disabled = $("fdraft").disabled = true;
-      }
-    };
     $("fgo").onclick = () => generateSong(false);
     $("fdraft").onclick = () => generateSong(true);
     async function generateSong(preview) {
@@ -512,7 +496,7 @@
       const words = instrumental ? "" : $("flyrics").value.trim();
       if (!instrumental && !words) return status(T("Enter the song lyrics", "Inserisci il testo da cantare"));
       const prompt = $("fprompt").value.trim();
-      if (mode === "prompt" && !prompt) return status(T("Describe your song", "Descrivi il brano"));
+      if (!prompt) return status(T("Describe your song", "Descrivi il brano"));
       if (mode !== "prompt" && !notes.length)
         return status(T("Select a melody first", "Seleziona prima una melodia"));
       const controls = [
@@ -552,15 +536,7 @@
                 reference: board.reference(),
               });
         if (!active() || controller.signal.aborted) return;
-        const caption = [
-          style,
-          bpm + " BPM",
-          instrumental ? "instrumental" : singer + " lead vocals",
-          !instrumental && choir !== "none" ? choir + " backing vocals" : "",
-          prompt,
-        ]
-          .filter(Boolean)
-          .join(", ");
+        const caption = prompt;
         const duration = preview
           ? 24
           : guide
@@ -611,6 +587,7 @@
         flashController = null;
         $("fcancel").hidden = true;
         controls.forEach((n) => (n.disabled = false));
+        if (active()) refreshFlash();
       }
     }
     $("fimport").onclick = async () => {
@@ -1003,6 +980,7 @@
     };
     for (const setting of ["style", "bpm", "choir", "form", "key"]) $(setting).onchange = clearAudio;
     $("bpm").value = standalone ? 100 : Math.max(40, Math.min(240, current.bpm || 120));
+    syncPrompt = editFlashPrompt($, T, board, clearAudio);
     for (const name of ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"])
       for (const suffix of ["", "m"]) $("key").add(new Option(name + suffix, name + suffix));
     if (standalone) {
@@ -1027,6 +1005,7 @@
     }
 
     function clearAudio() {
+      syncPrompt?.();
       if (media) status(T("Settings changed. Preview again.", "Impostazioni cambiate. Ripeti l’anteprima."));
       if (vocalBlob) resetConsent();
       vocalBlob = null;

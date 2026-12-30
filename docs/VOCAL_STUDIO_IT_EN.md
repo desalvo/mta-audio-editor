@@ -32,9 +32,9 @@ Usa un progetto **DAW + MIDI** per lavorare con audio e MIDI insieme. In MTA apr
 | Voices / Voci | MIDI → MTA Vocal Studio | MTA Vocal Studio |
 | Instruments / Strumenti | Both workspaces → Virtual instruments & choir / Entrambi gli ambienti → Strumenti virtuali e cori | Same / Idem |
 | ACE-Step | AI Arranger / Remix → Execution / Esecuzione | Use the editor / Usare l’editor |
-| ACE Music V1 Flash | Local native administrator only / Solo amministratore desktop locale | MTA Arranger → ACE Music V1 Flash |
+| ACE Music V1 Flash | Private Early · desktop and server / Early privato · desktop e server | MTA Arranger → ACE Music V1 Flash |
 
-#**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
 
 ## English
 
@@ -56,7 +56,7 @@ Scegli **Seconda voce → Armonia** per una parte basata sugli accordi o **Rispo
 
 ## Section editing / Modifica delle sezioni
 
-#**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
 
 ## English
 
@@ -194,15 +194,23 @@ Le 17 voci guida a formanti IT/EN includono Alba e Bruno. La pronuncia opzionale
 
 I profili XL sono selezionabili dall’operatore su un runtime predisposto. Il valore predefinito resta Turbo. Verificare pesi, licenza, fedeltà della melodia, memoria e compatibilità prima di sostituirlo. Nessun peso incluso. Arrangiatore MIDI e anteprima funzionano indipendentemente da ACE-Step.
 
-## [ACE Music](https://acemusic.ai) V1 Flash · local preview
+## [ACE Music](https://acemusic.ai) V1 Flash · Early
 
 [Runtime 0.4.3](https://github.com/ACE-Music/ACE-Music-V1-Flash/tree/v0.4.3) · [Installation](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/v0.4.3/docs/INSTALL.md) · [Weights](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) · [Community License and acceptable use policy](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE)
 
-#**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
+**Private RC / RC privata** · [Installed assets and activation / Risorse ammesse e attivazione](validation/r210/rc-music/README.md). The optional external model instructions below apply outside the restricted installation. Le procedure per altri pesi si riferiscono ad ambienti separati.
 
 ## English
 
-Open **ACE Music V1 Flash** in MTA Arranger on a local Linux or macOS workstation. Flash is optional and disabled by default. It runs only in the native single-user admin session on loopback or in local standalone. MTA does not bundle the models, sign in, call a paid API or substitute a provider. The feature is unavailable to hosted accounts. The global billing configuration for other MTA services is unchanged.
+Open **Project → Arrange from guide → ACE Music V1 Flash**. In standalone mode select **MTA Arranger** first. As administrator, choose a device, check available space, review the license and use policy, then click **Install Flash**. MTA installs Python, the runtime and verified weights in its data directory. You can close the panel and return to check progress. Keep the application or server running.
+
+Allow 14 GiB free for CPU on Linux x64, Linux ARM64 or Windows x64, 34 GiB for AMD ROCm on Linux x64 or 15 GiB for MLX on Apple Silicon. Reinstallation needs the same space again until activation succeeds. GPU drivers and device access must already work. CPU generation may take a long time. No commercial API fallback.
+
+On a private server, one installation serves active accounts with a confirmed email and administrator approval. Users confirm the terms in the panel before generating. They can report an output to the administrator. The panel retains the latest open report per account. Administrators review and resolve reports there, and can disable, re-enable, reinstall or remove Flash. Removing it preserves projects and imported WAVs. The restricted RC test profile, anonymous sessions and commercial mode exclude Flash.
+
+**Prompt preset** offers **MTA Arranger · Auto**, Studio, Live, Intimate and Cinematic. Try Ballad and then Toto. The English prompt combines style, era, rhythm, instruments, BPM, key, voices and form. **Blocks** also includes section directions and solos. Check for an alert about omitted details on long forms.
+
+Edit the prompt directly. In the same session, return to a preset, style and artist to recover your draft. **Reset from Arranger** rebuilds the prompt from the current settings after confirmation. **Free text** keeps its own draft even if you switch artists. Flash receives only the visible description, up to 1,200 characters. For vocals, enter your lyrics separately. The combined limit is 4,096 characters.
 
 - **Arrangement + chords** sends the developed lead, chords, key, tempo and section names as a locally generated ABC score. **Melody, new chords** lets Flash reharmonize the lead. **Description only** works without a guide. Select style, BPM and a seed. Use a short original description and lyrics you have rights to use. For vocals choose female or male, IT or EN, and enter unsyllabified words with optional section headings. Vocal and choir attributes in Flash are prompt instructions. They do not select a guaranteed voice.
 - The regular 24 s preview is a fast local score demo. **Flash · 24 s** requests a separate 24-second neural generation. **Generate song** uses the arrangement duration or the selected prompt duration (24–600 s). Sampling can change the melody, actual duration, vocals and mix. The ABC export quantizes to 32nd notes in 4/4 and rejects colliding notes. Retain the MIDI version for precise editing.
@@ -210,32 +218,30 @@ Open **ACE Music V1 Flash** in MTA Arranger on a local Linux or macOS workstatio
 
 ### Italiano
 
-Apri **ACE Music V1 Flash** in MTA Arranger su Linux o macOS. Flash è opzionale e disattivato all’origine. Funziona in modalità autonoma locale e nella sessione nativa amministrativa a utente singolo su loopback. Non richiede chiavi API e non ha alcun passaggio automatico al servizio commerciale. Non è esposto agli account del server. La configurazione globale degli altri servizi MTA rimane invariata.
+Apri **Progetto → Arrangia da guida → ACE Music V1 Flash**. In modalità autonoma scegli prima **MTA Arranger**. Come amministratore scegli il dispositivo, controlla lo spazio libero, leggi e accetta licenza e regole d’uso e premi **Installa Flash**. MTA installa Python, il runtime e i pesi verificati nella cartella dati. Puoi chiudere il pannello e riaprirlo per controllare l’avanzamento. Lascia in esecuzione l’applicazione o il server.
+
+Prevedi 14 GiB liberi per CPU su Linux x64, Linux ARM64 o Windows x64, 34 GiB per AMD ROCm su Linux x64 o 15 GiB per MLX su Apple Silicon. Per reinstallare occorre ancora lo stesso spazio fino alla nuova attivazione. Driver e accesso alla GPU devono essere già funzionanti. La generazione su CPU può richiedere molto tempo. Nessun ripiego su API commerciali.
+
+Sul server privato l’installazione è condivisa dagli account attivi con email confermata e approvazione dell’amministratore. Prima di generare, ciascun utente conferma le condizioni nel pannello. Può segnalare un risultato all’amministratore. Il pannello conserva l’ultima segnalazione aperta di ciascun account. L’amministratore può esaminarla e chiuderla, disattivare, riattivare, reinstallare o rimuovere Flash. La rimozione conserva i progetti e i WAV importati. Il profilo RC di collaudo ristretto, le sessioni anonime e il regime commerciale escludono Flash.
+
+**Preset del prompt** propone **MTA Arranger · Auto**, Studio, Live, Intimo e Cinematografico. Prova Ballad e poi Toto. Il prompt in inglese combina stile, epoca, ritmo, strumenti, BPM, tonalità, voci e struttura. Con **Blocchi** comprende anche indicazioni locali e assoli. Se la struttura è lunga, controlla l’avviso sui dettagli omessi.
+
+Modifica il prompt direttamente. Nella stessa sessione MTA ritrova la bozza quando torni allo stesso preset, stile e artista. **Ripristina da Arranger** ricalcola il prompt con i parametri attuali, dopo conferma. **Testo libero** conserva una bozza separata anche se cambi artista. Puoi scrivere in italiano. Flash riceve solo la descrizione visibile, fino a 1.200 caratteri. Per il canto inserisci il tuo testo nel campo separato. Il limite complessivo è di 4.096 caratteri.
 
 - **Arrangiamento e accordi** usa la linea sviluppata, gli accordi, la tonalità, il tempo e le sezioni della partitura ABC prodotta da MTA. **Melodia, nuovi accordi** consente la riarmonizzazione. **Solo descrizione** funziona anche senza guida. Imposta stile, BPM e seed. Usa descrizioni originali e testi per i quali hai i diritti. Per il canto seleziona voce femminile o maschile e lingua IT o EN. Inserisci il testo libero senza sillabazione, anche con titoli di sezione. La voce e i cori di Flash sono indicazioni descrittive.
 - **Anteprima 24 s** resta la simulazione immediata della partitura. **Flash · 24 s** richiede una generazione neurale separata, con tempi dipendenti dall’hardware. **Genera brano** segue la durata dell’arrangiamento o quella indicata per la descrizione (24–600 s). Durata effettiva, melodia e timbri possono variare. La conversione ABC quantizza ai trentaduesimi in 4/4 e segnala eventuali sovrapposizioni.
 - Puoi salvare il WAV stereo o aggiungere il brano completo come nuova traccia audio nei progetti compatibili. Per modificare le singole parti conserva anche le tracce MIDI prodotte da **Arrangia**.
 
-### Local setup / Configurazione locale
+### Installation details / Dettagli tecnici
 
-Review the linked license and use policy before enabling private non-commercial use. A hosted music-generation service may require separate written permission even when unmonetized. Use a dedicated interpreter with the upstream acemusic 0.4.3 package and its platform dependencies, separate from the MTA environment. Keep the upstream config, tokenizer and safetensors files in their original subfolders. The following example paths are placeholders.
+[License and use policy / Licenza e regole d’uso](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE) · [Pinned inputs / File verificati](../app/flash_assets.json)
 
-Verifica licenza e regole d’uso prima di abilitare l’uso privato non commerciale. Un servizio di generazione musicale aperto a terzi può richiedere un’autorizzazione scritta anche se gratuito. Predisponi un interprete separato con il pacchetto ufficiale acemusic 0.4.3 e le dipendenze della piattaforma. Conserva file di configurazione, tokenizer e pesi nelle sottocartelle originali. I percorsi di esempio vanno adattati.
+The optional installer downloads the verified uv bootstrap and Python, pinned binary wheels, the ACE Music 0.4.3 source archive and the selected files from Hugging Face. It keeps two alternating directories under `.mta-flash` in the data root to protect the working copy during replacement. The server requires outbound HTTPS for installation. It never accepts a user-supplied executable, URL or model path. A long render needs an HTTP connection that remains open until the WAV arrives. An installer probe checks imports and device availability, while full inference requires actual weights and separate testing.
 
-```sh
-export MTA_FLASH_PYTHON=/opt/flash/venv/bin/python
-export MTA_FLASH_MODELS=/opt/flash/models
-export MTA_FLASH_BACKEND=rocm
-export MTA_FLASH_LOCAL=noncommercial-reviewed
-python -m app.vocal_studio
-```
+Il pannello mostra la fase di installazione e i byte dei pesi scaricati. Se un aggiornamento fallisce, riprova dopo aver verificato rete, dispositivo e spazio libero. La nuova copia diventa attiva solo al termine dei controlli. I pesi vengono verificati di nuovo prima di ogni generazione. L’installazione richiede HTTPS in uscita. Durante una generazione lunga la connessione HTTP deve restare aperta fino alla consegna del WAV. La prova d’avvio del runtime e il collaudo con pesi reali sono verifiche distinte.
 
-| Backend | LM | Audio | Model folders / Cartelle |
+| Device / Dispositivo | Language model / Modello linguistico | Audio | Model folders / Cartelle |
 | --- | --- | --- | --- |
-| rocm | nano-vLLM (HIP) | PyTorch HIP | lm, dit, decoder |
-| cpu | Transformers | PyTorch CPU | lm, dit, decoder |
-| mlx | MLX 4-bit | MLX | lm-mlx-4bit, drafter, dit, decoder |
-
-A configured profile indicates file presence. Check weight provenance and integrity separately. ROCm requires a HIP-capable PyTorch build in the Flash environment. The workflow clears credentials from the child environment, enables offline model loading, accepts one job per process and stops after one hour. Unset `MTA_FLASH_LOCAL` to disable.
-
-Il profilo configurato indica la presenza dei file. Verifica separatamente provenienza e integrità dei pesi. ROCm richiede PyTorch HIP nell’ambiente Flash. Il processo dedicato usa un insieme limitato di variabili d’ambiente e carica i modelli in modalità offline. È ammesso un lavoro alla volta per processo con un limite di un’ora. Rimuovi `MTA_FLASH_LOCAL` per disattivare.
+| ROCm 7.2 | nano-vLLM (HIP) | PyTorch HIP | lm, dit, decoder |
+| CPU | Transformers | PyTorch CPU | lm, dit, decoder |
+| MLX | MLX 4-bit | MLX | lm-mlx-4bit, drafter, dit, decoder |

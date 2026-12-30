@@ -1,6 +1,6 @@
 {
   "schema": "mta-service-admission-review-1",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "checker_sha256": "7146777e44094f727c8d6fe787da212879a601ca58577825f412b82e736b6dc3",
   "source_sha256": {
     "app/__init__.py": "sha256:eb3205cb75b2a7474361060d9b8d89329c29272cd8978ba62b6290b9a29b7550",
@@ -133,8 +133,9 @@
     "app/direct_messaging.py": "sha256:55e8e015120d7221be6e27bbe3b9f6141262f3b3ce53703eb82f20fc42dbd69d",
     "app/drumsep_onnx_worker.py": "sha256:0858dd1b003942654ae0da859fa36e26a3d646e8bf0afffc4a4b595e90e07412",
     "app/editor_layout.py": "sha256:ebab4f9c61dfde7f105c8ba9a30025029a4ef96af772137b0a32ca4d1ff1e5a6",
-    "app/flash_local.py": "sha256:8644802be4e84feddcc9408babb1638d1109bab90db4bf2e677c626375105e65",
-    "app/flash_worker.py": "sha256:716d0bd2037b30bb6876049e59c6803acd0b5139e24ed83f46ab95d66a44383a",
+    "app/flash_install.py": "sha256:04ae4f0048b7de1b992f8e6326099c8dc1296af111efc41754887c76e79a7ccd",
+    "app/flash_local.py": "sha256:4d8cddd0fdc653a434dbf390ffeca72efe3c0a45fe86d2b98c867916f70e05fb",
+    "app/flash_worker.py": "sha256:cf8500cf612716afd2e8ace8b107cf5012e83e5266225a9ff21a6f4a0951cf5b",
     "app/fs_durability.py": "sha256:2d8f75d663a856c15c278e41ad0eb08ce26a0fef9dea43dbbabc16670928aa62",
     "app/gm_banks.py": "sha256:8f5519646655b7ded5b9df77acda9c0820c2aa1d5650b6ff4fe90e4fea46be66",
     "app/gm_installer.py": "sha256:7e8ad61776b4464883028e482af2b2ad97424f445a64bd261fcf43f0fee08890",
@@ -1244,20 +1245,42 @@
       "verification": "Exact source/caller review plus pinned hashes;service-admission-functional-final.xml and service-admission-scope-final.xml include actual HTTP/TLS/local worker,heartbeat,PCM publication,subprocess stop,SIGKILL,build handoff and denial controls. No hardware/rights certification inferred."
     },
     {
+      "path": "app/flash_install.py",
+      "function": "run",
+      "line": 228,
+      "kind": "process_boundary",
+      "call": "subprocess.Popen",
+      "ast_sha256": "b5e876f4d34a0a4f613c61f0576b7b1e5d11379fc094df538d43394878ed7c1a",
+      "disposition": "owned_continuation",
+      "boundary": "The installation lock owns the hashed uv installer and offline import probe. Cancellation or timeout terminates the child. No command is supplied through the API.",
+      "verification": "Reviewed fixed arguments, filtered environment and subprocess cleanup. Verified the Linux CPU bootstrap and isolated probe. See tests/test_flash_install.py."
+    },
+    {
+      "path": "app/flash_install.py",
+      "function": "manage",
+      "line": 481,
+      "kind": "asynchronous_lifetime",
+      "call": "threading.Thread",
+      "ast_sha256": "9f1ea4022eaf7c6f7f852317fb7f6ed83fa892f91010f7cec568f49665e1865e",
+      "disposition": "owned_continuation",
+      "boundary": "An approved private administrator starts a single installation. Its worker inherits the exclusive file lock, rechecks administrator and regime and commits the selected slot atomically.",
+      "verification": "Interrupted staging leaves the previous slot intact. Cancellation, authority loss, private profile denial and cleanup are exercised in tests/test_flash_install.py."
+    },
+    {
       "path": "app/flash_local.py",
       "function": "render",
-      "line": 140,
+      "line": 155,
       "kind": "asynchronous_lifetime",
       "call": "asyncio.create_task",
       "ast_sha256": "f6b64924eb422c7e17f374ebdd8d6d092df096cee92a97362a10d597d368228d",
       "disposition": "request_lifetime",
-      "boundary": "Local non-commercial request owns the worker wait, disconnect cancellation and process cleanup. Disabled by the private RC profile.",
-      "verification": "Inspected entry point and process lifetime. See tests/test_studio_performance.py and tests/test_rc_private_music.py."
+      "boundary": "An authenticated private Early request owns the locked render, disconnect handling and process cleanup. Recheck the account and regime before delivery. Disabled in the locked RC profile.",
+      "verification": "Inspected the native and shared routes. See tests/test_flash_install.py for account revocation during rendering and tests/test_vocal_flash.py for the offline request contract."
     },
     {
       "path": "app/flash_worker.py",
       "function": "<module>",
-      "line": 56,
+      "line": 73,
       "kind": "command_entry",
       "call": "__main__",
       "ast_sha256": "e9f8cfee08443ea90aa7f2b8b914aeaa4f4c525d68b58881caf0d8c753402d5f",

@@ -58,7 +58,7 @@ function blockPanel(T) {
       <button id="vs-hold">${T("Store A", "Memorizza A")}</button><button id="vs-swap" disabled>⇄ ${T("Swap A/B", "Scambia A/B")}</button>
       <button id="vs-export">${T("Save preset", "Salva preset")}</button>
       <button id="vs-loadpreset">${T("Load preset", "Apri preset")}</button><input id="vs-preset" hidden type="file" accept=".json">
-      <button id="vs-brief">${T("Copy form to Flash brief", "Copia struttura nella descrizione Flash")}</button>
+      <button id="vs-brief">${T("Open Flash prompt", "Apri prompt Flash")}</button>
       <span class="vs-help" id="vs-hint" aria-live="polite"></span>
     </div>
   </section>`;
@@ -569,7 +569,7 @@ function editBlocks({
       $("partner").value = meta.duet_singer;
       for (const r of roles) $(r).value = String(meta.programs?.[r] ?? "");
     }
-    draw();
+    changed();
   }
   const fields = ["style", "choir", "singer", ...seats];
   const snapshot = () => ({
@@ -676,36 +676,17 @@ function editBlocks({
       $("preset").value = "";
     }
   };
-  $("brief").onclick = () => {
-    const brief = [
-      $("style").value,
-      reference() ? traits[reference().character] : "",
-      ...roles.filter((r) => $(r).value !== "").map((r) => $(r).selectedOptions[0].textContent),
-      ...blocks.map((b) =>
-        [
-          b.kind,
-          b.solo ? MtaSolos.instruments[b.solo.program][0] : "",
-          b.chords,
-          b.meter,
-          b.tempo ? b.tempo + " BPM" : "",
-          b.direction,
-          b.style,
-          b.lead ? "lead" : "instrumental",
-          b.lead && b.duet !== "off" ? "duet " + b.duet : "",
-          b.lead && b.choir && $("choir").value !== "none" ? $("choir").value + " choir" : "",
-        ]
-          .filter(Boolean)
-          .join(" "),
-      ),
-    ].join(", ");
-    const field = $("fprompt"),
-      next = [field.value, brief].filter(Boolean).join("\n");
-    if (next.length > field.maxLength) return hint(T("Brief too long", "Descrizione troppo lunga"));
-    field.value = next;
-    field.closest("details").open = true;
-    field.focus();
-  };
-  return { config, refreshSources, catalog, restore, draw, reference, initArtists };
+  function promptData() {
+    const structured = $("form").value === "blocks";
+    return {
+      artist: artists[$("artist").value],
+      instruments: structured
+        ? roles.filter((r) => $(r).value !== "").map((r) => $(r).selectedOptions[0].textContent)
+        : [],
+      blocks: structured ? blocks : null,
+    };
+  }
+  return { config, promptData, refreshSources, catalog, restore, draw, reference, initArtists };
 }
 
 function instrumentPlugins($, T, info, base, headers, active) {

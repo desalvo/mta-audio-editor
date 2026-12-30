@@ -603,5 +603,20 @@
       "docs/validation/r210/rc-music/duplex.json",
       "docs/validation/r210/rc-music/duplex-19.7.json"
     ]
+  },
+  {
+    "id": "MTA-55",
+    "status": "done",
+    "title": "Install and manage ACE Music V1 Flash from the private Early desktop and server. Share generation with administrator-approved users. Fill editable Arranger prompts from production attributes and keep free text independent.",
+    "evidence": [
+      "app/flash_install.py",
+      "app/flash_assets.json",
+      "app/flash_local.py",
+      "app/static/vocal_flash.js",
+      "tests/test_flash_install.py",
+      "tests/test_arranger_blocks.py",
+      "docs/validation/r210/rc-music/F4.json",
+      "docs/VOCAL_STUDIO_IT_EN.md"
+    ]
   }
 ]

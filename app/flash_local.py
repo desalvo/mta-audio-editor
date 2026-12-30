@@ -1,15 +1,17 @@
-"""Private, explicitly configured Flash 0.4.3. No hosted provider or model downloads."""
+"""Private Flash. Isolate inference from installation, accounts and application secrets."""
 
 import asyncio
 import json
 import os
 from pathlib import Path
 import signal
+import sys
 import tempfile
 import threading
 import time
 from typing import Literal
 
+from . import flash_install as managed
 from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -58,7 +60,7 @@ def config():
         return None
     from .service_regime import Regime, current_regime
 
-    if current_regime() != Regime.NON_COMMERCIAL:
+    if current_regime() != Regime.NON_COMMERCIAL or not managed.private():
         return None
     python = Path(os.getenv("MTA_FLASH_PYTHON", ""))
     models = Path(os.getenv("MTA_FLASH_MODELS", ""))
@@ -101,6 +103,12 @@ async def render(request, song, setting):
         if k
         in {
             "HOME",
+            "SYSTEMROOT",
+            "WINDIR",
+            "USERPROFILE",
+            "TEMP",
+            "TMP",
+            "LOCALAPPDATA",
             "PATH",
             "LANG",
             "LC_ALL",
@@ -120,19 +128,26 @@ async def render(request, song, setting):
         HF_HUB_DISABLE_TELEMETRY="1",
         PYTHONNOUSERSITE="1",
         PYTHONUTF8="1",
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTHONSAFEPATH="1",
         VLLM_NO_USAGE_STATS="1",
     )
+    if getattr(sys, "frozen", False):
+        env.pop("LD_LIBRARY_PATH", None)
+        if os.environ.get("LD_LIBRARY_PATH_ORIG"):
+            env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH_ORIG"]
     body = json.dumps(song.options(), allow_nan=False).encode()
     with tempfile.TemporaryDirectory(prefix="mta-flash-") as directory:
         proc = await asyncio.create_subprocess_exec(
             str(python),
             "-I",
+            "-B",
             str(worker),
             str(models),
             backend,
             cwd=directory,
             env=env,
-            start_new_session=True,
+            start_new_session=os.name == "posix",
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.DEVNULL,
             stderr=asyncio.subprocess.DEVNULL,
@@ -156,38 +171,152 @@ async def render(request, song, setting):
         finally:
             if proc.returncode is None or proc.returncode:
                 try:
-                    os.killpg(proc.pid, signal.SIGKILL)
+                    if os.name == "nt":
+                        if proc.returncode is None:
+                            tool = Path(os.environ["SYSTEMROOT"]) / "System32" / "taskkill.exe"
+                            stop = await asyncio.create_subprocess_exec(str(tool), "/PID", str(proc.pid), "/T", "/F")
+                            if await stop.wait() and proc.returncode is None:
+                                proc.kill()
+                    else:
+                        os.killpg(proc.pid, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
                 await task
 
 
-def register(app, actor=None):
-    path = "/api/native/vocal-flash" if actor else "/local/flash"
+class Change(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    action: Literal["install", "enable", "disable", "remove", "cancel"]
+    backend: Literal["cpu", "rocm", "mlx"] | None = None
+    accepted: bool = False
 
+
+class Report(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    message: str = Field(min_length=1, max_length=1000)
+
+
+def session(request):
+    from .auth import session_user
+
+    row = session_user(request)
+    if row is None:
+        raise HTTPException(401, "Sign in to MTA")
+    row = dict(row)
+    if (
+        row["id"] <= 0
+        or not row.get("active")
+        or not row.get("email_confirmed")
+        or row["role"] not in ("admin", "user")
+        or (row["role"] != "admin" and not (row.get("approved_at") and row.get("approved_by")))
+    ):
+        raise HTTPException(403, "Administrator approval required")
+    return row["id"], row["role"] == "admin"
+
+
+def still_admin(uid):
+    from .auth import get_user
+
+    row = get_user(uid)
+    return bool(row and row["active"] and row["email_confirmed"] and row["role"] == "admin")
+
+
+def register(app, actor=None):
+    if actor:
+        _routes(app, actor, "/api/native/vocal-flash", native_only=True)
+        _routes(app, actor, "/api/vocal-flash")
+    else:
+        _routes(app, None, "/local/flash")
+
+
+def _routes(app, actor, path, native_only=False):
     def authorize(request):
-        if actor:
-            if (
-                os.getenv("MTA_NATIVE_SINGLE_USER", "").lower() != "true"
-                or not request.client
-                or request.client.host not in ("127.0.0.1", "::1")
-            ):
+        if not actor:
+            # The standalone app verifies Host, Origin and the random per-session token.
+            return 0, True
+        native = os.getenv("MTA_NATIVE_SINGLE_USER", "").lower() in {"true", "1", "yes", "on"}
+        if native_only or native:
+            if not native or not request.client or request.client.host not in ("127.0.0.1", "::1"):
                 raise HTTPException(404, "Local native sessions only")
             if actor(request).get("role") != "admin" or request.headers.get("x-mta-request") != "1":
                 raise HTTPException(403, "Native administrator required")
+            return 0, True
+        if request.headers.get("x-mta-request") != "1":
+            raise HTTPException(403, "Request marker required")
+        return session(request)
+
+    def root():
+        return managed.location(actor is None)
+
+    def legacy(uid):
+        # A manual path must never become a shared server backend.
+        if not uid and not (root() / "install.json").exists():
+            return config()
+        return None
 
     @app.get(path)
     def status(request: Request):
-        authorize(request)
-        setting = config()
-        return {"configured": bool(setting), "backend": setting[2] if setting else None}
+        uid, admin = authorize(request)
+        manual = legacy(uid)
+        if manual:
+            return {"configured": True, "backend": manual[2]}
+        try:
+            state = managed.status(root(), admin)
+            state["shared"] = bool(uid)
+            if uid and admin:
+                messages = root() / "reports"
+                if messages.is_symlink():
+                    raise managed.InstallError("unsafe")
+                state["reports"] = [managed.read(p) for p in sorted(messages.glob("*.json"))[:50]]
+            return state
+        except (OSError, ValueError, managed.InstallError) as exc:
+            raise HTTPException(503, "Flash state unavailable") from exc
+
+    @app.post(path + "/manage")
+    def manage(request: Request, change: Change):
+        uid, admin = authorize(request)
+        if not admin:
+            raise HTTPException(403, "Administrator required")
+        if change.action == "install" and not (change.backend and change.accepted):
+            raise HTTPException(422, "Confirm the private license and select a backend")
+        try:
+            managed.manage(root(), change.action, change.backend, uid, lambda: not uid or still_admin(uid))
+            return {"ok": True}
+        except managed.InstallError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except (OSError, ValueError) as exc:
+            raise HTTPException(503, "Flash state unavailable") from exc
+
+    @app.post(path + "/reports")
+    def report(request: Request, body: Report):
+        uid, _ = authorize(request)
+        if not uid or not body.message.strip():
+            raise HTTPException(403, "Server session required")
+        folder = root() / "reports"
+        if folder.is_symlink():
+            raise HTTPException(503, "Reports unavailable")
+        folder.mkdir(parents=True, mode=0o700, exist_ok=True)
+        managed.write(folder / f"{uid}.json", {"user": uid, "message": body.message.strip(), "at": int(time.time())})
+        return {"ok": True}
+
+    @app.delete(path + "/reports/{reporter}")
+    def resolve(request: Request, reporter: int):
+        uid, admin = authorize(request)
+        folder = root() / "reports"
+        if not uid or not admin or folder.is_symlink():
+            raise HTTPException(403, "Server administrator required")
+        (folder / f"{reporter}.json").unlink(missing_ok=True)
+        return {"ok": True}
 
     @app.post(path)
     async def submit(request: Request):
-        authorize(request)
-        setting = config()
-        if not setting:
-            raise HTTPException(403, "Flash disabled")
+        uid, admin = authorize(request)
+        folder = root()
+        try:
+            if not legacy(uid) and not managed.setting(folder):
+                raise HTTPException(403, "Flash disabled")
+        except (OSError, ValueError, managed.InstallError) as exc:
+            raise HTTPException(503, "Flash state unavailable") from exc
         data = bytearray()
         async for part in request.stream():
             if len(data) + len(part) > 128 * 1024:
@@ -201,8 +330,16 @@ def register(app, actor=None):
         if not _gate.acquire(blocking=False):
             raise HTTPException(409, "Flash busy")
         try:
-            wav = await render(request, song, setting)
-            return Response(wav, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+            with managed.lock(folder):
+                selected = legacy(uid) or await asyncio.to_thread(managed.setting, folder, verify=True)
+                if not selected or not managed.private() or authorize(request) != (uid, admin):
+                    raise HTTPException(403, "Flash disabled")
+                wav = await render(request, song, selected)
+                if not managed.private() or authorize(request) != (uid, admin):
+                    raise HTTPException(403, "Flash disabled")
+                return Response(wav, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+        except managed.InstallError as exc:
+            raise HTTPException(409, str(exc)) from exc
         except (OSError, ValueError, RuntimeError) as exc:
             raise HTTPException(503, "Local Flash runtime unavailable") from exc
         finally:

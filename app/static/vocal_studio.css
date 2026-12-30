@@ -757,3 +757,26 @@ dialog.vs-shell::backdrop {
 .vs .vs-take select {
   max-width: 100%;
 }
+
+.vs .vs-fsetup {
+  padding: 0 20px 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.vs .vs-fsetup p, .vs .vs-fsetup .vs-consent {
+  margin: 4px 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.vs .vs-fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 6px 0; }
+.vs .vs-fbar progress { accent-color: var(--lime); min-width: 90px; flex: 1; }
+.vs #vs-fnotice { color: #ffce99; }
+.vs #vs-freport { display: block; width: 100%; }
+.vs #vs-fbadge { color: var(--lime); }
+
+.vs .vs-fhint { grid-column: 1 / -1; color: #c5d5ff; font-size: 13px; }
+.vs .vs-feditor textarea { resize: vertical; min-height: 7em; line-height: 1.4; }
+.vs #vs-fpcount { color: #c5d5ff; font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) {
+  .vs .vs-feditor .wide { grid-column: 1 / -1; }
+}

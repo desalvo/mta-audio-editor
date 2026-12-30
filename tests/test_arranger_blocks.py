@@ -113,11 +113,10 @@ def test_project_arranger_browser(studio):  # noqa: F811
         page = browser.new_page(locale="it-IT", viewport={"width": 1460, "height": 975})
         page.route("**/*", serve)
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto("https://mta.test/")
-        page.evaluate(
-            """async pid=>{current=await api('/api/projects/'+pid);window.pywebview={api:{sync_project:async()=>({ok:true})}};selectedTrackId='melody';resetSessionHistory();render();}""",
-            project.id,
-        )
+        # Make the native bridge available before application startup, like the embedded desktop.
+        page.add_init_script("window.pywebview={api:{sync_project:async()=>({ok:true})}}")
+        page.goto("https://mta.test/?ai_project=" + project.id)
+        page.wait_for_function("pid => current?.id === pid && selectedTrackId === 'melody'", arg=project.id)
         page.locator("#openGuideArranger").evaluate("e=>e.click()")
         page.wait_for_selector("#vs-arrange:enabled")
         page.wait_for_selector("#vs-refbar")
@@ -127,6 +126,7 @@ def test_project_arranger_browser(studio):  # noqa: F811
         page.select_option("#vs-artist", "genesis")
         page.click("#vs-suggest")
         assert page.input_value("#vs-style") == "symphonic-rock"
+        assert "symphonic rock" in page.input_value("#vs-fprompt")
         page.click("#vs-template")
         page.locator(".vs-tile").nth(2).click()
         page.select_option("#vs-duet", "harmony")
