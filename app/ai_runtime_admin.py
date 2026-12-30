@@ -93,6 +93,8 @@ def _run(command, cancelled):
 
 
 def install(device, cancelled, job_id):
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from .ai_project_lock import project_publication_lock
     from .model_asset_admin import mutation
     from .storage import _atomic_json_write

@@ -46,6 +46,8 @@ def validated_state(module, incoming):
 
 def load_checkpoint(model,optimizer,path,load_only_params=True,ignore_modules=None,
                     is_distributed=False,load_ema=False):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     import torch
     if not load_only_params or ignore_modules or is_distributed or load_ema:
         raise ValueError('MTA Seed runner supports complete inference checkpoints only')

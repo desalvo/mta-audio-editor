@@ -2,7 +2,7 @@
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**30 December 2026 · 39/41 required criteria (95.1%).** F5 passed [56 checks on seven installed packages](docs/validation/r210/rc-music/F5.json) at `28910d2`. F4 and G6 remain open. A6 is optional for RC and production. F6 covers the reviewed private installation. [Release scope and Pillow risk](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [16 December evidence](docs/RC_TARGETS_20261216_IT_EN.md).
+**30 December 2026 · 40/41 required criteria (97.6%).** F5 passed [56 checks on seven installed packages](docs/validation/r210/rc-music/F5.json) at `28910d2`. [F4](docs/validation/r210/rc-music/F4.md) passed for the private profile. [G6 lab results](docs/validation/r210/rc-music/G6.md) cover MIDI, virtual stereo, CPU voices and VST3. Physical checks remain open. A6 is optional for RC and production. F6 covers the reviewed private installation. [Release scope and Pillow risk](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [16 December evidence](docs/RC_TARGETS_20261216_IT_EN.md).
 
 **Project → Arrange from guide → Form → Blocks** · [Meter, local BPM, lyrics and section regeneration](docs/VOCAL_STUDIO_IT_EN.md) · [Private RC profile](docs/validation/r210/rc-music/README.md)
 

@@ -8,6 +8,9 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 class _HTTPSRedirectHandler(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         _require_https(newurl)
+        if req.has_header("Authorization") and urlsplit(req.full_url).path.startswith("/api/ai-jobs/"):
+            from urllib.error import HTTPError
+            raise HTTPError(req.full_url, 403, "Authenticated AI redirect denied", headers, fp)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 

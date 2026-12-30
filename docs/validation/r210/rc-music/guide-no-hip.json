@@ -1,0 +1,435 @@
+{
+  "scope": "mta-guide-v1",
+  "source_sha256": {
+    "guide_singer.py": "8073e5e6294efad7368f4b1a5da8a3f449f680b142842e0ac1d0ce2e6c2b620c",
+    "vocal_synthesis.py": "c8a98a41e6b41156197f871db0f4e0394573d90fbf6b1adfdc55af6006828c9f",
+    "voice_profiles.py": "1846d8bef1d0617fc324e6f61563802f417c7c26577e8bdcba0b1c201f9c4d4a",
+    "vocal_expression.py": "90c8d9c9d4118b9d136ff245e0ca4a8c47e009253fdc6eb3137e59ad2a6131a6",
+    "studio_score.py": "b667d6e54287b3959b44d1b8cd2b8126505df396340aec2cd12a0839338f21b4"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "soundfile": "0.14.0",
+    "torch_installed": false
+  },
+  "certified": false,
+  "listening": false,
+  "neural_inference": false,
+  "requested": "no-hip",
+  "sample_rate": 48000,
+  "hip": null,
+  "renders": [
+    {
+      "voice": "alba",
+      "language": "it",
+      "midi": 72,
+      "cpu": {
+        "f0_hz": 523.2518,
+        "error_cents": 0.0021,
+        "peak": 0.249844,
+        "rms": 0.112246,
+        "pcm_sha256": "0f7f949cf17bb7d3409d898f6dd8811dc296e81b7259b6c6808b9f828501911d"
+      }
+    },
+    {
+      "voice": "alba",
+      "language": "en",
+      "midi": 72,
+      "cpu": {
+        "f0_hz": 523.2517,
+        "error_cents": 0.0019,
+        "peak": 0.190881,
+        "rms": 0.112261,
+        "pcm_sha256": "2d4653c5c5dd784f9dc854e8fff3198a5afa8ad876b17ebfec5ee98ecab83363"
+      }
+    },
+    {
+      "voice": "bruno",
+      "language": "it",
+      "midi": 55,
+      "cpu": {
+        "f0_hz": 195.9971,
+        "error_cents": -0.0054,
+        "peak": 0.330271,
+        "rms": 0.112288,
+        "pcm_sha256": "667dce9e6919a0f6ed8304941ee11be4daf85585962a554669e90659ac8ce709"
+      }
+    },
+    {
+      "voice": "bruno",
+      "language": "en",
+      "midi": 55,
+      "cpu": {
+        "f0_hz": 195.9971,
+        "error_cents": -0.0053,
+        "peak": 0.337427,
+        "rms": 0.11232,
+        "pcm_sha256": "3679f7cab56322b608b1f8e54419554b50b1d17af90e4d84c416fa3aab3b8165"
+      }
+    },
+    {
+      "voice": "iride",
+      "language": "it",
+      "midi": 74,
+      "cpu": {
+        "f0_hz": 587.3301,
+        "error_cents": 0.0018,
+        "peak": 0.244814,
+        "rms": 0.112378,
+        "pcm_sha256": "18b261f92effad069514b9a7085af06e81a33a3e8cb1b7523ba760970ed13185"
+      }
+    },
+    {
+      "voice": "iride",
+      "language": "en",
+      "midi": 74,
+      "cpu": {
+        "f0_hz": 587.3301,
+        "error_cents": 0.0017,
+        "peak": 0.192828,
+        "rms": 0.112301,
+        "pcm_sha256": "04f57e8711e24d375c0502edca0dbca306972376c246b423dd08dfad7dbd77d7"
+      }
+    },
+    {
+      "voice": "clara",
+      "language": "it",
+      "midi": 72,
+      "cpu": {
+        "f0_hz": 523.2518,
+        "error_cents": 0.0021,
+        "peak": 0.249864,
+        "rms": 0.112249,
+        "pcm_sha256": "f27af08e93f33e12890390036de0adc8e43a7ecb6dd55952f92dc99b742c2820"
+      }
+    },
+    {
+      "voice": "clara",
+      "language": "en",
+      "midi": 72,
+      "cpu": {
+        "f0_hz": 523.2517,
+        "error_cents": 0.0019,
+        "peak": 0.184387,
+        "rms": 0.112261,
+        "pcm_sha256": "5f6203d099c1c10965a5d16e9765c60f7a23da5bb40cc333ae415ea6843080e6"
+      }
+    },
+    {
+      "voice": "elisa",
+      "language": "it",
+      "midi": 67,
+      "cpu": {
+        "f0_hz": 391.995,
+        "error_cents": -0.0019,
+        "peak": 0.225619,
+        "rms": 0.112204,
+        "pcm_sha256": "50b4a0066ccc5053569c9f95fd36d4802c5187f8c5a515d8b53fea114b68c591"
+      }
+    },
+    {
+      "voice": "elisa",
+      "language": "en",
+      "midi": 67,
+      "cpu": {
+        "f0_hz": 391.995,
+        "error_cents": -0.002,
+        "peak": 0.264007,
+        "rms": 0.11227,
+        "pcm_sha256": "b7dc60681aba2724ce32a872788a12a3dbc98367a25fe701a5500104b120f743"
+      }
+    },
+    {
+      "voice": "mira",
+      "language": "it",
+      "midi": 67,
+      "cpu": {
+        "f0_hz": 391.995,
+        "error_cents": -0.0019,
+        "peak": 0.222707,
+        "rms": 0.112206,
+        "pcm_sha256": "802563febc957ec505f4697fcefd2b58d45ac80962c697f726b32a99413adef2"
+      }
+    },
+    {
+      "voice": "mira",
+      "language": "en",
+      "midi": 67,
+      "cpu": {
+        "f0_hz": 391.995,
+        "error_cents": -0.002,
+        "peak": 0.26534,
+        "rms": 0.112268,
+        "pcm_sha256": "8257d3265095a3e1a630462736636c3351ab577874b486e7cf41baaf276fe4cc"
+      }
+    },
+    {
+      "voice": "flora",
+      "language": "it",
+      "midi": 65,
+      "cpu": {
+        "f0_hz": 349.2289,
+        "error_cents": 0.0031,
+        "peak": 0.273794,
+        "rms": 0.112339,
+        "pcm_sha256": "0bb3c32a4519aeb4dc90e9c020e3368b02359ccc2415eb7ddc7020447591252e"
+      }
+    },
+    {
+      "voice": "flora",
+      "language": "en",
+      "midi": 65,
+      "cpu": {
+        "f0_hz": 349.2288,
+        "error_cents": 0.003,
+        "peak": 0.284655,
+        "rms": 0.112335,
+        "pcm_sha256": "8f3b50c822b3ceb39863b4ee9387628959aaeb666f122e3e749367dde5103038"
+      }
+    },
+    {
+      "voice": "viola",
+      "language": "it",
+      "midi": 64,
+      "cpu": {
+        "f0_hz": 329.6272,
+        "error_cents": -0.0017,
+        "peak": 0.28003,
+        "rms": 0.112293,
+        "pcm_sha256": "2f28990da9695633fc4474ddbeb79c2d5fac2c181f1c76fcf84f907fe0454f53"
+      }
+    },
+    {
+      "voice": "viola",
+      "language": "en",
+      "midi": 64,
+      "cpu": {
+        "f0_hz": 329.6272,
+        "error_cents": -0.0017,
+        "peak": 0.286867,
+        "rms": 0.11232,
+        "pcm_sha256": "e09fc52c3a494a0c45426926afe39fe010fb4b8965a959ec5583cf6277db0367"
+      }
+    },
+    {
+      "voice": "diana",
+      "language": "it",
+      "midi": 62,
+      "cpu": {
+        "f0_hz": 293.6651,
+        "error_cents": 0.0022,
+        "peak": 0.29003,
+        "rms": 0.112339,
+        "pcm_sha256": "2c36cafc336948587905e49d8dceea298f8b5393040578f27be8b33819b5e27a"
+      }
+    },
+    {
+      "voice": "diana",
+      "language": "en",
+      "midi": 62,
+      "cpu": {
+        "f0_hz": 293.6651,
+        "error_cents": 0.0021,
+        "peak": 0.275133,
+        "rms": 0.112306,
+        "pcm_sha256": "f230c1756d61b3f82708060ebb393b5fd7f142a43ce4547e715db13f6b64c266"
+      }
+    },
+    {
+      "voice": "elia",
+      "language": "it",
+      "midi": 65,
+      "cpu": {
+        "f0_hz": 349.2289,
+        "error_cents": 0.0032,
+        "peak": 0.273307,
+        "rms": 0.11234,
+        "pcm_sha256": "6b0662a23310b9c9b9af34702bcf07c04761e51449d54ab23e7064280522c9af"
+      }
+    },
+    {
+      "voice": "elia",
+      "language": "en",
+      "midi": 65,
+      "cpu": {
+        "f0_hz": 349.2288,
+        "error_cents": 0.003,
+        "peak": 0.287305,
+        "rms": 0.11234,
+        "pcm_sha256": "3c93aaa8b26b50deafa481c706234146e38966a873342c0c472534d508eaddb3"
+      }
+    },
+    {
+      "voice": "andrea",
+      "language": "it",
+      "midi": 60,
+      "cpu": {
+        "f0_hz": 261.6253,
+        "error_cents": -0.0018,
+        "peak": 0.267138,
+        "rms": 0.112249,
+        "pcm_sha256": "b3a63b49314c97143867e77f7c25b973051d63d56a65f129ac51bc4e48035fbd"
+      }
+    },
+    {
+      "voice": "andrea",
+      "language": "en",
+      "midi": 60,
+      "cpu": {
+        "f0_hz": 261.6252,
+        "error_cents": -0.0021,
+        "peak": 0.254678,
+        "rms": 0.11226,
+        "pcm_sha256": "3fc0d6a9ed90587614bfc0dc8ac2371357fa56352247a101263212bd7ab09f17"
+      }
+    },
+    {
+      "voice": "leo",
+      "language": "it",
+      "midi": 61,
+      "cpu": {
+        "f0_hz": 277.183,
+        "error_cents": 0.0025,
+        "peak": 0.292406,
+        "rms": 0.112215,
+        "pcm_sha256": "7e92bf4860409d724f36a7a60091b775f91f83e5af74e6dfc6f2253c1968984c"
+      }
+    },
+    {
+      "voice": "leo",
+      "language": "en",
+      "midi": 61,
+      "cpu": {
+        "f0_hz": 277.183,
+        "error_cents": 0.0025,
+        "peak": 0.274337,
+        "rms": 0.112248,
+        "pcm_sha256": "8b5c8426461a1370d92062a21e2deacf79e6cf5efc4b20b121161ea583eb3fd8"
+      }
+    },
+    {
+      "voice": "remo",
+      "language": "it",
+      "midi": 60,
+      "cpu": {
+        "f0_hz": 261.6253,
+        "error_cents": -0.0019,
+        "peak": 0.275174,
+        "rms": 0.112248,
+        "pcm_sha256": "f4b1d05b5f7fbffa8c54774c1e44960e2f25fb5f05aebc382f995f4ff5fef5d6"
+      }
+    },
+    {
+      "voice": "remo",
+      "language": "en",
+      "midi": 60,
+      "cpu": {
+        "f0_hz": 261.6252,
+        "error_cents": -0.0022,
+        "peak": 0.260393,
+        "rms": 0.112258,
+        "pcm_sha256": "02d41988bcf88f57f37495099f09582f61a42ded0bc4a2cd714cad627de17228"
+      }
+    },
+    {
+      "voice": "marco",
+      "language": "it",
+      "midi": 55,
+      "cpu": {
+        "f0_hz": 195.9971,
+        "error_cents": -0.0054,
+        "peak": 0.332711,
+        "rms": 0.112292,
+        "pcm_sha256": "2f1d24b6112e669c114d2f7c1abde7ac89130ead3e78118441b2ee48c52dd7dd"
+      }
+    },
+    {
+      "voice": "marco",
+      "language": "en",
+      "midi": 55,
+      "cpu": {
+        "f0_hz": 195.9971,
+        "error_cents": -0.0053,
+        "peak": 0.330848,
+        "rms": 0.112317,
+        "pcm_sha256": "dac33ad9f06b634d2b88bcface36e0ca7c77d7f7aef16577b9b049d91af31627"
+      }
+    },
+    {
+      "voice": "dario",
+      "language": "it",
+      "midi": 55,
+      "cpu": {
+        "f0_hz": 195.9971,
+        "error_cents": -0.0054,
+        "peak": 0.338684,
+        "rms": 0.112297,
+        "pcm_sha256": "5aa23d16a206c6da1849b7b07d34c2b7354b2229aee563dcf348d622616c5638"
+      }
+    },
+    {
+      "voice": "dario",
+      "language": "en",
+      "midi": 55,
+      "cpu": {
+        "f0_hz": 195.9971,
+        "error_cents": -0.0053,
+        "peak": 0.328948,
+        "rms": 0.112311,
+        "pcm_sha256": "85f42139c83d1982c8a7df5b139bcb5808f7b1cc84b9ddf7bf2d4c2a547d255b"
+      }
+    },
+    {
+      "voice": "ugo",
+      "language": "it",
+      "midi": 52,
+      "cpu": {
+        "f0_hz": 164.8137,
+        "error_cents": -0.0013,
+        "peak": 0.331454,
+        "rms": 0.112416,
+        "pcm_sha256": "c54cb007762e546c07f831686b7ce88d3b3a4f6f1513ac5283154e30838fe92d"
+      }
+    },
+    {
+      "voice": "ugo",
+      "language": "en",
+      "midi": 52,
+      "cpu": {
+        "f0_hz": 164.8136,
+        "error_cents": -0.0015,
+        "peak": 0.346016,
+        "rms": 0.112436,
+        "pcm_sha256": "028b33fd5c26a1f17fe05a286c3d8c12759b65f865a08f5fcf17e84750fa2978"
+      }
+    },
+    {
+      "voice": "aldo",
+      "language": "it",
+      "midi": 48,
+      "cpu": {
+        "f0_hz": 130.8122,
+        "error_cents": -0.0079,
+        "peak": 0.371387,
+        "rms": 0.112256,
+        "pcm_sha256": "05d30a37e08c605d2bae4238761277d1d927cae1640556a1284ed2eb8856bc43"
+      }
+    },
+    {
+      "voice": "aldo",
+      "language": "en",
+      "midi": 48,
+      "cpu": {
+        "f0_hz": 130.8122,
+        "error_cents": -0.0078,
+        "peak": 0.379196,
+        "rms": 0.112274,
+        "pcm_sha256": "37bdbf6493a02ebf961242a1d12e3eb54f927ccf2aedbb88212b79c30bc59eca"
+      }
+    }
+  ],
+  "explicit_rocm_refused": true,
+  "automatic_cpu_identical": true
+}

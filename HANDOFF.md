@@ -4,9 +4,25 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`cb1343b9749be2ac4437586e7a596a49ad120cbe`](https://github.com/desalvo/mta-audio-editor/commit/cb1343b9749be2ac4437586e7a596a49ad120cbe).
+Baseline source commit: [`291f23e3ac5fad3b45cc16f825c568aea92dad3d`](https://github.com/desalvo/mta-audio-editor/commit/291f23e3ac5fad3b45cc16f825c568aea92dad3d).
 
-**[MTA-33–50](docs/MTA_ROADMAP_IT_EN.md)** · **39/41 (95.1%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–52](docs/MTA_ROADMAP_IT_EN.md)** · **40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+## MTA-52 · G6 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Prove di laboratorio / Lab checks](docs/validation/r210/rc-music/G6.md) · [Misure / Measurements](docs/validation/r210/rc-music/G6.json)
+
+**IT** · Corretto il rilascio del pedale dopo il taglio di una clip, anche in Web MIDI. Tre revisori AI hanno esaminato la sincronizzazione, la voce guida e i plugin VST3. Il cavo virtuale ALSA ha superato 12 prove stereo. G6 richiede ancora dispositivi fisici, ascolto e inferenza ROCm.
+
+**EN** · The MIDI correction passed 162 clock restarts and the offline PCM comparison. The virtual Linux lab, 34 CPU voice probes and real VST3 tests cover software behavior. Repeat the installed checks on the candidate and collect target evidence before closing G6.
+
+## MTA-51 · F4 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Review / Verifica](docs/validation/r210/rc-music/F4.md) · [Evidence / Prove](docs/validation/r210/rc-music/F4.json) · [CI on 291f23e](https://github.com/desalvo/mta-audio-editor/actions/runs/52676952423)
+
+**IT** · F4 verificato per il profilo privato non commerciale. I quattro worker ammessi hanno generato risultati reali. Il recupero via HTTPS ha restituito gli stessi byte con una sola esecuzione registrata. ACE-Step e gli altri motori privi di un contratto verificato restano esclusi. La configurazione richiede un inventario locale revisionato e una credenziale dedicata per il collegamento remoto. Resta G6 per le prove fisiche.
+
+**EN** · The private service verifies a fixed interpreter, installed libraries, application sources and FFmpeg. Remote clients require an authenticated execution receipt. The previous revision passed 9,545 tests and all 56 installed desktop checks. Repeat full CI and F5 on this revision before release. Keep F6 bound to its approved assets. DNF Early remains unchanged.
 
 ## MTA-50 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
 
@@ -73,7 +89,7 @@ Baseline source commit: [`cb1343b9749be2ac4437586e7a596a49ad120cbe`](https://git
 
 ## Next steps / Prossimi passi
 
-- **MTA-34 / F4** · Verify outstanding external executor and backend identities, including authenticated remote checkpoint rights. The private profile denies unidentified components.
+- **MTA-34 / F4** · Repeat the private worker lab and review any additional runtime or checkpoint before enabling it.
 - **MTA-35 / F5** · Check seven installed NC results in the exact HEAD workflow summaries. Source and build checks alone are insufficient.
 - **MTA-36 / F6** · Reopen on any change to the installed inventory or its license evidence. Keep unreviewed components excluded.
 - **MTA-37 / G6** · Check CI, real HIP, audio and VST hardware. Compare IT/EN synthesis and authorized voices by ear. Plugin compatibility beyond the supported module format remains a separate follow-up.

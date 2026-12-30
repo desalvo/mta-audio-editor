@@ -1,7 +1,7 @@
 [
   {
     "id": "MTA-01",
-    "title": "Complete F4 and G6. Recheck F5 on each candidate. Keep F6 bound to its reviewed inventory and A6 optional.",
+    "title": "Complete G6 on physical targets. Recheck F5 on each candidate. Keep F6 bound to its reviewed inventory and A6 optional.",
     "status": "pending",
     "evidence": []
   },
@@ -321,8 +321,8 @@
   },
   {
     "id": "MTA-34",
-    "title": "F4 private execution profile and residual runtime and remote identity",
-    "status": "in_progress",
+    "title": "F4 private NC executor identities, installation review and authenticated result replay",
+    "status": "done",
     "evidence": [
       "app/rc_profile.py",
       "tests/test_rc_private_music.py",
@@ -330,7 +330,13 @@
       "app/ai_remote_client.py",
       "docs/validation/r210/rc-music/basic-pitch-https.json",
       "tests/test_rc_voice_admission.py",
-      "tests/test_r210_managed_ai_runtime.py"
+      "tests/test_r210_managed_ai_runtime.py",
+      "docs/validation/r210/rc-music/F4.md",
+      "docs/validation/r210/rc-music/F4.json",
+      "app/rc_execution.py",
+      "app/rc_peer.py",
+      "tests/test_rc_execution_identity.py",
+      ".github/rc/private_workers.py"
     ]
   },
   {
@@ -510,11 +516,14 @@
   {
     "id": "MTA-49",
     "status": "in_progress",
-    "title": "Verify the latest native VST3 CI results and collect physical stereo, MIDI and ROCm inference evidence",
+    "title": "Repeat desktop VST on the candidate. Collect physical stereo, MIDI, HIP inference and listening evidence after the MTA-52 virtual lab.",
     "evidence": [
       "docs/validation/r210/rc-music/lab-28910d2.json",
       ".github/workflows/ci-cd.yml",
-      "scripts/verify_music_hardware.py"
+      "scripts/verify_music_hardware.py",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52676952423",
+      "docs/validation/r210/rc-music/G6.md",
+      "docs/validation/r210/rc-music/G6.json"
     ]
   },
   {
@@ -530,6 +539,41 @@
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/162995222445",
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945528",
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945524"
+    ]
+  },
+  {
+    "id": "MTA-51",
+    "status": "done",
+    "title": "Exercise four sealed workers, enforce refusal for unidentified executors and verify one HTTPS request through replay",
+    "evidence": [
+      "docs/validation/r210/rc-music/F4.md",
+      "docs/validation/r210/rc-music/F4.json",
+      "app/rc_execution.py",
+      "app/rc_peer.py",
+      "tests/test_rc_execution_identity.py",
+      ".github/rc/private_workers.py"
+    ]
+  },
+  {
+    "id": "MTA-52",
+    "status": "done",
+    "title": "Correct sustain at clip cuts and automate G6 laboratory tests. Target acceptance stays under MTA-49.",
+    "evidence": [
+      "docs/validation/r210/rc-music/G6.md",
+      "docs/validation/r210/rc-music/G6.json",
+      "docs/validation/r210/rc-music/midi-pcm.md",
+      "docs/validation/r210/rc-music/guide-review.md",
+      "docs/validation/r210/rc-music/g6-vst3.md",
+      "docs/validation/r210/rc-music/midi-pcm.json",
+      "docs/validation/r210/rc-music/duplex.json",
+      "docs/validation/r210/rc-music/guide-no-hip.json",
+      "docs/validation/r210/rc-music/g6-vst3.json",
+      ".github/rc/alsa_loopback.c",
+      ".github/rc/g6_lab.sh",
+      ".github/rc/virtual_duplex.py",
+      ".github/rc/midi_pcm.py",
+      ".github/rc/guide_voice_lab.py",
+      ".github/rc/g6_vst3.py"
     ]
   }
 ]

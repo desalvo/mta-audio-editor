@@ -43,6 +43,8 @@ def configured_worker() -> Path | None:
 
 def worker_command(worker: Path) -> list[str]:
     """Only the bundled ACE adapter may use its managed native Python runtime."""
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if worker.suffix != '.py':
         return [str(worker)]
     python = sys.executable

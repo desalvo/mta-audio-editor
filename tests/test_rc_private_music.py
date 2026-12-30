@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import secrets
 import sys
 import pytest
 from app import ai_adapter_identity, ai_execution_policy, ai_models, demucs_runtime, flash_local
@@ -15,6 +16,11 @@ def private(tmp_path, monkeypatch):
     monkeypatch.setenv("MTA_RC_PROFILE", "private")
     monkeypatch.setenv("MTA_DATA_DIR", str(tmp_path))
     monkeypatch.setattr(policy, "_path", lambda: tmp_path / "policy.json")
+    peer = tmp_path / "peer.json"
+    peer.write_text(json.dumps({"origin": "https://example.org", "key": secrets.token_hex(32),
+                                "runtime": hashlib.sha256(b"test runtime").hexdigest()}))
+    peer.chmod(0o600)
+    monkeypatch.setenv("MTA_RC_PEER_FILE", str(peer))
     return tmp_path
 
 
@@ -164,7 +170,13 @@ def test_private_result_requires_binding_and_digest_even_for_legacy_callers(priv
     from app import ai_remote_client as remote
     from test_r208_strict_remote_attestation import KEY, Response
 
+    from app import rc_peer
+
     response = Response(digest=digest, binding=binding)
+    response.headers[rc_peer.HEADER] = rc_peer.issue(
+        "vocal-harmony", hashlib.sha256(b"test runtime").hexdigest(), KEY,
+        response.headers["X-MTA-AI-Job-ID"], rc_peer.fingerprint("vocal-harmony", {}, b"RIFF"),
+        "audio/wav", response.payload)
     monkeypatch.setattr(remote, "https_urlopen", lambda *a, **k: response)
 
     def call():

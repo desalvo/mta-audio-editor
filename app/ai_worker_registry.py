@@ -44,6 +44,10 @@ def registered_kinds():
 
 
 def worker_python(kind):
+    from .rc_profile import locked
+    from .rc_execution import ADAPTERS
+    if locked() and kind not in ADAPTERS:
+        raise ValueError("Unsupported private worker interpreter")
     import sys
     item=extensions().get(kind,{})
     from .studio_catalog import KINDS,python_for
@@ -52,7 +56,8 @@ def worker_python(kind):
     if disabled:
         raise ValueError('Shared audio runtime was uninstalled by the administrator')
     if managed:
-        return managed
+        from .ai_adapter_identity import require_worker_interpreter
+        return require_worker_interpreter(managed, kind)
     configured=os.getenv('MTA_AI_WORKER_'+kind.upper().replace('-','_')+'_PYTHON')
     override=item.get('python') or configured or os.getenv('MTA_AI_DEFAULT_PYTHON')
     if override:
@@ -72,6 +77,10 @@ def resolve_worker(kind: str) -> Path | None:
     from .studio_catalog import KINDS,available
     if not isinstance(kind, str) or kind not in WORKER_KINDS|extra.keys()|KINDS:
         raise ValueError('Unsupported AI worker kind')
+    from .rc_profile import locked
+    from .rc_execution import ADAPTERS, SEAL
+    if locked() and (kind not in ADAPTERS or SEAL.is_symlink() or not SEAL.is_file()):
+        return None
     from .ai_runtime_admin import override as audio_override
     try:
         managed, disabled = audio_override(kind)

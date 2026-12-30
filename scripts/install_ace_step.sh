@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # MTA ACE-Step first-install/reinstall wizard for Debian-family or RHEL-family Linux systems with AMD ROCm or CPU-only inference.
 set -Eeuo pipefail
+channel_file="$(dirname -- "${BASH_SOURCE[0]}")/../RELEASE_CHANNEL"
+if [[ -n "${MTA_RC_PROFILE:-}" ]] || printf '%s\n' "${MTA_RELEASE_CHANNEL:-}" | grep -Eiq '^[[:space:]]*(rc|release-candidate)[[:space:]]*$' ||
+   { [[ -f "$channel_file" ]] && grep -Eiq '^[[:space:]]*(rc|release-candidate)[[:space:]]*$' "$channel_file"; }; then
+  echo 'ACE-Step is outside the reviewed private RC installation.' >&2
+  exit 1
+fi
 REPO=https://github.com/ace-step/ACE-Step-1.5.git
 PINNED_SHA=dce621408bee8c31b4fcf4811682eb9359e1bc94
 DEFAULT_TAG=v0.1.8

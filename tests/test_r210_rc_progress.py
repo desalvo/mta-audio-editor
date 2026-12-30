@@ -45,11 +45,11 @@ def test_pre_rc_public_summary_matches_evidence():
     assert {Path(item).name for item in new["files"]} == {"installed.json", "f6_first.md", "f6_second.md"}
     for path, digest in new["files"].items():
         assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
-    assert proof["progress"]["verified"] + 2 == plan["progress"]["verified"]
+    assert proof["progress"]["verified"] + 3 == plan["progress"]["verified"]
     assert plan["progress"]["total"] == proof["progress"]["total"] - 1
-    assert proof["remaining"] == sorted(["A6", "F5", "F6"] + plan["remaining_original_criteria"])
+    assert proof["remaining"] == sorted(["A6", "F4", "F5", "F6"] + plan["remaining_original_criteria"])
     assert sorted(proof["accepted"]) == ["B6", "C6", "G5"]
-    assert plan["accepted_this_cycle"] == ["F6", "F5"]
+    assert plan["accepted_this_cycle"] == ["F6", "F5", "F4"]
     assert proof["release_candidate"] is False
     for criterion in proof["accepted"]:
         records = proof["accepted"][criterion]
@@ -60,7 +60,8 @@ def test_pre_rc_public_summary_matches_evidence():
             assert record["job_id"] > 0 and record["run_id"] > 0
     count = plan["progress"]["verified"]
     percent = f'{plan["progress"]["percent"]:.1f}'
-    for name in ("README.md", "README_IT.md", plan["latest_handoff"]):
+    for name in ("README.md", "README_IT.md", plan["latest_handoff"], "docs/KNOWN_BLOCKERS_R210.md",
+                 "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md", "docs/validation/r210/rc-music/README.md"):
         summary = (ROOT / name).read_text(encoding="utf-8")[:850]
         assert f"{count}/{plan['progress']['total']}" in summary and f"{percent}%" in summary.replace(",", ".")
 
@@ -94,3 +95,42 @@ def test_december_target_evidence_has_independent_runs_and_recovered_audio():
     assert any("starts=1 settled=1" in line for line in loss["observations"])
     assert any("premature resume=409 continuity=verified" in line for line in cutover["observations"])
     assert any("revisions=2 events=4" in line for line in cutover["observations"])
+
+
+def test_private_execution_proof_covers_every_kind_and_the_installed_code():
+    from app import ai_worker_registry, rc_execution, rc_peer, studio_catalog
+
+    plan = json.loads(PLAN.read_bytes())
+    proof = json.loads((ROOT / plan["private_execution_proof"]).read_bytes())
+    assert proof["profile"] == "private" and proof["criterion"] == "F4"
+    assert proof["external_checkpoint_grants"] == [] and not proof["release_candidate"]
+    assert proof["admitted"] == rc_peer.PLANS
+    admitted = set(proof["admitted"])
+    denied = set(proof["denied_registered"])
+    assert admitted == set(rc_execution.ADAPTERS) == {"vocal-harmony", "vocal-synthesis", "drumsep", "backing-vocals"}
+    assert not (admitted & denied) and "ace-step" in denied
+    assert (admitted | denied) == set(ai_worker_registry.WORKER_KINDS) | set(studio_catalog.KINDS)
+    for path, digest in proof["files"].items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    review = json.loads((ROOT / "docs/security/AI_EXECUTION_REVIEW_R210.json").read_bytes())
+    assert proof["families"] == Counter(row["family"] for row in review["entries"])
+    assert len(proof["families"]) == 10
+    lab = proof["linux"]
+    assert lab["app"] == rc_execution.identity({
+        path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in (ROOT / "app").rglob("*.py")
+    })
+    assert set(lab["adapters"]) == admitted and lab["substitution_denied"]
+    for result in lab["adapters"].values():
+        assert "manifest.json" in result["members"] and len(result["members"]) >= 2
+        assert len(bytes.fromhex(result["manifest"])) == 32
+    assert lab["https"]["ledger_rows"] == 1 and lab["https"]["identical_replay"]
+    for digest in [lab["https"]["output"], lab["runtime"], lab["interpreter"], lab["packages"], lab["ffmpeg"]]:
+        assert len(bytes.fromhex(digest)) == 32
+    assert len(proof["native_source"]) == 8
+    apple = json.loads((ROOT / "docs/validation/r210/ci-40858613243-ios/acceptance.json").read_bytes())
+    assert apple["accepted"] and apple["passed"] == proof["apple"]["historical_native_checks"]
+    sources = apple["source_sha256"]
+    checked = {p: d for p, d in sources.items() if p != proof["apple"]["excluded_workflow"]}
+    assert len(checked) == proof["apple"]["same_source_files"] == 12
+    assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == d for p, d in checked.items())

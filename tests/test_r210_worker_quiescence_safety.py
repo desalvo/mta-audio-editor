@@ -250,12 +250,26 @@ def fake_cgroup(tmp_path, monkeypatch):
                 return self.returncode
             def wait(self, **kwargs): return self.returncode
         return Child()
+    # The synthetic subtree must also own its mount probe on non-cgroup hosts.
+    original_exists = Path.exists
+    def exists(path, *args, **kwargs):
+        if path == Path('/sys/fs/cgroup/cgroup.controllers'):
+            return state.get('mounted', True)
+        return original_exists(path, *args, **kwargs)
+    monkeypatch.setattr(Path, 'exists', exists)
     monkeypatch.setattr(Path, 'mkdir', mkdir)
     monkeypatch.setattr(Path, 'is_relative_to', lambda path, other:
                         True if path == root else original_relative(path, other))
     monkeypatch.setattr(Path, 'write_text', write)
     monkeypatch.setattr(groups.subprocess, 'Popen', spawn)
     return state
+
+
+def test_missing_mount_refuses_before_creating_a_worker_group(fake_cgroup):
+    fake_cgroup['mounted'] = False
+    with pytest.raises(RuntimeError, match='cgroup v2 not mounted'):
+        groups.run_cgroup_process(['/bin/true'], cwd='/', parent=str(fake_cgroup['root']))
+    assert fake_cgroup['spawned'] == 0 and 'group' not in fake_cgroup
 
 
 def test_nested_workers_are_killed_and_not_billed(fake_cgroup):

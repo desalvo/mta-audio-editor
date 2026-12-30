@@ -16,6 +16,8 @@ from app.ai_model_bytes import verified_model_bytes
 
 def load_state(torch,checkpoint_path,device,expected_sha256):
     """No unsafe retry, allowlist expansion or executable checkpoint metadata."""
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     data=verified_model_bytes(checkpoint_path,expected_sha256,max_bytes=4*1024**3)
     with io.BytesIO(data) as stream:
         checkpoint=torch.load(stream,map_location=device,weights_only=True)
@@ -31,6 +33,8 @@ def load_settings(moduleconf,config_path,expected_sha256):
 
     Configuration is still trusted executable operator code, not sandboxed.
     """
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     data=verified_model_bytes(config_path,expected_sha256,max_bytes=1024**2)
     with tempfile.TemporaryDirectory(prefix='mta-transkun-config-') as folder:
         path=Path(folder)/Path(config_path).name

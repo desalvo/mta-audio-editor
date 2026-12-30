@@ -1,12 +1,28 @@
 # Release candidate gate / Criteri per la release candidate (0.3.0-r210)
 
-**30 dicembre 2026 · 39/41 (95,1%) · 5/7 aree** · **30 December 2026 · 39/41 (95.1%) · 5/7 areas**
+**30 dicembre 2026 · 40/41 (97,6%) · 6/7 aree** · **30 December 2026 · 40/41 (97.6%) · 6/7 areas**
 
 [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [16 December snapshot / Prove precedenti](RC_TARGETS_20261216_IT_EN.md)
 
-A6 è facoltativo per RC e produzione. Il passaggio da 37/42 a 37/41 deriva dal cambio di perimetro. I collaudi Stripe e PayPal in sandbox restano disponibili e non sono conteggiati fra i successi. Restano vincolanti le verifiche software sui pagamenti. Nessun incasso o cambio di regime viene attivato. Restano aperti F4 e G6.
+A6 è facoltativo per RC e produzione. Il passaggio da 37/42 a 37/41 deriva dal cambio di perimetro. I collaudi Stripe e PayPal in sandbox restano disponibili e non sono conteggiati fra i successi. Restano vincolanti le verifiche software sui pagamenti. Nessun incasso o cambio di regime viene attivato. Restano aperte le prove fisiche G6.
 
 The owner made A6 optional for RC and production. At that step the numerator stayed at 37. The Stripe and PayPal sandbox checks are reported separately and remain unverified. Keep the software tests for payment readiness. Deployment and live payment activation are separate decisions.
+
+## MTA-52 · G6 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Prove di laboratorio / Lab checks](validation/r210/rc-music/G6.md) · [Misure / Measurements](validation/r210/rc-music/G6.json)
+
+**IT** · Corretto il rilascio del pedale dopo il taglio di una clip, anche in Web MIDI. Tre revisori AI hanno esaminato la sincronizzazione, la voce guida e i plugin VST3. Il cavo virtuale ALSA ha superato 12 prove stereo. G6 richiede ancora dispositivi fisici, ascolto e inferenza ROCm.
+
+**EN** · The MIDI correction passed 162 clock restarts and the offline PCM comparison. The virtual Linux lab, 34 CPU voice probes and real VST3 tests cover software behavior. Repeat the installed checks on the candidate and collect target evidence before closing G6.
+
+## MTA-51 · F4 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Review / Verifica](validation/r210/rc-music/F4.md) · [Evidence / Prove](validation/r210/rc-music/F4.json) · [CI on 291f23e](https://github.com/desalvo/mta-audio-editor/actions/runs/52676952423)
+
+**IT** · F4 verificato per il profilo privato non commerciale. I quattro worker ammessi hanno generato risultati reali. Il recupero via HTTPS ha restituito gli stessi byte con una sola esecuzione registrata. ACE-Step e gli altri motori privi di un contratto verificato restano esclusi. La configurazione richiede un inventario locale revisionato e una credenziale dedicata per il collegamento remoto. Resta G6 per le prove fisiche.
+
+**EN** · The private service verifies a fixed interpreter, installed libraries, application sources and FFmpeg. Remote clients require an authenticated execution receipt. The previous revision passed 9,545 tests and all 56 installed desktop checks. Repeat full CI and F5 on this revision before release. Keep F6 bound to its approved assets. DNF Early remains unchanged.
 
 ## F5 · Desktop
 
@@ -16,9 +32,9 @@ The owner made A6 optional for RC and production. At that step the numerator sta
 
 ## Private RC profile / Profilo RC privato
 
-F6 applies to one private installation. [Two independent reviews](validation/r210/rc-music/README.md) cover the inspected OpenVoice V2 converter and FluidR3 GM bank. The admission rule excludes changed or unlisted assets. Reopen F6 before expanding the inventory. F4 requires proof for the other executors and runtimes. G6 still needs real targets.
+F6 applies to one private installation. [Two independent reviews](validation/r210/rc-music/README.md) cover the inspected OpenVoice V2 converter and FluidR3 GM bank. The admission rule excludes changed or unlisted assets. Reopen F6 before expanding the inventory. G6 still needs real targets.
 
-F6 vale per una sola installazione privata. Le due revisioni indipendenti riguardano il convertitore OpenVoice V2 e il banco FluidR3 GM effettivamente installati. La verifica va riaperta se cambiano i file o l’installazione. Restano F4 per l’insieme degli esecutori e G6 per le prove fisiche.
+F6 vale per una sola installazione privata. Le due revisioni indipendenti riguardano il convertitore OpenVoice V2 e il banco FluidR3 GM effettivamente installati. La verifica va riaperta se cambiano i file o l’installazione. Restano le prove fisiche G6.
 
 ## Pillow · MTA-29
 

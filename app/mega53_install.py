@@ -146,6 +146,8 @@ def _run(command, cwd, cancelled, progress, phase):
 
 
 def install(device, cancelled, progress, job_id=None):
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from . import model_asset_admin
     from .ai_project_lock import project_publication_lock
     from .ai_worker_registry import worker_python

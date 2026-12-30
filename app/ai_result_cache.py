@@ -78,7 +78,7 @@ def _read_regular(path: Path, limit: int) -> bytes:
         os.close(fd)
 
 
-def save(user_id: int, key: str, payload: bytes, media_type: str, job_id: str, *, metering_envelope: dict | None = None,studio_default=False) -> bool:
+def save(user_id: int, key: str, payload: bytes, media_type: str, job_id: str, *, metering_envelope: dict | None = None,studio_default=False, execution_receipt=None) -> bool:
     root = _root(studio=studio_default)
     if root is None:
         return False
@@ -91,6 +91,10 @@ def save(user_id: int, key: str, payload: bytes, media_type: str, job_id: str, *
     ttl = max(60, min(604800, int(os.getenv('MTA_AI_RESULT_CACHE_TTL', '86400'))))
     details = {'job_id': job_id, 'media_type': media_type,
                'sha256': hashlib.sha256(payload).hexdigest(), 'expires_at': int(time.time()) + ttl}
+    if execution_receipt is not None:
+        from .rc_peer import verify
+        verify(execution_receipt, key, job_id, media_type, payload)
+        details["execution_receipt"] = execution_receipt
     if metering_envelope is not None:
         from .ai_remote_metering_attestation import verify_rotating
         from .ai_remote_keyring import active_keyring
@@ -141,7 +145,7 @@ def load(user_id: int, key: str, expected_job_id: str) -> tuple[bytes, str] | No
         return None
 
 
-def load_with_metering(user_id: int, key: str, expected_job_id: str) -> tuple[bytes, str, dict | None] | None:
+def load_with_metering(user_id: int, key: str, expected_job_id: str, *, private=False):
     """Replay a result and its authenticated evidence under one per-request lock.
 
     Revoked signing keys invalidate the evidence; never send an unverified
@@ -170,6 +174,11 @@ def load_with_metering(user_id: int, key: str, expected_job_id: str) -> tuple[by
                     return None
                 verify_rotating(active_keyring(), envelope, job_id=expected_job_id,
                                 request_id=key, worker_id=envelope.get('worker_id'))
+            if private:
+                from .rc_peer import verify
+                receipt = details.get("execution_receipt")
+                verify(receipt, key, expected_job_id, details["media_type"], contents)
+                return contents, details["media_type"], envelope, receipt
             return contents, details['media_type'], envelope
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
         return None
@@ -283,5 +292,5 @@ def recover_completed_job_id(user_id: int, key: str) -> str | None:
                 verify_rotating(active_keyring(), envelope, job_id=job_id,
                                 request_id=key, worker_id=envelope.get('worker_id'))
             return job_id
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, json.JSONDecodeError):
         return None

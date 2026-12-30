@@ -6,10 +6,10 @@
     {
       "path": "app/ace_step_desktop_manager.py",
       "function": "_health_ready",
-      "line": 378,
+      "line": 391,
       "call": "opener.open",
       "call_sha256": "63ae96350316fd0819d6ede56db4cb83c0ad453d9a8ac042424e0f16c980e79a",
-      "source_sha256": "0d62f1d60181e204838869e321daf860f958cfd47b3cd78501ee00008927b551",
+      "source_sha256": "f2079b0f93f81f63cbab9a70dfff19c45a9bed685e4844f547d326988326ac01",
       "category": "local_health",
       "boundary": "Loopback ACE health probe or fixed AF_UNIX GPU telemetry socket; no audio/score model work is submitted. Local operator process trust remains separate.",
       "verification": "Explicit health URL/AF_UNIX snapshot review; previous desktop-manager and Proxmox telemetry tests are retained. This is not remote worker attestation."
@@ -17,10 +17,10 @@
     {
       "path": "app/ace_step_desktop_manager.py",
       "function": "_download_source",
-      "line": 457,
+      "line": 472,
       "call": "urllib.request.build_opener().open",
       "call_sha256": "b984d459adfb0e9a501b00e7d85d9a67b93f9b1d1b9b772c54e6fc687c1fefd3",
-      "source_sha256": "0d62f1d60181e204838869e321daf860f958cfd47b3cd78501ee00008927b551",
+      "source_sha256": "f2079b0f93f81f63cbab9a70dfff19c45a9bed685e4844f547d326988326ac01",
       "category": "asset_download",
       "boundary": "Model/source/bank installation or source-metadata GET, not an audio inference dispatch. Download integrity, rights and external runtime acceptance remain separate.",
       "verification": "Explicit callsite review: response writes bounded installation assets or source manifests, no audio/score inference payload. Prior download/archive/security tests retained."
@@ -28,10 +28,10 @@
     {
       "path": "app/ace_step_http_worker.py",
       "function": "_request",
-      "line": 104,
+      "line": 110,
       "call": "urllib.request.build_opener().open",
       "call_sha256": "d9ae80365ea1cd2cbf7006d878a6a0cdad0837799882f4dac3b7485dc648ce5b",
-      "source_sha256": "3ff9f76c24d5864d3ff2feb8a48072854ba8daf6bbef9ed273bca86ed82a53bb",
+      "source_sha256": "56b9ca4c2e9a91ea6bb3daac6e5181186c8609c14be98a1d8cd19841458c5884",
       "category": "inference_guarded",
       "boundary": "Direct mutation/inference rechecks current model/regime rights before network. Commercial remote inference remains denied without authenticated checkpoint rights.",
       "verification": "tests/test_r210_remote_transport_rights.py and test_r210_remote_license_dispatch_gate.py exercise direct, gateway and standalone denial without source/network execution."
@@ -72,21 +72,21 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "infer_audio",
-      "line": 134,
+      "line": 152,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "inference_guarded",
-      "boundary": "Direct mutation/inference rechecks current model/regime rights before network. Commercial remote inference remains denied without authenticated checkpoint rights.",
-      "verification": "tests/test_r210_remote_transport_rights.py and test_r210_remote_license_dispatch_gate.py exercise direct, gateway and standalone denial without source/network execution."
+      "boundary": "Direct mutation/inference rechecks current model/regime rights before network. Commercial remote inference remains denied without authenticated checkpoint rights. The private profile also requires a separately provisioned service and a signed receipt on the original response and replay.",
+      "verification": "tests/test_r210_remote_transport_rights.py and test_r210_remote_license_dispatch_gate.py exercise direct, gateway and standalone denial without source/network execution. tests/test_rc_execution_identity.py and .github/rc/private_workers.py"
     },
     {
       "path": "app/ai_remote_client.py",
       "function": "remote_request_status",
-      "line": 181,
+      "line": 201,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "tests/test_r208_remote_post_settlement_recovery.py and tests/test_rc_private_music.py cover job binding, duplicate identities and profile changes during response recovery."
@@ -94,21 +94,21 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "recover_audio",
-      "line": 275,
+      "line": 303,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "recovery_or_metadata",
-      "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
-      "verification": "tests/test_r208_remote_post_settlement_recovery.py and tests/test_rc_private_music.py cover job binding, duplicate identities and profile changes during response recovery."
+      "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard. The private profile also requires a separately provisioned service and a signed receipt on the original response and replay.",
+      "verification": "tests/test_r208_remote_post_settlement_recovery.py and tests/test_rc_private_music.py cover job binding, duplicate identities and profile changes during response recovery. tests/test_rc_execution_identity.py and .github/rc/private_workers.py"
     },
     {
       "path": "app/ai_remote_client.py",
       "function": "cancel_remote_request",
-      "line": 457,
+      "line": 496,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -116,10 +116,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "list_remote_requests",
-      "line": 492,
+      "line": 531,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "f4382960d6bcedc8fd8cb5f2f27b1c7b2d75e83176508d16b8e9ea83b1d2f010",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -127,10 +127,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "remote_resources",
-      "line": 526,
+      "line": 565,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "5d60bbe739e788a6c5cd92cc978cff29198989530e539f9afb25f104327eaf01",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -138,10 +138,10 @@
     {
       "path": "app/ai_remote_client.py",
       "function": "studio_capabilities",
-      "line": 545,
+      "line": 584,
       "call": "app.secure_https.https_urlopen",
       "call_sha256": "c09252cdd7cc155687642807834eac7f6889cb44732a0694710fbdf4878bad1f",
-      "source_sha256": "d6c1eaf2ab989f4b8e1bc21076b896090f0dfa4cc84679e95bc5f0ecb7ba96e7",
+      "source_sha256": "0444c5ed3f320b5de1aaa570af76c4c7ebdd65515527ed4eaac5aa51ae8e2772",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -163,7 +163,7 @@
       "line": 110,
       "call": "secure_https.https_urlopen",
       "call_sha256": "63fe1b63bcfd96fb8935724d8e65fdc889d0ba359e1031a16f4e557334b02075",
-      "source_sha256": "a6f8add983e56003d18f0332c4cc26849c992e58ef794ff48693b5914fc5f8c0",
+      "source_sha256": "9a8a1d7790e529540071e623441138c1df625b34bf096d9e267e1d360427d27e",
       "category": "asset_download",
       "boundary": "Administrator-triggered HTTPS downloads use constant original release URLs, exact expected length and SHA-256, bounded streaming and private staging; no request-supplied network destination or inference payload.",
       "verification": "tests/test_bass_roformer_install.py covers administrator submission, exact downloads and rollback; tests/test_bass_roformer_device_probe.py executes the fixed program with synthetic CPU/CUDA/ROCm backends. Real device inference remains unverified."
@@ -240,7 +240,7 @@
       "line": 111,
       "call": "secure_https.https_urlopen",
       "call_sha256": "63fe1b63bcfd96fb8935724d8e65fdc889d0ba359e1031a16f4e557334b02075",
-      "source_sha256": "12bd2e0ee889a7ed6b982d42b060c454f3d978d0e465b42baf7c40c86b76ed08",
+      "source_sha256": "4887e5235b679ac946ca52845e20bc01e5b48248e6334d44b142befb2fe55f7e",
       "category": "asset_download",
       "boundary": "Administrator-triggered HTTPS downloads use constant original release URLs, exact expected length and SHA-256, bounded streaming and private staging; no request-supplied network destination or inference payload.",
       "verification": "tests/test_r210_mega53_web_install.py rejects incorrect bytes and exercises explicit consent and rollback; source commit independently pinned to the upstream release."
@@ -358,10 +358,10 @@
     {
       "path": "app/secure_https.py",
       "function": "https_urlopen",
-      "line": 24,
+      "line": 27,
       "call": "urllib.request.build_opener().open",
       "call_sha256": "1b1bf8f9734f7c21d53c30ccdaa5abd586403b03e9ab9f8d29a0697cf297287c",
-      "source_sha256": "b546e0757d3e9129f7efff87e59ab24ffd20f7498bec0f4424fb12b9d802a10b",
+      "source_sha256": "4fd4fe36aed449ea8e5a12705c632ed65f8957b3da7d9ccc9d23846181b7613e",
       "category": "recovery_or_metadata",
       "boundary": "Existing request status/result retrieval, cancellation, capabilities/telemetry, or shared HTTPS primitive. Inference POST has its separately reviewed current-policy guard.",
       "verification": "Explicit methods/paths and all shared-HTTPS callers reviewed; prior remote recovery tests plus new commercial polling/control cases preserve old-work recovery without new inference."
@@ -372,7 +372,7 @@
       "line": 70,
       "call": "secure_https.https_urlopen",
       "call_sha256": "079e78a50033f4cf8dba9cb0811346090db4ae5213eb75b88eb62356366749df",
-      "source_sha256": "008ccf3e2820ec0a0dbc083fef748e0e8fcc96132c55e657f38805ed0c04cc50",
+      "source_sha256": "77d630d529cb133d41af4fb20732466acd4c15285ad802121fe32772eb702d3f",
       "category": "asset_download",
       "boundary": "Only the pinned upstream code and converter URLs are read. Verified copies must match all nine SHA-256 digests before load.",
       "verification": "Reviewed installer URL construction and tested wrong bytes in test_studio_performance."
@@ -380,10 +380,10 @@
     {
       "path": "app/vocal_banks.py",
       "function": "install",
-      "line": 106,
+      "line": 110,
       "call": "secure_https.https_urlopen",
       "call_sha256": "55616a0e23e6a366850f599867c436a4ae1f3993b4e620f4eeaf68963dc9f04c",
-      "source_sha256": "184861bb4cb7a15f14795fb5598d48f304e6adc7c0309baf039667474530f6e3",
+      "source_sha256": "ffe10136be8d36fcec59cf570cfde4fdabc1d425446c6712fc69203f7f4fe180",
       "category": "asset_download",
       "boundary": "Model/source/bank installation or source-metadata GET, not an audio inference dispatch. Download integrity, rights and external runtime acceptance remain separate.",
       "verification": "Explicit callsite review: response writes bounded installation assets or source manifests, no audio/score inference payload. Prior download/archive/security tests retained."
@@ -621,5 +621,12 @@
       "docs/validation/r210/cowbell/bandit.json"
     ],
     "review": "The serialized mono metronome change route uses the existing actor-scoped project lookup and lock. It validates two sound IDs, reads project media and packaged samples, and creates a new unique project asset before saving. The existing waveform and clip metadata helpers are reused. No additional inference, billing, network or subprocess site."
+  },
+  "private_execution_20261230": {
+    "scope": "F4 private profile only. No rights granted to external AI backends.",
+    "tests": [
+      "tests/test_rc_execution_identity.py",
+      ".github/rc/private_workers.py"
+    ]
   }
 }

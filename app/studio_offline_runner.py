@@ -25,6 +25,8 @@ def authorize_script(script,checkpoint_guard=False):
     The role selects checks, not permission. Original installed bindings and
     every current component policy are independently verified in this child.
     """
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     role=os.getenv('MTA_STUDIO_OFFLINE_KIND','')
     if role in ('seed-vc','rvc'):
         if checkpoint_guard != (role=='seed-vc'):

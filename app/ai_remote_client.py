@@ -70,6 +70,14 @@ def _cancel_admitted_if_requested(base_url, token, request_id, cancel_event):
     return True
 
 
+def _private_peer(endpoint):
+    from .rc_peer import admission
+    try:
+        return admission(endpoint)
+    except (ValueError, TypeError, OSError, AttributeError, RecursionError) as exc:
+        raise RemoteAIError("Reviewed private AI service required") from exc
+
+
 def _delivery_profile(previous=None):
     """Keep admission stable across blocking I/O, including polling and replay."""
     from .rc_profile import locked, require_private
@@ -128,12 +136,23 @@ def infer_audio(base_url: str, token: str, kind: str, wav: bytes, options: dict 
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/vnd.mta.studio-request+json' if studio_envelope else 'application/vnd.mta.score+json' if source_format=='score' else 'audio/wav',
                'Accept': 'audio/wav, application/zip, application/json', 'X-MTA-AI-Options': encoded,
                'X-MTA-AI-Idempotency-Key': key}
+    peer = expected = None
+    if profile:
+        from .rc_peer import fingerprint
+        peer = _private_peer(endpoint)
+        if studio_envelope:
+            from .studio_score import unpack_request
+            source, sent_options = unpack_request(request_body, kind)
+        else:
+            source, sent_options = wav, decode_audio_options(encoded)
+        expected = fingerprint(kind, sent_options, source)
     _delivery_profile(profile)
     req = Request(endpoint, data=request_body, headers=headers, method='POST')  # noqa: S310 - HTTPS-only endpoint
     try:
         with https_urlopen(req, timeout=timeout_seconds) as response:  # noqa: S310 - HTTPS endpoint
             return _read_verified_result(response, expected_profile=profile,
                                          expected_request_id=key, require_attestation=require_attestation,
+                                         private_peer=peer, private_input=expected,
                                          metering_sink=metering_sink, metering_keyring=metering_keyring,
                                          cancel_event=cancel_event)
     except RemoteAIError:
@@ -151,6 +170,7 @@ def infer_audio(base_url: str, token: str, kind: str, wav: bytes, options: dict 
             try:
                 _delivery_profile(profile)
                 return recover_audio(base_url, token, key, timeout_seconds=min(30, timeout_seconds),
+                                     private_peer=peer, private_input=expected,
                                      require_attestation=require_attestation, metering_sink=metering_sink,
                                      metering_keyring=metering_keyring, cancel_event=cancel_event)
             except RemoteAIError:
@@ -219,6 +239,7 @@ def recover_after_lost_response(base_url: str, token: str, request_id: str, *,
             or not math.isfinite(poll_interval_seconds) or poll_interval_seconds <= 0):
         raise ValueError('Recovery poll interval must be positive')
     profile = _delivery_profile()
+    peer = _private_peer(_endpoint(base_url, "whisper")) if profile else None
     deadline = time.monotonic() + max_wait_seconds
     while True:
         if cancel_event is not None and cancel_event.is_set():
@@ -228,7 +249,7 @@ def recover_after_lost_response(base_url: str, token: str, request_id: str, *,
         status = remote_request_status(base_url, token, request_id, timeout_seconds=timeout_seconds)
         _delivery_profile(profile)
         if status['state'] == 'completed':
-            return recover_audio(base_url, token, request_id, expected_job_id=status["job_id"],
+            return recover_audio(base_url, token, request_id, expected_job_id=status["job_id"], private_peer=peer,
                                  timeout_seconds=timeout_seconds,
                                  require_attestation=require_attestation,
                                  metering_sink=metering_sink,
@@ -249,7 +270,7 @@ def recover_after_lost_response(base_url: str, token: str, request_id: str, *,
 
 
 def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds: float = 30,
-                  expected_job_id: str | None = None,
+                  expected_job_id: str | None = None, private_peer=None, private_input=None,
                   require_attestation: bool = False, metering_sink=None,
                   metering_keyring=None, cancel_event=None) -> tuple[bytes, str, str]:
     """Retrieve an already-completed job without scheduling inference.
@@ -268,6 +289,13 @@ def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds
     if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float)) or not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
         raise ValueError('Remote AI timeout must be a positive finite number')
     endpoint = _endpoint(base_url, 'whisper').split('/execute-audio/', 1)[0]
+    if profile:
+        peer = _private_peer(endpoint)
+        if private_peer is not None and private_peer != peer:
+            raise RemoteAIError("Private AI service changed before replay")
+        private_peer = peer
+    elif private_peer is not None:
+        raise RemoteAIError("Private AI profile changed before replay")
     req = Request(endpoint + '/request-result/' + request_id,  # noqa: S310 - HTTPS endpoint, validated id
                   headers={'Authorization': 'Bearer ' + token,
                            'Accept': 'audio/wav, application/zip, application/json'}, method='GET')  # noqa: S310 - HTTPS-only endpoint
@@ -275,6 +303,7 @@ def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds
         with https_urlopen(req, timeout=timeout_seconds) as response:  # noqa: S310 - HTTPS endpoint
             return _read_verified_result(response, expected_profile=profile,
                                          expected_request_id=request_id, expected_job_id=expected_job_id,
+                                         private_peer=private_peer, private_input=private_input,
                                          require_attestation=require_attestation, metering_sink=metering_sink,
                                          metering_keyring=metering_keyring, cancel_event=cancel_event)
     except (HTTPError, URLError, TimeoutError, OSError) as exc:
@@ -283,6 +312,7 @@ def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds
 
 def _read_verified_result(response, *, expected_request_id: str | None = None,
                           expected_job_id: str | None = None, expected_profile: bool | None = None,
+                          private_peer=None, private_input=None,
                           require_attestation: bool = False, metering_sink=None,
                           metering_keyring=None, cancel_event=None) -> tuple[bytes, str, str]:
     """Validate the complete response before exposing an inferred artifact.
@@ -295,7 +325,7 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
     profile = _delivery_profile(expected_profile)
     if hasattr(response.headers, "get_all"):
         for field in ("Content-Type", "Content-Length", "X-MTA-AI-Job-ID", "X-MTA-AI-Request-ID",
-                      "X-MTA-AI-Result-SHA256", "X-MTA-AI-Metering-V2"):
+                      "X-MTA-AI-Result-SHA256", "X-MTA-AI-Metering-V2", "X-MTA-Private-Execution"):
             if len(response.headers.get_all(field) or []) > 1:
                 raise RemoteAIError("Duplicate remote AI result header")
     mime = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
@@ -349,6 +379,15 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
             raise RemoteAIError('Malformed remote AI result digest')
         if hashlib.sha256(payload).hexdigest() != digest:
             raise RemoteAIError('Remote AI result integrity mismatch')
+    if profile:
+        from . import rc_peer
+        if private_peer is None:
+            raise RemoteAIError("Missing private AI service admission")
+        try:
+            rc_peer.verify(response.headers.get(rc_peer.HEADER), expected_request_id, job_id, mime, payload,
+                           peer=private_peer, expected=private_input)
+        except (ValueError, TypeError, OSError, AttributeError, RecursionError) as exc:
+            raise RemoteAIError("Unverified private AI execution") from exc
     if require_attestation:
         _validate_attested_artifact(payload, mime)
     if cancel_event is not None and cancel_event.is_set():

@@ -223,6 +223,9 @@ def control(node, *, accepting=None, revoke=False, actor_id=None):
 
 
 def available():
+    from .rc_profile import locked
+    if locked():
+        return {}
     from .ai_worker_registry import registered_kinds
     supported = set()
     for row in nodes():

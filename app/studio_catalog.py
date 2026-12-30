@@ -125,6 +125,8 @@ def capabilities():
 
 def install_basic_pitch(cancelled,progress):
     """Explicit administrator action only. Publish receipt after real inference."""
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from .ai_project_lock import project_publication_lock
     from .ai_execution_policy import isolated_env
     from .storage import _atomic_json_write
@@ -178,6 +180,8 @@ def install_basic_pitch(cancelled,progress):
 
 def test_basic_pitch(cancelled,progress):
     """A fresh inference test, not a replay of the installation receipt."""
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     import tempfile
     from .ai_project_lock import project_publication_lock
     from .ai_execution_policy import isolated_env

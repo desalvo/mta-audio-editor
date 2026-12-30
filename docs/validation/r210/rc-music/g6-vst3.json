@@ -1,0 +1,366 @@
+{
+  "criterion": "G6",
+  "review": "Independent AI review, VST3 processing and virtual transport only",
+  "date": "2026-12-30",
+  "physical_hardware": false,
+  "listening": false,
+  "ci": {
+    "run": 52676952423,
+    "commit": "291f23e3ac5fad3b45cc16f825c568aea92dad3d",
+    "native": [
+      {
+        "job": 163038619338,
+        "arch": "arm64",
+        "commit": "291f23e3ac5fad3b45cc16f825c568aea92dad3d",
+        "fixture": "05e8f0b3c4851e77485d7e842dc0355b44106471",
+        "frames": 16384,
+        "gain_parameter": "input_gain",
+        "output_sha256": "bb24b9615c66426e390d51b04ac7b012af57b4818a1947b7b86f22471cb67850",
+        "platform": "Darwin",
+        "rate": 48000,
+        "state_restored": true,
+        "transport": true
+      },
+      {
+        "job": 163038619386,
+        "arch": "x86_64",
+        "commit": "291f23e3ac5fad3b45cc16f825c568aea92dad3d",
+        "fixture": "05e8f0b3c4851e77485d7e842dc0355b44106471",
+        "frames": 16384,
+        "gain_parameter": "input_gain",
+        "output_sha256": "524cbe09dcbd7040202f66371f25cbc07d40288c04f3864359ceadbb011ae27b",
+        "platform": "Darwin",
+        "rate": 48000,
+        "state_restored": true,
+        "transport": true
+      },
+      {
+        "job": 163039002479,
+        "arch": "amd64",
+        "commit": "291f23e3ac5fad3b45cc16f825c568aea92dad3d",
+        "fixture": "05e8f0b3c4851e77485d7e842dc0355b44106471",
+        "frames": 16384,
+        "gain_parameter": "input_gain_db",
+        "output_sha256": "386232b208413b09234968ce6a947de751abf528f2db2fb3c559f4f502a9f83b",
+        "platform": "Windows",
+        "rate": 48000,
+        "state_restored": true,
+        "transport": true
+      }
+    ],
+    "linux": {
+      "surge_xt": {
+        "job": 163021677618,
+        "passed": 6,
+        "skipped": 0,
+        "version": "1.4.2",
+        "virtual_output": true
+      },
+      "chow_tape": {
+        "job": 163021677618,
+        "test_module": "tests/test_rc_live_effect.py",
+        "passed": 18
+      },
+      "adelay": {
+        "job": 163021677742,
+        "offline_blocks": 128,
+        "clean_teardown": true,
+        "finite": true,
+        "bounded_chain": true,
+        "persistent_ipc_cases": 6,
+        "event_ipc_cases": 6,
+        "native_c_abi_cases": 2
+      }
+    }
+  },
+  "lab": {
+    "platform": "Debian 13, Linux x86_64, CPython 3.12.16",
+    "source": "Local candidate based on 291f23e, including MIDI corrections",
+    "files": {
+      "app/vst3_host.py": "bf8981aa543dcd5e24abe1bd2b301d70c08202601827b71a494cf30d02e461ad",
+      "app/vst3_live_graph.py": "bc43474803acfa4b4eb6f4def9747dc06a549858adf0f3b099398327cf008c21",
+      "app/vst3_transport.py": "0bf998c832e88b3939905b83875da337c7bf2afe463021ca4d7df774606db940",
+      "app/midi.py": "dc096f6f81de5edf163d0ab12aac3095d95aea86b6fb54cf2652933f3c46db70",
+      ".github/rc/live_effect.py": "7791fd76e702ad24d171f9712cd0599c76baea22de647adffbe733a1fd2f9c7e",
+      ".github/rc/live_vsti.py": "05fb420b15fbd2573899754f76e2df218d2ce9d6f5357129fc49d55b8fca3431",
+      "scripts/fetch_live_vst3_test_plugin.py": "ca9d03dd92126d9c15f416f63145024bf4c4573ab59404a975be1836b2e513bc",
+      "scripts/fetch_live_vsti_test_plugin.py": "ad59def9a210e6f50b702ab7fa794c04a2443c0e659f871c5b7266a607b781c2",
+      "tests/test_r210_midi.py": "c4b87adfc990e5a70bbd5c93b57b2b8ba82d598cd5e43ecc43662f050ece3130",
+      "tests/test_r210_midi_live.py": "dcab6879c44f05722c406ef7fb9e3972bf663457bca06f3729b737161708da73",
+      ".github/rc/g6_vst3.py": "c67fe3708924ca1d3980d4b7e0e389db8b9dde160913ca3e85bcd834d85b8cf2"
+    },
+    "wheel_source": "Early RPM r52602128723.a1. Only the verified host wheels ran, without RPM installation.",
+    "tampered_fixture_rejected": true,
+    "tampered_wheel_rejected": true,
+    "matching_outputs_across_wheels": true,
+    "stereo_frames_excluding_ci_probes": 196608,
+    "chow_tape": [
+      {
+        "wheel_origin": "el9",
+        "wheel_sha256": "829ebcb842ba02e71cde077325598648e7cf29a5808c3500ea55305cc178a98e",
+        "plugin_sha256": "7f875a6922ca9e49c7a742a27f26152c685bed2991460781640cc23cfb16d319",
+        "ci_probe": {
+          "frames": 16384,
+          "rate": 48000,
+          "gain_parameter": "input_gain",
+          "state_restored": true,
+          "transport": true,
+          "output_sha256": "46a28126d2b9214aac6dbc38ec59bc881ce0facabb76f1a78036b115593f53b4"
+        },
+        "cases": [
+          {
+            "rate": 44100,
+            "input_block_frames": 128,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.0057742310529190185,
+              0.0057943014718676335
+            ],
+            "wet_minus_dry_rms": [
+              0.08644240602795186,
+              0.08697284140510136
+            ],
+            "peak": 0.053226735442876816,
+            "output_sha256": "cc46e72daaa4ed24cdec0e3d0fc7b6ada9c0002e0f04fa8b4b9736f129ca5110"
+          },
+          {
+            "rate": 44100,
+            "input_block_frames": 512,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.006173892411681858,
+              0.006140511057991042
+            ],
+            "wet_minus_dry_rms": [
+              0.08646951147379815,
+              0.08698497238906772
+            ],
+            "peak": 0.05283873900771141,
+            "output_sha256": "d59babd23c6bca962eef90638561af85acaaf70197b3a42719c7e118d25045f1"
+          },
+          {
+            "rate": 48000,
+            "input_block_frames": 128,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.005759634539300421,
+              0.005780196527726538
+            ],
+            "wet_minus_dry_rms": [
+              0.08640425718082977,
+              0.08695866910482854
+            ],
+            "peak": 0.0531185120344162,
+            "output_sha256": "fceeece8b3deb8c88a67cfa7f32960522814e61b73863c56bee32510fe92f765"
+          },
+          {
+            "rate": 48000,
+            "input_block_frames": 512,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.006157252772939787,
+              0.006125493804437373
+            ],
+            "wet_minus_dry_rms": [
+              0.08639006458527554,
+              0.08696344950575188
+            ],
+            "peak": 0.05211246386170387,
+            "output_sha256": "2f2622a3e45481ffe327c9fc7d5ae3b15d07bafbaece23ce754d4d2deaeff1f8"
+          },
+          {
+            "rate": 96000,
+            "input_block_frames": 128,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.0056003091596265615,
+              0.005613427605730555
+            ],
+            "wet_minus_dry_rms": [
+              0.08641775507595126,
+              0.08687360076345761
+            ],
+            "peak": 0.05209309607744217,
+            "output_sha256": "62bede0a7c50d13dca4ae4aa0cea497aaf30fa1cf5307dd23fb2e14f69df0aca"
+          },
+          {
+            "rate": 96000,
+            "input_block_frames": 512,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.00598553930761361,
+              0.00595149299880904
+            ],
+            "wet_minus_dry_rms": [
+              0.08643192607099547,
+              0.08689548679578885
+            ],
+            "peak": 0.049969881772994995,
+            "output_sha256": "81a9f11e024a495cfe94cb1c2aeaa98d200061551425e3f419059be567834b7a"
+          }
+        ]
+      },
+      {
+        "wheel_origin": "el10",
+        "wheel_sha256": "0c8fc0a673835ecc7d2f043b8be87c883affdc7382c95aa4485298c8ea77dc45",
+        "plugin_sha256": "7f875a6922ca9e49c7a742a27f26152c685bed2991460781640cc23cfb16d319",
+        "ci_probe": {
+          "frames": 16384,
+          "rate": 48000,
+          "gain_parameter": "input_gain",
+          "state_restored": true,
+          "transport": true,
+          "output_sha256": "46a28126d2b9214aac6dbc38ec59bc881ce0facabb76f1a78036b115593f53b4"
+        },
+        "cases": [
+          {
+            "rate": 44100,
+            "input_block_frames": 128,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.0057742310529190185,
+              0.0057943014718676335
+            ],
+            "wet_minus_dry_rms": [
+              0.08644240602795186,
+              0.08697284140510136
+            ],
+            "peak": 0.053226735442876816,
+            "output_sha256": "cc46e72daaa4ed24cdec0e3d0fc7b6ada9c0002e0f04fa8b4b9736f129ca5110"
+          },
+          {
+            "rate": 44100,
+            "input_block_frames": 512,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.006173892411681858,
+              0.006140511057991042
+            ],
+            "wet_minus_dry_rms": [
+              0.08646951147379815,
+              0.08698497238906772
+            ],
+            "peak": 0.05283873900771141,
+            "output_sha256": "d59babd23c6bca962eef90638561af85acaaf70197b3a42719c7e118d25045f1"
+          },
+          {
+            "rate": 48000,
+            "input_block_frames": 128,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.005759634539300421,
+              0.005780196527726538
+            ],
+            "wet_minus_dry_rms": [
+              0.08640425718082977,
+              0.08695866910482854
+            ],
+            "peak": 0.0531185120344162,
+            "output_sha256": "fceeece8b3deb8c88a67cfa7f32960522814e61b73863c56bee32510fe92f765"
+          },
+          {
+            "rate": 48000,
+            "input_block_frames": 512,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.006157252772939787,
+              0.006125493804437373
+            ],
+            "wet_minus_dry_rms": [
+              0.08639006458527554,
+              0.08696344950575188
+            ],
+            "peak": 0.05211246386170387,
+            "output_sha256": "2f2622a3e45481ffe327c9fc7d5ae3b15d07bafbaece23ce754d4d2deaeff1f8"
+          },
+          {
+            "rate": 96000,
+            "input_block_frames": 128,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.0056003091596265615,
+              0.005613427605730555
+            ],
+            "wet_minus_dry_rms": [
+              0.08641775507595126,
+              0.08687360076345761
+            ],
+            "peak": 0.05209309607744217,
+            "output_sha256": "62bede0a7c50d13dca4ae4aa0cea497aaf30fa1cf5307dd23fb2e14f69df0aca"
+          },
+          {
+            "rate": 96000,
+            "input_block_frames": 512,
+            "stereo_frames": 16384,
+            "reopened_gain": 0.25,
+            "host_pause_seek": true,
+            "rms": [
+              0.00598553930761361,
+              0.00595149299880904
+            ],
+            "wet_minus_dry_rms": [
+              0.08643192607099547,
+              0.08689548679578885
+            ],
+            "peak": 0.049969881772994995,
+            "output_sha256": "81a9f11e024a495cfe94cb1c2aeaa98d200061551425e3f419059be567834b7a"
+          }
+        ]
+      }
+    ],
+    "surge_xt": {
+      "wheel_origin": "el9",
+      "version": "1.4.2",
+      "binary_sha256": "7f389d805836f806676c1403340c5ac4c1ee9d0982d70bf5608c022395aa5999",
+      "virtual_output": true,
+      "passed": [
+        {
+          "module": "test_r210_midi",
+          "name": "test_real_instrument_live_seek_parameters_and_offline"
+        },
+        {
+          "module": "test_r210_midi",
+          "name": "test_real_vsti_server_session_pcm_seek_update_and_cancel"
+        },
+        {
+          "module": "test_r210_midi",
+          "name": "test_real_vsti_native_null_transport_pause_seek_and_stop"
+        },
+        {
+          "module": "test_r210_midi_live",
+          "name": "test_real_websocket_monitor_notes_panic_transport_and_cleanup"
+        },
+        {
+          "module": "test_r210_midi_live",
+          "name": "test_websocket_monitor_origin_and_project_ownership"
+        },
+        {
+          "module": "test_r210_midi_live",
+          "name": "test_native_monitor_null_device_live_input_and_shutdown"
+        }
+      ]
+    }
+  }
+}

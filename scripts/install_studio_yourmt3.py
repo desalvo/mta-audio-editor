@@ -52,6 +52,8 @@ def download(relative,target,size,sha,cache=None):
 
 
 def install(root,test_audio,cache=None,use_current_gpu_python=False):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if sys.platform!='linux':raise ValueError('This pinned CPU installation recipe currently supports Linux only')
     if sys.version_info[:2] not in ((3,11),(3,12)):raise ValueError('Use Python 3.11 or 3.12 for this isolated runtime')
     root=root.absolute()
@@ -68,6 +70,8 @@ def install(root,test_audio,cache=None,use_current_gpu_python=False):
 
 
 def install_created(root,test_audio,cache,use_current_gpu_python=False):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     python=Path(sys.executable) if use_current_gpu_python else root/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
     def run(args,**kw):subprocess.run(list(map(str,args)),check=True,**kw)
     if use_current_gpu_python:

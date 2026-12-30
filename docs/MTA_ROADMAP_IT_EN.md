@@ -1,10 +1,26 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-30 · main · baseline cb1343b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 39/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-30 · main · baseline 291f23e** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 40/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-52 · G6 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Prove di laboratorio / Lab checks](validation/r210/rc-music/G6.md) · [Misure / Measurements](validation/r210/rc-music/G6.json)
+
+**IT** · Corretto il rilascio del pedale dopo il taglio di una clip, anche in Web MIDI. Tre revisori AI hanno esaminato la sincronizzazione, la voce guida e i plugin VST3. Il cavo virtuale ALSA ha superato 12 prove stereo. G6 richiede ancora dispositivi fisici, ascolto e inferenza ROCm.
+
+**EN** · The MIDI correction passed 162 clock restarts and the offline PCM comparison. The virtual Linux lab, 34 CPU voice probes and real VST3 tests cover software behavior. Repeat the installed checks on the candidate and collect target evidence before closing G6.
+
+## MTA-51 · F4 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Review / Verifica](validation/r210/rc-music/F4.md) · [Evidence / Prove](validation/r210/rc-music/F4.json) · [CI on 291f23e](https://github.com/desalvo/mta-audio-editor/actions/runs/52676952423)
+
+**IT** · F4 verificato per il profilo privato non commerciale. I quattro worker ammessi hanno generato risultati reali. Il recupero via HTTPS ha restituito gli stessi byte con una sola esecuzione registrata. ACE-Step e gli altri motori privi di un contratto verificato restano esclusi. La configurazione richiede un inventario locale revisionato e una credenziale dedicata per il collegamento remoto. Resta G6 per le prove fisiche.
+
+**EN** · The private service verifies a fixed interpreter, installed libraries, application sources and FFmpeg. Remote clients require an authenticated execution receipt. The previous revision passed 9,545 tests and all 56 installed desktop checks. Repeat full CI and F5 on this revision before release. Keep F6 bound to its approved assets. DNF Early remains unchanged.
 
 ## MTA-50 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
 
@@ -68,7 +84,7 @@ Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività 
 
 ## Still open / Restano aperti
 
-- MTA-01/02 · F4, F5, G6 and exact-commit CI. No release without separate authorization.
+- MTA-01/02 · Physical G6 checks, F5 repeat and exact-commit CI. No release without separate authorization.
 - MTA-04/07 · Physical ROCm, neural singing, Flash and XL listening tests. The earlier Flash integration used a simulated model and real API option validation.
 - MTA-08 · [Pillow audit on 4d7abca](https://github.com/desalvo/mta-audio-editor/actions/runs/52534119863/job/162535004536). Keep the security check active.
 - Verify voices using authorized reference audio. Never store personal voice data in Git or the handoff. / Usare solo riferimenti autorizzati. Escludere dati vocali personali da Git e dall’handoff.

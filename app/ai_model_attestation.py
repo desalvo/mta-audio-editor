@@ -27,6 +27,9 @@ RIGHTS={
 def authorize(kind,plan):
     """Private pull contract; generic/opaque remote authorization is unchanged."""
     from .model_license_policy import authorize_remote_execution,evaluate,LicenseDenied
+    from .rc_profile import locked
+    if locked():
+        raise LicenseDenied("Unsealed pull runtime outside private RC profile")
     if os.getenv('MTA_PULL_MODEL_ATTESTATION','off')!=VERIFIED_MODE:
         decision=authorize_remote_execution(kind,plan)
     else:

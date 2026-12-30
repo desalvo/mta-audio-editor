@@ -9,6 +9,8 @@ RAW_SIZE=183672643
 
 
 def convert(source,output):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     source=Path(source);output=Path(output)
     if source.is_symlink() or not source.is_file() or source.stat().st_size!=RAW_SIZE:
         raise ValueError('MR-MT3 checkpoint size mismatch')

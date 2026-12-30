@@ -34,6 +34,8 @@ def publish(path,value,exclusive=False):
 
 
 def install(root,audio,local_checkpoint=None):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     root=Path(root);audio=Path(audio).resolve(strict=True)
     if not root.is_absolute() or root.is_symlink():raise ValueError('Use an installed absolute runtime directory')
     python=root/('Scripts/python.exe' if os.name=='nt' else 'bin/python')

@@ -78,7 +78,9 @@ def _compute(user_id,kind,plan,*,audio=None,score=None,cancelled=lambda:False,ti
                 from .studio_score import validate
                 validate(score);(root/'score.json').write_bytes(score);request['source_score']=str(root/'score.json')
             (root/'request.json').write_text(json.dumps(request,allow_nan=False))
-            args=[worker_python(kind),'-I',str(worker),'--request',str(root/'request.json'),'--output',str(root/'preview.wav')]
+            from . import rc_execution
+            launch,runtime=rc_execution.command(kind,worker,worker_python(kind))
+            args=[*launch,'--request',str(root/'request.json'),'--output',str(root/'preview.wav')]
             from .ai_execution_policy import admitted_env,isolated_env
             env=isolated_env({**os.environ,**admitted_env(kind,decision),'MTA_AI_PROGRESS_FILE':str(progress or root/'progress.json')})
             usage={}
@@ -101,6 +103,7 @@ def _compute(user_id,kind,plan,*,audio=None,score=None,cancelled=lambda:False,ti
                     if process.returncode:raise RuntimeError('Local studio worker failed')
                 finally:terminate(process)
             if cancelled():raise RuntimeError('Job cancelled; local result discarded')
+            rc_execution.finish(root,kind,runtime)
             payload,_=package_artifacts(root)
             meta={'usage':usage,'metering_source':'local-worker','billable':False}
             if progress:_atomic_json_write(Path(progress),{'phase':'validating-results',**usage})

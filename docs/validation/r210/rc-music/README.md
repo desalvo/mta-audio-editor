@@ -1,6 +1,22 @@
 # Private music qualification / Collaudo musicale privato
 
-30 December 2026 · PRE-RC · [Baseline cb1343b](https://github.com/desalvo/mta-audio-editor/commit/cb1343b9749be2ac4437586e7a596a49ad120cbe)
+30 December 2026 · PRE-RC · [Baseline 291f23e](https://github.com/desalvo/mta-audio-editor/commit/291f23e3ac5fad3b45cc16f825c568aea92dad3d)
+
+## MTA-52 · G6 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Prove di laboratorio / Lab checks](G6.md) · [Misure / Measurements](G6.json)
+
+**IT** · Corretto il rilascio del pedale dopo il taglio di una clip, anche in Web MIDI. Tre revisori AI hanno esaminato la sincronizzazione, la voce guida e i plugin VST3. Il cavo virtuale ALSA ha superato 12 prove stereo. G6 richiede ancora dispositivi fisici, ascolto e inferenza ROCm.
+
+**EN** · The MIDI correction passed 162 clock restarts and the offline PCM comparison. The virtual Linux lab, 34 CPU voice probes and real VST3 tests cover software behavior. Repeat the installed checks on the candidate and collect target evidence before closing G6.
+
+## MTA-51 · F4 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
+
+[Review / Verifica](F4.md) · [Evidence / Prove](F4.json) · [CI on 291f23e](https://github.com/desalvo/mta-audio-editor/actions/runs/52676952423)
+
+**IT** · F4 verificato per il profilo privato non commerciale. I quattro worker ammessi hanno generato risultati reali. Il recupero via HTTPS ha restituito gli stessi byte con una sola esecuzione registrata. ACE-Step e gli altri motori privi di un contratto verificato restano esclusi. La configurazione richiede un inventario locale revisionato e una credenziale dedicata per il collegamento remoto. Resta G6 per le prove fisiche.
+
+**EN** · The private service verifies a fixed interpreter, installed libraries, application sources and FFmpeg. Remote clients require an authenticated execution receipt. The previous revision passed 9,545 tests and all 56 installed desktop checks. Repeat full CI and F5 on this revision before release. Keep F6 bound to its approved assets. DNF Early remains unchanged.
 
 ## MTA-50 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
 
@@ -91,10 +107,10 @@ python .github/rc/native_matrix.py --run "$RUN_ID" --commit "$COMMIT_SHA"
 
 | Gate | Evidence / Prove | Scope / Perimetro |
 | --- | --- | --- |
-| F4 · open | [Admission tests](../../../../tests/test_rc_private_music.py) and [execution inventory](../../../security/AI_EXECUTION_REVIEW_R210.json) | Private allowlist and negative tests. Other runtime identities and proof of what a remote worker actually loaded remain open. |
+| F4 · verified for private NC | [Execution](F4.md) and [evidence](F4.json) | Four sealed worker paths. No private remote neural model, ACE enrollment or external runtime grant. |
 | F5 · verified | [Installed packages](native-28910d2.json) and [provenance](F5.json) | 7/7 packages and 56/56 checks at `28910d2`. Repeat on each candidate. |
 | F6 · verified | [Review A](f6_first.md), [review B](f6_second.md), [installed files](installed.json), [review digests](F6.json) | Two independent AI reviews of the installed private test set. Reopen for a changed installation, rights or digest. |
-| G6 · open | [VST3 and virtual audio](native-audio.json) and [extended lab](lab-28910d2.json) | Physical audio, MIDI, target VST and ROCm results still required. |
+| G6 · open | [Three AI reviews and virtual duplex](G6.md), [VST3 and virtual audio](native-audio.json) and [extended lab](lab-28910d2.json) | Physical audio, MIDI, target VST and ROCm results still required. |
 
 **IT.** Le verifiche dei diritti coprono solo i file identificati in questa installazione di prova. Il titolare ha autorizzato due revisori AI separati. Entrambi hanno controllato fonti, licenze e file di OpenVoice V2 e FluidR3 GM. I documenti di licenza del banco sono stati estratti dall’archivio verificato e sono richiesti accanto al banco. Il convertitore copia solo i nove file ammessi. Un file presente in una cache, un nome di modello o il regime non commerciale da soli non autorizzano l’esecuzione. Il consenso per la voce rimane obbligatorio. Nessuna autorizzazione alla redistribuzione o all’uso commerciale è implicita.
 
@@ -120,13 +136,13 @@ La cartella delle dipendenze usata nella prova è specifica di questa macchina. 
 
 ## F4 and F5
 
-- The private profile checks free-only admission and explicit plans before dispatch. Unsupported models, Flash, remote ACE, substituted workers, Demucs prefetch, custom soundbanks and injected component selectors are refused. The current model permission is checked again for conversion. External executors outside this profile, native libraries and authenticated identity of remote models still require acceptance under the original F4 definition.
+- The private profile checks free-only admission and explicit plans before dispatch. Unsupported models, Flash, remote ACE, substituted workers, Demucs prefetch, custom soundbanks and injected component selectors are refused. The current model permission is checked again for conversion. The [F4 review](F4.md) covers the four installed worker paths and authenticated replay. A new external runtime, native dependency or remote model requires a separate identity and rights review.
 - Run `python .github/rc/native_nc.py --source` to test the launcher locally. For F5 the workflow installs the Windows EXE, opens and copies the Intel and ARM macOS DMGs, and installs DEB and RPM packages on x86_64 and ARM64 Linux. RPMs use the runner’s existing Ubuntu libraries with dependency resolution skipped. A native RPM distribution remains a separate integration test.
 - Each installed run must emit `MTA_NC_RESULT` with the matching commit, installer and executable digests, platform, architecture, `installed=true`, `frozen=true` and eight checks. The disposable loopback HTTPS peer verifies the token, decodes the production request and renders a different internal voice. The diagnostic checks session isolation, local and remote free rendering, token failure, modified digest, HTTP 503 and two rejected model paths. The loopback peer exercises the client protocol. It does not attest a deployed production server. The result belongs to the Actions job summary. Never substitute a source run for the seven installed results.
 
-**IT.** F4 resta aperto per l’insieme dei runtime e per la prova dell’identità dei modelli remoti. Per F5 servono sette risultati installati sullo stesso commit. La prova locale usa HTTPS su loopback, un certificato temporaneo e il motore reale di MTA. Non viene contattato il server dell’utente. Il test RPM usa dipendenze già presenti su Ubuntu.
+**IT.** Il [collaudo F4](F4.md) copre il profilo privato non commerciale. I modelli remoti senza verifica restano esclusi. Per F5 servono sette risultati installati sullo stesso commit. La prova locale usa HTTPS su loopback, un certificato temporaneo e il motore reale di MTA. Non viene contattato il server dell’utente. Il test RPM usa dipendenze già presenti su Ubuntu.
 
-## Local checks / Prove locali
+## Earlier local checks / Prove locali precedenti
 
 | Group | Passed | Evidence |
 | --- | ---: | --- |

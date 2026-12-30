@@ -42,25 +42,31 @@ def events(track, *, timeline=True,ump=True):
     if sum(len(e.data) for e in track.midi_sysex)>8*1024**2:raise ValueError('MIDI SysEx exceeds project size limit')
     raw.extend((e.time_ms,list(e.data)) for e in track.midi_sysex)
     if len(raw)>MAX_EVENTS:raise ValueError('MIDI: event limit exceeded')
-    if not timeline:return sorted(raw,key=lambda x:(x[0],0 if x[1][0]&0xF0==0x80 else 1))
+    # Resolve ordinary retriggers before seeking, even with unsorted imported notes.
+    raw.sort(key=lambda item: (item[0], item[1][0] & 0xF0 != 0x80))
+    if not timeline:
+        return raw
     from .audio_engine import ensure_clips
-    ensure_clips(track);result=[]
+    ensure_clips(track)
+    result = []
+    channels = sorted({msg[0] & 15 for _, msg in raw if msg[0] < 0xF0})
     for clip in track.clips:
-        start=clip.source_start_ms;end=clip.source_end_ms
-        # Start each clip with restored controllers and held/sustained notes.
-        restore=chase(raw,start)
-        offset=clip.timeline_start_ms+track.delay_ms
-        result.extend((offset,msg) for msg in restore)
-        result.extend((at-start+offset,msg) for at,msg in raw if start<=at<end)
-        # Clip boundaries explicitly release sustain and voices.
-        channels={msg[0]&15 for _,msg in raw if msg[0]<0xF0}
-        for channel in sorted(channels):
-            result.extend([(offset+end-start,[0xB0|channel,64,0]),(offset+end-start,[0xB0|channel,123,0])])
-        if len(result)>MAX_EVENTS:raise ValueError('MIDI: expanded clip event limit exceeded')
-    if ump and track.midi_route in ('instrument','both'):
+        start, end = clip.source_start_ms, clip.source_end_ms
+        offset = clip.timeline_start_ms + track.delay_ms
+        # At a shared boundary release the previous clip before restoring the next.
+        # Keep the chase sequence intact, including pedal, note-on, then note-off.
+        for channel in channels:
+            result.extend([(offset + end - start, 0, [0xB0 | channel, 64, 0]),
+                           (offset + end - start, 0, [0xB0 | channel, 123, 0])])
+        result.extend((offset, 1, msg) for msg in chase(raw, start))
+        result.extend((at - start + offset, 2, msg) for at, msg in raw if start <= at < end)
+        if len(result) > MAX_EVENTS:
+            raise ValueError('MIDI: expanded clip event limit exceeded')
+    if ump and track.midi_route in ('instrument', 'both'):
         from .midi_ump import timeline_events
-        result.extend((at,list(vst_message(words))) for at,words in timeline_events(track))
-    return sorted(result,key=lambda x:(x[0],0 if x[1][0]&0xF0==0x80 else 1))
+        result.extend((at, 2, list(vst_message(words))) for at, words in timeline_events(track))
+    result.sort(key=lambda item: (item[0], item[1], item[1] == 2 and item[2][0] & 0xF0 != 0x80))
+    return [(at, msg) for at, _, msg in result]
 
 
 def chase(events,at):
@@ -74,16 +80,26 @@ def chase(events,at):
         elif kind==0x80 or (kind==0x90 and not msg[2]):
             note=held.pop((ch,msg[1]),None)
             if pedal.get(ch) and note:sustained[(ch,msg[1])]=note
+        elif kind == 0xB0 and msg[1] in (120, 123):
+            # One-shot commands clear voices at their original time. Replaying a
+            # historical panic at every seek can silence unrelated active voices.
+            held = {k: v for k, v in held.items() if k[0] != ch}
+            sustained = {k: v for k, v in sustained.items() if k[0] != ch}
         else:
-            key=(ch,kind,msg[1] if kind in (0xB0,0xA0) else 0);controls[key]=list(msg)
-            if kind==0xB0:
-                if msg[1]==64:
-                    pedal[ch]=msg[2]>=64
-                    if not pedal[ch]:sustained={k:v for k,v in sustained.items() if k[0]!=ch}
-                elif msg[1] in (120,123):
-                    held={k:v for k,v in held.items() if k[0]!=ch};sustained={k:v for k,v in sustained.items() if k[0]!=ch}
-    # Bank selection before program change, then other controllers/pitch.
-    out=sorted(controls.values(),key=lambda m:(0 if m[0]&0xF0==0xB0 and m[1] in (0,32) else 1 if m[0]&0xF0==0xC0 else 2))
+            key = (ch, kind, msg[1] if kind in (0xB0, 0xA0) else 0)
+            controls[key] = list(msg)
+            if kind == 0xB0 and msg[1] == 64:
+                pedal[ch] = msg[2] >= 64
+                if not pedal[ch]:
+                    sustained = {k: v for k, v in sustained.items() if k[0] != ch}
+
+    def control_order(message):
+        kind = message[0] & 0xF0
+        if kind == 0xB0 and message[1] in (0, 32):
+            return 0 if message[1] == 0 else 1
+        return 2 if kind == 0xC0 else 3
+
+    out = sorted(controls.values(), key=control_order)
     out+=list(held.values())
     for (ch,pitch),msg in sustained.items():out.extend([msg,[0x80|ch,pitch,0]])
     return out

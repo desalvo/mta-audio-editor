@@ -109,6 +109,9 @@ def validate_phones(phones, inventory):
 
 @lru_cache(maxsize=1)
 def _engine():
+    from .rc_profile import locked
+    if locked() and (os.getenv("MTA_ESPEAK_LIBRARY") or os.getenv("MTA_ESPEAK_DATA")):
+        raise ValueError("External phonemizer outside private RC profile")
     library = os.getenv('MTA_ESPEAK_LIBRARY', '')
     data = os.getenv('MTA_ESPEAK_DATA', '')
     if not library:
@@ -274,6 +277,8 @@ def phonemize_configured_score(request, profile, environ):
         return phonemize_score(request, profile)
     if not environ.get('MTA_DIFFSINGER_PYTHON'):
         return phonemize_score(request, profile)
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from .diffsinger_bridge import safe_file
     python = safe_file(environ['MTA_DIFFSINGER_PYTHON'], environ.get('MTA_DIFFSINGER_PYTHON_SHA256', ''))
     payload = json.dumps(request, ensure_ascii=False, allow_nan=False).encode()

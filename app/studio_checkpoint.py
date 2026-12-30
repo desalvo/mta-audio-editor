@@ -18,6 +18,8 @@ class DiscardedMetadata:
 
 
 def convert(source,output,variant='nops'):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     source=Path(source);output=Path(output)
     if variant not in ('nops','ps'):raise ValueError('Unknown reviewed YourMT3 variant')
     size,digest_expected=(SIZE,SHA256) if variant=='nops' else (PS_SIZE,PS_SHA256)

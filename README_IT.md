@@ -4,7 +4,7 @@
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**30 dicembre 2026 · 39/41 criteri vincolanti (95,1%).** F5 ha superato [56 verifiche su sette pacchetti installati](docs/validation/r210/rc-music/F5.json) su `28910d2`. Restano F4 e G6. A6 è facoltativo per RC e produzione. F6 copre l’installazione privata verificata. [Criteri e gestione del rischio Pillow](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Prove del 16 dicembre](docs/RC_TARGETS_20261216_IT_EN.md).
+**30 dicembre 2026 · 40/41 criteri vincolanti (97,6%).** F5 ha superato [56 verifiche su sette pacchetti installati](docs/validation/r210/rc-music/F5.json) su `28910d2`. [F4](docs/validation/r210/rc-music/F4.md) verificato per il profilo privato. Il [laboratorio G6](docs/validation/r210/rc-music/G6.md) copre MIDI, stereo virtuale, voci CPU e VST3. Restano le prove fisiche. A6 è facoltativo per RC e produzione. F6 copre l’installazione privata verificata. [Criteri e gestione del rischio Pillow](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Prove del 16 dicembre](docs/RC_TARGETS_20261216_IT_EN.md).
 
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 

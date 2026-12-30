@@ -26,6 +26,8 @@ def digest(path):
 
 
 def bank(voice):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if voice not in VOICES:raise ValueError('Unknown reviewed voicebank')
     folder=root();receipt=folder/(voice+'.json');target=folder/(voice+'.voice');dictionary=folder/'cmudict-0.7b'
     if any(p.is_symlink() for p in (receipt,target,dictionary)):raise ValueError('Unsafe voicebank path')
@@ -85,6 +87,8 @@ def compile_bank(source,target,cancelled,progress):
 
 
 def install(voice,cancelled,progress):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from .ai_project_lock import project_publication_lock
     from .secure_https import https_urlopen
     from .storage import _atomic_json_write

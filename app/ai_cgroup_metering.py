@@ -29,6 +29,9 @@ cg, cwd, scope, package_root, exe, *args = sys.argv[1:]
 try:
     if scope:
         sys.path.insert(0, package_root)
+        if sys.flags.no_site:
+            from app.rc_execution import guard_dependencies
+            guard_dependencies()
         from app.worker_cgroup_recovery import enter_before_exec
         enter_before_exec(scope, cg)
     else:
@@ -318,7 +321,8 @@ def run_cgroup_process(argv: list[str], *, cwd: str, timeout_seconds: int = 3600
             from .worker_cgroup_recovery import register
             scope_id = register(job_group, owner_receipt['job_id'], owner_receipt)
         from .ai_execution_policy import isolated_env
-        proc = subprocess.Popen([sys.executable, '-I', '-c', _CHILD, str(job_group), cwd, scope_id or '', str(Path(__file__).resolve().parent.parent), *argv],
+        from .rc_execution import guard_flags
+        proc = subprocess.Popen([sys.executable, *guard_flags(), '-c', _CHILD, str(job_group), cwd, scope_id or '', str(Path(__file__).resolve().parent.parent), *argv],
                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                 stderr=subprocess.PIPE, start_new_session=True, env=isolated_env(env))
         stderr_reader = _BoundedStderr(proc.stderr)

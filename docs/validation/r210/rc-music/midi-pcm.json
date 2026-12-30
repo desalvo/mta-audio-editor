@@ -1,0 +1,117 @@
+{
+  "schema": "mta-g6-midi-pcm-v1",
+  "offline": true,
+  "physical": false,
+  "listening": false,
+  "device_latency_measured": false,
+  "core_sha256": "15e33072df1a796e13f58272b21793ad9f87142318de53316f9d1eef16f7aaa2",
+  "probe_sha256": "79618ff1723e2cdae1dde5bab7eb107c5c49a8bfc7bb51eced369cfe611c5727",
+  "sources": {
+    "app/midi.py": "dc096f6f81de5edf163d0ab12aac3095d95aea86b6fb54cf2652933f3c46db70",
+    "app/midi_ump.py": "5bc915e5a04b841937fec3ebb7ec453fd48dc37b7eb03fcfe0c9d2c0b3825bee",
+    "app/models.py": "23110e27ff5d09853b014f2dfe84779d440a8aa2eef864ab4a9e28a540d0971b",
+    "app/cpp_timeline.py": "0c0d70eb5ab21517a6c1b76c7750b936a88227f5fb1b893478f5ef9ca749eac7",
+    "app/cpp_audio.py": "c5493e46e1eeeb6903208ea12472ac5a19d80516a4ef488880dd965800463801",
+    "native/audio_core/render_dsp.cpp": "727eba496dc46eb7aa0a1f4da53b2cae0f29e42e0db0287467d19eaecaffe386",
+    "native/audio_core/timeline_plan.cpp": "dc1af696ed15c0b686ec3ed0e3b4358b56de1d947368d1606084505a6129d8a7"
+  },
+  "block_patterns": [
+    [
+      128
+    ],
+    [
+      1,
+      63,
+      512,
+      127,
+      4096
+    ]
+  ],
+  "cases": [
+    {
+      "rate": 44100,
+      "channel": 0,
+      "release_ms": 300,
+      "delay_ms": -20,
+      "frames": 548606,
+      "blocks": 2458,
+      "restarts": 18
+    },
+    {
+      "rate": 44100,
+      "channel": 9,
+      "release_ms": 500,
+      "delay_ms": 0,
+      "frames": 548606,
+      "blocks": 2458,
+      "restarts": 18
+    },
+    {
+      "rate": 44100,
+      "channel": 15,
+      "release_ms": 300,
+      "delay_ms": 30,
+      "frames": 548606,
+      "blocks": 2458,
+      "restarts": 18
+    },
+    {
+      "rate": 48000,
+      "channel": 0,
+      "release_ms": 300,
+      "delay_ms": -20,
+      "frames": 597122,
+      "blocks": 2672,
+      "restarts": 18
+    },
+    {
+      "rate": 48000,
+      "channel": 9,
+      "release_ms": 500,
+      "delay_ms": 0,
+      "frames": 597122,
+      "blocks": 2672,
+      "restarts": 18
+    },
+    {
+      "rate": 48000,
+      "channel": 15,
+      "release_ms": 300,
+      "delay_ms": 30,
+      "frames": 597122,
+      "blocks": 2672,
+      "restarts": 18
+    },
+    {
+      "rate": 96000,
+      "channel": 0,
+      "release_ms": 300,
+      "delay_ms": -20,
+      "frames": 1194242,
+      "blocks": 5299,
+      "restarts": 18
+    },
+    {
+      "rate": 96000,
+      "channel": 9,
+      "release_ms": 500,
+      "delay_ms": 0,
+      "frames": 1194242,
+      "blocks": 5299,
+      "restarts": 18
+    },
+    {
+      "rate": 96000,
+      "channel": 15,
+      "release_ms": 300,
+      "delay_ms": 30,
+      "frames": 1194242,
+      "blocks": 5299,
+      "restarts": 18
+    }
+  ],
+  "mismatched_frames": 0,
+  "frames": 7019910,
+  "blocks": 31287,
+  "restarts": 162
+}

@@ -332,6 +332,9 @@ def _execute_registered_worker(user_id: int, kind: str, plan: dict, *, token_id=
             defer_settlement=job_id is not None
     from .model_license_policy import evaluate,record_job
     license_decision=license_decision or evaluate(kind,plan)
+    from .ai_worker_registry import worker_python
+    from . import rc_execution
+    launch, runtime = rc_execution.command(kind, worker, worker_python(kind) if worker.suffix == '.py' else None)
     # These fixed adapter routes spawn children by construction. A short-lived
     # child can finish between /proc samples; absence from samples cannot turn
     # direct-child wait4 into complete tree accounting, including cancellation.
@@ -380,8 +383,7 @@ def _execute_registered_worker(user_id: int, kind: str, plan: dict, *, token_id=
                                  ensure_ascii=False, allow_nan=False).encode('utf-8')
         request_path.write_bytes(encoded)
         request_path.chmod(0o600)
-        from .ai_worker_registry import worker_python
-        args = ([worker_python(kind), '-I', str(worker)] if worker.suffix == '.py' else [str(worker)])
+        args = list(launch)
         args += ['--request', str(request_path), '--output', str(output_path)]
         # Deferred workers reuse the scheduler's owner; publication and billing
         # outboxes retain that same immutable receipt through recovery.
@@ -467,6 +469,7 @@ def _execute_registered_worker(user_id: int, kind: str, plan: dict, *, token_id=
             diagnostic_checkpoint(final=True)
             if result.exit_code:
                 raise WorkerUnavailable('AI worker failed or timed out')
+            rc_execution.finish(directory, kind, runtime)
             payload, media_type = package_artifacts(directory, max_bytes=artifact_budget)
             # Packaging may be expensive for multi-stem adapters. A cancellation
             # during this phase must not finalize a successful billed job.
@@ -507,7 +510,8 @@ def _execute_registered_worker(user_id: int, kind: str, plan: dict, *, token_id=
             return payload, {'job_id': job_id, 'audio': info, 'usage': usage,
                              'billable':license_decision.billable,'license_model':license_decision.model_id,'license_policy_sha256':license_decision.policy_sha256,
                              'gpu_metered': 'gpu_seconds' in usage, 'metering_source':metered_source,'process_tree_metered': result.isolated,
-                             'gpu_diagnostics': diagnostics, 'media_type': media_type}
+                             'gpu_diagnostics': diagnostics, 'media_type': media_type,
+                             **({'private_runtime':runtime} if runtime else {})}
         except BaseException as exc:
             if isinstance(exc, WorkerInterrupted):
                 result = exc.measurement

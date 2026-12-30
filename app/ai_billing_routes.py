@@ -281,6 +281,9 @@ def execute_remote_ai_job(request: Request, body: dict):
         raise HTTPException(401, 'Valid AI token required')
     from .ai_metering_agent import execute_registered_worker, WorkerUncertain, WorkerInterrupted
     from .ai_worker_protocol import WorkerUnavailable
+    from .rc_profile import locked
+    if locked():
+        raise HTTPException(403, "Private execution requires the authenticated audio or score route")
     kind = body.get('kind', '')
     plan = body.get('plan')
     if not isinstance(plan, dict):
@@ -430,8 +433,11 @@ def remote_request_result(request_key: str, request: Request):
         raise HTTPException(404, 'AI request not found')
     if status['state'] != 'completed' or not status['job_id']:
         raise HTTPException(409, 'AI request has no completed result')
-    result = load_with_metering(identity['user_id'], request_key, status['job_id'])
-    if result is None:
+    from .rc_profile import locked
+    from . import rc_peer
+    private = locked()
+    result = load_with_metering(identity['user_id'], request_key, status['job_id'], **({'private': True} if private else {}))
+    if result is None and not private:
         from .ai_pull_coordinator import load_request_result
         try:
             result = load_request_result(identity['user_id'], request_key, status['job_id'])
@@ -439,9 +445,12 @@ def remote_request_result(request_key: str, request: Request):
             raise HTTPException(503, 'Stored remote result evidence is unavailable; inference will not be repeated') from exc
     if result is None:
         raise HTTPException(410, 'Result not retained or expired; inference will not be repeated')
-    payload, media_type, envelope = result
+    if locked() != private:
+        raise HTTPException(403, "Private execution profile changed")
+    payload, media_type, envelope = result[:3]
+    execution = {rc_peer.HEADER: result[3]} if private else {}
     metering_headers = {'X-MTA-AI-Metering-V2': __import__('json').dumps(envelope, sort_keys=True, separators=(',', ':'))} if envelope is not None else {}
-    return Response(payload, media_type=media_type, headers={**metering_headers, 'X-MTA-AI-Job-ID': status['job_id'], 'X-MTA-AI-Result-SHA256': hashlib.sha256(payload).hexdigest(), 'X-MTA-AI-Request-ID': request_key, 'Cache-Control':'private, no-store'})
+    return Response(payload, media_type=media_type, headers={**execution, **metering_headers, 'X-MTA-AI-Job-ID': status['job_id'], 'X-MTA-AI-Result-SHA256': hashlib.sha256(payload).hexdigest(), 'X-MTA-AI-Request-ID': request_key, 'Cache-Control':'private, no-store'})
 
 
 @router.get('/api/ai-jobs/worker-capabilities')
@@ -514,6 +523,18 @@ async def execute_remote_ai_audio_job(kind: str, request: Request):
     from . import ai_request_dedup as dedup
     import json
     key = request.headers.get('x-mta-ai-idempotency-key', '')
+    from .rc_profile import locked
+    from . import rc_peer, rc_execution
+    private = locked()
+    if private:
+        if not key:
+            raise HTTPException(400, "Private execution requires request identity")
+        try:
+            from .model_license_policy import authorize_remote_execution
+            authorize_remote_execution(kind, options)
+            rc_peer.preflight(kind, rc_execution.installed(kind))
+        except (ValueError, TypeError, AttributeError, RecursionError, OSError) as exc:
+            raise HTTPException(403, "Private runtime or plan not admitted") from exc
     if key:
         try:
             digest = dedup.fingerprint(kind, json.dumps(options, sort_keys=True).encode(), bytes(data))
@@ -560,7 +581,13 @@ async def execute_remote_ai_audio_job(kind: str, request: Request):
         raise
     try:
         metering_headers = _remote_metering_headers(meta, key)
-    except ValueError as exc:
+        if private != locked() or private != bool(meta.get('private_runtime')):
+            raise ValueError("Private execution profile changed")
+        execution = {}
+        if private:
+            execution[rc_peer.HEADER] = rc_peer.issue(kind, meta['private_runtime'], key, worker_job_id,
+                                                       digest, worker_media_type, result)
+    except (ValueError, TypeError, AttributeError, RecursionError, OSError) as exc:
         if key and not dedup.is_cancelled(identity['user_id'], key): dedup.finalize(identity['user_id'], key, state='failed')
         raise HTTPException(503, 'Remote worker metering attestation unavailable') from exc
     if key:
@@ -572,7 +599,9 @@ async def execute_remote_ai_audio_job(kind: str, request: Request):
         # replay artifact is durable. A failed cache write never authorizes
         # executing the billed inference a second time with the same key.
         try:
-            save_result(identity['user_id'], key, result, worker_media_type, worker_job_id, studio_default=kind in ('audio-to-midi','audio-to-midi-basic-pitch','audio-to-midi-yourmt3','audio-to-midi-mr-mt3','audio-to-midi-transkun','vocal-harmony','vocal-synthesis'), **({'metering_envelope': __import__('json').loads(metering_headers['X-MTA-AI-Metering-V2'])} if metering_headers else {}))
+            save_result(identity['user_id'], key, result, worker_media_type, worker_job_id,
+                        **({'execution_receipt':execution[rc_peer.HEADER]} if private else {}),
+                        studio_default=private or kind in ('audio-to-midi','audio-to-midi-basic-pitch','audio-to-midi-yourmt3','audio-to-midi-mr-mt3','audio-to-midi-transkun','vocal-harmony','vocal-synthesis'), **({'metering_envelope': __import__('json').loads(metering_headers['X-MTA-AI-Metering-V2'])} if metering_headers else {}))
         except (OSError, ValueError) as exc:
             if '_pull_metering_headers' not in meta:
                 dedup.finalize(identity['user_id'], key, state='failed')
@@ -581,7 +610,7 @@ async def execute_remote_ai_audio_job(kind: str, request: Request):
             dedup.finalize(identity['user_id'], key, job_id=worker_job_id)
         except ValueError as exc:
             raise HTTPException(409, 'AI request changed while publishing; result not accepted') from exc
-    return Response(result, media_type=worker_media_type, headers={'X-MTA-AI-Job-ID': worker_job_id, 'X-MTA-AI-Result-SHA256': hashlib.sha256(result).hexdigest(), 'X-MTA-AI-Request-ID': key, **metering_headers} if key else {'X-MTA-AI-Job-ID': worker_job_id, 'X-MTA-AI-Result-SHA256': hashlib.sha256(result).hexdigest()})
+    return Response(result, media_type=worker_media_type, headers={'X-MTA-AI-Job-ID': worker_job_id, 'X-MTA-AI-Result-SHA256': hashlib.sha256(result).hexdigest(), 'X-MTA-AI-Request-ID': key, **metering_headers, **execution} if key else {'X-MTA-AI-Job-ID': worker_job_id, 'X-MTA-AI-Result-SHA256': hashlib.sha256(result).hexdigest()})
 
 
 @router.get('/api/admin/ai-billing/remote-metering-keys/status')

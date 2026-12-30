@@ -155,6 +155,8 @@ def _update_progress(phase: str, percent: int | None, message: str = '') -> None
 
 def _run_with_progress(command: list[str], *, cwd: Path | None, timeout: int, phase: str) -> None:
     """Stream bounded progress, with a watchdog even when the child is silent."""
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     global _INSTALL_PROCESS
     import queue
     epoch=_SETUP_EPOCH
@@ -199,6 +201,8 @@ def _run_with_progress(command: list[str], *, cwd: Path | None, timeout: int, ph
 
 
 def _perform_install() -> None:
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     global _TASK
     epoch=_SETUP_EPOCH
     root = home(); folder=root/'source'
@@ -219,6 +223,8 @@ def _perform_install() -> None:
 
 
 def install(*, confirmed: bool) -> dict:
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     global _TASK
     if not confirmed: raise ValueError('Explicit installation consent is required')
     if not _tool('uv'):
@@ -259,6 +265,9 @@ def _previous_consent() -> bool:
 
 def auto_start_server() -> dict:
     """Start only after prior explicit consent; never install/download silently."""
+    from .rc_profile import locked
+    if locked():
+        return status()
     apply_connection()
     if connection()['mode'] == 'remote' or not _previous_consent():
         return status()
@@ -343,6 +352,8 @@ _ADAPTER_FILES = ('ace_step_http_worker.py', 'ace_gpu_process_meter.py', 'ai_gpu
 
 
 def adapter_python(worker):
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if Path(worker).resolve() == (home()/'adapter'/'ace_step_http_worker.py').resolve():
         python = home()/'source'/'.venv'/('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         if python.is_file() and not python.is_symlink():
@@ -354,6 +365,8 @@ def adapter_python(worker):
 
 
 def _activate_adapter():
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     directory = home()/'adapter'
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     for name in _ADAPTER_FILES:
@@ -384,6 +397,8 @@ def _health_ready():
 
 def ensure_local(*, confirmed: bool):
     """Choosing Local authorizes setup and weights download; only one setup runs."""
+    from .rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     global _SETUP_ACTIVE, _SETUP_EPOCH, _TASK
     if not confirmed:
         raise ValueError('Local setup consent required')

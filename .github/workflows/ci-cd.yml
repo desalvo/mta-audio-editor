@@ -66,6 +66,27 @@ jobs:
             echo 'suite=unit' >> "$GITHUB_OUTPUT"
             echo 'full_validation=false' >> "$GITHUB_OUTPUT"
           fi
+      - name: F4 private workers and authenticated HTTPS replay
+        if: ${{ steps.quality_scope.outputs.full_validation == 'true' }}
+        run: |
+          python -m venv "$RUNNER_TEMP/f4"
+          "$RUNNER_TEMP/f4/bin/python" -m pip install --no-compile -r requirements.txt
+          "$RUNNER_TEMP/f4/bin/python" -B .github/rc/private_workers.py
+      - name: G6 virtual duplex, MIDI timing and guide voice on CPU
+        if: ${{ steps.quality_scope.outputs.full_validation == 'true' }}
+        timeout-minutes: 10
+        run: |
+          bash .github/scripts/ubuntu-apt.sh install -y libportaudio2
+          python -m venv --system-site-packages "$RUNNER_TEMP/g6"
+          "$RUNNER_TEMP/g6/bin/python" -m pip install sounddevice==0.5.6
+          PATH="$RUNNER_TEMP/g6/bin:$PATH" bash .github/rc/g6_lab.sh "$RUNNER_TEMP/g6-results"
+      - name: Save G6 Linux lab measurements
+        if: ${{ steps.quality_scope.outputs.full_validation == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: g6-linux-lab
+          if-no-files-found: error
+          path: ${{ runner.temp }}/g6-results/*.json
       - name: Prepare real browser server VST3 regression
         if: ${{ steps.quality_scope.outputs.full_validation == 'true' }}
         run: |

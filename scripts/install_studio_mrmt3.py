@@ -39,6 +39,8 @@ def fetch(url,path,limit,expected):
 
 
 def install(runtime,archive,checkpoint,test_audio,accepted=False):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if not accepted:raise ValueError('Explicit individual model/source license acknowledgement required')
     runtime=Path(runtime)
     if not runtime.is_absolute() or runtime.is_symlink() or not runtime.is_dir():raise ValueError('Choose an existing absolute venv directory')

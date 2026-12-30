@@ -91,8 +91,14 @@ def _request(url: str, data: bytes | None = None, content_type: str | None = Non
     prefix=trusted.path.rstrip('/')
     if prefix and parsed.path!=prefix and not parsed.path.startswith(prefix+'/'):
         raise ValueError('Request path is outside the configured ACE-Step endpoint')
+    relative=parsed.path[len(prefix):]
+    if relative != '/health':
+        if not __package__:
+            root = str(Path(__file__).resolve().parents[1])
+            if root not in sys.path:sys.path.insert(0,root)
+        from app.rc_profile import reject_unreviewed_weights
+        reject_unreviewed_weights()
     if data is not None:
-        relative=parsed.path[len(prefix):]
         if relative!='/query_result' and not re.fullmatch(r'/mta/tasks/[A-Za-z0-9_-]+/control',relative):
             _authorize_remote_submission(base)
     req = Request(url, data=data, headers=headers, method='POST' if data is not None else 'GET')  # noqa: S310 -- checked scheme and exact host above

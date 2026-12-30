@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-29T20:40:09Z",
+  "generated_at": "2026-12-30T17:41:57Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 151,
@@ -11,7 +11,7 @@
       "SEVERITY.LOW": 172,
       "SEVERITY.MEDIUM": 21,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 65021,
+      "loc": 65548,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -167,7 +167,7 @@
       "SEVERITY.LOW": 4,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 440,
+      "loc": 455,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -180,7 +180,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 376,
+      "loc": 382,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -310,7 +310,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 116,
+      "loc": 149,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -440,7 +440,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 534,
+      "loc": 563,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -479,7 +479,7 @@
       "SEVERITY.LOW": 2,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 367,
+      "loc": 371,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -544,7 +544,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 37,
+      "loc": 47,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -778,7 +778,7 @@
       "SEVERITY.LOW": 2,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 479,
+      "loc": 483,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -804,7 +804,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 125,
+      "loc": 128,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -921,7 +921,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 265,
+      "loc": 269,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -986,7 +986,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 843,
+      "loc": 846,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1064,7 +1064,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 467,
+      "loc": 533,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1142,7 +1142,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 249,
+      "loc": 258,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1155,7 +1155,7 @@
       "SEVERITY.LOW": 2,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 131,
+      "loc": 133,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1298,7 +1298,7 @@
       "SEVERITY.LOW": 5,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 426,
+      "loc": 428,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1311,7 +1311,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 110,
+      "loc": 119,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1415,7 +1415,7 @@
       "SEVERITY.LOW": 4,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 250,
+      "loc": 252,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1922,7 +1922,7 @@
       "SEVERITY.LOW": 4,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 251,
+      "loc": 253,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -1987,7 +1987,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 95,
+      "loc": 107,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -2247,7 +2247,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 33,
+      "loc": 35,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -2927,6 +2927,32 @@
       "nosec": 0,
       "skipped_tests": 0
     },
+    "app/rc_execution.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 124,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "app/rc_peer.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 89,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
     "app/rc_profile.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
@@ -2936,7 +2962,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 126,
+      "loc": 150,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3495,7 +3521,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 17,
+      "loc": 20,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3534,7 +3560,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 52,
+      "loc": 54,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3781,7 +3807,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 311,
+      "loc": 313,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3820,7 +3846,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 191,
+      "loc": 195,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3833,7 +3859,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 47,
+      "loc": 49,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3846,7 +3872,7 @@
       "SEVERITY.LOW": 3,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 186,
+      "loc": 189,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3924,7 +3950,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 66,
+      "loc": 68,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -3950,7 +3976,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 271,
+      "loc": 295,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -4080,7 +4106,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 226,
+      "loc": 244,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -4145,7 +4171,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 63,
+      "loc": 67,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -4197,7 +4223,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 122,
+      "loc": 126,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -4262,7 +4288,7 @@
       "SEVERITY.LOW": 2,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 304,
+      "loc": 309,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -4921,7 +4947,7 @@
       "test_name": "hardcoded_password_string"
     },
     {
-      "code": "161     _update_progress(phase, None)\n162     proc=subprocess.Popen(command,cwd=cwd,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,\n163       text=True,errors='replace',bufsize=1,**({'start_new_session':True} if os.name=='posix' else {'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP}))\n164     _INSTALL_PROCESS=proc\n",
+      "code": "163     _update_progress(phase, None)\n164     proc=subprocess.Popen(command,cwd=cwd,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,\n165       text=True,errors='replace',bufsize=1,**({'start_new_session':True} if os.name=='posix' else {'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP}))\n166     _INSTALL_PROCESS=proc\n",
       "col_offset": 9,
       "end_col_offset": 153,
       "filename": "app/ace_step_desktop_manager.py",
@@ -4932,17 +4958,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 162,
+      "line_number": 164,
       "line_range": [
-        162,
-        163
+        164,
+        165
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "332             evaluate_model('ace-step')\n333             _PROCESS=subprocess.Popen([str(python),'-m','acestep.api_server','--host','127.0.0.1','--port','8001','--no-init'],cwd=folder,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,**options)\n334         if remember_consent:\n",
+      "code": "341             evaluate_model('ace-step')\n342             _PROCESS=subprocess.Popen([str(python),'-m','acestep.api_server','--host','127.0.0.1','--port','8001','--no-init'],cwd=folder,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,**options)\n343         if remember_consent:\n",
       "col_offset": 21,
       "end_col_offset": 217,
       "filename": "app/ace_step_desktop_manager.py",
@@ -4953,9 +4979,9 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 333,
+      "line_number": 342,
       "line_range": [
-        333
+        342
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -5331,7 +5357,7 @@
       "test_name": "blacklist"
     },
     {
-      "code": "320         from .ai_execution_policy import isolated_env\n321         proc = subprocess.Popen([sys.executable, '-I', '-c', _CHILD, str(job_group), cwd, scope_id or '', str(Path(__file__).resolve().parent.parent), *argv],\n322                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n323                                 stderr=subprocess.PIPE, start_new_session=True, env=isolated_env(env))\n324         stderr_reader = _BoundedStderr(proc.stderr)\n",
+      "code": "324         from .rc_execution import guard_flags\n325         proc = subprocess.Popen([sys.executable, *guard_flags(), '-c', _CHILD, str(job_group), cwd, scope_id or '', str(Path(__file__).resolve().parent.parent), *argv],\n326                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n327                                 stderr=subprocess.PIPE, start_new_session=True, env=isolated_env(env))\n328         stderr_reader = _BoundedStderr(proc.stderr)\n",
       "col_offset": 15,
       "end_col_offset": 102,
       "filename": "app/ai_cgroup_metering.py",
@@ -5342,11 +5368,11 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 321,
+      "line_number": 325,
       "line_range": [
-        321,
-        322,
-        323
+        325,
+        326,
+        327
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -5585,7 +5611,7 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "194     try:\n195         process = subprocess.Popen([sys.executable, '-I', str(Path(__file__).resolve()),\n196             str(control_r), str(reply_w), scope], env=guard_env, pass_fds=(control_r, reply_w),\n197             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,\n198             start_new_session=True, close_fds=True)\n199         os.close(control_r); control_r = -1\n",
+      "code": "195     try:\n196         process = subprocess.Popen([sys.executable, *guard_flags(), str(Path(__file__).resolve()),\n197             str(control_r), str(reply_w), scope], env=guard_env, pass_fds=(control_r, reply_w),\n198             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,\n199             start_new_session=True, close_fds=True)\n200         os.close(control_r); control_r = -1\n",
       "col_offset": 18,
       "end_col_offset": 51,
       "filename": "app/ai_process_guard.py",
@@ -5596,12 +5622,12 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 195,
+      "line_number": 196,
       "line_range": [
-        195,
         196,
         197,
-        198
+        198,
+        199
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -5773,7 +5799,7 @@
       "test_name": "blacklist"
     },
     {
-      "code": "124     try:\n125         process = subprocess.Popen(command, shell=False, cwd=str(directory),\n126                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,\n127                                    start_new_session=(os.name == 'posix'), env=env)\n128     except OSError as exc:\n",
+      "code": "126     try:\n127         process = subprocess.Popen(command, shell=False, cwd=str(directory),\n128                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,\n129                                    start_new_session=(os.name == 'posix'), env=env)\n130     except OSError as exc:\n",
       "col_offset": 18,
       "end_col_offset": 83,
       "filename": "app/ai_worker_protocol.py",
@@ -5784,18 +5810,18 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 125,
+      "line_number": 127,
       "line_range": [
-        125,
-        126,
-        127
+        127,
+        128,
+        129
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "401             try:\n402                 result = subprocess.run(command, shell=False, cwd=str(directory), capture_output=True,\n403                                         timeout=timeout_seconds, check=False, env=environment)\n404             except subprocess.TimeoutExpired as exc:\n",
+      "code": "403             try:\n404                 result = subprocess.run(command, shell=False, cwd=str(directory), capture_output=True,\n405                                         timeout=timeout_seconds, check=False, env=environment)\n406             except subprocess.TimeoutExpired as exc:\n",
       "col_offset": 25,
       "end_col_offset": 94,
       "filename": "app/ai_worker_protocol.py",
@@ -5806,17 +5832,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 402,
+      "line_number": 404,
       "line_range": [
-        402,
-        403
+        404,
+        405
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "406         else:\n407             with subprocess.Popen(command, shell=False, cwd=str(directory), stdout=subprocess.DEVNULL,\n408                                   stderr=subprocess.DEVNULL, env=environment, start_new_session=True) as proc:\n409                 deadline = time.monotonic() + timeout_seconds\n",
+      "code": "408         else:\n409             with subprocess.Popen(command, shell=False, cwd=str(directory), stdout=subprocess.DEVNULL,\n410                                   stderr=subprocess.DEVNULL, env=environment, start_new_session=True) as proc:\n411                 deadline = time.monotonic() + timeout_seconds\n",
       "col_offset": 17,
       "end_col_offset": 101,
       "filename": "app/ai_worker_protocol.py",
@@ -5827,17 +5853,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 407,
+      "line_number": 409,
       "line_range": [
-        407,
-        408
+        409,
+        410
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "449         from .ai_execution_policy import isolated_env\n450         completed = subprocess.run(worker_command(path) + ['--capabilities'], shell=False,\n451             capture_output=True, timeout=timeout_seconds, check=False,env=isolated_env())\n452         if completed.returncode or len(completed.stdout) > 16_384:\n",
+      "code": "451         from .ai_execution_policy import isolated_env\n452         completed = subprocess.run(worker_command(path) + ['--capabilities'], shell=False,\n453             capture_output=True, timeout=timeout_seconds, check=False,env=isolated_env())\n454         if completed.returncode or len(completed.stdout) > 16_384:\n",
       "col_offset": 20,
       "end_col_offset": 89,
       "filename": "app/ai_worker_protocol.py",
@@ -5848,10 +5874,10 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 450,
+      "line_number": 452,
       "line_range": [
-        450,
-        451
+        452,
+        453
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -6169,7 +6195,7 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "177             _run(git_base + ['-C', str(src), 'checkout', '--detach', COMMIT], directory, cancelled, progress, 'source-checkout')\n178             actual = subprocess.check_output(git_base + ['-C', str(src), 'rev-parse', 'HEAD'], text=True,\n179                                              env=isolated_env(), timeout=30).strip()\n180             if actual != COMMIT: raise ValueError('BS RoFormer source commit mismatch')\n",
+      "code": "179             _run(git_base + ['-C', str(src), 'checkout', '--detach', COMMIT], directory, cancelled, progress, 'source-checkout')\n180             actual = subprocess.check_output(git_base + ['-C', str(src), 'rev-parse', 'HEAD'], text=True,\n181                                              env=isolated_env(), timeout=30).strip()\n182             if actual != COMMIT: raise ValueError('BS RoFormer source commit mismatch')\n",
       "col_offset": 21,
       "end_col_offset": 76,
       "filename": "app/bass_roformer_install.py",
@@ -6180,17 +6206,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 178,
+      "line_number": 180,
       "line_range": [
-        178,
-        179
+        180,
+        181
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "197             constraints = directory / 'constraints.txt'\n198             versions = subprocess.check_output([str(python), '-I', '-c',\n199                 'import importlib.metadata as m;print(\"\\\\n\".join(n+\"==\"+m.version(n) for n in (\"torch\",\"torchaudio\",\"torchvision\")))'],\n200                 text=True, env=isolated_env(), timeout=30)\n201             constraints.write_text(versions)\n",
+      "code": "199             constraints = directory / 'constraints.txt'\n200             versions = subprocess.check_output([str(python), '-I', '-c',\n201                 'import importlib.metadata as m;print(\"\\\\n\".join(n+\"==\"+m.version(n) for n in (\"torch\",\"torchaudio\",\"torchvision\")))'],\n202                 text=True, env=isolated_env(), timeout=30)\n203             constraints.write_text(versions)\n",
       "col_offset": 23,
       "end_col_offset": 58,
       "filename": "app/bass_roformer_install.py",
@@ -6201,11 +6227,11 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 198,
+      "line_number": 200,
       "line_range": [
-        198,
-        199,
-        200
+        200,
+        201,
+        202
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -6887,7 +6913,7 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "178             _run(git_base + ['-C', str(src), 'checkout', '--detach', COMMIT], directory, cancelled, progress, 'source-checkout')\n179             actual = subprocess.check_output(git_base + ['-C', str(src), 'rev-parse', 'HEAD'], text=True,\n180                                              env=isolated_env(), timeout=30).strip()\n181             if actual != COMMIT: raise ValueError('Mega 53 source commit mismatch')\n",
+      "code": "180             _run(git_base + ['-C', str(src), 'checkout', '--detach', COMMIT], directory, cancelled, progress, 'source-checkout')\n181             actual = subprocess.check_output(git_base + ['-C', str(src), 'rev-parse', 'HEAD'], text=True,\n182                                              env=isolated_env(), timeout=30).strip()\n183             if actual != COMMIT: raise ValueError('Mega 53 source commit mismatch')\n",
       "col_offset": 21,
       "end_col_offset": 76,
       "filename": "app/mega53_install.py",
@@ -6898,17 +6924,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 179,
+      "line_number": 181,
       "line_range": [
-        179,
-        180
+        181,
+        182
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "198             constraints = directory / 'constraints.txt'\n199             versions = subprocess.check_output([str(python), '-I', '-c',\n200                 'import importlib.metadata as m;print(\"\\\\n\".join(n+\"==\"+m.version(n) for n in (\"torch\",\"torchaudio\",\"torchvision\")))'],\n201                 text=True, env=isolated_env(), timeout=30)\n202             constraints.write_text(versions)\n",
+      "code": "200             constraints = directory / 'constraints.txt'\n201             versions = subprocess.check_output([str(python), '-I', '-c',\n202                 'import importlib.metadata as m;print(\"\\\\n\".join(n+\"==\"+m.version(n) for n in (\"torch\",\"torchaudio\",\"torchvision\")))'],\n203                 text=True, env=isolated_env(), timeout=30)\n204             constraints.write_text(versions)\n",
       "col_offset": 23,
       "end_col_offset": 58,
       "filename": "app/mega53_install.py",
@@ -6919,11 +6945,11 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 199,
+      "line_number": 201,
       "line_range": [
-        199,
-        200,
-        201
+        201,
+        202,
+        203
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -8112,7 +8138,7 @@
       "test_name": "blacklist"
     },
     {
-      "code": "147             with (root()/'installation.log').open('ab') as log:\n148                 process=subprocess.Popen(list(map(str,command)),stdout=log,stderr=log,stdin=subprocess.DEVNULL,start_new_session=os.name=='posix',env=isolated_env())\n149                 deadline=time.monotonic()+1800\n",
+      "code": "149             with (root()/'installation.log').open('ab') as log:\n150                 process=subprocess.Popen(list(map(str,command)),stdout=log,stderr=log,stdin=subprocess.DEVNULL,start_new_session=os.name=='posix',env=isolated_env())\n151                 deadline=time.monotonic()+1800\n",
       "col_offset": 24,
       "end_col_offset": 165,
       "filename": "app/studio_catalog.py",
@@ -8123,16 +8149,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 148,
+      "line_number": 150,
       "line_range": [
-        148
+        150
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "192             with (root()/'installation.log').open('ab') as log:\n193                 process=subprocess.Popen([value['python'],'-I',str(Path(__file__).with_name('ai_studio_adapter.py')),\n194                     '--self-test',str(target)],stdin=subprocess.DEVNULL,stdout=log,stderr=log,\n195                     start_new_session=os.name=='posix',env=isolated_env({**os.environ,'ORT_DISABLE_TELEMETRY':'1'}))\n196                 deadline=time.monotonic()+180\n",
+      "code": "196             with (root()/'installation.log').open('ab') as log:\n197                 process=subprocess.Popen([value['python'],'-I',str(Path(__file__).with_name('ai_studio_adapter.py')),\n198                     '--self-test',str(target)],stdin=subprocess.DEVNULL,stdout=log,stderr=log,\n199                     start_new_session=os.name=='posix',env=isolated_env({**os.environ,'ORT_DISABLE_TELEMETRY':'1'}))\n200                 deadline=time.monotonic()+180\n",
       "col_offset": 24,
       "end_col_offset": 116,
       "filename": "app/studio_catalog.py",
@@ -8143,11 +8169,11 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 193,
+      "line_number": 197,
       "line_range": [
-        193,
-        194,
-        195
+        197,
+        198,
+        199
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -8195,7 +8221,7 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "92                 if cancelled():raise RuntimeError('Job cancelled before local worker execution')\n93                 process=subprocess.Popen(args,cwd=folder,env=env,stdin=subprocess.DEVNULL,\n94                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=(os.name=='posix'))\n95                 deadline=time.monotonic()+timeout\n",
+      "code": "94                 if cancelled():raise RuntimeError('Job cancelled before local worker execution')\n95                 process=subprocess.Popen(args,cwd=folder,env=env,stdin=subprocess.DEVNULL,\n96                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=(os.name=='posix'))\n97                 deadline=time.monotonic()+timeout\n",
       "col_offset": 24,
       "end_col_offset": 109,
       "filename": "app/studio_compute.py",
@@ -8206,10 +8232,10 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 93,
+      "line_number": 95,
       "line_range": [
-        93,
-        94
+        95,
+        96
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
@@ -8413,7 +8439,7 @@
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "270     from pathlib import Path\n271     import subprocess\n272     local = environ.get('MTA_ESPEAK_LIBRARY') or importlib.util.find_spec('espeakng_loader') is not None\n",
+      "code": "273     from pathlib import Path\n274     import subprocess\n275     local = environ.get('MTA_ESPEAK_LIBRARY') or importlib.util.find_spec('espeakng_loader') is not None\n",
       "col_offset": 4,
       "end_col_offset": 21,
       "filename": "app/vocal_phonemizer.py",
@@ -8424,16 +8450,16 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Consider possible security implications associated with the subprocess module.",
-      "line_number": 271,
+      "line_number": 274,
       "line_range": [
-        271
+        274
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
       "test_id": "B404",
       "test_name": "blacklist"
     },
     {
-      "code": "287     try:\n288         completed = subprocess.run(command, input=payload, capture_output=True, timeout=60,\n289                                    env={**os.environ, **environ, 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'},\n290                                    check=True)\n291     except subprocess.CalledProcessError as exc:\n",
+      "code": "292     try:\n293         completed = subprocess.run(command, input=payload, capture_output=True, timeout=60,\n294                                    env={**os.environ, **environ, 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'},\n295                                    check=True)\n296     except subprocess.CalledProcessError as exc:\n",
       "col_offset": 20,
       "end_col_offset": 46,
       "filename": "app/vocal_phonemizer.py",
@@ -8444,11 +8470,11 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 288,
+      "line_number": 293,
       "line_range": [
-        288,
-        289,
-        290
+        293,
+        294,
+        295
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",

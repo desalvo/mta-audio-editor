@@ -86,6 +86,8 @@ def system_dependencies():
 
 
 def install_group(python, folder, device, group):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if group != 'audio':
         raise ValueError('Unsupported AI runtime group')
     # Use final, versioned venv path: moving a venv breaks its absolute shebangs.
@@ -137,6 +139,8 @@ def install_group(python, folder, device, group):
 
 
 def verify(binary, group, device=None):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     if group != 'audio':
         raise ValueError('Unsupported AI runtime group')
     run([binary, '-c',
@@ -204,6 +208,9 @@ def update_environment(path, values, original):
 
 
 def install(args):
+    from app.rc_profile import reject_unreviewed_weights
+    if not args.dry_run:
+        reject_unreviewed_weights()
     validate_coverage()
     device = selected_device(args.device)
     plan = {'engines': ENGINE_GROUPS, 'device': device, 'weights': 'on-demand',

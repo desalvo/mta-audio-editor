@@ -37,6 +37,8 @@ def check_lyric_profiles(environ, value, asset):
 
 
 def check(environ):
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from app.diffsinger_bridge import safe_file
     from app.model_license_policy import evaluate_model
     problems=[]

@@ -100,6 +100,16 @@ def read_audio(path, reference=False):
 
 
 def load_network(folder, backend):
+    from app import rc_profile
+    if rc_profile.locked():
+        if not (sys.flags.no_site and sys.flags.isolated and sys.flags.dont_write_bytecode
+                and rc_profile.runtime_digest(Path(sys.path[-1])) == rc_profile.RUNTIME):
+            raise ValueError("Isolated, pinned voice runtime required")
+        rc_profile.check_performance_policy("openvoice-v2")
+        rc_profile.verify(folder, FILES)
+        if (any(p.is_symlink() or (p.is_file() and p.relative_to(folder).as_posix() not in FILES)
+                for p in folder.rglob("*")) or any(k.split(".")[0] == "openvoice" for k in sys.modules)):
+            raise ValueError("Unexpected OpenVoice runtime content")
     import torch
 
     if backend == "rocm" and not (torch.version.hip and torch.cuda.is_available()):

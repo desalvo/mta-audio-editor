@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-30",
+  "criterion": "F4",
+  "profile": "private",
+  "baseline": "291f23e3ac5fad3b45cc16f825c568aea92dad3d",
+  "scope": "Private NC installation. Denial is required for every unidentified integration, including remote ACE. No authorization for remote weights.",
+  "release_candidate": false,
+  "external_checkpoint_grants": [],
+  "admitted": {
+    "vocal-harmony": {},
+    "vocal-synthesis": {
+      "settings": {
+        "backend": "mta-guide"
+      }
+    },
+    "drumsep": {
+      "model": "dsp"
+    },
+    "backing-vocals": {
+      "model": "ffmpeg-center-side"
+    }
+  },
+  "denied_registered": [
+    "ace-step",
+    "arranger",
+    "audio-to-midi",
+    "audio-to-midi-basic-pitch",
+    "audio-to-midi-mr-mt3",
+    "audio-to-midi-transkun",
+    "audio-to-midi-yourmt3",
+    "chords-ml",
+    "demucs",
+    "markers",
+    "remix",
+    "whisper"
+  ],
+  "denied_other": [
+    "ace-music-flash",
+    "sam-audio",
+    "singer-separation",
+    "extension",
+    "unsealed-pull",
+    "opaque-command"
+  ],
+  "families": {
+    "adapter_child": 45,
+    "durable_remote": 3,
+    "native_local": 11,
+    "native_mobile": 5,
+    "native_remote": 4,
+    "non_inference": 569,
+    "operator_diagnostic": 139,
+    "pull_worker": 13,
+    "registered_server": 10,
+    "web_project": 60
+  },
+  "tests_passed": {
+    "test_rc_execution_identity": 91,
+    "test_rc_private_music": 72,
+    "test_rc_voice_admission": 17,
+    "test_r210_ios_model_rights": 41
+  },
+  "linux": {
+    "runtime": "552958d4e0786818969071a8e4d0865e8f7367d66532b2ce1c24de512ef65eac",
+    "packages": "252de3eac8e9048af98f6ee15cba4ad1830edcb2b26ee0a9311122c41ebb324b",
+    "interpreter": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "ffmpeg": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+    "app": "b866d6df88db86decec5d86f287f2e8cf9b20b00871f3c704253d86d206cc535",
+    "substitution_denied": true,
+    "adapters": {
+      "vocal-harmony": {
+        "members": [
+          "manifest.json",
+          "music.json"
+        ],
+        "manifest": "8ea2f3cb2e4f77bd5224a60d9dfbc41398e44ddacf078ca53acf72de6e915995"
+      },
+      "vocal-synthesis": {
+        "members": [
+          "manifest.json",
+          "music.json",
+          "singing.json",
+          "voice-0.wav"
+        ],
+        "manifest": "fc5d8a5880d568302db7bfe272c80dc3143fd8148e888f40c09af4f40acb51a3"
+      },
+      "drumsep": {
+        "members": [
+          "drums_without_percussions.wav",
+          "manifest.json",
+          "percussions.wav"
+        ],
+        "manifest": "e0b568c1a3f55e78d63a5d5f2c456710abcf7de4cf3b7e7a86a8b3ecc3c73ed7"
+      },
+      "backing-vocals": {
+        "members": [
+          "backing_vocals.wav",
+          "lead_vocals.wav",
+          "manifest.json"
+        ],
+        "manifest": "cd8aa9c33e375c5ef445e8e2a16d6015699b57ba424689d18799318c7bbb0663"
+      }
+    },
+    "https": {
+      "identical_replay": true,
+      "ledger_rows": 1,
+      "output": "deff8538e1b6dda44240cc7ecb23ff237d250334482263d90cda5fdfea659567"
+    }
+  },
+  "native_source": [
+    "native-session",
+    "local-free-synthesis",
+    "remote-free-synthesis",
+    "bad-token",
+    "bad-digest",
+    "unavailable",
+    "local-denied",
+    "remote-denied"
+  ],
+  "apple": {
+    "historical_native_checks": 32,
+    "same_source_files": 12,
+    "excluded_workflow": ".github/workflows/ci-cd.yml",
+    "new_apple_run": false
+  },
+  "separate_checkpoint_test": {
+    "profile": "verified-pull-v1 and pilot outside private RC",
+    "checkpoint": "basic-pitch-0.4.0-onnx",
+    "tests_passed": {
+      "test_r210_pull_model_attestation_real": 1,
+      "test_r210_reviewed_checkpoint": 32,
+      "test_r210_reviewed_checkpoint_boundaries": 14,
+      "test_r210_reviewed_remote_profile": 8
+    }
+  },
+  "files": {
+    ".github/rc/native_nc.py": "d6f4a0e21d58c761599065d9d6e56e2d13448879f3893b57adebed77b2028759",
+    ".github/rc/private_workers.py": "a92a6c900f19afddb8d85faae4ec3c6959d0a82dea6a68de4a82dcd8a1ce0190",
+    "tests/test_rc_execution_identity.py": "11af0a4063bfbd13ab1dd3d7381d2fdfadf9e335e99fa6edba391f9da6947b5e",
+    "tests/test_rc_private_music.py": "b3da29fa0eaf3ea500c95c800b50b8a8dc96f109e097297bda72e89e5ec6f010",
+    "tests/test_rc_voice_admission.py": "a39c3d81f34e927ab354c09fc9bd010df717c7843c8d535461898f8c568ababf",
+    "tests/test_r210_ios_model_rights.py": "967ba93012698a90ccd202159f387cc2c8174d33c10528dbcc5d1925211ed4e4",
+    "docs/validation/r210/ci-40858613243-ios/acceptance.json": "3995190e864b304e75503b54b7e7576f6299ca99cd0247a1ccc458158b9d899f",
+    "docs/validation/r210/rc-music/F6.json": "e9510cc551b019d575ffc3bc4ae2fc34ef00d264b053a2e50d9d83b243f35548",
+    "docs/security/AI_EXECUTION_REVIEW_R210.json": "5a94d7dcd931a542ede5b263c6d16a16c2b16c7cbefac91c29341b56abbe11e5",
+    "docs/security/REMOTE_TRANSPORT_REVIEW_R210.json": "ab97ef879ff9a10fbb89f57f73a97801271aed9a7260b8b5a9ee481d6c5d5a25",
+    "docs/security/SERVICE_ADMISSION_REVIEW_R210.json": "b3283f4570145cccef0f33f7863f230de69f24e389f5f979469c923e29c56ced",
+    "docs/security/APP_SECURITY_REVIEW_R210.json": "d2d34bfee75bdda527041e53ff99e0ee7962729c25d6407f4a24a2e7c9077b11",
+    "scripts/check_diffsinger_ready.py": "4a8e491f9e11fbbeba32b37f79ff9832d96261f4bd1ea177173e910885a937eb",
+    "scripts/install_ace_step.sh": "c75db9968314597d54dd592919cfe06a24e9710aa54fc42bd296b1dee04c20c0",
+    "scripts/install_ai_engines.py": "e333b5cca99cc4a2999cc6bc329597742003dee7d3db221a65f201824f7f4f1c",
+    "scripts/install_studio_mrmt3.py": "375d878fe4e1dabed6ab36c70f2972631bffb412f9a36642270c22ea0eed1e3a",
+    "scripts/install_studio_yourmt3.py": "ba7b07f5f5c287d15ba992835a8f4ef934585edc8e4fb91ff8a0209e18f10311",
+    "scripts/install_studio_yourmt3_ps.py": "2e8e1fe92510834e74e73d386700c2b6411ceea9f28c209dec642f28a6b294e0"
+  }
+}

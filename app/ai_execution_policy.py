@@ -19,7 +19,9 @@ def isolated_env(environment=None):
     from .rc_profile import locked
     blocked=_STARTUP_INJECTION_KEYS
     if locked():
-        blocked=blocked|{'LD_LIBRARY_PATH','DYLD_LIBRARY_PATH','DYLD_FRAMEWORK_PATH','PYTHONPLATLIBDIR'}
+        blocked=blocked|{'LD_LIBRARY_PATH','DYLD_LIBRARY_PATH','DYLD_FRAMEWORK_PATH','PYTHONPLATLIBDIR',
+                         'DYLD_FALLBACK_LIBRARY_PATH','DYLD_FALLBACK_FRAMEWORK_PATH','DYLD_ROOT_PATH',
+                         'MTA_RC_PEER_FILE','MTA_ESPEAK_LIBRARY','MTA_ESPEAK_DATA'}
         source={**source,'MTA_RC_PROFILE':'private'}
     return {key:value for key,value in source.items()
             if (key.decode('ascii','ignore') if isinstance(key,bytes) else key).upper() not in blocked}
@@ -41,6 +43,14 @@ def verify_plan(plan):
             or value['schema']!='mta-execution-policy-1' or not isinstance(plan,dict)
             or value['kind']!=plan.get('kind')):
         raise ValueError('Original admitted worker kind required')
+    from .rc_profile import locked
+    if locked():
+        import sys
+        from .rc_execution import dependencies, installed
+        if not (sys.flags.no_site and sys.flags.isolated and sys.flags.dont_write_bytecode
+                and sys.path[-1] == str(dependencies())):
+            raise ValueError("Isolated private worker required")
+        installed(value["kind"])
     actual=admitted_env(value['kind'],evaluate(value['kind'],plan))[KEY]
     if json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)!=actual:
         raise ValueError('Worker policy or installed assets changed since admission')

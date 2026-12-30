@@ -1,0 +1,214 @@
+{
+  "schema": "mta-g6-virtual-duplex-1",
+  "physical": false,
+  "certified": false,
+  "device_latency_measured": false,
+  "listening": false,
+  "driver": "ALSA ioplug virtual cable",
+  "sounddevice": "0.5.6",
+  "portaudio": "PortAudio V19.7.0-devel, revision unknown",
+  "sources": {
+    ".github/rc/alsa_loopback.c": "f65a7cfb56fda500da808f47cd2460f9bff2b70d70f3e6895eaa52fbe0e9084f",
+    ".github/rc/virtual_duplex.py": "ca0b9092b3f34d864052165d814c5e3aaa5f66ab404aa8abfed568791f8e35fa",
+    "scripts/verify_music_hardware.py": "c1ff08ff90f07e8b8d2ff3e78ae1ef2e0a659fe9894f8c1e7d7943c1aabb904e",
+    "app/native_device_io.py": "36ff22aaa1da301430f2c583c1099cd9f0262d6c7ce2f251b3cc9929de33395a",
+    "native/audio_core/device_transport.cpp": "818df4be0a2b6ec8898b2351aa4713d3412b8bca70aa3612043e38449c7f8d77"
+  },
+  "core_sha256": "15e33072df1a796e13f58272b21793ad9f87142318de53316f9d1eef16f7aaa2",
+  "fixture_sha256": "f14bae9990dda69075225518cf62345ed64566abce346259fa55f85ae4af7786",
+  "cycles": [
+    {
+      "rate": 44100,
+      "block": 512,
+      "frames": 88200,
+      "elapsed_seconds": 2.024344,
+      "underruns": 0,
+      "delay_frames": 8704,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.065740326,
+        0.065088608
+      ]
+    },
+    {
+      "rate": 44100,
+      "block": 512,
+      "frames": 88200,
+      "elapsed_seconds": 2.021127,
+      "underruns": 0,
+      "delay_frames": 8704,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.058349099,
+        0.058022942
+      ]
+    },
+    {
+      "rate": 44100,
+      "block": 1024,
+      "frames": 88200,
+      "elapsed_seconds": 2.020591,
+      "underruns": 0,
+      "delay_frames": 9216,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.058255128,
+        0.058418359
+      ]
+    },
+    {
+      "rate": 44100,
+      "block": 1024,
+      "frames": 88200,
+      "elapsed_seconds": 2.025288,
+      "underruns": 0,
+      "delay_frames": 9216,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.060101379,
+        0.05904483
+      ]
+    },
+    {
+      "rate": 48000,
+      "block": 512,
+      "frames": 96000,
+      "elapsed_seconds": 2.014515,
+      "underruns": 0,
+      "delay_frames": 8704,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.065220325,
+        0.065307427
+      ]
+    },
+    {
+      "rate": 48000,
+      "block": 512,
+      "frames": 96000,
+      "elapsed_seconds": 2.02395,
+      "underruns": 0,
+      "delay_frames": 8704,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.064006229,
+        0.064176984
+      ]
+    },
+    {
+      "rate": 48000,
+      "block": 1024,
+      "frames": 96000,
+      "elapsed_seconds": 2.027115,
+      "underruns": 0,
+      "delay_frames": 9216,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.055684921,
+        0.055856021
+      ]
+    },
+    {
+      "rate": 48000,
+      "block": 1024,
+      "frames": 96000,
+      "elapsed_seconds": 2.009069,
+      "underruns": 0,
+      "delay_frames": 9216,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.062250968,
+        0.061592826
+      ]
+    },
+    {
+      "rate": 96000,
+      "block": 512,
+      "frames": 192000,
+      "elapsed_seconds": 2.017973,
+      "underruns": 0,
+      "delay_frames": 8704,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.063487541,
+        0.064270701
+      ]
+    },
+    {
+      "rate": 96000,
+      "block": 512,
+      "frames": 192000,
+      "elapsed_seconds": 2.019551,
+      "underruns": 0,
+      "delay_frames": 8704,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.059754756,
+        0.059839361
+      ]
+    },
+    {
+      "rate": 96000,
+      "block": 1024,
+      "frames": 192000,
+      "elapsed_seconds": 2.008059,
+      "underruns": 0,
+      "delay_frames": 9216,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.06546409,
+        0.064198432
+      ]
+    },
+    {
+      "rate": 96000,
+      "block": 1024,
+      "frames": 192000,
+      "elapsed_seconds": 2.008792,
+      "underruns": 0,
+      "delay_frames": 9216,
+      "correlation": [
+        1.0,
+        1.0
+      ],
+      "cross_channel": [
+        0.06732517,
+        0.068015776
+      ]
+    }
+  ],
+  "frames": 1504800
+}

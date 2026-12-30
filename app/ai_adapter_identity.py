@@ -126,7 +126,8 @@ def require_worker_interpreter(value, kind):
 def supported_worker(kind: str, worker: Path) -> bool:
     """Bind kind to a fixed integration; never trust a matching basename alone."""
     from .rc_profile import locked
-    if locked() and kind not in {'vocal-synthesis','vocal-harmony','drumsep','backing-vocals'}:
+    from .rc_execution import ADAPTERS
+    if locked() and kind not in ADAPTERS:
         return False
     from .studio_catalog import KINDS
     root = Path(__file__).resolve().parent

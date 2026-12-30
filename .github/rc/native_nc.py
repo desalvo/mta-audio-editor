@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 def acceptance(root, program, source):
     os.environ["MTA_RC_PROFILE"] = "private"
     os.environ["MTA_DATA_DIR"] = str(root / "peer")
+    from app import rc_peer
     from app.ai_remote_transport import decode_audio_options
     from app.model_license_policy import evaluate
     from app.studio_score import validate
@@ -55,7 +56,12 @@ def acceptance(root, program, source):
             self.send_response(200)
             self.send_header("Content-Type", "audio/wav")
             self.send_header("Content-Length", str(len(audio)))
-            self.send_header("X-MTA-AI-Job-ID", secrets.token_hex(8))
+            job = secrets.token_hex(8)
+            request = self.headers["X-MTA-AI-Idempotency-Key"]
+            self.send_header("X-MTA-AI-Job-ID", job)
+            self.send_header(rc_peer.HEADER, rc_peer.issue(
+                "vocal-synthesis", runtime, request, job, rc_peer.fingerprint("vocal-synthesis", opts, data),
+                "audio/wav", audio))
             self.send_header("X-MTA-AI-Request-ID", self.headers["X-MTA-AI-Idempotency-Key"])
             self.send_header("X-MTA-AI-Result-SHA256", signature if len(calls) == 1 else "0" * 64)
             self.end_headers()
@@ -93,6 +99,15 @@ def acceptance(root, program, source):
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(cert, key)
     with HTTPServer(("127.0.0.1", 0), Peer) as server:
+        # Test-only HTTPS peer running the actual in-process guide. A separate
+        # F4 acceptance run exercises the sealed registered service and replay.
+        runtime = hashlib.sha256(b"".join((ROOT / "app" / f).read_bytes() for f in
+                                 ("guide_singer.py", "vocal_synthesis.py", "vocal_studio.py"))).hexdigest()
+        credential = root / "peer.json"
+        credential.write_text(json.dumps({"origin": f"https://127.0.0.1:{server.server_port}",
+                                          "runtime": runtime, "key": secrets.token_hex(32)}))
+        credential.chmod(0o600)
+        os.environ["MTA_RC_PEER_FILE"] = str(credential)
         server.socket = ctx.wrap_socket(server.socket, server_side=True)
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
@@ -103,6 +118,7 @@ def acceptance(root, program, source):
             MTA_RC_PROFILE="private",
             MTA_NC_PORT=str(server.server_port),
             MTA_NC_TOKEN=token,
+            MTA_RC_PEER_FILE=str(credential),
             SSL_CERT_FILE=str(cert),
             NO_PROXY="127.0.0.1,localhost",
             no_proxy="127.0.0.1,localhost",

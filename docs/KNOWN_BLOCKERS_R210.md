@@ -1,12 +1,14 @@
-# Blocchi correnti verso la RC · 29 dicembre 2026
+# Blocchi correnti verso la RC · 30 dicembre 2026
 
-**38/41 · 92,7% · PRE-RC** · [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [Evidenze](validation/r210/rc-music/README.md)
+**40/41 · 97,6% · PRE-RC** · [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [Evidenze](validation/r210/rc-music/README.md)
 
 | Criterio | Prova mancante |
 | --- | --- |
-| F4 | Identità di tutti gli interpreti, delle dipendenze esterne e dei checkpoint usati dai backend remoti. Il profilo RC privato esclude i componenti non verificati. |
-| F5 | Esecuzione locale e remota delle applicazioni installate, errori e rifiuti, sul commit da qualificare. |
-| G6 | GPU, plugin, dispositivi audio e ascolto sui sistemi fisici. |
+| [G6](validation/r210/rc-music/G6.md) | Audio e MIDI su dispositivi fisici, plugin VST sui sistemi di destinazione, ascolto e prove ROCm. |
+
+[F4](validation/r210/rc-music/F4.md) copre il profilo privato non commerciale. Il collaudo ha verificato quattro esecutori senza pesi e il recupero autenticato via HTTPS. ACE-Step e i modelli remoti privi di verifica restano esclusi.
+
+F5 richiede una nuova esecuzione sui sette pacchetti della candidata. I [56 controlli superati su 291f23e](https://github.com/desalvo/mta-audio-editor/actions/runs/52676952423) si riferiscono alla revisione precedente.
 
 F6 vale solo per i file dell’installazione verificata. A6 è facoltativo per RC e produzione. Le eccezioni su Pillow restano limitate alla vulnerabilità senza correzione indicata nella [decisione del 29 dicembre](R210_RELEASE_CANDIDATE_GATE_IT_EN.md).
 

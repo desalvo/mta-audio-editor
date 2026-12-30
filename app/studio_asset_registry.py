@@ -232,6 +232,8 @@ def catalog():
 
 def install(bundle,cancelled=lambda:False,progress=lambda *a:None):
     """Install verified bytes atomically and disabled; never overwrite a model."""
+    from app.rc_profile import reject_unreviewed_weights
+    reject_unreviewed_weights()
     from .ai_project_lock import project_publication_lock
     from .storage import _atomic_json_write
     from .fs_durability import sync_directory
