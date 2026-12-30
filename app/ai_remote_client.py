@@ -70,6 +70,17 @@ def _cancel_admitted_if_requested(base_url, token, request_id, cancel_event):
     return True
 
 
+def _delivery_profile(previous=None):
+    """Keep admission stable across blocking I/O, including polling and replay."""
+    from .rc_profile import locked, require_private
+    private = locked()
+    if previous is not None and private != previous:
+        raise RemoteAIError("Remote AI profile changed during delivery")
+    if private:
+        require_private()
+    return private
+
+
 def infer_audio(base_url: str, token: str, kind: str, wav: bytes, options: dict | None = None,
                 *, timeout_seconds: float = 900, request_id: str | None = None,
                 recover_on_failure: bool = True, require_attestation: bool = False,
@@ -77,6 +88,7 @@ def infer_audio(base_url: str, token: str, kind: str, wav: bytes, options: dict 
     """Return (payload, MIME, job_id) or fail explicitly; never run local AI."""
     if cancel_event is not None and cancel_event.is_set():
         raise RemoteAIError("Remote AI cancelled before submission")
+    profile = _delivery_profile()
     endpoint = _endpoint(base_url, kind)
     if options is not None and not isinstance(options, dict):
         raise ValueError('AI options must be an object')
@@ -116,10 +128,12 @@ def infer_audio(base_url: str, token: str, kind: str, wav: bytes, options: dict 
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/vnd.mta.studio-request+json' if studio_envelope else 'application/vnd.mta.score+json' if source_format=='score' else 'audio/wav',
                'Accept': 'audio/wav, application/zip, application/json', 'X-MTA-AI-Options': encoded,
                'X-MTA-AI-Idempotency-Key': key}
+    _delivery_profile(profile)
     req = Request(endpoint, data=request_body, headers=headers, method='POST')  # noqa: S310 - HTTPS-only endpoint
     try:
         with https_urlopen(req, timeout=timeout_seconds) as response:  # noqa: S310 - HTTPS endpoint
-            return _read_verified_result(response, expected_request_id=key, require_attestation=require_attestation,
+            return _read_verified_result(response, expected_profile=profile,
+                                         expected_request_id=key, require_attestation=require_attestation,
                                          metering_sink=metering_sink, metering_keyring=metering_keyring,
                                          cancel_event=cancel_event)
     except RemoteAIError:
@@ -135,6 +149,7 @@ def infer_audio(base_url: str, token: str, kind: str, wav: bytes, options: dict 
             raise RemoteAIError("Remote AI cancelled; remote stop not guaranteed") from exc
         if recover_on_failure and not (isinstance(exc, HTTPError) and exc.code in (400, 401, 403, 409, 413, 415, 422)):
             try:
+                _delivery_profile(profile)
                 return recover_audio(base_url, token, key, timeout_seconds=min(30, timeout_seconds),
                                      require_attestation=require_attestation, metering_sink=metering_sink,
                                      metering_keyring=metering_keyring, cancel_event=cancel_event)
@@ -170,8 +185,8 @@ def remote_request_status(base_url: str, token: str, request_id: str, *, timeout
     if len(raw) > 4096:
         raise RemoteAIError('Oversized remote AI status response')
     try:
-        result = json.loads(raw)
-    except (ValueError, UnicodeError, TypeError) as exc:
+        result = json.loads(raw, object_pairs_hook=_strict_unique_pairs)
+    except (ValueError, UnicodeError, TypeError, RecursionError) as exc:
         raise RemoteAIError('Invalid remote AI status response') from exc
     if not isinstance(result, dict) or result.get('state') not in ('admitted', 'completed', 'failed', 'cancelled'):
         raise RemoteAIError('Unrecognized remote AI request state')
@@ -203,14 +218,17 @@ def recover_after_lost_response(base_url: str, token: str, request_id: str, *,
     if (isinstance(poll_interval_seconds, bool) or not isinstance(poll_interval_seconds, (int, float))
             or not math.isfinite(poll_interval_seconds) or poll_interval_seconds <= 0):
         raise ValueError('Recovery poll interval must be positive')
+    profile = _delivery_profile()
     deadline = time.monotonic() + max_wait_seconds
     while True:
         if cancel_event is not None and cancel_event.is_set():
             _cancel_admitted_if_requested(base_url, token, request_id, cancel_event)
             raise RemoteAIError('Remote AI recovery cancelled')
+        _delivery_profile(profile)
         status = remote_request_status(base_url, token, request_id, timeout_seconds=timeout_seconds)
+        _delivery_profile(profile)
         if status['state'] == 'completed':
-            return recover_audio(base_url, token, request_id,
+            return recover_audio(base_url, token, request_id, expected_job_id=status["job_id"],
                                  timeout_seconds=timeout_seconds,
                                  require_attestation=require_attestation,
                                  metering_sink=metering_sink,
@@ -231,6 +249,7 @@ def recover_after_lost_response(base_url: str, token: str, request_id: str, *,
 
 
 def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds: float = 30,
+                  expected_job_id: str | None = None,
                   require_attestation: bool = False, metering_sink=None,
                   metering_keyring=None, cancel_event=None) -> tuple[bytes, str, str]:
     """Retrieve an already-completed job without scheduling inference.
@@ -240,6 +259,7 @@ def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds
     """
     if cancel_event is not None and cancel_event.is_set():
         raise RemoteAIError("Remote AI cancelled before result recovery")
+    profile = _delivery_profile()
     from .ai_request_dedup import _KEY
     if not isinstance(request_id, str) or not _KEY.fullmatch(request_id):
         raise ValueError('Invalid remote AI request id')
@@ -253,7 +273,8 @@ def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds
                            'Accept': 'audio/wav, application/zip, application/json'}, method='GET')  # noqa: S310 - HTTPS-only endpoint
     try:
         with https_urlopen(req, timeout=timeout_seconds) as response:  # noqa: S310 - HTTPS endpoint
-            return _read_verified_result(response, expected_request_id=request_id,
+            return _read_verified_result(response, expected_profile=profile,
+                                         expected_request_id=request_id, expected_job_id=expected_job_id,
                                          require_attestation=require_attestation, metering_sink=metering_sink,
                                          metering_keyring=metering_keyring, cancel_event=cancel_event)
     except (HTTPError, URLError, TimeoutError, OSError) as exc:
@@ -261,6 +282,7 @@ def recover_audio(base_url: str, token: str, request_id: str, *, timeout_seconds
 
 
 def _read_verified_result(response, *, expected_request_id: str | None = None,
+                          expected_job_id: str | None = None, expected_profile: bool | None = None,
                           require_attestation: bool = False, metering_sink=None,
                           metering_keyring=None, cancel_event=None) -> tuple[bytes, str, str]:
     """Validate the complete response before exposing an inferred artifact.
@@ -270,6 +292,12 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
     """
     if cancel_event is not None and cancel_event.is_set():
         raise RemoteAIError("Remote AI cancelled before result acceptance")
+    profile = _delivery_profile(expected_profile)
+    if hasattr(response.headers, "get_all"):
+        for field in ("Content-Type", "Content-Length", "X-MTA-AI-Job-ID", "X-MTA-AI-Request-ID",
+                      "X-MTA-AI-Result-SHA256", "X-MTA-AI-Metering-V2"):
+            if len(response.headers.get_all(field) or []) > 1:
+                raise RemoteAIError("Duplicate remote AI result header")
     mime = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
     if mime not in ALLOWED_TYPES:
         raise RemoteAIError('Unsupported remote AI result type')
@@ -285,9 +313,10 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
     if (not isinstance(job_id, str) or not 1 <= len(job_id) <= 128
             or any(ord(ch) < 33 or ord(ch) > 126 for ch in job_id)):
         raise RemoteAIError('Remote AI response lacks a valid job identifier')
+    if expected_job_id is not None and job_id != expected_job_id:
+        raise RemoteAIError("Remote AI result belongs to a different job")
     bound_request = response.headers.get('X-MTA-AI-Request-ID')
-    from .rc_profile import locked
-    require_attestation = require_attestation or locked()
+    require_attestation = require_attestation or profile
     if require_attestation and not bound_request:
         raise RemoteAIError('Remote AI result lacks required request binding')
     if bound_request is not None and (not isinstance(bound_request, str) or len(bound_request) > 128 or bound_request != expected_request_id):
@@ -324,6 +353,7 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
         _validate_attested_artifact(payload, mime)
     if cancel_event is not None and cancel_event.is_set():
         raise RemoteAIError("Remote AI cancelled before settlement")
+    _delivery_profile(profile)
     if metering_sink is not None:
         if not callable(metering_sink):
             raise ValueError('Metering sink must be callable')
@@ -332,18 +362,19 @@ def _read_verified_result(response, *, expected_request_id: str | None = None,
             raise RemoteAIError('Authenticated remote metering evidence required')
         from .ai_remote_metering_attestation import verify_rotating
         try:
-            envelope = json.loads(raw)
+            envelope = json.loads(raw, object_pairs_hook=_strict_unique_pairs)
             if not isinstance(envelope, dict):
                 raise ValueError('Invalid envelope')
             worker_id = envelope.get('worker_id')
             usage = verify_rotating(metering_keyring, envelope, job_id=job_id,
                                     request_id=expected_request_id, worker_id=worker_id)
-        except (ValueError, TypeError) as exc:
+        except (ValueError, TypeError, RecursionError) as exc:
             raise RemoteAIError('Invalid authenticated remote metering evidence') from exc
         # Called only after verifying the result's bytes, request identity and
         # worker HMAC. Sink owns local durable-job authorization and persistence.
         if cancel_event is not None and cancel_event.is_set():
             raise RemoteAIError("Remote AI cancelled before metering persistence")
+        _delivery_profile(profile)
         metering_sink(envelope, usage)
     return payload, mime, job_id
 

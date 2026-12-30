@@ -82,6 +82,17 @@ jobs:
         run: ruff check app native tests scripts/k8s-wizard.py
       - name: Fetch hash-pinned live VST3 test effect
         run: python scripts/fetch_live_vst3_test_plugin.py "$RUNNER_TEMP/mta-live-vst3"
+      - name: Exercise native and server MIDI paths with Surge XT
+        if: ${{ steps.quality_scope.outputs.full_validation == 'true' }}
+        env:
+          MTA_TEST_LIVE_VST3: ${{ runner.temp }}/mta-live-vst3/CHOWTapeModel.vst3
+          MTA_TEST_VSTI: ${{ runner.temp }}/mta-live-vsti/Surge XT.vst3
+          MTA_DATA_DIR: ${{ runner.temp }}/mta-vsti-projects
+          MTA_AI_JOB_STATE_DIR: ${{ runner.temp }}/mta-vsti-jobs
+          MTA_ALLOW_INSECURE_NO_AUTH: 'false'
+        run: |
+          python scripts/fetch_live_vsti_test_plugin.py "$RUNNER_TEMP/mta-live-vsti"
+          xvfb-run -a python .github/rc/live_vsti.py
       - name: Unit tests and coverage gate
         env:
           MTA_TEST_LIVE_VST3: ${{ runner.temp }}/mta-live-vst3/CHOWTapeModel.vst3
@@ -101,6 +112,7 @@ jobs:
           if-no-files-found: warn
           path: |
             pytest-results.xml
+            vsti-results.xml
             coverage.xml
             quality-test-selection.json
       - name: Upload coverage
@@ -486,6 +498,13 @@ jobs:
           $result = Start-Process -FilePath $file -ArgumentList ('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="' + $dest + '"') -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Installer exit $($result.ExitCode)" }
           python .github/rc/native_nc.py --installer "$file" --exe "$dest\MTA Audio Editor.exe"
+      - name: Save F5 receipts (attempt ${{ github.run_attempt }})
+        uses: actions/upload-artifact@v7
+        with:
+          name: f5-receipt-${{ github.job }}-${{ runner.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mta-f5/*.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Checksum Windows installer
         shell: pwsh
         run: |
@@ -513,7 +532,7 @@ jobs:
           - runner: macos-15-intel
             arch: x64
             python: '3.12'
-          - runner: macos-15
+          - runner: macos-26
             arch: arm64
             python: '3.14'
     runs-on: ${{ matrix.runner }}
@@ -656,6 +675,13 @@ jobs:
           trap 'hdiutil detach "$volume"' EXIT
           ditto "$volume/MTA Audio Editor.app" "$target"
           python .github/rc/native_nc.py --installer "${image[0]}" --exe "$target/Contents/MacOS/MTA Audio Editor"
+      - name: Save F5 receipts (attempt ${{ github.run_attempt }})
+        uses: actions/upload-artifact@v7
+        with:
+          name: f5-receipt-${{ github.job }}-${{ runner.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mta-f5/*.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Checksum macOS installer
         shell: bash
         run: |
@@ -756,7 +782,7 @@ jobs:
   mobile-ios:
     name: iOS / iPadOS archive
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-15
+    runs-on: macos-26
     needs: [quality, security]
     steps:
       - uses: actions/checkout@v7
@@ -975,6 +1001,13 @@ jobs:
           # Dependencies on this Ubuntu runner come from apt, not the RPM database.
           sudo rpm -ivh --nodeps dist-installer/*.rpm
           python .github/rc/native_nc.py --installer dist-installer/*.rpm --exe "/opt/mta-audio-editor/MTA Audio Editor"
+      - name: Save F5 receipts (attempt ${{ github.run_attempt }})
+        uses: actions/upload-artifact@v7
+        with:
+          name: f5-receipt-${{ github.job }}-${{ runner.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mta-f5/*.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Exercise the packaged sounddevice version with the C++ callback
         env:
           MTA_TEST_PORTAUDIO_NULL: '1'
@@ -1005,11 +1038,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Download installed desktop receipts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: f5-receipt-*
+          path: ${{ runner.temp }}/mta-f5-input
+          merge-multiple: false
       - name: Require seven installed packages from this push
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 .github/rc/native_matrix.py --run "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" > f5-installed.json
+          python3 .github/rc/native_matrix.py --run "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" --receipts "$RUNNER_TEMP/mta-f5-input" --output f5-installed.json
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('f5-installed.json') != '' }}
         with:

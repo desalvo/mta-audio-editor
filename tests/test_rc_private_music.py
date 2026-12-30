@@ -177,3 +177,47 @@ def test_private_result_requires_binding_and_digest_even_for_legacy_callers(priv
     else:
         with pytest.raises(remote.RemoteAIError):
             call()
+
+
+@pytest.mark.parametrize("phase", ["post", "get", "status", "replay", "body"])
+def test_private_profile_cannot_change_during_delivery(private, monkeypatch, phase):
+    from app import ai_remote_client as remote
+    from test_r208_strict_remote_attestation import KEY, Response
+
+    calls = []
+
+    def send(request, **kwargs):
+        calls.append(request.method)
+        response = Response()
+        if phase == "body":
+            def read(amount):
+                monkeypatch.delenv("MTA_RC_PROFILE")
+                return response.payload[:amount]
+            response.read = read
+        else:
+            monkeypatch.delenv("MTA_RC_PROFILE")
+            if phase == "replay":
+                raise TimeoutError
+            if phase == "status":
+                response.payload = b'{"state":"completed","job_id":"worker-job-123"}'
+        return response
+
+    monkeypatch.setattr(remote, "https_urlopen", send)
+    with pytest.raises(remote.RemoteAIError):
+        if phase in ("post", "replay"):
+            remote.infer_audio("https://example.org", "token", "vocal-harmony", b"RIFF", request_id=KEY)
+        elif phase == "status":
+            remote.recover_after_lost_response("https://example.org", "token", KEY)
+        else:
+            remote.recover_audio("https://example.org", "token", KEY)
+    assert calls == (["POST"] if phase in ("post", "replay") else ["GET"])
+
+
+@pytest.mark.parametrize("poll", [True, False])
+def test_misconfigured_private_recovery_never_contacts_peer(private, monkeypatch, poll):
+    from app import ai_remote_client as remote
+    monkeypatch.setenv("MTA_RC_PROFILE", "invalid")
+    monkeypatch.setattr(remote, "https_urlopen", lambda *a, **k: pytest.fail("unexpected request"))
+    with pytest.raises(policy.LicenseDenied, match="Private RC profile required"):
+        (remote.recover_after_lost_response if poll else remote.recover_audio)(
+            "https://example.org", "token", "request-key-123456789")

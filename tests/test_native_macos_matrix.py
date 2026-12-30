@@ -14,6 +14,6 @@ def test_intel_macos_uses_supported_legacy_pytorch_stack():
     assert "torchaudio==2.2.2" in req
     assert "demucs==4.1.0" in req
 
-    assert "runner: macos-15" in workflow
+    assert "runner: macos-26\n            arch: arm64" in workflow
     assert "arch: arm64" in workflow
     assert "python: '3.14'" in workflow

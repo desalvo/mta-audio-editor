@@ -1,10 +1,18 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-29 · main · baseline c734c4b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-30 · main · baseline 0ef659b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-43–45 · 30 December 2026 · PRE-RC · 38/41 (92.7%)
+
+[CI · 0ef659b](https://github.com/desalvo/mta-audio-editor/actions/runs/52612414035) · [Installed packages / Installer](validation/r210/rc-music/native-0ef659b.json) · [Reproduction / Verifica](validation/r210/rc-music/README.md)
+
+**IT** · La CI precedente ha superato 9.392 test con 130 esclusioni e il 78,30% di copertura. Il primo tentativo documenta 48 verifiche su sei installer. Entrambi i tentativi si sono fermati per indisponibilità dei runner Apple ARM64 e per i codici di controllo nel log Windows. La CI ora raccoglie i risultati da file JSON e usa macOS 26 per Apple Silicon e iOS. Il client verifica che l’audio recuperato corrisponda al lavoro completato e che il profilo resti valido. Sei prove locali con Surge XT sono ora obbligatorie nella CI completa.
+
+**EN** · Check the latest main push before qualifying the candidate. F4 remains open for external runtime identities, F5 needs all seven installed packages on one commit and G6 needs physical audio and ROCm results. The latest signed Early packages for EL9 and EL10 are still r52602128723.a1 from a7f8026. This development cycle does not publish or deploy.
 
 ## MTA-42 · Audio desktop / Desktop audio · 29 December 2026
 

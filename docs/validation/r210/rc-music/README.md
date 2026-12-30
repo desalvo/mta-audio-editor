@@ -1,6 +1,23 @@
 # Private music qualification / Collaudo musicale privato
 
-29 December 2026 · PRE-RC · [a7f8026](https://github.com/desalvo/mta-audio-editor/commit/a7f80269c355e0883cc1a977f4b64c33e877cf0e) plus the changes in this checkpoint.
+30 December 2026 · PRE-RC · [Baseline 0ef659b](https://github.com/desalvo/mta-audio-editor/commit/0ef659b7fcaae520253f3eaeec55f8b56a4a3b31)
+
+## MTA-43–45 · Results and limits / Risultati e limiti
+
+**F5** · [Attempt 1](https://github.com/desalvo/mta-audio-editor/actions/runs/52612414035/attempts/1) yielded [six installed packages and 48 checks](native-0ef659b.json) when replayed using the exact MTA_NC_RESULT lines. The Windows executable, Intel DMG and both Linux formats on both architectures passed. Both attempts lacked an Apple Silicon runner for the native DMG and iOS archive. The archive is separate from the seven desktop packages. The [old summary](https://github.com/desalvo/mta-audio-editor/actions/runs/52612414035/job/162914286071) failed on ANSI bytes in the Windows build log.
+
+Each installed test now saves a small JSON file. The read-only collector checks the workflow, commit, job, upload attempt, OS, architecture, expected formats and eight results per installer. A successful job inherited in a partial rerun retains its own upload attempt. An incomplete matrix yields a nonempty report and exit code 1. Corrupt evidence yields a diagnostic and exit code 2. A source run cannot supply an installed result.
+
+**F4** · Duplicate status keys, ambiguous result headers, a different completed job or a change to the private profile during a request stop delivery. The status and result paths use GET only. The local launcher passed all eight checks against a temporary HTTPS peer. These checks do not identify external model loaders.
+
+**G6** · Linux x86_64 in the local lab passed 35 MIDI, live monitor and PortAudio tests with virtual output. The six required VSTi cases are a subset, also rerun separately. The dedicated full CI step checks the archive and extracted binary against the [recorded digests](native-audio.json), runs the six cases and rejects skipped or absent cases. The temporary test plugin stays outside all releases. Physical device and ROCm evidence is still required.
+
+**IT** · La tabella F5 identifica ogni pacchetto mancante anche quando un runner non parte. I file delle altre esecuzioni non completano la matrice. Per ripetere il controllo su una nuova CI, scaricare gli artefatti nella stessa cartella, conservando le sottocartelle. I log delle vecchie CI sono leggibili con il comando storico riportato più avanti.
+
+```bash
+gh run download "$RUN_ID" --pattern 'f5-receipt-*' --dir "$INPUT_DIR"
+python .github/rc/native_matrix.py --run "$RUN_ID" --commit "$COMMIT_SHA" --receipts "$INPUT_DIR" --output f5-installed.json
+```
 
 ## MTA-42 · PortAudio and VST3 / Audio desktop
 
@@ -51,9 +68,9 @@ python .github/rc/native_matrix.py --run "$RUN_ID" --commit "$COMMIT_SHA"
 | Gate | Evidence / Prove | Scope / Perimetro |
 | --- | --- | --- |
 | F4 · open | [Admission tests](../../../../tests/test_rc_private_music.py) and [execution inventory](../../../security/AI_EXECUTION_REVIEW_R210.json) | Private allowlist and negative tests. Other runtime identities and proof of what a remote worker actually loaded remain open. |
-| F5 · open | [Source diagnostic](native-source.json) and [installer test](../../../../.github/rc/native_nc.py) | [Five installed packages on 83e712e](native-83e712e.json). Require seven on the actual candidate. |
+| F5 · open | [Source diagnostic](native-source.json) and [installer test](../../../../.github/rc/native_nc.py) | [Six installed packages on 0ef659b](native-0ef659b.json). Require seven on the actual candidate. |
 | F6 · verified | [Review A](f6_first.md), [review B](f6_second.md), [installed files](installed.json), [review digests](F6.json) | Two independent AI reviews of the installed private test set. Reopen for a changed installation, rights or digest. |
-| G6 · open | CPU and browser measurements only | Physical audio, VST and ROCm still require target evidence. |
+| G6 · open | [Linux VST3 and virtual audio](native-audio.json) | Physical audio, VST and ROCm still require target evidence. |
 
 **IT.** Le verifiche dei diritti coprono solo i file identificati in questa installazione di prova. Il titolare ha autorizzato due revisori AI separati. Entrambi hanno controllato fonti, licenze e file di OpenVoice V2 e FluidR3 GM. I documenti di licenza del banco sono stati estratti dall’archivio verificato e sono richiesti accanto al banco. Il convertitore copia solo i nove file ammessi. Un file presente in una cache, un nome di modello o il regime non commerciale da soli non autorizzano l’esecuzione. Il consenso per la voce rimane obbligatorio. Nessuna autorizzazione alla redistribuzione o all’uso commerciale è implicita.
 

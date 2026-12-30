@@ -1,3 +1,11 @@
+# MTA-43–45 · 30 December 2026 · PRE-RC · 38/41 (92.7%)
+
+[CI · 0ef659b](https://github.com/desalvo/mta-audio-editor/actions/runs/52612414035) · [Installed packages / Installer](validation/r210/rc-music/native-0ef659b.json) · [Reproduction / Verifica](validation/r210/rc-music/README.md)
+
+**IT** · La CI precedente ha superato 9.392 test con 130 esclusioni e il 78,30% di copertura. Il primo tentativo documenta 48 verifiche su sei installer. Entrambi i tentativi si sono fermati per indisponibilità dei runner Apple ARM64 e per i codici di controllo nel log Windows. La CI ora raccoglie i risultati da file JSON e usa macOS 26 per Apple Silicon e iOS. Il client verifica che l’audio recuperato corrisponda al lavoro completato e che il profilo resti valido. Sei prove locali con Surge XT sono ora obbligatorie nella CI completa.
+
+**EN** · Check the latest main push before qualifying the candidate. F4 remains open for external runtime identities, F5 needs all seven installed packages on one commit and G6 needs physical audio and ROCm results. The latest signed Early packages for EL9 and EL10 are still r52602128723.a1 from a7f8026. This development cycle does not publish or deploy.
+
 # MTA-42 · Audio desktop / Desktop audio · 29 December 2026
 
 [Audio tests / Prove audio](validation/r210/rc-music/native-audio.json) · [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260497) · [Server](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260477) · [Audit](https://github.com/desalvo/mta-audio-editor/actions/runs/52610260505/job/162798563239)

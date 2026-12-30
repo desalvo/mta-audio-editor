@@ -2,8 +2,11 @@
 
 import argparse
 import json
+import os
+from pathlib import Path
 import re
 import subprocess
+import sys
 
 REPO = "desalvo/mta-audio-editor"
 TARGETS = {
@@ -58,7 +61,54 @@ def verify_row(row, job_name, commit):
         raise ValueError("The two voices must yield distinct audio")
 
 
-def collect(run_id, sha, get):
+def save_receipt(row, env):
+    """Emit one file per installer after checking the actual installed process."""
+    verify_runner(row, env)
+    job = RUNNERS[env["GITHUB_JOB"], env["RUNNER_ARCH"]]
+    if not all(re.fullmatch("[1-9][0-9]*", env[k]) for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")):
+        raise ValueError("Invalid run identity")
+    envelope = dict(schema=1, run_id=int(env["GITHUB_RUN_ID"]), attempt=int(env["GITHUB_RUN_ATTEMPT"]),
+                    target=job, row=row)
+    dest = Path(env["RUNNER_TEMP"]) / "mta-f5"
+    dest.mkdir(exist_ok=True)
+    file = dest / (row["format"][1:] + ".json")
+    with file.open("x", encoding="utf-8") as out:
+        json.dump(envelope, out, sort_keys=True)
+    return file
+
+
+def read_receipts(root, job, run_id):
+    # A partial rerun inherits successful jobs. Use their actual upload step,
+    # not the attempt number of the current summarizer or the newest directory.
+    name = job["name"]
+    uploads = [match[1] for step in job["steps"] if step["conclusion"] == "success"
+               and (match := re.fullmatch(r"Save F5 receipts \(attempt ([1-9][0-9]*)\)", step["name"]))]
+    if len(uploads) != 1:
+        raise ValueError("Missing or ambiguous receipt upload for " + name)
+    attempt = int(uploads[0])
+    key, arch = next(key for key, title in RUNNERS.items() if title == name)
+    folder = root / f"f5-receipt-{key}-{arch}-{attempt}"
+    formats = TARGETS[name][-1]
+    if (folder.is_symlink() or not folder.is_dir()
+            or {p.name for p in folder.iterdir()} != {ext[1:] + ".json" for ext in formats}):
+        raise ValueError("Missing or unexpected receipt files for " + name)
+    rows = []
+    for ext in formats:
+        path = folder / (ext[1:] + ".json")
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 16384:
+            raise ValueError("Invalid receipt file for " + name)
+        envelope = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+        if (not isinstance(envelope, dict)
+                or any(type(envelope.get(k)) is not int for k in ("schema", "run_id", "attempt"))
+                or envelope["schema"] != 1 or envelope["run_id"] != run_id or envelope["attempt"] != attempt
+                or envelope.get("target") != name or not isinstance(envelope.get("row"), dict)
+                or envelope["row"].get("format") != ext):
+            raise ValueError("Wrong receipt identity for " + name)
+        rows.append(envelope["row"])
+    return rows
+
+
+def collect(run_id, sha, get, receipts=None):
     if not re.fullmatch("[a-f0-9]{40}", sha) or type(run_id) is not int or run_id < 1:
         raise ValueError("A full commit and a positive run id are required")
     base = f"actions/runs/{run_id}"
@@ -84,9 +134,13 @@ def collect(run_id, sha, get):
         if (job["head_sha"] != sha or job["run_id"] != run_id or type(job["id"]) is not int
                 or [s["conclusion"] for s in job["steps"] if s["name"] == step] != ["success"]):
             raise ValueError("Missing or unrelated installer validation")
-        log = get(f"actions/jobs/{job['id']}/logs")
-        rows = [json.loads(m[1], object_pairs_hook=unique) for line in log.splitlines()
-                if (m := re.fullmatch(r"(?:[0-9T:.-]+Z )?MTA_NC_RESULT (.+)", line))]
+        if receipts is not None:
+            rows = read_receipts(receipts, job, run_id)
+        else:
+            # Historical runs predate receipt uploads.
+            log = get(f"actions/jobs/{job['id']}/logs")
+            rows = [json.loads(m[1], object_pairs_hook=unique) for line in log.splitlines()
+                    if (m := re.fullmatch(r"(?:[0-9T:.-]+Z )?MTA_NC_RESULT (.+)", line))]
         for row in rows:
             verify_row(row, name, sha)
             if row["installer"] in seen:
@@ -105,16 +159,61 @@ def collect(run_id, sha, get):
 
 
 def github(path):
-    return subprocess.check_output(
-        ["gh", "api", "--hostname", "github.com", f"repos/{REPO}/{path}"], timeout=120
-    ).decode("utf-8-sig", errors="replace")
+    args = ["gh", "api", "--hostname", "github.com", f"repos/{REPO}/{path}"]
+    try:
+        data = subprocess.check_output(args, timeout=120, stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError as exc:
+        # Keep terminal control bytes in a private pipe and parse only exact
+        # markers. Never relax gh's default guard for metadata or other errors.
+        if (not re.fullmatch(r"actions/jobs/[0-9]+/logs", path)
+                or b"the response contains terminal escape sequences" not in (exc.stderr or b"")):
+            raise
+        data = subprocess.check_output([*args, "--allow-escape-sequences"], timeout=120, stderr=subprocess.PIPE)
+    return data.decode("utf-8-sig", errors="replace")
 
 
-if __name__ == "__main__":
+def write_summary(evidence):
+    destination = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not destination:
+        return
+    with Path(destination).open("a", encoding="utf-8") as out:
+        out.write("### F5 · Installed desktop checks\n\n")
+        if evidence is None:
+            out.write("Collection failed. No installation count was certified. Check the job diagnostics.\n")
+            return
+        total = sum(len(t[-1]) for t in TARGETS.values())
+        out.write(f"**{evidence['installed']}/{total} packages · {evidence['checks']}/{total * len(CHECKS)} checks**")
+        out.write(f" on `{evidence['commit']}`\n\n")
+        out.write("| Target | Package | Result |\n|---|---|---|\n")
+        for name, (_, _, _, formats) in TARGETS.items():
+            for ext in formats:
+                status = "Missing" if name + " " + ext in evidence["missing"] else "Passed"
+                out.write(f"| {name} | {ext} | {status} |\n")
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True)
     parser.add_argument("--run", type=int, required=True)
-    args = parser.parse_args()
-    evidence = collect(args.run, args.commit, github)
-    print(json.dumps(evidence, indent=2, sort_keys=True))
-    raise SystemExit(0 if evidence["complete"] else 1)
+    parser.add_argument("--receipts", type=Path, help="Artifact directory. Disables the legacy log reader.")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        evidence = collect(args.run, args.commit, github, args.receipts)
+        encoded = json.dumps(evidence, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        if args.output:
+            pending = args.output.with_suffix(".tmp")
+            pending.write_text(encoded, encoding="utf-8")
+            pending.replace(args.output)
+        else:
+            sys.stdout.write(encoded)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
+        write_summary(None)
+        print("F5 collection failed:", ascii(str(error)), file=sys.stderr)
+        return 2
+    write_summary(evidence)
+    return 0 if evidence["complete"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,162 @@
+{
+  "checks": 48,
+  "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+  "complete": false,
+  "installed": 6,
+  "missing": [
+    "Native macOS installer (arm64) .dmg"
+  ],
+  "receipts": [
+    {
+      "arch": "AMD64",
+      "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+      ],
+      "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+      "executable": "66593708f139fe53d83d62b238e63bd5013f134e0b8f5134cb9c6915ac58df86",
+      "format": ".exe",
+      "frozen": true,
+      "installed": true,
+      "installer": "bcd0074c727217f211f8909b46e65f19044592674b6801e10e734137ac1b1005",
+      "job_id": 162904889845,
+      "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+      "os": "Windows-2025Server-10.0.26100-SP0",
+      "platform": "win32",
+      "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f",
+      "target": "Native Windows installer"
+    },
+    {
+      "arch": "x86_64",
+      "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+      ],
+      "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+      "executable": "0b6a177258bca9220b1c97150d46e55ad6d54be13bcc549b868da9bfae6a3d5a",
+      "format": ".dmg",
+      "frozen": true,
+      "installed": true,
+      "installer": "2c2e762b44f79c6cc1018be98615b78ac83e9d8598ca945de758171c91201147",
+      "job_id": 162904889668,
+      "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+      "os": "macOS-15.8.3-x86_64-i386-64bit",
+      "platform": "darwin",
+      "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f",
+      "target": "Native macOS installer (x64)"
+    },
+    {
+      "arch": "x86_64",
+      "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+      ],
+      "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+      "executable": "61da2c9a7d0ae60980c454ffc6d29afa340db4a5a18ea06c1a60950f93ea9173",
+      "format": ".deb",
+      "frozen": true,
+      "installed": true,
+      "installer": "e85b85ffc4d9a0dc0fb6bc47a5a6bd3d62b865c5532c2c46749812c93d245b68",
+      "job_id": 162904964538,
+      "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+      "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "platform": "linux",
+      "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f",
+      "target": "Linux native (x86_64) DEB/RPM"
+    },
+    {
+      "arch": "x86_64",
+      "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+      ],
+      "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+      "executable": "61da2c9a7d0ae60980c454ffc6d29afa340db4a5a18ea06c1a60950f93ea9173",
+      "format": ".rpm",
+      "frozen": true,
+      "installed": true,
+      "installer": "5598bcf0d39bb296c0698449606253c9433eb3cb54c35d8e6dd3f0f3ebd22fb9",
+      "job_id": 162904964538,
+      "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+      "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "platform": "linux",
+      "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f",
+      "target": "Linux native (x86_64) DEB/RPM"
+    },
+    {
+      "arch": "aarch64",
+      "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+      ],
+      "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+      "executable": "b3f25e1cbf779f8e5a3e881204b2c1058059404ecc0b6da9db3ec05eb9a40085",
+      "format": ".deb",
+      "frozen": true,
+      "installed": true,
+      "installer": "f231fb92949db3af66ab0e991e99ab334c612ace0e031263f60d41f382a08e92",
+      "job_id": 162904889531,
+      "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+      "os": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "platform": "linux",
+      "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f",
+      "target": "Linux native (arm64) DEB/RPM"
+    },
+    {
+      "arch": "aarch64",
+      "checks": [
+        "native-session",
+        "local-free-synthesis",
+        "remote-free-synthesis",
+        "bad-token",
+        "bad-digest",
+        "unavailable",
+        "local-denied",
+        "remote-denied"
+      ],
+      "commit": "0ef659b7fcaae520253f3eaeec55f8b56a4a3b31",
+      "executable": "b3f25e1cbf779f8e5a3e881204b2c1058059404ecc0b6da9db3ec05eb9a40085",
+      "format": ".rpm",
+      "frozen": true,
+      "installed": true,
+      "installer": "c3d58462f5c073a385eb85536f40ce0e511d28841914ac73d05bb5de67aa79f2",
+      "job_id": 162904889531,
+      "local_pcm": "3dc0a6f571c5c46909035103428ac71faebe9a93e384cec7a7c86df5c13efafd",
+      "os": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "platform": "linux",
+      "remote_pcm": "5564205a5c5a39f5b8a005948f6418aed8946625f31e0ea4dfc79af46bcf497f",
+      "target": "Linux native (arm64) DEB/RPM"
+    }
+  ],
+  "run_id": 52612414035
+}

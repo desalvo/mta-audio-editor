@@ -106,3 +106,37 @@ def test_recovery_configuration_is_bounded():
         client.recover_after_lost_response(URL, 'token', KEY, max_wait_seconds=3601)
     with pytest.raises(ValueError):
         client.recover_after_lost_response(URL, 'token', KEY, poll_interval_seconds=0)
+
+
+def test_mismatched_completed_job_never_delivers_or_meters():
+    response = result()
+    with patch.object(client, 'https_urlopen', side_effect=[status('completed', 'job-2'), response]) as opened:
+        with pytest.raises(client.RemoteAIError, match='different job'):
+            client.recover_after_lost_response(URL, 'token', KEY, metering_sink=lambda *_: pytest.fail("metered"))
+    assert [call.args[0].method for call in opened.call_args_list] == ['GET', 'GET']
+    assert response.buf.tell() == 0
+
+
+def test_reject_duplicate_completed_job_identity_before_result_request():
+    body = b'{"state":"completed","job_id":"job-1","job_id":"job-2"}'
+    with patch.object(client, 'https_urlopen', return_value=Response(body)) as opened:
+        with pytest.raises(client.RemoteAIError, match='Invalid remote AI status'):
+            client.recover_after_lost_response(URL, 'token', KEY)
+    assert opened.call_count == 1
+
+
+@pytest.mark.parametrize("field", ["Content-Type", "Content-Length", "X-MTA-AI-Job-ID", "X-MTA-AI-Request-ID",
+                                   "X-MTA-AI-Result-SHA256", "X-MTA-AI-Metering-V2"])
+def test_duplicate_result_headers_are_ambiguous(field):
+    from http.client import HTTPMessage
+    response = result()
+    headers = HTTPMessage()
+    for key, value in response.headers.items():
+        headers[key] = value
+    if field not in headers:
+        headers[field] = "one"
+    headers[field.lower()] = "two"
+    response.headers = headers
+    with pytest.raises(client.RemoteAIError, match="Duplicate"):
+        client._read_verified_result(response, expected_request_id=KEY)
+    assert response.buf.tell() == 0
