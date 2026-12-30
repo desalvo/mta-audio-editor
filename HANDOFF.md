@@ -4,9 +4,17 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`28910d2fc9515278ab8b4a147957b48ccc23c250`](https://github.com/desalvo/mta-audio-editor/commit/28910d2fc9515278ab8b4a147957b48ccc23c250).
+Baseline source commit: [`cb1343b9749be2ac4437586e7a596a49ad120cbe`](https://github.com/desalvo/mta-audio-editor/commit/cb1343b9749be2ac4437586e7a596a49ad120cbe).
 
-**[MTA-33–48](docs/MTA_ROADMAP_IT_EN.md)** · **39/41 (95.1%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–50](docs/MTA_ROADMAP_IT_EN.md)** · **39/41 (95.1%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+## MTA-50 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
+
+[Windows](https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163015418470) · [Intel Mac](https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163014985537) · [Apple Silicon](https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163014985898) · [Quality](https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/162995222445) · [Server](https://github.com/desalvo/mta-audio-editor/actions/runs/52668945528) · [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52668945524)
+
+**IT** · Su `cb1343b` il test VST3 ha elaborato l’audio su Windows, poi si è fermato sulla chiave `input_gain`. La versione Windows espone il nome con l’unità in dB. Il controllo ora seleziona un solo guadagno d’ingresso e verifica il valore iniziale, la modifica e il ripristino. La prova è riuscita su Mac Intel e Apple Silicon. Verificare la nuova CI completa su main.
+
+**EN** · Quality passed 9,540 tests with 130 skips and 78.42% coverage. CodeQL and eight server jobs passed. The Windows failure prevented a new installer matrix on this revision. The last complete F5 result remains 28910d2. Hardware checks and external model identity remain open. No publication or deployment.
 
 ## MTA-46–48 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
 

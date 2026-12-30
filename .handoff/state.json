@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+  "baseline_source_commit": "cb1343b9749be2ac4437586e7a596a49ad120cbe",
   "status": "active",
   "updated_at": "2026-12-30",
   "last_agent": "ChatGPT",
-  "summary": "Verify F5 on 28910d2, enforce private rendering authority through delivery, add saved routing export, audio and MIDI loopback tests, a ROCm CPU reference and native VST3 CI checks. No publication or deployment.",
+  "summary": "Correct the Windows VST3 check to recognize the dB input label. Verify both normalized gain names, initial value, live change and full snapshot restoration. No deployment or publication.",
   "progress_percent": 95.1,
   "progress_basis": "39/41 required criteria, 5/7 areas. F5 verified on 28910d2. F6 limited to the inspected private installation. A6 optional. F4 and G6 open.",
-  "ci_status": "28910d2 full CI, CodeQL and eight server jobs passed. Seven installed packages and 56 checks. Verify the new main run separately, including CHOW Tape on Windows and macOS. Pillow exception only while unpatched. Signed Early remains r52602128723.a1.",
+  "ci_status": "cb1343b passed 9,540 Quality tests, six Surge checks, CodeQL and all eight server jobs. The CHOW Tape test passed on both Mac architectures and failed on the Windows gain key. Check new full CI including all seven installers. Complete F5 proof remains 28910d2. Signed Early remains r52602128723.a1.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -85,7 +85,13 @@
     "docs/MUSIC_ASSETS_AND_LICENSES_R210_EN.md",
     "docs/validation/r210/rc-music/native-28910d2.json",
     "docs/validation/r210/rc-music/F5.json",
-    "https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582"
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163015418470",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163014985537",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163014985898",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/162995222445",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945528",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945524"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",

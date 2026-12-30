@@ -73,3 +73,23 @@ def test_real_live_effect_snapshot_and_transport(monkeypatch):
     assert result["rate"] == 48000 and result["transport"] and result["state_restored"]
     assert 8192 <= result["frames"] <= 16384
     assert len(bytes.fromhex(result["output_sha256"])) == 32
+
+
+@pytest.mark.parametrize("label,key", [("Input Gain", "input_gain"), ("Input Gain [dB]", "input_gain_db")])
+def test_select_input_gain_by_native_label_including_windows_units(label, key):
+    from types import SimpleNamespace
+    from pedalboard._pedalboard import to_python_parameter_name
+
+    control = SimpleNamespace(name=label, label="")
+    assert to_python_parameter_name(control) == key
+    controls = {"output_gain": SimpleNamespace(name="Output Gain"), key: control}
+    assert effect.input_gain_key(controls) == key
+
+
+@pytest.mark.parametrize("labels", [[], ["Output Gain"], ["Input Gain", "Input Gain [dB]"]])
+def test_never_restore_an_unrelated_or_ambiguous_control(labels):
+    from types import SimpleNamespace
+
+    parameters = {str(i): SimpleNamespace(name=name) for i, name in enumerate(labels)}
+    with pytest.raises(RuntimeError, match="Expected one CHOW Tape input gain"):
+        effect.input_gain_key(parameters)

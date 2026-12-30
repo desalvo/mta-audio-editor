@@ -516,5 +516,20 @@
       ".github/workflows/ci-cd.yml",
       "scripts/verify_music_hardware.py"
     ]
+  },
+  {
+    "id": "MTA-50",
+    "status": "done",
+    "title": "Resolve the actual native CHOW input gain label and test both host key formats. Check the new native CI under MTA-49.",
+    "evidence": [
+      ".github/rc/live_effect.py",
+      "tests/test_rc_live_effect.py",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163015418470",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163014985537",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/163014985898",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945517/job/162995222445",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945528",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52668945524"
+    ]
   }
 ]

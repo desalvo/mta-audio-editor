@@ -51,6 +51,14 @@ def prepare(folder, system, fetch=urllib.request.urlopen):
     return folder / PLUGIN
 
 
+def input_gain_key(parameters):
+    """The pinned Windows build includes the unit in the VST3 parameter name."""
+    keys = [key for key, param in parameters.items() if param.name in {"Input Gain", "Input Gain [dB]"}]
+    if len(keys) != 1:
+        raise RuntimeError(f"Expected one CHOW Tape input gain, found {len(keys)}")
+    return keys[0]
+
+
 def exercise(path):
     import numpy as np
     from app.models import InsertPlugin
@@ -81,20 +89,24 @@ def exercise(path):
         raise RuntimeError("No usable processed stereo output")
     # MTA saves both the opaque blob and the live parameters. The blob alone can
     # retain the preset gain even after a change made through the host.
-    apply_parameters(node.plugin, {"input_gain": 0.25})
+    gain = input_gain_key(node.plugin.parameters)
+    apply_parameters(node.plugin, {gain: 0.25})
     snapshot = node.values()
+    if not np.isclose(snapshot[gain], 0.25, atol=1e-4, rtol=0):
+        raise RuntimeError("Initial gain change failed")
     state = snapshot["__mta_state_b64"]
     if not base64.b64decode(state, validate=True):
         raise RuntimeError("Empty VST3 state")
-    apply_parameters(node.plugin, {"input_gain": 0.75})
-    if abs(node.values()["input_gain"] - 0.75) > 1e-4:
+    apply_parameters(node.plugin, {gain: 0.75})
+    if not np.isclose(node.values()[gain], 0.75, atol=1e-4, rtol=0):
         raise RuntimeError("Live parameter change failed")
     apply_parameters(node.plugin, {k: v for k, v in snapshot.items() if k != "path"})
-    if abs(node.values()["input_gain"] - 0.25) > 1e-4:
+    if not np.isclose(node.values()[gain], snapshot[gain], atol=1e-4, rtol=0):
         raise RuntimeError("VST3 state restoration failed")
     return {
         "frames": len(wet),
         "rate": 48000,
+        "gain_parameter": gain,
         "state_restored": True,
         "transport": True,
         "output_sha256": hashlib.sha256(wet.tobytes()).hexdigest(),
