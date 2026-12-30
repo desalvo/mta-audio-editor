@@ -1,10 +1,16 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-30 · main · baseline 612fccb** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-30 · main · baseline ba7d31b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-54 · RC1 · PortAudio · 30 December 2026
+
+**IT** · Corretto l’arresto nel rilevamento dei dispositivi ALSA. Il dispositivo predefinito del laboratorio usa lo stesso cavo virtuale. Superate 12 prove su ciascuna delle due versioni di PortAudio. Restano 40/40 criteri software e 40/41 (97,6%) per la qualifica finale.
+
+**EN** · [The first run](https://github.com/desalvo/mta-audio-editor/actions/runs/52809377296/job/163466886419) passed F4 and stopped before the first duplex callback. Repeat full CI, CodeQL, the server matrix and signed Early verification at the corrected commit. Hardware and listening are due during RC testing.
 
 ## MTA-53 · 0.3.0-rc1 · Early · 30 December 2026
 

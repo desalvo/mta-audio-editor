@@ -40,8 +40,11 @@ def test_reports_are_separate_from_hardware_approval():
     check_sources(receipt["files"])
 
 
-def test_duplex_and_clock_results_match_the_measured_core():
-    audio = evidence("duplex.json")
+@pytest.mark.parametrize(("filename", "version"), [("duplex.json", "V19.6."), ("duplex-19.7.json", "V19.7.")])
+def test_duplex_and_clock_results_match_the_measured_core(filename, version):
+    audio = evidence(filename)
+    assert version in audio["portaudio"]
+    assert str((LAB / filename).relative_to(ROOT)) in evidence("G6.json")["files"]
     midi = evidence("midi-pcm.json")
     check_sources(audio["sources"])
     check_sources(midi["sources"])

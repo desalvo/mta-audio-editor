@@ -318,7 +318,7 @@
       "id": "G6",
       "criterion": "Windows/macOS native, GPU models, real VST plugins and hardware acceptance",
       "state": "environment_blocked",
-      "evidence": "docs/validation/r210/rc-music/G6.json and docs/validation/r210/rc-music/G6.md. Three AI reviews. Virtual duplex, MIDI timeline, CPU guide and VST3 checks passed locally. Physical audio, MIDI, listening, ROCm inference and repeat desktop checks remain open. Earlier results follow. Partial virtual Linux audio and real VST3 lab measurements in docs/validation/r210/rc-music/native-audio.json. Full CI enforces six Surge XT paths via .github/rc/live_vsti.py. Physical target evidence remains outstanding. Stereo return, MIDI and CPU reference tests in docs/validation/r210/rc-music/lab-28910d2.json. Real-device testing remains open.",
+      "evidence": "docs/validation/r210/rc-music/G6.json and docs/validation/r210/rc-music/G6.md. Three AI reviews. Virtual duplex on PortAudio 19.6 and 19.7, MIDI timeline, CPU guide and VST3 checks passed locally. Physical audio, MIDI, listening, ROCm inference and repeat desktop checks remain open. Earlier results follow. Partial virtual Linux audio and real VST3 lab measurements in docs/validation/r210/rc-music/native-audio.json. Full CI enforces six Surge XT paths via .github/rc/live_vsti.py. Physical target evidence remains outstanding. Stereo return, MIDI and CPU reference tests in docs/validation/r210/rc-music/lab-28910d2.json. Real-device testing remains open.",
       "weight": 1
     }
   ],

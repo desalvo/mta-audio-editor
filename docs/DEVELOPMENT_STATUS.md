@@ -1,3 +1,9 @@
+# MTA-54 · RC1 · PortAudio · 30 December 2026
+
+**IT** · Corretto l’arresto nel rilevamento dei dispositivi ALSA. Il dispositivo predefinito del laboratorio usa lo stesso cavo virtuale. Superate 12 prove su ciascuna delle due versioni di PortAudio. Restano 40/40 criteri software e 40/41 (97,6%) per la qualifica finale.
+
+**EN** · [The first run](https://github.com/desalvo/mta-audio-editor/actions/runs/52809377296/job/163466886419) passed F4 and stopped before the first duplex callback. Repeat full CI, CodeQL, the server matrix and signed Early verification at the corrected commit. Hardware and listening are due during RC testing.
+
 # MTA-53 · 0.3.0-rc1 · Early · 30 December 2026
 
 **IT** · RC privata non commerciale. I 40 criteri software sono verificati. La qualifica finale resta a **40/41 (97,6%)**. Le prove G6 su interfacce audio e MIDI, GPU ROCm e ascolto iniziano dalla RC1. La CI completa deve ripetere le verifiche software sul commit della candidata.

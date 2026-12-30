@@ -60,7 +60,13 @@ def run(folder):
         raise RuntimeError("Build the virtual cable first")
     with tempfile.TemporaryDirectory() as tmp:
         conf = Path(tmp) / "alsa.conf"
-        conf.write_text('pcm.mtalab { type mtalab hint { show on description "MTA Virtual Loopback" } }\n')
+        # PortAudio 19.6 enumerates "default" in a second pass and can abort
+        # if the first pass already filled the list. Keep both names within
+        # the same private cable. The stream still has to select mtalab.
+        conf.write_text(
+            'pcm.mtalab { type mtalab hint { show on description "MTA Virtual Loopback" } }\n'
+            'pcm.default { type mtalab }\n'
+        )
         os.environ.update(ALSA_CONFIG_PATH=str(conf), ALSA_PLUGIN_DIR=str(folder),
                           JACK_NO_START_SERVER="1", MTA_NATIVE_SINGLE_USER="true")
         sys.path.insert(0, str(ROOT))

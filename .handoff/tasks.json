@@ -590,5 +590,18 @@
       "docs/validation/r210/rc-music/G6.md",
       "scripts/server_packages/README.md"
     ]
+  },
+  {
+    "id": "MTA-54",
+    "status": "done",
+    "title": "Fix private ALSA device enumeration and verify duplex on both PortAudio versions.",
+    "evidence": [
+      ".github/rc/virtual_duplex.py",
+      "tests/test_g6_lab.py",
+      "docs/validation/r210/rc-music/G6.md",
+      "docs/validation/r210/rc-music/G6.json",
+      "docs/validation/r210/rc-music/duplex.json",
+      "docs/validation/r210/rc-music/duplex-19.7.json"
+    ]
   }
 ]

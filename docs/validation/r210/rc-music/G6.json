@@ -21,18 +21,28 @@
   "files": {
     ".github/rc/alsa_loopback.c": "f65a7cfb56fda500da808f47cd2460f9bff2b70d70f3e6895eaa52fbe0e9084f",
     ".github/rc/g6_lab.sh": "97355658311a3a7bb03ade898ef673b800b726d8c1d6f2b269b1a26f76942557",
-    ".github/rc/virtual_duplex.py": "ca0b9092b3f34d864052165d814c5e3aaa5f66ab404aa8abfed568791f8e35fa",
+    ".github/rc/virtual_duplex.py": "66914d01183d789f33a237bcd5ddb1da47006e7e852f1f89277a190f22afec41",
     ".github/rc/midi_pcm.py": "79618ff1723e2cdae1dde5bab7eb107c5c49a8bfc7bb51eced369cfe611c5727",
     ".github/rc/guide_voice_lab.py": "bd0f928c5f30adb51cdf3ce7cf8d94d7f61028eff4a6020a316a5bef69bc6239",
     ".github/rc/g6_vst3.py": "c67fe3708924ca1d3980d4b7e0e389db8b9dde160913ca3e85bcd834d85b8cf2",
     "docs/validation/r210/rc-music/midi-pcm.json": "7762ac5d2f1c79c3f4e4068e3055c90e5c05730de8fc632b0d9eb9a29cb3a121",
-    "docs/validation/r210/rc-music/duplex.json": "aa9153076921fb95f04ac7ff9d16784dfd181d29a4466aae6fef5ff0eaa8f99b",
+    "docs/validation/r210/rc-music/duplex.json": "8f568d77d43150d9649c48666a793ef20d3f23de7e9610e47626dfc3e4a2d092",
     "docs/validation/r210/rc-music/guide-no-hip.json": "5bd6ede5b112cbb6601b8f646f89666831719f4e41440a31e3920066299ce189",
     "docs/validation/r210/rc-music/g6-vst3.json": "106742a1eacf6cedf59336e57602bc9b0b15b881958df06c88b2954dd0f89fe3",
     "app/midi.py": "dc096f6f81de5edf163d0ab12aac3095d95aea86b6fb54cf2652933f3c46db70",
     "app/static/midi_rules.js": "85cec0e8eb6c7caf5f216763a32d06379067ed958326c5ca0d7314895b8132a6",
     "tests/test_r210_midi_clip_chase.py": "924ec5602dd43f9df05981ad7c0507f94e62137d08bb4b52a056361d0d065ff9",
     "tests/test_guide_voice_lab.py": "acc48b0325bb86f41b5f3b8bb80521780732262f3e7e28e4a4ebadd64fd78159",
-    "tests/test_g6_lab.py": "e2b34a786e0fd52cc99a28a60c373cfdea87da1c5a132258a10d9fee54b4e741"
+    "tests/test_g6_lab.py": "0c48a92041d4eefa5dbd0840a861c3be01218c9c15d71257d22613c2aaa36e94",
+    "docs/validation/r210/rc-music/duplex-19.7.json": "58cb06fdcf028d06ec17217fb5a52aa0cba68509234ede02a243b75a41870ad0"
+  },
+  "duplex_recheck": {
+    "source": "ba7d31bf5f2a22b343f277756505eb7dc3af0f88",
+    "job": 163466886419,
+    "local_versions": [
+      "19.6.0-1.2build3",
+      "19.7.0"
+    ],
+    "same_virtual_device": true
   }
 }

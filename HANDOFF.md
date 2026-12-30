@@ -4,9 +4,15 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`612fccb4b6222dd7066ffba55e2c2cbf5458f9ab`](https://github.com/desalvo/mta-audio-editor/commit/612fccb4b6222dd7066ffba55e2c2cbf5458f9ab).
+Baseline source commit: [`ba7d31bf5f2a22b343f277756505eb7dc3af0f88`](https://github.com/desalvo/mta-audio-editor/commit/ba7d31bf5f2a22b343f277756505eb7dc3af0f88).
 
-**[MTA-33–53](docs/MTA_ROADMAP_IT_EN.md)** · **Private RC1 · 40/40 software · Final 40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–54](docs/MTA_ROADMAP_IT_EN.md)** · **Private RC1 · 40/40 software · Final 40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+## MTA-54 · RC1 · PortAudio · 30 December 2026
+
+**IT** · Corretto l’arresto nel rilevamento dei dispositivi ALSA. Il dispositivo predefinito del laboratorio usa lo stesso cavo virtuale. Superate 12 prove su ciascuna delle due versioni di PortAudio. Restano 40/40 criteri software e 40/41 (97,6%) per la qualifica finale.
+
+**EN** · [The first run](https://github.com/desalvo/mta-audio-editor/actions/runs/52809377296/job/163466886419) passed F4 and stopped before the first duplex callback. Repeat full CI, CodeQL, the server matrix and signed Early verification at the corrected commit. Hardware and listening are due during RC testing.
 
 ## MTA-53 · 0.3.0-rc1 · Early · 30 December 2026
 
