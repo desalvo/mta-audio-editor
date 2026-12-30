@@ -1,10 +1,12 @@
-# Blocchi correnti verso la RC · 30 dicembre 2026
+# Collaudo dalla RC1 alla stabile · 30 dicembre 2026
 
-**40/41 · 97,6% · PRE-RC** · [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [Evidenze](validation/r210/rc-music/README.md)
+**RC1 privata · 40/40 criteri software · Qualifica finale 40/41 (97,6%)** · [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [Evidenze](validation/r210/rc-music/README.md)
 
-| Criterio | Prova mancante |
+La CI completa sulla candidata include le prove automatiche VST3. Le prove seguenti si eseguono dalla RC1 in poi e restano necessarie per la stabile.
+
+| Criterio | Prova su dispositivo |
 | --- | --- |
-| [G6](validation/r210/rc-music/G6.md) | Audio e MIDI su dispositivi fisici, plugin VST sui sistemi di destinazione, ascolto e prove ROCm. |
+| [G6](validation/r210/rc-music/G6.md) | Audio e MIDI su dispositivi fisici, interazione con i plugin sulle postazioni reali, ascolto e prove ROCm. |
 
 [F4](validation/r210/rc-music/F4.md) copre il profilo privato non commerciale. Il collaudo ha verificato quattro esecutori senza pesi e il recupero autenticato via HTTPS. ACE-Step e i modelli remoti privi di verifica restano esclusi.
 

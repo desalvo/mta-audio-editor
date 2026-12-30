@@ -1,10 +1,10 @@
-# MTA Audio Editor 0.3.0-r210 · PRE-RC
+# MTA Audio Editor 0.3.0-r210 · RC1 privata
 
 **Progetto → Arrangia da guida → Struttura → Blocchi** · [Metro, BPM locali, testo e rigenerazione](docs/VOCAL_STUDIO_IT_EN.md) · [Profilo RC privato](docs/validation/r210/rc-music/README.md)
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**30 dicembre 2026 · 40/41 criteri vincolanti (97,6%).** F5 ha superato [56 verifiche su sette pacchetti installati](docs/validation/r210/rc-music/F5.json) su `28910d2`. [F4](docs/validation/r210/rc-music/F4.md) verificato per il profilo privato. Il [laboratorio G6](docs/validation/r210/rc-music/G6.md) copre MIDI, stereo virtuale, voci CPU e VST3. Restano le prove fisiche. A6 è facoltativo per RC e produzione. F6 copre l’installazione privata verificata. [Criteri e gestione del rischio Pillow](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Prove del 16 dicembre](docs/RC_TARGETS_20261216_IT_EN.md).
+**RC1 privata · Early** · Sono verificati 40/40 criteri software. La qualifica finale resta a 40/41 (97,6%). Dalla RC1 si verificano audio e MIDI su dispositivi fisici, inferenza ROCm e qualità d’ascolto. Ogni candidata richiede la CI completa con [esecutori privati](docs/validation/r210/rc-music/F4.md), [prove software G6](docs/validation/r210/rc-music/G6.md) e 56 controlli su sette pacchetti installati. [Criteri RC](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Pacchetti server firmati e DNF](scripts/server_packages/README.md)
 
 Integrazione opzionale di [ACE Music](https://acemusic.ai) V1 Flash 0.4.3 per uso privato locale. Disattivata per impostazione predefinita. Vedi [configurazione e licenza](docs/VOCAL_STUDIO_IT_EN.md).
 

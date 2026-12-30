@@ -1,6 +1,12 @@
 # Release candidate gate / Criteri per la release candidate (0.3.0-r210)
 
-**30 dicembre 2026 · 40/41 (97,6%) · 6/7 aree** · **30 December 2026 · 40/41 (97.6%) · 6/7 areas**
+**RC1 · 40/40 software · Qualifica finale / Final qualification · 40/41 (97.6%) · 6/7**
+
+## MTA-53 · RC1 privata / Private NC · 30 December 2026
+
+**IT** · Dalla RC1 le [prove G6 su dispositivi e l’ascolto](validation/r210/rc-music/G6.md) si svolgono durante il collaudo delle candidate. Restano obbligatorie prima della stabile. Conservare il risultato del laboratorio separato dalle osservazioni sui dispositivi reali. La RC privata richiede CI completa, CodeQL e matrice server riusciti sullo stesso commit. La pubblicazione server Early segue la propria matrice di otto prove. Verificare [i pacchetti DNF](../scripts/server_packages/README.md) negli indici firmati.
+
+**EN** · A main push marked `[private-rc]` runs the [private software check](../.github/rc/private_candidate.py) after full regressions, F4, G6 lab, VST3, security, container, mobile and F5. The report binds the 56 installed checks to the push, run and F5 artifact contents. Look up `private-candidate-<sha>-<attempt>` in Actions. The Early server build uses the same commit and its own matrix run number in the RPM release. The RC designation leaves the Early upgrade path and version ordering intact. Hardware and listening remain open for final qualification.
 
 [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [16 December snapshot / Prove precedenti](RC_TARGETS_20261216_IT_EN.md)
 
@@ -42,7 +48,7 @@ Il 29 dicembre il titolare ha accettato il rischio residuo di [CVE-2026-137940](
 
 On 29 December the owner accepted the process crash risk in Pillow 13.0.0 for this advisory alone while no fix is reported. The [audit policy](../app/dependency_audit.py) applies to CI, RC, the production check and image build. Every strict audit uses a fresh cache. An available fix, another finding or a failed scan blocks the build. Upgrade and rerun when a fix appears.
 
-## Diagnostic / Diagnostica
+## General transition diagnostic / Diagnostica per il passaggio generale
 
 **IT** — Il comando `python -m app.rc_acceptance --output /percorso/nuovo-report.json` genera un rapporto JSON e termina con codice 1 quando la RC è bloccata (2 in caso di errore). Nessuna esecuzione autorizza un cambio regime o la pubblicazione. Una prova dichiarata `passed` in un file JSON non è un'attestazione affidabile: il gate la indica come non verificata. Il report è esclusivamente diagnostico e non deve essere usato per controllare deployment automatici permissivi.
 
@@ -57,4 +63,4 @@ On 29 December the owner accepted the process crash risk in Pillow 13.0.0 for th
 - All AI executor license validation and authenticated remote model rights attestation
 - Full CI/regression across migration, DB, concurrency and native apps
 
-**Do not call this build a release candidate until these have been verified.** Keep cutover disabled and the version unchanged.
+These broader checks apply to general commercial transition. The private, non-commercial candidate uses the MTA-53 scope above. Commercial cutover remains disabled.

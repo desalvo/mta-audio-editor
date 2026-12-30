@@ -1086,6 +1086,34 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+  private-candidate:
+    name: Verify private RC software criteria
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+      && github.repository == 'desalvo/mta-audio-editor'
+      && contains(github.event.head_commit.message, '[private-rc]')
+    needs: [quality, security, vst3-sdk-compile, container, mobile-android, mobile-ios, native-nc-evidence]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: f5-installed-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Check release scope and installed evidence for this push
+        env:
+          FULL_VALIDATION: ${{ needs.quality.outputs.full_validation }}
+        run: python3 .github/rc/private_candidate.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: private-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: private-candidate.json
+          retention-days: 30
+          if-no-files-found: error
+
   native-release:
     name: Publish desktop/mobile installers to GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')

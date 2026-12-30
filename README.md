@@ -1,8 +1,8 @@
-# MTA Audio Editor 0.3.0-r210 · PRE-RC
+# MTA Audio Editor 0.3.0-r210 · Private RC1
 
 [Roadmap MTA · IT/EN](docs/MTA_ROADMAP_IT_EN.md)
 
-**30 December 2026 · 40/41 required criteria (97.6%).** F5 passed [56 checks on seven installed packages](docs/validation/r210/rc-music/F5.json) at `28910d2`. [F4](docs/validation/r210/rc-music/F4.md) passed for the private profile. [G6 lab results](docs/validation/r210/rc-music/G6.md) cover MIDI, virtual stereo, CPU voices and VST3. Physical checks remain open. A6 is optional for RC and production. F6 covers the reviewed private installation. [Release scope and Pillow risk](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [16 December evidence](docs/RC_TARGETS_20261216_IT_EN.md).
+**Private RC1 · Early** · The software checklist covers 40/40 criteria. Final qualification stands at 40/41 (97.6%). Test physical audio, MIDI, ROCm inference and listening during RC1 and later candidates. Each candidate requires full CI, including [private workers](docs/validation/r210/rc-music/F4.md), [G6 software checks](docs/validation/r210/rc-music/G6.md) and 56 checks on seven installed packages. [RC scope](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md) · [Signed server packages and DNF](scripts/server_packages/README.md)
 
 **Project → Arrange from guide → Form → Blocks** · [Meter, local BPM, lyrics and section regeneration](docs/VOCAL_STUDIO_IT_EN.md) · [Private RC profile](docs/validation/r210/rc-music/README.md)
 

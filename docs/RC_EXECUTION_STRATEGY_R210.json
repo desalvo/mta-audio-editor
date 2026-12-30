@@ -1,8 +1,8 @@
 {
   "schema": "mta-rc-delivery-plan-2",
   "date": "2026-12-30",
-  "release": "0.3.0-r210 PRE-RC",
-  "measure": "40 of 41 required criteria. F4 applies to private NC and denies unidentified execution. F5 verified at 28910d2 and repeated on 291f23e. F6 covers only the inspected private installation. A6 optional for RC and production.",
+  "release": "0.3.0-r210 private RC1 · Early",
+  "measure": "40/40 software criteria for private RC testing, pending full CI for the exact build. 40/41 for final qualification. F4 applies to private NC and denies unidentified execution. F6 covers only the inspected private installation. A6 optional for RC and production.",
   "progress": {
     "verified": 40,
     "total": 41,
@@ -323,7 +323,8 @@
     }
   ],
   "critical_path": [
-    "G6 verify audio and MIDI on hardware, native VST operation and ROCm inference"
+    "Run full CI with private F4, G6 software lab, real VST plugins and installed F5 on this candidate. Verify CodeQL and the server matrix on the same commit.",
+    "Collect physical audio, MIDI, ROCm and listening evidence on RC1 or later before stable qualification."
   ],
   "workstreams": [
     {
@@ -351,7 +352,7 @@
       "next": "Repeat F5 and G6 on the candidate. Keep virtual lab evidence separate. Run scripts/verify_music_hardware.py on dedicated devices, check authorized inference on HIP and record listening observations."
     }
   ],
-  "active_workstream": "G6_physical_targets",
+  "active_workstream": "private_rc1_early",
   "work_in_progress_limit": 1,
   "agents_authorized": false,
   "operating_rules": [
@@ -362,14 +363,15 @@
     "Preserve the 16 December test snapshot separately. Report later acceptance using dated evidence.",
     "Run affected checks; commit/push/tag/CI dispatch and real provider/server actions stay user-controlled."
   ],
-  "delivery": "GitHub main. Test revisions and commands are recorded with their results. Keep stable unchanged.",
+  "delivery": "Private RC on GitHub main after full CI. Signed Early server packages use the verified native server matrix. No version tag, stable publication, container push or deployment.",
   "guardrails": {
     "commit_deferred": false,
     "tag": false,
     "provider_or_server_mutation": false,
-    "release_candidate": false,
+    "release_candidate": true,
     "general_transition_enabled": false,
-    "remote_actions_require_user_authorization": true
+    "remote_actions_require_user_authorization": true,
+    "stable": false
   },
   "latest_functional_checkpoint": {
     "date": "2026-12-30",
@@ -628,5 +630,21 @@
     "release_candidate": false,
     "commit_deferred": false,
     "new_remote_ci": true
+  },
+  "private_candidate": {
+    "version": "0.3.0-rc1",
+    "profile": "private-nc",
+    "channel": "early",
+    "during_rc": {
+      "G6": [
+        "physical_audio",
+        "physical_midi",
+        "rocm_inference",
+        "listening"
+      ]
+    },
+    "required_for_stable": [
+      "G6"
+    ]
   }
 }

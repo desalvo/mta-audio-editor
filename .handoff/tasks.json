@@ -1,7 +1,7 @@
 [
   {
     "id": "MTA-01",
-    "title": "Complete G6 on physical targets. Recheck F5 on each candidate. Keep F6 bound to its reviewed inventory and A6 optional.",
+    "title": "Check private candidate CI on each revision. Keep A6 optional, F6 limited to reviewed assets and hardware acceptance for final qualification.",
     "status": "pending",
     "evidence": []
   },
@@ -516,7 +516,7 @@
   {
     "id": "MTA-49",
     "status": "in_progress",
-    "title": "Repeat desktop VST on the candidate. Collect physical stereo, MIDI, HIP inference and listening evidence after the MTA-52 virtual lab.",
+    "title": "Test physical stereo, MIDI, native editor interaction, ROCm inference and listening on RC1 and following candidates. Required before stable qualification.",
     "evidence": [
       "docs/validation/r210/rc-music/lab-28910d2.json",
       ".github/workflows/ci-cd.yml",
@@ -574,6 +574,21 @@
       ".github/rc/midi_pcm.py",
       ".github/rc/guide_voice_lab.py",
       ".github/rc/g6_vst3.py"
+    ]
+  },
+  {
+    "id": "MTA-53",
+    "status": "done",
+    "title": "Separate the RC software scope from final G6 device and listening acceptance. Require fresh installed results in CI.",
+    "evidence": [
+      ".github/rc/private_candidate.py",
+      "tests/test_private_candidate.py",
+      ".github/workflows/ci-cd.yml",
+      ".github/workflows/server-native-runtime-validation.yml",
+      "docs/RC_EXECUTION_STRATEGY_R210.json",
+      "docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md",
+      "docs/validation/r210/rc-music/G6.md",
+      "scripts/server_packages/README.md"
     ]
   }
 ]

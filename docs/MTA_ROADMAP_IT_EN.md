@@ -1,10 +1,16 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-30 · main · baseline 291f23e** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 40/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-30 · main · baseline 612fccb** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-53 · 0.3.0-rc1 · Early · 30 December 2026
+
+**IT** · RC privata non commerciale. I 40 criteri software sono verificati. La qualifica finale resta a **40/41 (97,6%)**. Le prove G6 su interfacce audio e MIDI, GPU ROCm e ascolto iniziano dalla RC1. La CI completa deve ripetere le verifiche software sul commit della candidata.
+
+**EN** · The private RC requires full CI, CodeQL and the native server matrix on the same commit. Check the private candidate report for all seven installed packages. Signed Early server packages use the native server run ID. Confirm the public indexes before upgrading. No stable release, tag change or deployment.
 
 ## MTA-52 · G6 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
 

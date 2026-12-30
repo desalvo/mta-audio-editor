@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "repository": "desalvo/mta-audio-editor",
   "work_branch": "main",
-  "baseline_source_commit": "291f23e3ac5fad3b45cc16f825c568aea92dad3d",
+  "baseline_source_commit": "612fccb4b6222dd7066ffba55e2c2cbf5458f9ab",
   "status": "active",
   "updated_at": "2026-12-30",
   "last_agent": "ChatGPT",
-  "summary": "Correct sustained MIDI note restoration on clip cuts in Python and Web MIDI. Exercise virtual duplex, 162 clock restarts, CPU guide synthesis and Linux VST3. Retain the physical G6 gate. No publication or deployment.",
+  "summary": "Define private RC1 software checks on the exact CI push. Test hardware and listening during RC1 and later candidates. Request signed Early server packages only. Verify publication and CI independently.",
   "progress_percent": 97.6,
-  "progress_basis": "40/41 required criteria and 6/7 areas. G6 physical tests pending. A6 optional. F4 limited to private NC, F5 previously verified on installed builds, F6 limited to reviewed assets.",
-  "ci_status": "291f23e passed full CI, 7/7 packages, 56/56 installed checks and CodeQL. The combined F4 and G6 work passed the local private worker, native source and virtual lab probes. Check the new commit separately.",
+  "progress_basis": "40/40 private RC software criteria subject to exact-commit CI. 40/41 for final qualification. G6 physical targets and listening due during RC. A6 optional. F4 and F6 limited to reviewed private scope.",
+  "ci_status": "F4 and the G6 lab were pushed at 612fccb. The RC1 checkpoint supersedes that CI. Check the resulting commit for the private report, full CI, CodeQL, native server matrix, signed Early publication and live indexes.",
   "evidence": [
     "docs/VOCAL_STUDIO_IT_EN.md",
     "docs/MTA_ROADMAP_IT_EN.md",
@@ -119,7 +119,12 @@
     ".github/rc/virtual_duplex.py",
     ".github/rc/midi_pcm.py",
     ".github/rc/guide_voice_lab.py",
-    ".github/rc/g6_vst3.py"
+    ".github/rc/g6_vst3.py",
+    ".github/rc/private_candidate.py",
+    "tests/test_private_candidate.py",
+    ".github/workflows/server-native-runtime-validation.yml",
+    "docs/RC_EXECUTION_STRATEGY_R210.json",
+    "https://github.com/desalvo/mta-audio-editor/actions/runs/52807725348"
   ],
   "detail_paths": [
     "docs/MTA_ROADMAP_IT_EN.md",

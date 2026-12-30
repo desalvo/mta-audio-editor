@@ -4,9 +4,15 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`291f23e3ac5fad3b45cc16f825c568aea92dad3d`](https://github.com/desalvo/mta-audio-editor/commit/291f23e3ac5fad3b45cc16f825c568aea92dad3d).
+Baseline source commit: [`612fccb4b6222dd7066ffba55e2c2cbf5458f9ab`](https://github.com/desalvo/mta-audio-editor/commit/612fccb4b6222dd7066ffba55e2c2cbf5458f9ab).
 
-**[MTA-33–52](docs/MTA_ROADMAP_IT_EN.md)** · **40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–53](docs/MTA_ROADMAP_IT_EN.md)** · **Private RC1 · 40/40 software · Final 40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+## MTA-53 · 0.3.0-rc1 · Early · 30 December 2026
+
+**IT** · RC privata non commerciale. I 40 criteri software sono verificati. La qualifica finale resta a **40/41 (97,6%)**. Le prove G6 su interfacce audio e MIDI, GPU ROCm e ascolto iniziano dalla RC1. La CI completa deve ripetere le verifiche software sul commit della candidata.
+
+**EN** · The private RC requires full CI, CodeQL and the native server matrix on the same commit. Check the private candidate report for all seven installed packages. Signed Early server packages use the native server run ID. Confirm the public indexes before upgrading. No stable release, tag change or deployment.
 
 ## MTA-52 · G6 · 30 December 2026 · PRE-RC · 40/41 (97.6%)
 
