@@ -90,6 +90,19 @@ def chromium_capability():
             pytest.skip('Chromium executable is not installed; real browser acceptance requires the target environment')
 
 
+@pytest.fixture
+def chromium_launch_options(request):
+    """Use a supplied Chromium binary or require the matching Playwright installation."""
+    from pathlib import Path
+    executable=os.environ.get('MTA_TEST_CHROMIUM_EXECUTABLE')
+    args=['--no-sandbox']
+    if executable:
+        assert Path(executable).is_file(),'Configured Chromium executable is absent'
+        return {'executable_path':executable,'headless':True,'args':args+['--disable-dev-shm-usage','--no-zygote','--single-process','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
+    request.getfixturevalue('chromium_capability')
+    return {'headless':True,'args':args}
+
+
 def local_host(host):
     if isinstance(host,bytes):host=host.decode('ascii')
     if host=='localhost':return True

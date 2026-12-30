@@ -4,9 +4,17 @@
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`0ef659b7fcaae520253f3eaeec55f8b56a4a3b31`](https://github.com/desalvo/mta-audio-editor/commit/0ef659b7fcaae520253f3eaeec55f8b56a4a3b31).
+Baseline source commit: [`28910d2fc9515278ab8b4a147957b48ccc23c250`](https://github.com/desalvo/mta-audio-editor/commit/28910d2fc9515278ab8b4a147957b48ccc23c250).
 
-**[MTA-33–45](docs/MTA_ROADMAP_IT_EN.md)** · **38/41 (92.7%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**[MTA-33–48](docs/MTA_ROADMAP_IT_EN.md)** · **39/41 (95.1%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+
+## MTA-46–48 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
+
+[CI · 28910d2](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197) · [F5](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582) · [Server](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264468) · [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264251) · [Evidence / Prove](docs/validation/r210/rc-music/README.md)
+
+**IT** · F5 verificato sul commit `28910d2`. I sette pacchetti installati hanno superato 56 controlli. La CI completa ha superato 9.441 test con 130 esclusioni e il 78,30% di copertura. Il nuovo codice ricontrolla i permessi nel processo di rendering e di conversione vocale. Le prove audio e MIDI in laboratorio lasciano aperto G6. DNF Early EL9/EL10 offre ancora `r52602128723.a1` da `a7f8026`.
+
+**EN** · Check the latest main run separately. The new CI requires CHOW Tape processing and state restoration on both Mac architectures and Windows. F4 still requires external runtime and model identity checks. The fresh OpenVoice dependency tree was rejected by the locked profile. G6 still requires physical routing, MIDI and ROCm work. No release, publication or deployment.
 
 ## MTA-43–45 · 30 December 2026 · PRE-RC · 38/41 (92.7%)
 

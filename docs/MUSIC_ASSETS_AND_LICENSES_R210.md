@@ -84,17 +84,24 @@ Il worker registra una fotografia immutabile della decisione. I job gratuiti man
 
 ## Preparazione collaudo ASIO/ROCm
 
-`scripts/verify_music_hardware.py` crea un rapporto JSON con checksum. Senza flag effettua soltanto inventario; non apre un dispositivo audio, non avvia carico GPU e non modifica servizi:
+Il primo comando esegue soltanto l’inventario. Gli altri sono prove separate da eseguire sui dispositivi indicati. Ogni rapporto JSON ha un file SHA-256 a fianco. I nomi delle interfacce figurano nei rapporti.
+
+Nell’editor nativo apri **Dispositivi audio e routing**, scegli PortAudio, API, uscita e ingresso. Premi **Applica e salva**, poi **Esporta routing salvato** e salva `audio-io.json`. L’esportazione esclude le modifiche in sospeso. Ferma la riproduzione e libera il dispositivo prima del test.
 
 ```sh
 python scripts/verify_music_hardware.py --output hardware.json
-# Nell'interprete ROCm del motore, esplicitamente:
+python scripts/verify_music_hardware.py --exercise-audio --audio-settings audio-io.json --require-asio --sample-rate 48000 --seconds 10 --audio-cycles 3 --output asio.json
+python scripts/verify_music_hardware.py --exercise-audio --audio-settings audio-io.json --require-asio --loopback --audio-cycles 3 --output return.json
+python scripts/verify_music_hardware.py --exercise-midi --midi-input "MIDI IN" --midi-output "MIDI OUT" --output midi.json
 python scripts/verify_music_hardware.py --exercise-rocm --output rocm.json
-# Sulla native Windows con driver e PortAudio ASIO installati, impostazioni JSON Audio I/O:
-python scripts/verify_music_hardware.py --exercise-audio --audio-settings audio-io.json --require-asio --seconds 10 --output asio.json
 ```
 
-Il test audio invia silenzio all'uscita fisica selezionata e controlla avanzamento/underrun; non certifica cablaggio, ingresso, ascolto o MIDI. Il test ROCm esegue prodotti matriciali con eventi di uno stream: non certifica i modelli AI né il billing GPU di tutti i processi. `drm-engine-*` assente non prova GPU ferma o kernel incompatibile. I report non dichiarano automaticamente certificato il sistema.
+- **Uscita audio** · Il test invia silenzio. Riapre la stessa uscita da una a cinque volte, verifica i frame consumati e rifiuta underrun o un avanzamento incompatibile con il tempo reale. Sono disponibili 44100, 48000 e 96000 Hz. Senza opzioni esegue un ciclo a 48000 Hz. Togli `--require-asio` per altri driver.
+- **Ritorno stereo** · Usa `--loopback` solo con uscite di linea dedicate collegate ai rispettivi ingressi, monitor disattivati e nessun ritorno verso l’uscita. Imposta un solo coefficiente +1 per ciascun canale L/R, su due percorsi distinti. Il test invia due brevi segnali di rumore a −40 dBFS di picco e misura il ritardo, buffer inclusi. Conserva solo le misure, senza campioni registrati. Fallisce se i canali sono scambiati, miscelati, invertiti o disallineati di oltre 1 ms.
+- **MIDI** · Sostituisci i due nomi con le porte esatte del cavo di prova dedicato. Il test invia otto messaggi di pressione polifonica sul canale 16, senza avviare note. Verifica ordine e integrità del ritorno. I tempi comprendono la trasmissione della sequenza.
+- **ROCm** · Esegui l’ultimo comando nell’interprete HIP del motore. Confronta 16 risultati con un calcolo CPU a doppia precisione fuori dall’intervallo cronometrato. Questa misura non qualifica i modelli AI o la contabilizzazione GPU. L’assenza di `drm-engine-*` non prova inattività.
+
+Un percorso virtuale può superare i test. Il campo `certified` resta falso e la qualifica fisica richiede la verifica del banco usato.
 
 Restano collaudo reale su Windows/ASIO multicanale con loopback e riconnessione, routing per traccia verso bus hardware indipendenti, MIDI hardware, inferenza dei nuovi modelli su Radeon 8060S/ROCm in LXC, confronto dei contatori con agente Proxmox e test end-to-end del server aggiornato. Nessun binario ASIO viene aggiunto senza verifica di licenza e obblighi del sorgente corrispondente. Il banco GM e il canto concatenativo sono CPU: non vengono presentati come GPU per giustificare addebiti.
 

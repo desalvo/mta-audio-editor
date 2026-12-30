@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-30",
+  "baseline": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+  "scope": "Local changes on top of the baseline. Debian 13 x86_64, CPython 3.12.16. Results exclude later checklist replay tests.",
+  "sources": {
+    "app/ai_adapter_identity.py": "ddff99e942309d12342591e91890449443ea89b3fe5a1a629b2c0b5dc0f966d7",
+    "app/rc_profile.py": "ee737b184eeeb456cbebbc60a73470d7f0c91be41f794291ceec46e60bc6ec4f",
+    "app/studio_performance.py": "5b63b923b6920b3f3ce3a62b2910c45f4c97967e12526f1eb071e74f89a9e630",
+    "app/tone_clone.py": "008ccf3e2820ec0a0dbc083fef748e0e8fcc96132c55e657f38805ed0c04cc50",
+    "app/static/native_audio_io.js": "2c551b34da4ec782c428f766e59ddea2fdf93b9be9cfa60d7473a7d8751dbaad",
+    "scripts/verify_music_hardware.py": "c1ff08ff90f07e8b8d2ff3e78ae1ef2e0a659fe9894f8c1e7d7943c1aabb904e",
+    ".github/rc/live_effect.py": "951f1ce33f342da13e1b7935baa3120aa9e77399962686cf26eaabebf53dde38",
+    ".github/rc/native_matrix.py": "d3ef3e7ba71b451e1293b14a312d31ecd212f81ec4c8a2bb95886b58e35b2c86"
+  },
+  "distinct_passes": 1391,
+  "skipped": [
+    "test_r210_live_vst3::test_original_editor_controls_same_live_instance_while_audio_runs"
+  ],
+  "suites": [
+    {
+      "suite": "Private admissions, rights, workers, recovery, desktop matrix and service controls",
+      "passed": 1223,
+      "additional_distinct": 1223,
+      "case_names_sha256": "189c5c306a26e22722fc48de01fcdae7de4087ced8197aa25ba7f210da072e81"
+    },
+    {
+      "suite": "Native project, VST host, enrollment checks and Chromium IT/EN",
+      "passed": 92,
+      "additional_distinct": 55,
+      "case_names_sha256": "65140817bb25f1fd876791626c9f8b531a95d8f93f058f6d147e62f76f125124"
+    },
+    {
+      "suite": "Hardware diagnostics and private rendering",
+      "passed": 67,
+      "additional_distinct": 11,
+      "case_names_sha256": "e564dea8d15ef0a9044a231e8ad6997d16d3eec6a1832af5ab2084b15a93d315"
+    },
+    {
+      "suite": "MIDI, monitoring and virtual PortAudio with real VST plugins",
+      "passed": 35,
+      "additional_distinct": 35,
+      "case_names_sha256": "334c340202ad088e526005748f4278a0529329969806efa76358805f6112ce90"
+    },
+    {
+      "suite": "Basic Pitch, HTTPS loopback and model identity",
+      "passed": 55,
+      "additional_distinct": 55,
+      "case_names_sha256": "8b2366edaeb2bd689be9499b9cdc35303eecbb9cc07b14da9b64f8c222d544b5"
+    },
+    {
+      "suite": "Standalone performance with GM and OpenVoice CPU in a separate environment",
+      "passed": 12,
+      "additional_distinct": 12,
+      "case_names_sha256": "d29e135d71723f99ca18dd66e5f4e9cfee8515ff95fe34b9a94513efbddd53df"
+    }
+  ],
+  "source_only_checks": [
+    "native-session",
+    "local-free-synthesis",
+    "remote-free-synthesis",
+    "bad-token",
+    "bad-digest",
+    "unavailable",
+    "local-denied",
+    "remote-denied"
+  ],
+  "real_effect_linux": {
+    "frames": 16384,
+    "rate": 48000,
+    "state_restored": true,
+    "transport": true,
+    "output_sha256": "46a28126d2b9214aac6dbc38ec59bc881ce0facabb76f1a78036b115593f53b4"
+  },
+  "real_instrument_linux": "Surge XT 1.4.2 with virtual output",
+  "private_instrument_bank": "FluidR3 GM files matched all three pins. 128 GM programs and 36 internal instruments passed.",
+  "voice": "All nine OpenVoice files matched. CPU conversion with synthetic input passed in the separate standalone lab. Reconstructed dependency tree rejected by the locked profile. The reviewed RUNTIME remains unchanged.",
+  "audio_loopback": {
+    "driver": "Simulated cable attached to the compiled C++ callback",
+    "cycles": 3,
+    "rate": 48000,
+    "seconds_per_cycle": 2,
+    "channels": [
+      3,
+      4
+    ],
+    "delay_frames": [
+      512,
+      512
+    ],
+    "underruns": 0,
+    "alsa_null_rejected": true
+  },
+  "midi_loopback": "Simulated driver with MTA input callback and eight poly pressure events.",
+  "rocm": "CPU numerical reference and failure tests only. No HIP device.",
+  "dnf": "Live EL9 and EL10 signed repomd, primary indexes and expected server asset digests match dnf-52602128723.json.",
+  "physical_device_attested": false,
+  "release_candidate": false
+}

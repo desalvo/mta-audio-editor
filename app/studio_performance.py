@@ -19,11 +19,26 @@ _gate = threading.Lock()
 MIB = 1024**2
 
 
-def _worker(payload, folder, standalone):
+def _worker(payload, folder, standalone, admission):
+    from .rc_profile import check_performance_policy, locked
+
     try:
+        # Only the spawned child changes its environment. A desktop parent can
+        # have a different active data root from the shell that launched it.
+        if admission:
+            if set(admission) != {"MTA_RC_PROFILE", "MTA_DATA_DIR", "MTA_RC_PERFORMANCE_ADMISSION"}:
+                raise LicenseDenied("Invalid private performance admission")
+            os.environ.update(admission)
+        private = locked()
+        if private:
+            check_performance_policy("mta-analysis")
         job = studio_instruments.Render.model_validate_json(payload)
         data = studio_instruments.bounce(job, standalone)
+        if private or locked():
+            check_performance_policy("mta-analysis")
         (folder / "mix.wav").write_bytes(data)
+    except LicenseDenied:
+        (folder / "denied").touch()
     except (ValueError, RuntimeError, OSError):
         (folder / "failed").touch()
 
@@ -45,7 +60,7 @@ def _runtime():
     return python, root
 
 
-async def _clone(folder, runtime, device, strength, preserve_pitch=True):
+async def _clone(folder, runtime, device, strength, preserve_pitch, admission):
     python, root = runtime
     env = {
         k: v
@@ -72,10 +87,11 @@ async def _clone(folder, runtime, device, strength, preserve_pitch=True):
     from .rc_profile import locked, voice_command
 
     command = [python, "-I"]
-    if locked():
-        command = await asyncio.to_thread(voice_command, python, root)
+    if admission or locked():
+        command = await asyncio.to_thread(voice_command, python, root, worker_env=env)
+        if not admission or any(env.get(k) != v for k, v in admission.items()):
+            raise LicenseDenied("Private voice policy changed before worker start")
         env.pop("LD_LIBRARY_PATH", None)
-        env["MTA_RC_PROFILE"] = "private"
     proc = await asyncio.create_subprocess_exec(
         *command,
         str(Path(tone_clone.__file__).resolve()),
@@ -109,14 +125,16 @@ async def _clone(folder, runtime, device, strength, preserve_pitch=True):
     return folder / "converted.wav"
 
 
-async def _render(folder, payload, standalone):
+async def _render(folder, payload, standalone, admission):
     # Isolate native libraries from the editor, including frozen distributions.
-    child = multiprocessing.get_context("spawn").Process(target=_worker, args=(payload, folder, standalone))
+    child = multiprocessing.get_context("spawn").Process(target=_worker, args=(payload, folder, standalone, admission))
     child.start()
     try:
         await asyncio.to_thread(child.join, 600)
         if child.is_alive():
             raise HTTPException(408, "Render timed out")
+        if (folder / "denied").exists():
+            raise LicenseDenied("Performance permission revoked")
         if (folder / "failed").exists():
             raise HTTPException(422, "Check pitch range, lyrics, instrument bank and device")
         if child.exitcode:
@@ -129,7 +147,7 @@ async def _render(folder, payload, standalone):
     return folder / "mix.wav"
 
 
-async def _inputs(request, folder):
+async def _inputs(request, folder, admission):
     if request.headers.get("x-voice-consent") != "yes":
         raise HTTPException(403, "Permission for this voice is required")
     try:
@@ -155,7 +173,7 @@ async def _inputs(request, folder):
             src.write(part[count:])
         if not src.tell():
             raise HTTPException(422, "Missing voice audio")
-    return await _clone(folder, runtime, device, strength, mode == "guide")
+    return await _clone(folder, runtime, device, strength, mode == "guide", admission)
 
 
 def register(app, actor=None):
@@ -269,28 +287,38 @@ def register(app, actor=None):
         local = await asyncio.to_thread(authorize, request)
         if action not in ("render", "clone") or action == "clone" and not local:
             raise HTTPException(404, "Local desktop or standalone only")
+        from .rc_profile import locked, performance_policy
+
         model = "openvoice-v2" if action == "clone" else "mta-analysis"
         if not await asyncio.to_thread(permitted, model):
             raise HTTPException(403, "Model disabled")
         if not _gate.acquire(blocking=False):
             raise HTTPException(409, "Rendering")
         try:
+            admission = await asyncio.to_thread(performance_policy, model) if locked() else None
             with tempfile.TemporaryDirectory(prefix="mta-performance-") as raw:
                 folder = Path(raw)
                 if action == "clone":
-                    result = await _inputs(request, folder)
+                    result = await _inputs(request, folder, admission)
                 else:
                     data = bytearray()
                     async for piece in request.stream():
                         if len(data) + len(piece) > 8 * MIB:
                             raise HTTPException(413, "Score too large")
                         data.extend(piece)
-                    result = await _render(folder, bytes(data), actor is None)
-                await asyncio.to_thread(authorize, request)
-                if not await asyncio.to_thread(permitted, model):
-                    raise HTTPException(403, "Model disabled")
+                    result = await _render(folder, bytes(data), actor is None, admission)
                 wav = await asyncio.to_thread(result.read_bytes)
+                still_local = await asyncio.to_thread(authorize, request)
+                if action == "clone" and not still_local:
+                    raise HTTPException(403, "Local voice access required")
+                if admission or locked():
+                    if not admission or admission != await asyncio.to_thread(performance_policy, model):
+                        raise LicenseDenied("Private performance policy changed")
+                elif not await asyncio.to_thread(permitted, model):
+                    raise HTTPException(403, "Model disabled")
                 return Response(wav, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+        except LicenseDenied as exc:
+            raise HTTPException(403, "Model disabled") from exc
         except TimeoutError as exc:
             raise HTTPException(408, "Worker timed out") from exc
         except (OSError, RuntimeError, ValueError) as exc:

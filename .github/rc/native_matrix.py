@@ -122,6 +122,7 @@ def collect(run_id, sha, get, receipts=None):
         raise ValueError("Incomplete job list")
     result = {"commit": sha, "run_id": run_id, "receipts": [], "missing": []}
     seen = set()
+    native_jobs = set()
     for name, (system, _, _, formats) in TARGETS.items():
         matches = [job for job in jobs["jobs"] if job["name"] == name]
         if len(matches) > 1:
@@ -130,8 +131,11 @@ def collect(run_id, sha, get, receipts=None):
             result["missing"].extend([name + " " + ext for ext in formats])
             continue
         job = matches[0]
+        if type(job["id"]) is not int or job["id"] < 1 or job["id"] in native_jobs:
+            raise ValueError("Invalid or reused installer job")
+        native_jobs.add(job["id"])
         step = f"Validate installed {system} private local and HTTPS modes"
-        if (job["head_sha"] != sha or job["run_id"] != run_id or type(job["id"]) is not int
+        if (job["head_sha"] != sha or job["run_id"] != run_id
                 or [s["conclusion"] for s in job["steps"] if s["name"] == step] != ["success"]):
             raise ValueError("Missing or unrelated installer validation")
         if receipts is not None:
@@ -184,11 +188,19 @@ def write_summary(evidence):
         total = sum(len(t[-1]) for t in TARGETS.values())
         out.write(f"**{evidence['installed']}/{total} packages · {evidence['checks']}/{total * len(CHECKS)} checks**")
         out.write(f" on `{evidence['commit']}`\n\n")
-        out.write("| Target | Package | Result |\n|---|---|---|\n")
+        run = f"https://github.com/{REPO}/actions/runs/{evidence['run_id']}"
+        verified = {(row["target"], row["format"]): row for row in evidence["receipts"]}
+        out.write("| Target | Package | Result | Checks | Job | Installer SHA-256 (prefix) |\n")
+        out.write("|---|---|---|---|---|---|\n")
         for name, (_, _, _, formats) in TARGETS.items():
             for ext in formats:
-                status = "Missing" if name + " " + ext in evidence["missing"] else "Passed"
-                out.write(f"| {name} | {ext} | {status} |\n")
+                row = verified.get((name, ext))
+                if row is None:
+                    out.write(f"| {name} | {ext} | Missing | — | [Run]({run}) | — |\n")
+                else:
+                    job_id = row["job_id"]
+                    out.write(f"| {name} | {ext} | Passed | {len(row['checks'])}/{len(CHECKS)} "
+                              f"| [{job_id}]({run}/job/{job_id}) | `{row['installer'][:12]}` |\n")
 
 
 def main(argv=None):

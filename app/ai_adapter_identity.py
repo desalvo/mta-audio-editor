@@ -36,6 +36,41 @@ def require_current_interpreter(value):
     return str(path)
 
 
+def _ready_marker(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError('Ambiguous managed runtime marker')
+    return value
+
+
+def _verify_venv(path, config_file):
+    """Check the effective venv setting and the interpreter selected by a venv link."""
+    settings = {}
+    for line in config_file.read_text(encoding="utf-8").splitlines():
+        key, separator, value = line.partition("=")
+        key = key.strip().lower()
+        if not separator or key not in {"home", "executable", "include-system-site-packages"}:
+            continue
+        if key in settings:
+            raise ValueError("Ambiguous managed runtime configuration")
+        settings[key] = value.strip()
+    if settings.get("include-system-site-packages", "").lower() != "false":
+        raise ValueError("Managed runtime must isolate system packages")
+    if not path.is_symlink():
+        return  # A venv created with --copies runs its installer-owned local binary.
+    home = Path(settings.get("home", ""))
+    target = path.resolve(strict=True)
+    if not home.is_absolute():
+        raise ValueError("Missing managed Python home")
+    if "executable" in settings:
+        executable = Path(settings["executable"])
+        if not executable.is_absolute() or executable.resolve(strict=True) != target:
+            raise ValueError("Managed Python differs from the recorded interpreter")
+    elif target.parent != home.resolve(strict=True) or not re.fullmatch(r"python(?:3(?:\.[0-9]+)?)?", target.name):
+        # Older venv configurations do not record the executable field.
+        raise ValueError("Unexpected managed Python target")
+
+
 def require_worker_interpreter(value, kind):
     """Accept the server Python or an installer-owned, group-matched venv.
 
@@ -70,19 +105,21 @@ def require_worker_interpreter(value, kind):
             info = item.lstat()
             if stat.S_ISLNK(info.st_mode) or info.st_uid != MANAGED_RUNTIME_OWNER or info.st_mode & 0o022:
                 raise ValueError('Unsafe managed runtime ownership')
+        for file in (marker, config_file):
+            info = file.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_size > 65536 or info.st_nlink != 1:
+                raise ValueError('Invalid managed runtime metadata')
         binary_info = path.stat()
         if binary_info.st_uid != MANAGED_RUNTIME_OWNER or binary_info.st_mode & 0o022:
             raise ValueError('Unsafe managed runtime executable')
-        data = json.loads(marker.read_text())
+        data = json.loads(marker.read_text(encoding="utf-8"), object_pairs_hook=_ready_marker)
         if (not isinstance(data, dict) or data.get('group') != group
                 or data.get('fingerprint') != parts[0][3:]
                 or not path.is_file() or not os.access(path, os.X_OK)):
             raise ValueError('Invalid managed runtime marker')
-        config = config_file.read_text().lower()
-        if not re.search(r'^\s*include-system-site-packages\s*=\s*false\s*$', config, re.M):
-            raise ValueError('Managed runtime must isolate system packages')
+        _verify_venv(path, config_file)
         return str(path)
-    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, TypeError, RuntimeError) as exc:
         raise ValueError('Configured AI Python has no verified interpreter/import contract') from exc
 
 

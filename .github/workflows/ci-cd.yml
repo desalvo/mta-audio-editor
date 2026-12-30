@@ -416,6 +416,10 @@ jobs:
           python -c "from beartype import beartype; from collections.abc import Callable; from beartype.door import is_bearable; assert is_bearable(None, Callable | None); print('RoFormer Callable | None annotation OK')"
           python -c "from audio_separator.separator import Separator; import onnxruntime; print('audio-separator and ONNX Runtime installed:', onnxruntime.get_available_providers())"
           python -c "import torch, torchvision; from torchvision.ops import nms; import torch as t; assert nms(t.empty((0,4)),t.empty((0,)),0.5).numel()==0; print('torchvision nms OK:',torch.__version__,torchvision.__version__)"
+      - name: Verify native VST3 processing and restore plugin state
+        if: ${{ needs.quality.outputs.full_validation == 'true' }}
+        timeout-minutes: 8
+        run: python .github/rc/live_effect.py
       - name: Install FFmpeg and Inno Setup
         shell: pwsh
         run: |
@@ -587,6 +591,10 @@ jobs:
           python -c "from beartype import beartype; from collections.abc import Callable; from beartype.door import is_bearable; assert is_bearable(None, Callable | None); print('RoFormer Callable | None annotation OK')"
           python -c "from audio_separator.separator import Separator; import onnxruntime; print('audio-separator and ONNX Runtime installed:', onnxruntime.get_available_providers())"
           python -c "import torch, torchvision; from torchvision.ops import nms; import torch as t; assert nms(t.empty((0,4)),t.empty((0,)),0.5).numel()==0; print('torchvision nms OK:',torch.__version__,torchvision.__version__)"
+      - name: Verify native VST3 processing and restore plugin state
+        if: ${{ needs.quality.outputs.full_validation == 'true' }}
+        timeout-minutes: 8
+        run: python .github/rc/live_effect.py
       - name: Install FFmpeg
         shell: bash
         run: |

@@ -372,7 +372,7 @@
       "line": 70,
       "call": "secure_https.https_urlopen",
       "call_sha256": "079e78a50033f4cf8dba9cb0811346090db4ae5213eb75b88eb62356366749df",
-      "source_sha256": "e25a14f2e7b6ee4286062a4e557b081137a1cad9482cd29ed93ff32e669a161f",
+      "source_sha256": "008ccf3e2820ec0a0dbc083fef748e0e8fcc96132c55e657f38805ed0c04cc50",
       "category": "asset_download",
       "boundary": "Only the pinned upstream code and converter URLs are read. Verified copies must match all nine SHA-256 digests before load.",
       "verification": "Reviewed installer URL construction and tested wrong bytes in test_studio_performance."

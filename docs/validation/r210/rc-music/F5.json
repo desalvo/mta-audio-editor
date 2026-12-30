@@ -1,0 +1,146 @@
+{
+  "criterion": "F5",
+  "run": {
+    "id": 52645264197,
+    "head_sha": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+    "head_branch": "main",
+    "event": "push",
+    "path": ".github/workflows/ci-cd.yml",
+    "run_attempt": 1,
+    "repository": {
+      "full_name": "desalvo/mta-audio-editor"
+    },
+    "head_repository": {
+      "full_name": "desalvo/mta-audio-editor"
+    }
+  },
+  "conclusion": "success",
+  "summary_job_id": 162994455582,
+  "jobs": [
+    {
+      "id": 162936453589,
+      "name": "Native macOS installer (x64)",
+      "run_id": 52645264197,
+      "head_sha": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Validate installed macOS private local and HTTPS modes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save F5 receipts (attempt 1)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 162936453625,
+      "name": "Native macOS installer (arm64)",
+      "run_id": 52645264197,
+      "head_sha": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Validate installed macOS private local and HTTPS modes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save F5 receipts (attempt 1)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 162936453689,
+      "name": "Linux native (x86_64) DEB/RPM",
+      "run_id": 52645264197,
+      "head_sha": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Validate installed Linux private local and HTTPS modes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save F5 receipts (attempt 1)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 162936453777,
+      "name": "Linux native (arm64) DEB/RPM",
+      "run_id": 52645264197,
+      "head_sha": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Validate installed Linux private local and HTTPS modes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save F5 receipts (attempt 1)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 162937009160,
+      "name": "Native Windows installer",
+      "run_id": 52645264197,
+      "head_sha": "28910d2fc9515278ab8b4a147957b48ccc23c250",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Validate installed Windows private local and HTTPS modes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save F5 receipts (attempt 1)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "f5-installed-28910d2fc9515278ab8b4a147957b48ccc23c250-1",
+      "id": 18206761455,
+      "digest": "sha256:1446568c5179c6d98e73d831a9ba127b723d39a6a7cc470b01df703b958f5562",
+      "size_in_bytes": 1334
+    },
+    {
+      "name": "f5-receipt-native-linux-ARM64-1",
+      "id": 18200451866,
+      "digest": "sha256:3a78786d2a383cc07033bca342099b6b2c545abe4c614e8dc69247ae4dd49433",
+      "size_in_bytes": 1204
+    },
+    {
+      "name": "f5-receipt-native-linux-X64-1",
+      "id": 18200816461,
+      "digest": "sha256:9aa2552d344a598ad8203d1176329ee89d3fcc6d94426b560cb742a4580d3440",
+      "size_in_bytes": 1204
+    },
+    {
+      "name": "f5-receipt-native-macos-ARM64-1",
+      "id": 18201030042,
+      "digest": "sha256:e9964f4d7e9bfeab8d5b64004852213f348887cafccd2505a692f63ee9898886",
+      "size_in_bytes": 603
+    },
+    {
+      "name": "f5-receipt-native-macos-X64-1",
+      "id": 18206807591,
+      "digest": "sha256:2cce431a7a57633e8ef7704c5e36b2154ce036c3b7210a1ea8b9c0e656c3332c",
+      "size_in_bytes": 598
+    },
+    {
+      "name": "f5-receipt-native-windows-X64-1",
+      "id": 18201420467,
+      "digest": "sha256:0879d5e8880c752ed623d9892bf9fb709e87d6cc9b392d609558f2a9ccb6fa86",
+      "size_in_bytes": 602
+    }
+  ],
+  "path": "docs/validation/r210/rc-music/native-28910d2.json",
+  "sha256": "11f6553a374258aaccbafd289238c92124d00988cc85fd2da74b774124cf41c2"
+}

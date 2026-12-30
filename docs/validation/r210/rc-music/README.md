@@ -1,6 +1,20 @@
 # Private music qualification / Collaudo musicale privato
 
-30 December 2026 · PRE-RC · [Baseline 0ef659b](https://github.com/desalvo/mta-audio-editor/commit/0ef659b7fcaae520253f3eaeec55f8b56a4a3b31)
+30 December 2026 · PRE-RC · [Baseline 28910d2](https://github.com/desalvo/mta-audio-editor/commit/28910d2fc9515278ab8b4a147957b48ccc23c250)
+
+## MTA-46–48 · 39/41 · F5 verified / F5 verificato
+
+[CI](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197) · [Summary job](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582) · [Receipts](native-28910d2.json) · [Run, jobs and artifact digests](F5.json) · [Local lab](lab-28910d2.json)
+
+**IT** · Sul push `28910d2` gli installer Windows x64, macOS Intel e Apple Silicon, Linux x86_64 e ARM64 in entrambi i formati DEB/RPM hanno superato tutte le prove. La matrice contiene 56 verifiche, otto per ciascuna installazione. Il file prodotto da GitHub coincide byte per byte con quello ricostruito localmente dagli artefatti. La procedura di ripetizione è nella sezione MTA-43–45. Per una nuova RC va eseguita sul commit candidato.
+
+**EN** · Each installed app passed session creation, local and HTTPS free synthesis, invalid token, digest mismatch, unavailable service and both denial cases. Five successful validation jobs supplied seven distinct installer receipts. The official aggregate was checked against the archive digests and replayed with both the original and updated collector. The updated summary links each passing installer to its job and shows its digest prefix.
+
+**F4** · Before rendering or loading OpenVoice, the private child rechecks the parent’s policy directory, database, interpreter and effective model decision. Another check precedes output and delivery. Ambiguous or linked metadata in managed Python environments is rejected. [Admission tests](../../../../tests/test_rc_voice_admission.py) include policy changes, a different data root and real child processes. External runtimes and remote checkpoint identity remain open.
+
+**G6** · [Audio and MIDI tests](../../../../tests/test_music_hardware_report.py) exercised a compiled C++ callback with simulated four-channel I/O. Three reopen cycles on channels 3 and 4 returned the expected 512-frame delay with no underruns. The MIDI driver was simulated. An ALSA null sink failed as expected. The Linux host processed 16,384 stereo frames through CHOW Tape and restored the stored gain using the plugin state and parameter snapshot. The [new native CI step](../../../../.github/rc/live_effect.py) checks Windows x64 and both Mac architectures on the next full run. Test binaries remain in runner storage. [Hardware instructions IT](../../../MUSIC_ASSETS_AND_LICENSES_R210.md) · [EN](../../../MUSIC_ASSETS_AND_LICENSES_R210_EN.md)
+
+**IT** · Sul codice in sviluppo sono passati 1.391 test locali distinti, compresi 55 controlli Basic Pitch e HTTPS. Una prova richiede un display per l’editor VST. I nove file di OpenVoice e i tre di FluidR3 coincidono con le impronte previste. La conversione CPU è riuscita con voci sintetiche in un ambiente separato. Il profilo RC privato ha rifiutato il nuovo insieme di dipendenze Python. Nessuna estensione di F6 o qualifica fisica deriva da queste prove.
 
 ## MTA-43–45 · Results and limits / Risultati e limiti
 
@@ -68,9 +82,9 @@ python .github/rc/native_matrix.py --run "$RUN_ID" --commit "$COMMIT_SHA"
 | Gate | Evidence / Prove | Scope / Perimetro |
 | --- | --- | --- |
 | F4 · open | [Admission tests](../../../../tests/test_rc_private_music.py) and [execution inventory](../../../security/AI_EXECUTION_REVIEW_R210.json) | Private allowlist and negative tests. Other runtime identities and proof of what a remote worker actually loaded remain open. |
-| F5 · open | [Source diagnostic](native-source.json) and [installer test](../../../../.github/rc/native_nc.py) | [Six installed packages on 0ef659b](native-0ef659b.json). Require seven on the actual candidate. |
+| F5 · verified | [Installed packages](native-28910d2.json) and [provenance](F5.json) | 7/7 packages and 56/56 checks at `28910d2`. Repeat on each candidate. |
 | F6 · verified | [Review A](f6_first.md), [review B](f6_second.md), [installed files](installed.json), [review digests](F6.json) | Two independent AI reviews of the installed private test set. Reopen for a changed installation, rights or digest. |
-| G6 · open | [Linux VST3 and virtual audio](native-audio.json) | Physical audio, VST and ROCm still require target evidence. |
+| G6 · open | [VST3 and virtual audio](native-audio.json) and [extended lab](lab-28910d2.json) | Physical audio, MIDI, target VST and ROCm results still required. |
 
 **IT.** Le verifiche dei diritti coprono solo i file identificati in questa installazione di prova. Il titolare ha autorizzato due revisori AI separati. Entrambi hanno controllato fonti, licenze e file di OpenVoice V2 e FluidR3 GM. I documenti di licenza del banco sono stati estratti dall’archivio verificato e sono richiesti accanto al banco. Il convertitore copia solo i nove file ammessi. Un file presente in una cache, un nome di modello o il regime non commerciale da soli non autorizzano l’esecuzione. Il consenso per la voce rimane obbligatorio. Nessuna autorizzazione alla redistribuzione o all’uso commerciale è implicita.
 

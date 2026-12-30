@@ -1,5 +1,4 @@
 """Real Chromium forms -> actual authenticated API and financial persistence."""
-import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -11,14 +10,8 @@ from test_r210_legal_documents import cookie
 
 
 @pytest.fixture
-def nc_browser_config(request):
-    executable=os.environ.get('MTA_TEST_CHROMIUM_EXECUTABLE')
-    args=['--no-sandbox']
-    if executable:
-        assert Path(executable).is_file(),'Configured Chromium executable is absent'
-        return {'executable_path':executable,'headless':True,'args':args+['--disable-dev-shm-usage','--no-zygote','--single-process','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
-    request.getfixturevalue('chromium_capability')
-    return {'headless':True,'args':args}
+def nc_browser_config(chromium_launch_options):
+    return chromium_launch_options
 
 
 def page_server(client,language,admin,calls,errors):

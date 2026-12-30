@@ -1,10 +1,18 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-30 · main · baseline 0ef659b** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 38/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-30 · main · baseline 28910d2** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC · 39/41](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-46–48 · 30 December 2026 · PRE-RC · 39/41 (95.1%)
+
+[CI · 28910d2](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197) · [F5](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582) · [Server](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264468) · [CodeQL](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264251) · [Evidence / Prove](validation/r210/rc-music/README.md)
+
+**IT** · F5 verificato sul commit `28910d2`. I sette pacchetti installati hanno superato 56 controlli. La CI completa ha superato 9.441 test con 130 esclusioni e il 78,30% di copertura. Il nuovo codice ricontrolla i permessi nel processo di rendering e di conversione vocale. Le prove audio e MIDI in laboratorio lasciano aperto G6. DNF Early EL9/EL10 offre ancora `r52602128723.a1` da `a7f8026`.
+
+**EN** · Check the latest main run separately. The new CI requires CHOW Tape processing and state restoration on both Mac architectures and Windows. F4 still requires external runtime and model identity checks. The fresh OpenVoice dependency tree was rejected by the locked profile. G6 still requires physical routing, MIDI and ROCm work. No release, publication or deployment.
 
 ## MTA-43–45 · 30 December 2026 · PRE-RC · 38/41 (92.7%)
 

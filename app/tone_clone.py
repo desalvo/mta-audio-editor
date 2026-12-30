@@ -224,15 +224,18 @@ def execute(folder, backend, strength, preserve_pitch):
     # interpreter before importing any non-standard package.
     if not __package__:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from app.rc_profile import locked, runtime_digest, RUNTIME
+    from app.rc_profile import check_performance_policy, locked, runtime_digest, RUNTIME
 
-    if locked() and not (
+    private = locked()
+    if private and not (
         sys.flags.no_site
         and sys.flags.isolated
         and sys.flags.dont_write_bytecode
         and runtime_digest(Path(sys.path[-1])) == RUNTIME
     ):
         raise ValueError("Isolated, pinned voice runtime required")
+    if private:
+        check_performance_policy("openvoice-v2")
     import soundfile as sf
     from scipy.signal import resample_poly
 
@@ -240,9 +243,14 @@ def execute(folder, backend, strength, preserve_pitch):
     ref = read_audio("reference.wav", True)
     with tempfile.TemporaryDirectory() as temp:
         verified_copy(folder, Path(temp))
+        if private or locked():
+            check_performance_policy("openvoice-v2")
         net, device = load_network(Path(temp), backend)
         pcm, metrics = convert(net, device, src, ref, strength, preserve_pitch)
-        sf.write("converted.wav", resample_poly(pcm, 320, 147).clip(-0.99, 0.99), 48000, subtype="PCM_24")
+        converted = resample_poly(pcm, 320, 147).clip(-0.99, 0.99)
+        if private or locked():
+            check_performance_policy("openvoice-v2")
+        sf.write("converted.wav", converted, 48000, subtype="PCM_24")
         print(json.dumps(metrics))
 
 

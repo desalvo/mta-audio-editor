@@ -110,18 +110,49 @@ def runtime_digest(root):
     return hashlib.sha256(json.dumps(sorted(entries), separators=(",", ":")).encode()).hexdigest()
 
 
-def voice_command(python, root):
+_PERFORMANCE_ADMISSION = "MTA_RC_PERFORMANCE_ADMISSION"
+
+
+def performance_policy(model):
+    """Bind the parent and child to the same effective private policy and authority."""
+    from .model_license_policy import evaluate_model
+    from .runtime_paths import policy_paths
+
+    if not locked():
+        raise ValueError("Missing private performance profile")
+    root, database = policy_paths()
+    if not root.is_absolute() or database != root / "auth.sqlite3":
+        raise ValueError("Unrecognised performance policy location")
+    decision = evaluate_model(model)
+    identity = [str(root), str(database), sys.executable, decision.model_id, decision.mode, decision.policy_sha256]
+    return {
+        "MTA_RC_PROFILE": "private",
+        "MTA_DATA_DIR": str(root),
+        _PERFORMANCE_ADMISSION: hashlib.sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest(),
+    }
+
+
+def check_performance_policy(model):
+    """Check current permission again. The fingerprint alone never grants rights."""
+    if not os.environ.get(_PERFORMANCE_ADMISSION) or not os.environ.get("MTA_DATA_DIR"):
+        raise ValueError("Missing private performance admission")
+    if os.environ[_PERFORMANCE_ADMISSION] != performance_policy(model)[_PERFORMANCE_ADMISSION]:
+        raise ValueError("Performance policy changed since admission")
+
+
+def voice_command(python, root, *, worker_env=None):
     """Use only the current authenticated application interpreter and a pinned offline tree."""
     from .tone_clone import FILES
-    from .model_license_policy import evaluate_model
     from .ai_adapter_identity import require_current_interpreter
 
-    evaluate_model("openvoice-v2")
+    admission = performance_policy("openvoice-v2")
     require_current_interpreter(python)
     verify(root, FILES)
     packages = Path(os.getenv("MTA_RC_VOICE_DEPS", ""))
     if runtime_digest(packages) != RUNTIME:
         raise ValueError("RC voice dependencies changed")
+    if worker_env is not None:
+        worker_env.update(admission)
     # Do not evaluate .pth files, sitecustomize or an operator-provided command.
     return [
         python,

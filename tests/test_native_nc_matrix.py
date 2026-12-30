@@ -243,3 +243,73 @@ def test_workflow_uses_structured_files_instead_of_redirected_job_logs():
     assert download["with"]["pattern"] == "f5-receipt-*"
     cli, = [s["run"] for s in job["steps"] if "native_matrix.py" in s.get("run", "")]
     assert "--receipts" in cli and "--output f5-installed.json" in cli and ">" not in cli
+
+
+@pytest.mark.parametrize('bad_id', [-1, 0, True, '123', 2])
+def test_installed_jobs_must_be_distinct_positive_integers(bad_id):
+    data = fixture()
+    jobs = json.loads(data[JOBS])
+    jobs['jobs'][-1]['id'] = bad_id
+    data[JOBS] = json.dumps(jobs)
+    with pytest.raises(ValueError, match='installer job'):
+        matrix.collect(42, SHA, data.__getitem__)
+
+
+def test_automatic_summary_exposes_only_checked_job_links_and_digests(tmp_path, monkeypatch):
+    data = artifacts(tmp_path)
+    summary = tmp_path / 'summary.md'
+    monkeypatch.setenv('GITHUB_STEP_SUMMARY', str(summary))
+    monkeypatch.setattr(matrix, 'github', data.__getitem__)
+    output = tmp_path / 'result.json'
+    assert matrix.main(['--run', '42', '--commit', SHA, '--receipts', str(tmp_path), '--output', str(output)]) == 0
+    evidence = json.loads(output.read_bytes())
+    markdown = summary.read_text(encoding='utf-8')
+    assert '7/7 packages · 56/56 checks' in markdown
+    assert markdown.count('| Passed | 8/8 |') == 7
+    assert 'MTA_NC_RESULT' not in markdown and '\x1b' not in markdown
+    for row in evidence['receipts']:
+        assert f"https://github.com/{matrix.REPO}/actions/runs/42/job/{row['job_id']}" in markdown
+        assert row['installer'][:12] in markdown
+        assert row['local_pcm'] not in markdown and row['remote_pcm'] not in markdown
+
+
+def test_archived_f5_report_covers_one_verified_main_push():
+    plan = json.loads((ROOT / "docs/RC_EXECUTION_STRATEGY_R210.json").read_bytes())
+    proof = json.loads((ROOT / plan["native_proof"]).read_bytes(), object_pairs_hook=matrix.unique)
+    run = proof["run"]
+    assert run["repository"]["full_name"] == run["head_repository"]["full_name"] == matrix.REPO
+    assert (run["head_branch"], run["event"], run["path"]) == ("main", "push", ".github/workflows/ci-cd.yml")
+    sha = "28910d2fc9515278ab8b4a147957b48ccc23c250"
+    assert (run["id"], run["run_attempt"], run["head_sha"]) == (52645264197, 1, sha)
+    assert proof["criterion"] == "F5" and proof["conclusion"] == "success"
+    assert proof["path"] == "docs/validation/r210/rc-music/native-28910d2.json"
+    raw = (ROOT / proof["path"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == proof["sha256"]
+    report = json.loads(raw, object_pairs_hook=matrix.unique)
+    assert report["commit"] == sha and report["run_id"] == run["id"]
+    assert report["complete"] is True and not report["missing"]
+    assert report["installed"] == len(report["receipts"]) == 7 and report["checks"] == 56
+    assert len({r["installer"] for r in report["receipts"]}) == 7
+    jobs = {job["name"]: job for job in proof["jobs"]}
+    assert len(proof["jobs"]) == len(jobs) == 5 and jobs.keys() == matrix.TARGETS.keys()
+    job_ids = [j["id"] for j in jobs.values()] + [proof["summary_job_id"]]
+    assert len(set(job_ids)) == 6 and all(type(i) is int and i > 0 for i in job_ids)
+    for name, (system, _, _, formats) in matrix.TARGETS.items():
+        job = jobs[name]
+        assert (job["head_sha"], job["run_id"], job["conclusion"]) == (sha, run["id"], "success")
+        assert [(step["name"], step["conclusion"]) for step in job["steps"]] == [
+            (f"Validate installed {system} private local and HTTPS modes", "success"),
+            ("Save F5 receipts (attempt 1)", "success"),
+        ]
+        rows = [r for r in report["receipts"] if r["target"] == name]
+        assert sorted(r["format"] for r in rows) == sorted(formats)
+        for row in rows:
+            assert row["job_id"] == job["id"]
+            matrix.verify_row(row, name, sha)
+    artifacts = proof["artifacts"]
+    assert len({a["id"] for a in artifacts}) == len(artifacts) == 6
+    expected = {f"f5-receipt-{name}-{arch}-1" for name, arch in matrix.RUNNERS}
+    assert {a["name"] for a in artifacts} == expected | {f"f5-installed-{sha}-1"}
+    for record in artifacts:
+        assert record["size_in_bytes"] > 0 and record["digest"].startswith("sha256:")
+        assert len(bytes.fromhex(record["digest"][7:])) == 32

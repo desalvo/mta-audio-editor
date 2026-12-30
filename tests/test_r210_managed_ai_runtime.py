@@ -64,3 +64,54 @@ def test_selected_managed_python_starts_in_its_own_venv(installed, monkeypatch):
     result = subprocess.run([binary, '-I', '-c', 'import sys; print(sys.prefix)'],
                             check=True, capture_output=True, text=True)
     assert Path(result.stdout.strip()) == installed['audio'].parents[1]
+
+
+@pytest.mark.parametrize("damage", ["duplicate", "case", "enabled", "home", "two-paths", "marker", "oversize", "linked", "pipe"])
+def test_managed_runtime_rejects_ambiguous_or_nonregular_metadata(installed, damage):
+    binary = installed["audio"]
+    folder = binary.parents[1]
+    config = folder / "pyvenv.cfg"
+    marker = folder / ".mta-ai-ready.json"
+    if damage == "marker":
+        marker.write_text('{"group":"other",' + marker.read_text()[1:])
+    elif damage == "oversize":
+        marker.write_text(marker.read_text() + " " * 65536)
+    elif damage == "linked":
+        (folder / "other").hardlink_to(config)
+    elif damage == "pipe":
+        marker.unlink()
+        os.mkfifo(marker)
+    else:
+        text = {
+            "duplicate": "include-system-site-packages = true",
+            "case": "Include-System-Site-Packages=TRUE",
+            "enabled": "include-system-site-packages = true",
+            "home": "HOME = /elsewhere",
+            "two-paths": "executable = /one\nexecutable = /two",
+        }[damage]
+        config.write_text(("" if damage == "enabled" else config.read_text()) + text + "\n")
+    with pytest.raises(ValueError, match="interpreter/import contract"):
+        identity.require_worker_interpreter(binary, "whisper")
+
+
+def test_managed_venv_uses_recorded_interpreter(installed):
+    binary = installed["audio"]
+    base = binary.parents[1]
+    recorded = base / "python3.12"
+    binary.rename(recorded)
+    config = base / "pyvenv.cfg"
+    config.write_text(f"home = {base}\ninclude-system-site-packages = false\nexecutable = {recorded}\n")
+    binary.symlink_to(recorded)
+    assert identity.require_worker_interpreter(binary, "whisper") == str(binary)
+    other = base / "python3.13"
+    shutil.copyfile(recorded, other)
+    other.chmod(0o755)
+    binary.unlink()
+    binary.symlink_to(other)
+    with pytest.raises(ValueError):
+        identity.require_worker_interpreter(binary, "whisper")
+    config.write_text("home = /missing\ninclude-system-site-packages = false\n")
+    with pytest.raises(ValueError):
+        identity.require_worker_interpreter(binary, "whisper")
+    config.write_text(f"home = {base}\ninclude-system-site-packages = false\n")
+    assert identity.require_worker_interpreter(binary, "whisper") == str(binary)

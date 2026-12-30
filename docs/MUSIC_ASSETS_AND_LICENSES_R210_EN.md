@@ -83,17 +83,24 @@ Workers retain an immutable licence-decision snapshot. Free-only jobs retain CPU
 
 ## ASIO/ROCm acceptance preparation
 
-The following script produces JSON plus SHA-256. Default inventory opens no physical stream, executes no GPU load and changes no service:
+The first command only inventories the system. The other commands are separate tests for the specified devices. Each JSON report has a SHA-256 sidecar. Reports include interface names.
+
+In the native editor, open **Audio devices and routing** and select PortAudio, host API, output and input. Click **Apply and save**, then **Export saved routing** and save `audio-io.json`. Unsaved changes are excluded. Stop playback and release the device before testing.
 
 ```sh
 python scripts/verify_music_hardware.py --output hardware.json
-# Explicitly inside the engine's ROCm interpreter:
+python scripts/verify_music_hardware.py --exercise-audio --audio-settings audio-io.json --require-asio --sample-rate 48000 --seconds 10 --audio-cycles 3 --output asio.json
+python scripts/verify_music_hardware.py --exercise-audio --audio-settings audio-io.json --require-asio --loopback --audio-cycles 3 --output return.json
+python scripts/verify_music_hardware.py --exercise-midi --midi-input "MIDI IN" --midi-output "MIDI OUT" --output midi.json
 python scripts/verify_music_hardware.py --exercise-rocm --output rocm.json
-# Native Windows, installed ASIO driver/PortAudio and exported Audio I/O JSON:
-python scripts/verify_music_hardware.py --exercise-audio --audio-settings audio-io.json --require-asio --seconds 10 --output asio.json
 ```
 
-The audio test sends silence to the selected physical output and checks progress/underruns. It does not certify electrical loopback, input, audible routing or MIDI hardware. The ROCm test runs matrix products timed on one stream; it does not certify AI model compatibility or general process GPU billing. Missing `drm-engine-*` does not prove inactivity or kernel incompatibility. Reports never automatically certify the system.
+- **Audio output** · The test sends silence. It reopens the same output for one to five cycles, checks consumed frames and rejects underruns or implausibly fast playback. Select 44100, 48000 or 96000 Hz. The default is one cycle at 48000 Hz. Omit `--require-asio` for other drivers.
+- **Stereo return** · Use `--loopback` only with dedicated line outputs connected directly to the corresponding inputs. Disable monitoring and feedback paths. Route L and R separately with exactly one +1 gain per channel. Two short noise signals at −40 dBFS peak measure round-trip delay including buffering. The report retains measurements only. Swapped, mixed, inverted or misaligned channels over 1 ms fail the test.
+- **MIDI** · Replace both names with the exact ports of a dedicated test cable. The check sends eight polyphonic pressure messages on channel 16 without starting notes. It checks the return for order and integrity. Elapsed times include burst transmission.
+- **ROCm** · Run the last command inside the engine’s HIP interpreter. It checks 16 results against a double-precision CPU reference outside the timed interval. Model compatibility and GPU accounting require separate tests. Missing `drm-engine-*` does not prove inactivity.
+
+A virtual connection can pass these tests. Reports keep `certified` false. Physical qualification requires separate verification of the test equipment.
 
 Real Windows ASIO multichannel loopback/reconnection, independent per-track hardware bus routing, MIDI hardware, new-model inference on Radeon 8060S/ROCm inside LXC, Proxmox-agent counter comparisons and updated-server end-to-end acceptance remain outstanding. ASIO binaries require separate licence/corresponding-source review before distribution. Portable GM and concatenative singing are CPU backends and are never advertised as GPU workloads to justify charges.
 

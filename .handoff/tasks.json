@@ -1,7 +1,7 @@
 [
   {
     "id": "MTA-01",
-    "title": "Complete F4, F5 and G6. Keep F6 bound to its reviewed inventory and A6 optional.",
+    "title": "Complete F4 and G6. Recheck F5 on each candidate. Keep F6 bound to its reviewed inventory and A6 optional.",
     "status": "pending",
     "evidence": []
   },
@@ -282,11 +282,13 @@
   {
     "id": "MTA-30",
     "title": "Local checks and IT/EN solo manuals complete. Verify final full CI on main.",
-    "status": "in_progress",
+    "status": "done",
     "evidence": [
       "app/docs/user.html",
       "app/docs/user-en.html",
-      "docs/DEVELOPMENT_STATUS.md"
+      "docs/DEVELOPMENT_STATUS.md",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197",
+      "docs/validation/r210/rc-music/F5.json"
     ]
   },
   {
@@ -326,20 +328,25 @@
       "tests/test_rc_private_music.py",
       "app/studio_asset_registry.py",
       "app/ai_remote_client.py",
-      "docs/validation/r210/rc-music/basic-pitch-https.json"
+      "docs/validation/r210/rc-music/basic-pitch-https.json",
+      "tests/test_rc_voice_admission.py",
+      "tests/test_r210_managed_ai_runtime.py"
     ]
   },
   {
     "id": "MTA-35",
     "title": "F5 installed native NC matrix and recovery tests",
-    "status": "in_progress",
+    "status": "done",
     "evidence": [
       ".github/rc/native_nc.py",
       "docs/validation/r210/rc-music/native-source.json",
       ".github/rc/native_matrix.py",
       "tests/test_native_nc_matrix.py",
       "docs/validation/r210/rc-music/native-83e712e.json",
-      "docs/validation/r210/rc-music/native-0ef659b.json"
+      "docs/validation/r210/rc-music/native-0ef659b.json",
+      "docs/validation/r210/rc-music/native-28910d2.json",
+      "docs/validation/r210/rc-music/F5.json",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582"
     ]
   },
   {
@@ -356,12 +363,14 @@
   {
     "id": "MTA-37",
     "title": "IT/EN guides, regression evidence, full CI and resume checkpoint",
-    "status": "in_progress",
+    "status": "done",
     "evidence": [
       "docs/validation/r210/rc-music/README.md",
       "docs/VOCAL_STUDIO_IT_EN.md",
       "https://github.com/desalvo/mta-audio-editor/actions/runs/52602129048",
-      "docs/validation/r210/rc-music/native-audio.json"
+      "docs/validation/r210/rc-music/native-audio.json",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197",
+      "docs/validation/r210/rc-music/F5.json"
     ]
   },
   {
@@ -454,6 +463,58 @@
       "tests/test_r208_remote_post_settlement_recovery.py",
       "tests/test_rc_private_music.py",
       "docs/security/REMOTE_TRANSPORT_REVIEW_R210.json"
+    ]
+  },
+  {
+    "id": "MTA-46",
+    "status": "done",
+    "title": "Bind private render and voice workers to the active parent authority and check managed interpreter metadata",
+    "evidence": [
+      "app/rc_profile.py",
+      "app/studio_performance.py",
+      "app/tone_clone.py",
+      "app/ai_adapter_identity.py",
+      "tests/test_rc_voice_admission.py",
+      "tests/test_r210_managed_ai_runtime.py"
+    ]
+  },
+  {
+    "id": "MTA-47",
+    "status": "done",
+    "title": "Export saved routing and provide explicit stereo, MIDI and ROCm checks. Add the native VST3 CI test.",
+    "evidence": [
+      "docs/validation/r210/rc-music/lab-28910d2.json",
+      "app/static/native_audio_io.js",
+      "scripts/verify_music_hardware.py",
+      "tests/test_native_audio_routing_export.py",
+      "tests/test_music_hardware_report.py",
+      ".github/rc/live_effect.py",
+      "tests/test_rc_live_effect.py",
+      "docs/MUSIC_ASSETS_AND_LICENSES_R210.md",
+      "docs/MUSIC_ASSETS_AND_LICENSES_R210_EN.md"
+    ]
+  },
+  {
+    "id": "MTA-48",
+    "status": "done",
+    "title": "Verify the full F5 matrix on 28910d2 and link installer jobs and hashes in the automatic summary",
+    "evidence": [
+      "docs/validation/r210/rc-music/native-28910d2.json",
+      "docs/validation/r210/rc-music/F5.json",
+      ".github/rc/native_matrix.py",
+      "tests/test_native_nc_matrix.py",
+      "tests/test_r210_rc_progress.py",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582"
+    ]
+  },
+  {
+    "id": "MTA-49",
+    "status": "in_progress",
+    "title": "Verify the latest native VST3 CI results and collect physical stereo, MIDI and ROCm inference evidence",
+    "evidence": [
+      "docs/validation/r210/rc-music/lab-28910d2.json",
+      ".github/workflows/ci-cd.yml",
+      "scripts/verify_music_hardware.py"
     ]
   }
 ]

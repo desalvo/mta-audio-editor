@@ -146,10 +146,10 @@ def test_posix_directory_failure_still_fails_publication_and_closes_fd(tmp_path,
 
 
 @pytest.mark.parametrize('locale',['en','it'])
-def test_plugin_plain_text_error_is_readable_and_not_json_exception(locale,chromium_capability):
+def test_plugin_plain_text_error_is_readable_and_not_json_exception(locale,chromium_launch_options):
     api=pytest.importorskip('playwright.sync_api')
     with api.sync_playwright() as pw:
-        browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+        browser=pw.chromium.launch(**chromium_launch_options)
         page=browser.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
         page.route('http://mta.test/',lambda r:r.fulfill(body='<body class="native-single-user"><div id="catalog"></div></body>',content_type='text/html'))
         page.route('**/api/native/optional-vst3',lambda r:r.fulfill(status=404,body='Not available in native single-user mode',content_type='text/plain'))

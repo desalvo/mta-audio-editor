@@ -1,18 +1,24 @@
 # Release candidate gate / Criteri per la release candidate (0.3.0-r210)
 
-**29 dicembre 2026 · 38/41 (92,7%) · 5/7 aree** · **29 December 2026 · 38/41 (92.7%) · 5/7 areas**
+**30 dicembre 2026 · 39/41 (95,1%) · 5/7 aree** · **30 December 2026 · 39/41 (95.1%) · 5/7 areas**
 
 [Checklist](RC_EXECUTION_STRATEGY_R210.json) · [16 December snapshot / Prove precedenti](RC_TARGETS_20261216_IT_EN.md)
 
-A6 è facoltativo per RC e produzione. Il passaggio da 37/42 a 37/41 deriva dal cambio di perimetro. I collaudi Stripe e PayPal in sandbox restano disponibili e non sono conteggiati fra i successi. Restano vincolanti le verifiche software sui pagamenti. Nessun incasso o cambio di regime viene attivato. Restano aperti F4, F5 e G6.
+A6 è facoltativo per RC e produzione. Il passaggio da 37/42 a 37/41 deriva dal cambio di perimetro. I collaudi Stripe e PayPal in sandbox restano disponibili e non sono conteggiati fra i successi. Restano vincolanti le verifiche software sui pagamenti. Nessun incasso o cambio di regime viene attivato. Restano aperti F4 e G6.
 
 The owner made A6 optional for RC and production. At that step the numerator stayed at 37. The Stripe and PayPal sandbox checks are reported separately and remain unverified. Keep the software tests for payment readiness. Deployment and live payment activation are separate decisions.
 
+## F5 · Desktop
+
+**IT** · La [CI di 28910d2](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197) ha superato otto verifiche per ciascuno dei sette installer. I [risultati per pacchetto](validation/r210/rc-music/native-28910d2.json) includono le impronte del programma installato e dei due campioni audio, locale e remoto. Ogni nuova candidata deve ripetere tutte le verifiche sul proprio commit.
+
+**EN** · The [verification job](https://github.com/desalvo/mta-audio-editor/actions/runs/52645264197/job/162994455582) collected one Windows EXE, two macOS DMGs and four Linux DEB/RPM results on one push. The [evidence record](validation/r210/rc-music/F5.json) identifies the five build jobs and six archives. Recheck all seven packages on the actual candidate.
+
 ## Private RC profile / Profilo RC privato
 
-F6 adds one verified criterion. [Two independent reviews](validation/r210/rc-music/README.md) cover the inspected OpenVoice V2 converter and FluidR3 GM bank. The admission rule excludes changed or unlisted assets. Reopen F6 before expanding the inventory. F4 requires proof for the other executors and runtimes. F5 needs installed application results. G6 still needs real targets.
+F6 applies to one private installation. [Two independent reviews](validation/r210/rc-music/README.md) cover the inspected OpenVoice V2 converter and FluidR3 GM bank. The admission rule excludes changed or unlisted assets. Reopen F6 before expanding the inventory. F4 requires proof for the other executors and runtimes. G6 still needs real targets.
 
-Il punto aggiuntivo deriva da F6. Le due revisioni indipendenti riguardano il convertitore OpenVoice V2 e il banco FluidR3 GM effettivamente installati. La verifica va riaperta se cambiano i file o l’installazione. Restano F4 per l’insieme degli esecutori, F5 per le app installate e G6 per le prove fisiche.
+F6 vale per una sola installazione privata. Le due revisioni indipendenti riguardano il convertitore OpenVoice V2 e il banco FluidR3 GM effettivamente installati. La verifica va riaperta se cambiano i file o l’installazione. Restano F4 per l’insieme degli esecutori e G6 per le prove fisiche.
 
 ## Pillow · MTA-29
 

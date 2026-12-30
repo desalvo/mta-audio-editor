@@ -25,7 +25,7 @@
     "app/admin_dump_routes.py": "sha256:aecf5f7e83457dccf5db05d53d1fff5ef27458ff33dc6e6978627eee57824679",
     "app/admin_navigation.py": "sha256:a5b91f451786afdec45a087a0db840c0242aa7fc079c819614d231274354e56b",
     "app/ai_access.py": "sha256:8ca028716c25ef3a677bf26f096868e65fc1793185f090acd3d26697051e9b35",
-    "app/ai_adapter_identity.py": "sha256:8144dffcb2d544f1200f0c2e3827d3a4a9c53bfd58c08391c069da119fef643e",
+    "app/ai_adapter_identity.py": "sha256:ddff99e942309d12342591e91890449443ea89b3fe5a1a629b2c0b5dc0f966d7",
     "app/ai_amd_smi_collector.py": "sha256:1fe0af0b3a9ce13765c4bbc3572698f966464d0ddc7e249ca28e3820d68af50b",
     "app/ai_arranger.py": "sha256:3befb9815e7a7c7dbef25a0b4b8567cec9833ebcf2a315397080c29e50010343",
     "app/ai_arranger_runtime.py": "sha256:cf428500ba85f05a84f6e15ac810c8372995815b42df7a62c3c211fe49493ef4",
@@ -227,7 +227,7 @@
     "app/project_media_usage.py": "sha256:85300cbd24bf3df6fa8b4c34b7a4b4aa94d77471b7858bd69b50ae7f0990e3f6",
     "app/qixuan_profiles.py": "sha256:0cf26f379cc704c483db8a3b902fb8f8456af8e2af955d7a395fd22b59e469c7",
     "app/rc_acceptance.py": "sha256:69ca40268723c2bbb5aea573f168fb14f625523dc439da2c8ff91cf27f43d92a",
-    "app/rc_profile.py": "sha256:7dc6341d5a27cba60dcb958c2fe9601118012c3f870efa53f5b355ef855c4efe",
+    "app/rc_profile.py": "sha256:ee737b184eeeb456cbebbc60a73470d7f0c91be41f794291ceec46e60bc6ec4f",
     "app/regime_admin_closure.py": "sha256:632f0a4862c42087ece9d2d0abf8eac80d29b43b20e02a32fda18a015c3d6753",
     "app/regime_admin_cutover.py": "sha256:ad64b10daad349002fa7ac2a7d8c08e166ac3db9c3d4c1754ddb18f230ede54a",
     "app/regime_balance_continuity.py": "sha256:a9888d50e85c8076f473c6c2ba9e34f9bc4eb10db835d9ab822131cab3f62163",
@@ -305,7 +305,7 @@
     "app/studio_multitrack.py": "sha256:b423000390da122cdcf006e4c386d9c80b3bd8f7ef932ec8c953517523fdc3d3",
     "app/studio_offline_runner.py": "sha256:a976a0552f97a74eeb73d3b0c7ac59dd78252fc2a2c0d062d39a348c988f8f96",
     "app/studio_parameters.py": "sha256:279b5d76516c67a8770d0d85fbbc1117b28b292a98835013a4f6688008bffac9",
-    "app/studio_performance.py": "sha256:1f1ad4ac0b91c039a3ae88a773e11366b2617121fb6031d96b95011d4fbbaf6d",
+    "app/studio_performance.py": "sha256:5b63b923b6920b3f3ce3a62b2910c45f4c97967e12526f1eb071e74f89a9e630",
     "app/studio_plugins/reeds.py": "sha256:f1fefc713222baff3f65296002789e9b53e9427b3fdf22bf74095e815eb66470",
     "app/studio_plugins/tines.py": "sha256:ea433a1956292c2598f0e066d52ab92517e79a4569c080b6f8266cad66e6d470",
     "app/studio_score.py": "sha256:b667d6e54287b3959b44d1b8cd2b8126505df396340aec2cd12a0839338f21b4",
@@ -315,7 +315,7 @@
     "app/subscription_receivables.py": "sha256:ebd5d1fb9c7bc89361f7dbaa81878b9a781fcb4565b61913f549bcb32109b82c",
     "app/timeline_editing.py": "sha256:5bfbe968ba505ca7f393d4e8046ad94e7c6f05d1dbf108cc3909239ec95758a1",
     "app/timeline_media.py": "sha256:61c1fbc25230f3fa9f81d7f93e4d7e53acfa37b25e082a7e56efa9a59aec67e8",
-    "app/tone_clone.py": "sha256:e25a14f2e7b6ee4286062a4e557b081137a1cad9482cd29ed93ff32e669a161f",
+    "app/tone_clone.py": "sha256:008ccf3e2820ec0a0dbc083fef748e0e8fcc96132c55e657f38805ed0c04cc50",
     "app/track_match.py": "sha256:cdec4949487c0bac848dd897580174a327cd758bda559936987cb3867b1f6082",
     "app/transcription_source_contract.py": "sha256:2f87dfd312a74b1922a47e86c0882513ea581a63033b581d9cb7547cd85a49f5",
     "app/transcription_timing.py": "sha256:b70274158cf7e9d5a8fcaf09957a3858620fd1b63d1858967c8a54cf8091f50d",
@@ -1915,7 +1915,7 @@
     {
       "path": "app/rc_profile.py",
       "function": "<module>",
-      "line": 156,
+      "line": 187,
       "kind": "command_entry",
       "call": "__main__",
       "ast_sha256": "70ada77838953e34d1f99bc103c69d4116547585ee77dbff6184c901add6ce03",
@@ -2322,13 +2322,13 @@
     {
       "path": "app/studio_performance.py",
       "function": "_render",
-      "line": 114,
+      "line": 130,
       "kind": "asynchronous_lifetime",
       "call": ".Process",
-      "ast_sha256": "d8a992612bd5bd3e65cbb4957bc769e89fc29bef4c1d829e766267c39e4ebc83",
+      "ast_sha256": "c131f3357c1ad7255cb56a0d070dd99b97596ac46f7136c19bdf19adf51ce500",
       "disposition": "request_lifetime",
       "boundary": "Parent awaits the isolated mix process. The cleanup path kills and joins it before closing temporary storage.",
-      "verification": "Inspected entry point and process lifetime. See tests/test_studio_performance.py and tests/test_rc_private_music.py."
+      "verification": "The spawn target receives the private performance admission from its parent. The child rechecks the original authority before rendering and output. See tests/test_rc_voice_admission.py."
     },
     {
       "path": "app/timeline_media.py",
@@ -2355,13 +2355,13 @@
     {
       "path": "app/tone_clone.py",
       "function": "<module>",
-      "line": 249,
+      "line": 257,
       "kind": "command_entry",
       "call": "__main__",
       "ast_sha256": "157cede2360ea569fa77a279eed97542568ce10bd18c5a7725fe64ec17db81db",
       "disposition": "offline_control",
       "boundary": "Explicit operator installation or local single conversion with temporary, digest-checked component copies.",
-      "verification": "Inspected entry point and process lifetime. See tests/test_studio_performance.py and tests/test_rc_private_music.py."
+      "verification": "The isolated voice worker checks current private permission against the original authority before model loading and output. See tests/test_rc_voice_admission.py and tests/test_studio_performance.py."
     },
     {
       "path": "app/transkun_adapter.py",
