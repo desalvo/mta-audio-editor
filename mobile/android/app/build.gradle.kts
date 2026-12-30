@@ -47,6 +47,6 @@ android {
 
 
 dependencies {
-    implementation("androidx.core:core:1.19.1")
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.31.1")
+    implementation("androidx.core:core:1.20.0")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 }
