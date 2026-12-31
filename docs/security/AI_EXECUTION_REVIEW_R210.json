@@ -570,7 +570,7 @@
     "scripts/repositories/publish_pages_rpm_indexes.py": "sha256:c8f5265958217a270727f15c613399d5f09ff979c0076601431b1a187bc9ee11",
     "scripts/repositories/r2_publish.py": "sha256:8e483bb8e1adac29ba33cd61197918738db10c489eb8804f264a9e5d12cdd4ff",
     "scripts/repositories/restore_previous_channel.py": "sha256:010e3eab6b14cf576674dfe0e70600df8d879baf8741ba6e776aad0a1351660d",
-    "scripts/repositories/retain_channel_packages.py": "sha256:2f78e3cad889dcfb565e9707ab1a21fc8ea1fffb2686ce8889912ed08aed8549",
+    "scripts/repositories/retain_channel_packages.py": "sha256:8de3dea38e12316bdbf82c90183c430bae9116764943c1ea6d39eb1414159d96",
     "scripts/repositories/verify_public_pages.py": "sha256:58deaceb9d0a4953a2dccf54b29300b3d0046470425632ed7ef6d95d7e4b9f02",
     "scripts/resolve_ace_step_version.py": "sha256:8f091352108b3dbf6d2a7e3b339b4a77c33475fbe0a97337fc2f8595d253d8e6",
     "scripts/restore_application_dump.py": "sha256:567779d4f00b746b5fd7499a4e4c740342cf926cabe0fd0493ccc1e961ab56a2",
@@ -12264,43 +12264,46 @@
     {
       "path": "scripts/repositories/retain_channel_packages.py",
       "function": "run",
-      "line": 13,
+      "line": 14,
       "kind": "process_boundary",
       "call": "subprocess.check_output",
       "shape_sha256": "9f1eb7c7ec960b8d9213d5d9b02efd460b4d346bda2482ffc4dff5e75e7606d8",
       "family": "operator_diagnostic",
-      "boundary": "Installation/build/self-test/benchmark is explicitly launched by the authenticated administrator/native owner or local operating-system operator. It cannot submit a user-selected executable via inference API and never supplies user-billable usage. Model/GPU diagnostic success is not original rights or target acceptance.",
+      "boundary": "Isolated repository publisher reads Debian identities and compares versions with fixed, shell-free dpkg commands. Early staging copies verified inputs into an empty pool before indexing. No inference or user input.",
       "evidence": [
-        "docs/validation/r210/ci-4c3c73a-observation.json",
-        "tests/test_r210_global_ai_execution.py"
+        "tests/test_server_repo_retention_r2_208.py",
+        "tests/test_early_pages_budget.py",
+        "scripts/repositories/build_indexes.sh"
       ]
     },
     {
       "path": "scripts/repositories/retain_channel_packages.py",
       "function": "compare_deb",
-      "line": 30,
+      "line": 31,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "1f1bd3186049e80717cf1394cfa6770ddd66a8229bd394a4e6a74bafc3b0fbc6",
       "family": "operator_diagnostic",
-      "boundary": "Installation/build/self-test/benchmark is explicitly launched by the authenticated administrator/native owner or local operating-system operator. It cannot submit a user-selected executable via inference API and never supplies user-billable usage. Model/GPU diagnostic success is not original rights or target acceptance.",
+      "boundary": "Isolated repository publisher reads Debian identities and compares versions with fixed, shell-free dpkg commands. Early staging copies verified inputs into an empty pool before indexing. No inference or user input.",
       "evidence": [
-        "docs/validation/r210/ci-4c3c73a-observation.json",
-        "tests/test_r210_global_ai_execution.py"
+        "tests/test_server_repo_retention_r2_208.py",
+        "tests/test_early_pages_budget.py",
+        "scripts/repositories/build_indexes.sh"
       ]
     },
     {
       "path": "scripts/repositories/retain_channel_packages.py",
       "function": "compare_deb",
-      "line": 32,
+      "line": 33,
       "kind": "process_boundary",
       "call": "subprocess.run",
       "shape_sha256": "3d7ba84d9c859c81cffd17e3a098639d2edad82beddc33c1271eacfce2e1e18d",
       "family": "operator_diagnostic",
-      "boundary": "Installation/build/self-test/benchmark is explicitly launched by the authenticated administrator/native owner or local operating-system operator. It cannot submit a user-selected executable via inference API and never supplies user-billable usage. Model/GPU diagnostic success is not original rights or target acceptance.",
+      "boundary": "Isolated repository publisher reads Debian identities and compares versions with fixed, shell-free dpkg commands. Early staging copies verified inputs into an empty pool before indexing. No inference or user input.",
       "evidence": [
-        "docs/validation/r210/ci-4c3c73a-observation.json",
-        "tests/test_r210_global_ai_execution.py"
+        "tests/test_server_repo_retention_r2_208.py",
+        "tests/test_early_pages_budget.py",
+        "scripts/repositories/build_indexes.sh"
       ]
     },
     {

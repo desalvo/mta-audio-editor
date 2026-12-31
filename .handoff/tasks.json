@@ -618,5 +618,17 @@
       "docs/validation/r210/rc-music/F4.json",
       "docs/VOCAL_STUDIO_IT_EN.md"
     ]
+  },
+  {
+    "id": "MTA-56",
+    "status": "done",
+    "title": "Limit Early APT staging to 800,000,000 bytes before signing. Keep the latest version per architecture, the original inputs, previous archives and twenty RPMs per EL target.",
+    "evidence": [
+      "scripts/repositories/build_indexes.sh",
+      "scripts/repositories/retain_channel_packages.py",
+      "tests/test_early_pages_budget.py",
+      "docs/PAGES_SIGNED_SERVER_PUBLISHING.md",
+      "scripts/server_packages/README.md"
+    ]
   }
 ]

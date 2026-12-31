@@ -27,3 +27,9 @@ systemctl is-active mta-server.service
 **EN** · If the service is inactive, inspect `sudo journalctl -u mta-server.service -n 80 --no-pager` locally. Keep signature checks enabled. For a legacy installation follow the [migration guide](../../docs/NATIVE_SERVER_PACKAGING.md). Open a DAW + MIDI project, refresh the browser and choose **Project → Arrange from guide → Form → Blocks**. Try a monophonic voice or instrument. The internal arranger works without ACE weights.
 
 **IT** · Se il servizio non è attivo, controlla in locale `sudo journalctl -u mta-server.service -n 80 --no-pager`. Mantieni attive le verifiche GPG. Per una vecchia installazione gestita da Git segui la [procedura di migrazione](../../docs/NATIVE_SERVER_PACKAGING.md). Ricarica il browser, apri un progetto DAW + MIDI e scegli **Progetto → Arrangia da guida → Struttura → Blocchi**. Prova con una melodia monofonica cantata o strumentale. Il motore interno non richiede pesi ACE.
+
+## Early package history · Versioni disponibili su Early
+
+Early APT staging reserves the latest DEB per architecture and adds recent versions in Debian version order up to a total of 800,000,000 bytes. If the latest packages alone exceed the budget or the current matrix version is missing, publication stops before signing the indexes. EL9 and EL10 each retain up to 20 RPMs. Previous archives keep their original expiry dates.
+
+Il canale APT Early conserva il DEB più recente per ogni architettura e aggiunge le versioni precedenti in ordine Debian fino a 800.000.000 di byte complessivi. Se le versioni correnti superano il limite o manca la build della matrice, la pubblicazione si ferma prima della firma degli indici. EL9 ed EL10 conservano fino a 20 RPM ciascuno. Gli archivi precedenti mantengono le scadenze originarie.

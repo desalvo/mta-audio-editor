@@ -1,10 +1,16 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-31 · main · baseline ab30a3c** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2026-12-31 · main · baseline a0e2804** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
 Ripartire da questa pagina dopo aver verificato ramo, handoff, test e attività aperte. Aggiornare roadmap e handoff insieme a ogni passaggio. I criteri RC storici restano separati dalle nuove funzioni.
+
+## MTA-56 · Signed Early repository · 31 December 2026
+
+**IT** · La pubblicazione Flash [a0e2804](https://github.com/desalvo/mta-audio-editor/commit/a0e280457acf8c5770b8ebdc69d6b48ee509b5b9) ha superato le otto prove server. Gli RPM firmati EL9 ed EL10 della matrice 52864660954 contengono tutti gli 11 file Flash controllati. [Pages](https://github.com/desalvo/mta-audio-editor-packages/actions/runs/52867845650) ha respinto il sito da 1.165.453.531 byte. Il limite di 800 MB si applica ai soli DEB Early prima della generazione degli indici. Nessuna modifica ai dati applicativi o agli archivi precedenti.
+
+**EN** · [Previous quality](https://github.com/desalvo/mta-audio-editor/actions/runs/52864660952/job/163654670752) passed 9,721 tests with 130 skips and 78.32% coverage. Two additional local checks passed for eSpeak IT/EN and 128 GM programs after MTA-55. The new push supersedes the earlier installer run. [Previous publication](https://github.com/desalvo/mta-audio-editor/actions/runs/52866130880) failed public verification. Local retention, package, inventory and RC checks passed (113 tests). Verify full CI, all seven desktop packages, signed APT and public EL9/EL10 indexes on the new commit. G6 physical tests and MTA-07 remain open.
 
 ## MTA-55 · Private Early · 31 December 2026
 

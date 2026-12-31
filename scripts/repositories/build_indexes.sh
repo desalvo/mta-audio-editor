@@ -30,10 +30,15 @@ if [[ $apt_only != 1 ]]; then
   mkdir -p "$out/rpm/$MTA_REPO_CHANNEL/el9/packages"
 fi
 shopt -s nullglob
-for f in "$src"/*.deb; do
-  [[ $(dpkg-deb -f "$f" Package) == mta-audio-editor-server ]] || { echo "Not a server package: $f" >&2; exit 3; }
-  cp -n "$f" "$out/apt/$MTA_REPO_CHANNEL/pool/"
-done
+if [[ $MTA_REPO_CHANNEL == early ]]; then
+  python3 "$(dirname "$0")/retain_channel_packages.py" "$src" \
+    --stage-early-apt "$out/apt/early/pool" --matrix-run "${RUN_ID:-}"
+else
+  for f in "$src"/*.deb; do
+    [[ $(dpkg-deb -f "$f" Package) == mta-audio-editor-server ]] || { echo "Not a server package: $f" >&2; exit 3; }
+    cp -n "$f" "$out/apt/$MTA_REPO_CHANNEL/pool/"
+  done
+fi
 if [[ $apt_only != 1 ]]; then
 for target in el9 el10; do
   mkdir -p "$out/rpm/$MTA_REPO_CHANNEL/$target/packages"

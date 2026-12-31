@@ -42,8 +42,7 @@ Configure GitHub Pages in desalvo/mta-audio-editor-packages to deploy using
 GitHub Actions. Its workflow reads the signed site artifact with the
 source repository Actions read permission and checks the manifest digest.
 RPM binaries live in the server-packages-early release. The separate
-retention archive includes them. Check the Pages size budget of 1,000,000,000
-bytes as DEBs accumulate. Keep an independent backup before artifacts expire.
+retention archive includes them. Early APT staging reserves the latest DEB per architecture and adds recent versions in Debian version order up to a total of 800,000,000 bytes. If the latest packages alone exceed the budget or the current matrix version is missing, publication stops before signing the indexes. EL9 and EL10 each retain up to 20 RPMs. Previous archives keep their original expiry dates. GitHub Pages checks the entire site against 1,000,000,000 bytes. Keep an independent backup before artifacts expire.
 
 The public key at [mta-archive-key.asc](https://desalvo.github.io/mta-audio-editor-packages/mta-archive-key.asc)
 must match the independently pinned fingerprint
@@ -74,3 +73,5 @@ in fase di firma. Controlla anche i metadati compressi di DNF e ogni link di dow
 EL10. Una tabella vuota, un duplicato o un collegamento a una versione errata
 bloccano la pulizia finché il controllo completo non riesce. Verificare sempre
 l'impronta della chiave riportata sopra.
+
+Il canale APT Early conserva il DEB più recente per ogni architettura e aggiunge le versioni precedenti in ordine Debian fino a 800.000.000 di byte complessivi. Se le versioni correnti superano il limite o manca la build della matrice, la pubblicazione si ferma prima della firma degli indici. EL9 ed EL10 conservano fino a 20 RPM ciascuno. Gli archivi precedenti mantengono le scadenze originarie.

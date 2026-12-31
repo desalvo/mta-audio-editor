@@ -1,3 +1,9 @@
+# MTA-56 · Signed Early repository · 31 December 2026
+
+**IT** · La pubblicazione Flash [a0e2804](https://github.com/desalvo/mta-audio-editor/commit/a0e280457acf8c5770b8ebdc69d6b48ee509b5b9) ha superato le otto prove server. Gli RPM firmati EL9 ed EL10 della matrice 52864660954 contengono tutti gli 11 file Flash controllati. [Pages](https://github.com/desalvo/mta-audio-editor-packages/actions/runs/52867845650) ha respinto il sito da 1.165.453.531 byte. Il limite di 800 MB si applica ai soli DEB Early prima della generazione degli indici. Nessuna modifica ai dati applicativi o agli archivi precedenti.
+
+**EN** · [Previous quality](https://github.com/desalvo/mta-audio-editor/actions/runs/52864660952/job/163654670752) passed 9,721 tests with 130 skips and 78.32% coverage. Two additional local checks passed for eSpeak IT/EN and 128 GM programs after MTA-55. The new push supersedes the earlier installer run. [Previous publication](https://github.com/desalvo/mta-audio-editor/actions/runs/52866130880) failed public verification. Local retention, package, inventory and RC checks passed (113 tests). Verify full CI, all seven desktop packages, signed APT and public EL9/EL10 indexes on the new commit. G6 physical tests and MTA-07 remain open.
+
 # MTA-55 · Private Early · 31 December 2026
 
 **IT** · Da MTA Arranger, aprire **ACE Music V1 Flash**. L’amministratore installa, aggiorna, disattiva o rimuove il runtime con i pesi. Gli account privati confermati, attivi e approvati possono generare. I 56 stili e i 210 riferimenti compilano il prompt in inglese. I cinque preset modificabili e il testo libero conservano bozze distinte nella sessione. **Arrangia** continua a usare il motore MIDI interno.
