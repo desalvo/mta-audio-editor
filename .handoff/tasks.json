@@ -641,7 +641,9 @@
       "tests/test_native_macos_matrix.py",
       "tests/test_native_single_user.py",
       ".github/scripts/check-xcode-27.sh",
-      "tests/test_xcode_27.py"
+      "tests/test_xcode_27.py",
+      "https://github.com/desalvo/mta-audio-editor/actions/runs/53228647549/job/164836205226",
+      "tests/test_r210_rc_progress.py"
     ]
   }
 ]

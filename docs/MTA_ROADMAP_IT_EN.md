@@ -2,11 +2,17 @@
 
 ## MTA-57 · Xcode 27 · 2027-01-02
 
+Eleven iOS inputs match the historical Apple acceptance. Independently check the Xcode 27 guard, the current manual workflow and the exact two changes to the earlier workflow. The 32 historical checks remain dated. The optional Apple model rights run still requires explicit dispatch.
+
+Undici file iOS coincidono con la prova storica Apple. La verifica separata del workflow manuale ammette solo il nuovo runner e il controllo degli SDK. I 32 risultati storici restano riferiti alla versione provata. Nessuna pubblicazione.
+
+[CI 9875077](https://github.com/desalvo/mta-audio-editor/actions/runs/53228647549/job/164836205226) · The full run on 9875077 stopped at the F4 historical workflow comparison. Repeat full CI with Intel and Apple Silicon installers and the iOS archive. Keep all publication jobs disabled.
+
 Select Xcode 27 on Apple Silicon for the desktop installer, iPhone and iPad archive and optional model rights checks. Verify the architecture and SDKs before compilation. Keep native Intel and its Python 3.12 dependencies. No release or TestFlight submission.
 
 Xcode 27 su Apple Silicon per installer desktop, archivio iPhone e iPad e prove facoltative dei diritti sui modelli. Il controllo verifica architettura e SDK prima della compilazione. Intel conserva il proprio runner con Python 3.12. Nessuna pubblicazione o richiesta TestFlight.
 
-**2027-01-02 · main · baseline 8beb543** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+**2027-01-02 · main · baseline 9875077** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 

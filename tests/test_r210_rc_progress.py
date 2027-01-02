@@ -133,4 +133,45 @@ def test_private_execution_proof_covers_every_kind_and_the_installed_code():
     sources = apple["source_sha256"]
     checked = {p: d for p, d in sources.items() if p != proof["apple"]["excluded_workflow"]}
     assert len(checked) == proof["apple"]["same_source_files"] == 12
-    assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == d for p, d in checked.items())
+    # The December record covers 11 unchanged inputs plus the old manual
+    # workflow. Check the reviewed runner migration independently, preserving
+    # the historical digest and refusing any further changes to either file.
+    assert proof["apple"]["excluded_workflow"] == ".github/workflows/ci-cd.yml"
+    rights = ".github/workflows/ios-model-rights.yml"
+    historical = checked.pop(rights)
+    assert len(checked) == 11
+    for path, digest in checked.items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    workflow = (ROOT / rights).read_bytes()
+    guard = (ROOT / ".github/scripts/check-xcode-27.sh").read_bytes()
+    assert _reviewed_xcode_migration(workflow, guard, historical)
+
+
+def _reviewed_xcode_migration(workflow, guard, historical):
+    runner = b"    runs-on: xcode-27\n"
+    check = (b"      - name: Verify Xcode 27 and iOS SDK\n"
+             b"        run: bash .github/scripts/check-xcode-27.sh macosx iphoneos\n")
+    if workflow.count(runner) != 1 or workflow.count(check) != 1:
+        return False
+    if hashlib.sha256(guard).hexdigest() != "9a46067fcdbed6a59477cd35bad4117d7d45fbd5d132125960135e44cd5fc742":
+        return False
+    if hashlib.sha256(workflow).hexdigest() != "dfa33fa50e92dfc05e9c0d4b3d7af5010ff887a7f05f83376ad2179f92ef4e83":
+        return False
+    original = workflow.replace(runner, b"    runs-on: macos-15\n").replace(check, b"")
+    return hashlib.sha256(original).hexdigest() == historical
+
+
+def test_apple_migration_rejects_unreviewed_workflow_or_guard():
+    path = ".github/workflows/ios-model-rights.yml"
+    workflow = (ROOT / path).read_bytes()
+    guard = (ROOT / ".github/scripts/check-xcode-27.sh").read_bytes()
+    record = json.loads((ROOT / "docs/validation/r210/ci-40858613243-ios/acceptance.json").read_bytes())
+    digest = record["source_sha256"][path]
+    assert _reviewed_xcode_migration(workflow, guard, digest)
+    for change in (workflow.replace(b"xcode-27", b"macos-15", 1),
+                   workflow.replace(b"macosx iphoneos", b"macosx"),
+                   workflow.replace(b"contents: read", b"contents: write"),
+                   workflow.replace(b"      - name: Actual", b"      - run: true\n      - name: Actual")):
+        assert not _reviewed_xcode_migration(change, guard, digest)
+    assert not _reviewed_xcode_migration(workflow, guard + b"\n", digest)
+    assert not _reviewed_xcode_migration(workflow, guard, "0" * 64)
