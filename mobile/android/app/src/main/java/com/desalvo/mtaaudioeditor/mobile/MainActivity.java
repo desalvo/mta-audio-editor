@@ -2,7 +2,6 @@ package com.desalvo.mtaaudioeditor.mobile;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -40,7 +39,7 @@ public final class MainActivity extends Activity {
     private static final int MENU_INTERFACE_ZOOM = 3101;
     private static final int[] INTERFACE_ZOOM_LEVELS = {50,67,75,80,90,100,110,125,150,175,200};
     private static final String PREF_SERVER_URL = "server_url";
-    private static final String PREF_UPDATE_CHANNEL = "update_channel";
+    private AppUpdates updates;
     private static final String PREF_DEMUCS_WIFI_ONLY = DemucsModelManager.WIFI_ONLY;
     private static final String DEFAULT_SERVER_URL = "https://mta-audio-editor.apps.desalvo.eu";
 
@@ -71,14 +70,21 @@ public final class MainActivity extends Activity {
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+        webView.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
         setContentView(webView);
+        updates = new AppUpdates(this, ioExecutor, getPreferencesStore());
 
         configureWebView();
         String configured = getPreferencesStore().getString(PREF_SERVER_URL, "");
-        loadServer(configured == null || configured.trim().isEmpty() ? DEFAULT_SERVER_URL : configured);
-        webView.postDelayed(() -> checkForAppUpdate(false), 1200);
+        if (AppUpdates.PLAY && normalizeServerUrl(configured) == null) promptServerUrl(true);
+        else loadServer(configured == null || configured.trim().isEmpty() ? DEFAULT_SERVER_URL : configured);
+        updates.start(webView);
         if (!getPreferencesStore().contains(PREF_DEMUCS_WIFI_ONLY)) getPreferencesStore().edit().putBoolean(PREF_DEMUCS_WIFI_ONLY, true).apply();
-        webView.postDelayed(this::refreshDemucsModels, 2500);
+        if (!AppUpdates.PLAY) webView.postDelayed(this::refreshDemucsModels, 2500);
     }
 
     private SharedPreferences getPreferencesStore() {
@@ -97,7 +103,7 @@ public final class MainActivity extends Activity {
         settings.setBuiltInZoomControls(true);
         settings.setUseWideViewPort(true);
         settings.setDisplayZoomControls(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " MTAEditorMobile/0.2.0-113 Android");
+        settings.setUserAgentString(settings.getUserAgentString() + " MTAEditorMobile/" + BuildConfig.VERSION_NAME + " Android");
 
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
@@ -159,6 +165,13 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private void rememberDefaultServer() {
+        SharedPreferences.Editor edit = getPreferencesStore().edit();
+        if (AppUpdates.PLAY) edit.putString(PREF_SERVER_URL, DEFAULT_SERVER_URL);
+        else edit.remove(PREF_SERVER_URL);
+        edit.apply();
+    }
+
     private void promptServerUrl(boolean required) {
         EditText input = new EditText(this);
         input.setSingleLine(true);
@@ -170,11 +183,11 @@ public final class MainActivity extends Activity {
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setTitle("Impostazioni server")
-                .setMessage("Inserisci un URL personalizzato solo se vuoi usare un server diverso da quello predefinito. Per server LAN è supportato anche HTTP.")
+                .setMessage(AppUpdates.PLAY ? "Scegli un server HTTPS di cui ti fidi. Puoi usare quello predefinito." : "Inserisci un URL personalizzato solo se vuoi usare un server diverso da quello predefinito. Per server LAN è supportato anche HTTP.")
                 .setView(input)
                 .setPositiveButton("Salva", null)
                 .setNeutralButton("Usa predefinito", (d, which) -> {
-                    getPreferencesStore().edit().remove(PREF_SERVER_URL).apply();
+                    rememberDefaultServer();
                     loadServer(DEFAULT_SERVER_URL);
                 });
         if (!required) {
@@ -184,18 +197,18 @@ public final class MainActivity extends Activity {
         dialog.setOnShowListener(unused -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String raw = input.getText().toString().trim();
             if (raw.isEmpty()) {
-                getPreferencesStore().edit().remove(PREF_SERVER_URL).apply();
+                rememberDefaultServer();
                 dialog.dismiss();
                 loadServer(DEFAULT_SERVER_URL);
                 return;
             }
             String normalized = normalizeServerUrl(raw);
             if (normalized == null) {
-                input.setError("Inserisci un URL http:// o https:// valido");
+                input.setError(AppUpdates.PLAY ? "Inserisci un URL HTTPS valido" : "Inserisci un URL http:// o https:// valido");
                 return;
             }
             if (DEFAULT_SERVER_URL.equals(normalized)) {
-                getPreferencesStore().edit().remove(PREF_SERVER_URL).apply();
+                rememberDefaultServer();
             } else {
                 getPreferencesStore().edit().putString(PREF_SERVER_URL, normalized).apply();
             }
@@ -208,6 +221,7 @@ public final class MainActivity extends Activity {
 
     private String normalizeServerUrl(String raw) {
         String value = raw == null ? "" : raw.trim();
+        if (AppUpdates.PLAY && !value.startsWith("https://")) return null;
         if (!(value.startsWith("https://") || value.startsWith("http://"))) {
             return null;
         }
@@ -216,6 +230,8 @@ public final class MainActivity extends Activity {
         }
         try {
             Uri parsed = Uri.parse(value);
+            if (AppUpdates.PLAY && (parsed.getUserInfo() != null || parsed.getQuery() != null
+                    || parsed.getFragment() != null || value.contains("\\"))) return null;
             return parsed.getHost() == null ? null : value;
         } catch (Exception ignored) {
             return null;
@@ -230,10 +246,9 @@ public final class MainActivity extends Activity {
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.add(Menu.NONE, MENU_INTERFACE_ZOOM, Menu.NONE, isItalian() ? "Zoom interfaccia…" : "Interface zoom…").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         menu.add("Impostazioni server").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        menu.add("Canale aggiornamenti").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        menu.add("Controlla aggiornamenti").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        menu.add("Gestione modelli Demucs").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        menu.add("Update modelli solo con Wi-Fi").setCheckable(true).setChecked(getPreferencesStore().getBoolean(PREF_DEMUCS_WIFI_ONLY,true)).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        updates.addMenu(menu);
+        if (!AppUpdates.PLAY) menu.add("Gestione modelli Demucs").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+        if (!AppUpdates.PLAY) menu.add("Update modelli solo con Wi-Fi").setCheckable(true).setChecked(getPreferencesStore().getBoolean(PREF_DEMUCS_WIFI_ONLY,true)).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         menu.add("Ricarica").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         return true;
     }
@@ -246,20 +261,13 @@ public final class MainActivity extends Activity {
             promptServerUrl(false);
             return true;
         }
-        if ("Canale aggiornamenti".equals(title)) {
-            promptUpdateChannel();
-            return true;
-        }
+        if (updates.select(title)) return true;
         if ("Gestione modelli Demucs".equals(title)) {
             showDemucsModelManager();
             return true;
         }
         if ("Update modelli solo con Wi-Fi".equals(title)) {
             boolean value=!getPreferencesStore().getBoolean(PREF_DEMUCS_WIFI_ONLY,true); getPreferencesStore().edit().putBoolean(PREF_DEMUCS_WIFI_ONLY,value).apply(); item.setChecked(value); if(!value)refreshDemucsModels(); return true;
-        }
-        if ("Controlla aggiornamenti".equals(title)) {
-            checkForAppUpdate(true);
-            return true;
         }
         if ("Ricarica".equals(title)) {
             webView.reload();
@@ -336,74 +344,6 @@ public final class MainActivity extends Activity {
         DemucsModelManager.bootstrap(this,getPreferencesStore(),ioExecutor,base);
         DemucsModelManager.refresh(this,getPreferencesStore(),ioExecutor,base);
         webView.postDelayed(this::refreshDemucsModels,DemucsModelManager.PERIOD_MS);
-    }
-
-    private String updateChannel() {
-        return "early".equals(getPreferencesStore().getString(PREF_UPDATE_CHANNEL, "stable")) ? "early" : "stable";
-    }
-
-    private void promptUpdateChannel() {
-        String[] values = {"Stable · solo tag/release GitHub", "Early release · include i package di main"};
-        int checked = "early".equals(updateChannel()) ? 1 : 0;
-        new AlertDialog.Builder(this)
-                .setTitle("Canale aggiornamenti")
-                .setSingleChoiceItems(values, checked, (dialog, which) -> {
-                    getPreferencesStore().edit().putString(PREF_UPDATE_CHANNEL, which == 1 ? "early" : "stable").apply();
-                    dialog.dismiss();
-                    checkForAppUpdate(true);
-                })
-                .setNegativeButton("Annulla", null)
-                .show();
-    }
-
-    private void checkForAppUpdate(boolean manual) {
-        GitHubUpdateManager.check(ioExecutor, BuildConfig.VERSION_NAME + "-r" + BuildConfig.MTA_REVISION, updateChannel(), (info, error) -> runOnUiThread(() -> {
-            if (error != null) {
-                if (manual) Toast.makeText(this, "Controllo aggiornamenti fallito: " + error.getMessage(), Toast.LENGTH_LONG).show();
-                return;
-            }
-            if (info == null || !info.available) {
-                if (manual) Toast.makeText(this, "MTA Audio Editor è aggiornato (" + BuildConfig.VERSION_NAME + "-r" + BuildConfig.MTA_REVISION + ")", Toast.LENGTH_LONG).show();
-                return;
-            }
-            String channelLabel = "early".equals(info.channel) ? "Early release" : "Stable";
-            new AlertDialog.Builder(this)
-                    .setTitle("Aggiornamento disponibile")
-                    .setMessage("MTA Audio Editor " + info.latestVersion + " è disponibile sul canale " + channelLabel + ".")
-                    .setNegativeButton("Più tardi", null)
-                    .setPositiveButton("Aggiorna", (d, which) -> {
-                        if (info.assetUrl != null && !info.assetUrl.isEmpty()) {
-                            ProgressDialog downloadDialog = new ProgressDialog(this);
-                            downloadDialog.setTitle("Download aggiornamento");
-                            downloadDialog.setMessage("Connessione al server…");
-                            downloadDialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
-                            downloadDialog.setMax(100);
-                            downloadDialog.setCancelable(false);
-                            downloadDialog.setIndeterminate(true);
-                            downloadDialog.show();
-                            GitHubUpdateManager.downloadAndInstall(this, ioExecutor, info.assetUrl, info.assetName,
-                              (received, total) -> runOnUiThread(() -> {
-                                  if (total > 0) {
-                                      downloadDialog.setIndeterminate(false);
-                                      downloadDialog.setProgress((int)Math.min(100, received * 100 / total));
-                                      downloadDialog.setMessage(String.format(java.util.Locale.getDefault(), "%.1f / %.1f MB", received / 1048576.0, total / 1048576.0));
-                                  } else {
-                                      downloadDialog.setIndeterminate(true);
-                                      downloadDialog.setMessage(String.format(java.util.Locale.getDefault(), "%.1f MB scaricati", received / 1048576.0));
-                                  }
-                              }), installError -> runOnUiThread(() -> {
-                                downloadDialog.dismiss();
-                                if (installError != null) {
-                                    Toast.makeText(this, "Installazione non avviata: " + installError.getMessage(), Toast.LENGTH_LONG).show();
-                                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(info.releaseUrl))); } catch (Exception ignored) {}
-                                }
-                            }));
-                        } else {
-                            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(info.releaseUrl))); } catch (Exception ignored) {}
-                        }
-                    })
-                    .show();
-        }));
     }
 
     @Override
@@ -574,6 +514,7 @@ public final class MainActivity extends Activity {
 
         @JavascriptInterface
         public String ensureLocalStemModel(String modelId, int stemCount) {
+            if (AppUpdates.PLAY) return "{\"ok\":false,\"error\":\"Use server processing\"}";
             String configured=getPreferencesStore().getString(PREF_SERVER_URL,"");
             String base=(configured==null||configured.trim().isEmpty())?DEFAULT_SERVER_URL:configured;
             java.util.concurrent.CountDownLatch latch=new java.util.concurrent.CountDownLatch(1);

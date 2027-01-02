@@ -17,8 +17,8 @@ def test_desktop_native_update_channel_and_github_sources():
 
 
 def test_android_updater_supports_stable_early_and_apk_install():
-    main = (ROOT / "mobile/android/app/src/main/java/com/desalvo/mtaaudioeditor/mobile/MainActivity.java").read_text(encoding="utf-8")
-    updater = (ROOT / "mobile/android/app/src/main/java/com/desalvo/mtaaudioeditor/mobile/GitHubUpdateManager.java").read_text(encoding="utf-8")
+    main = (ROOT / "mobile/android/app/src/direct/java/com/desalvo/mtaaudioeditor/mobile/AppUpdates.java").read_text(encoding="utf-8")
+    updater = (ROOT / "mobile/android/app/src/direct/java/com/desalvo/mtaaudioeditor/mobile/GitHubUpdateManager.java").read_text(encoding="utf-8")
     manifest = (ROOT / "mobile/android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
     assert "PREF_UPDATE_CHANNEL" in main
     assert "Early release" in main

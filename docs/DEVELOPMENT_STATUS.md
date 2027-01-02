@@ -1,5 +1,13 @@
 # MTA-56 · Signed Early repository · 31 December 2026
 
+## MTA-58 · [Google Play](https://github.com/desalvo/mta-audio-editor/blob/ci/google-play/docs/GOOGLE_PLAY.md) · 2027-01-02
+
+Move the APK installer to direct builds. The Play build requires HTTPS and a server choice. It excludes the external installer, automatic model updates, ONNX Runtime and model weights.
+
+La variante Play chiede di scegliere un server HTTPS al primo avvio. Esclude il programma di installazione APK, gli aggiornamenti automatici dei modelli, ONNX Runtime e i pesi. La distribuzione diretta mantiene il proprio sistema di aggiornamento.
+
+The baseline CI and CodeQL passed for the private scope. Candidate tests passed locally. Verify the Play workflow on this commit. No Play submission or production approval.
+
 ## MTA-57 · Xcode 27 · 2027-01-02
 
 Eleven iOS inputs match the historical Apple acceptance. Independently check the Xcode 27 guard, the current manual workflow and the exact two changes to the earlier workflow. The 32 historical checks remain dated. The optional Apple model rights run still requires explicit dispatch.

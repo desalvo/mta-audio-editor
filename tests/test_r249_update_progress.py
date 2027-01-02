@@ -20,8 +20,8 @@ def test_desktop_bridge_polling_is_async():
 
 
 def test_android_download_progress():
-    manager = (ROOT / 'mobile/android/app/src/main/java/com/desalvo/mtaaudioeditor/mobile/GitHubUpdateManager.java').read_text()
-    activity = (ROOT / 'mobile/android/app/src/main/java/com/desalvo/mtaaudioeditor/mobile/MainActivity.java').read_text()
+    manager = (ROOT / 'mobile/android/app/src/direct/java/com/desalvo/mtaaudioeditor/mobile/GitHubUpdateManager.java').read_text()
+    activity = (ROOT / 'mobile/android/app/src/direct/java/com/desalvo/mtaaudioeditor/mobile/AppUpdates.java').read_text()
     assert 'interface ProgressCallback' in manager
     assert 'progress.onProgress(received, total)' in manager
     assert 'downloadDialog.setProgress' in activity

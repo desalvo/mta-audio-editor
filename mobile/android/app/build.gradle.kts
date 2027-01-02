@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId = "com.desalvo.mtaaudioeditor.mobile"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 30210
         versionName = "0.3.0"
         buildConfigField("String", "MTA_REVISION", "\"210\"")
@@ -27,7 +27,19 @@ android {
         }
     }
 
+    // Only the two direct distribution types compile the external installer.
+    sourceSets {
+        getByName("debug").java.srcDir("src/direct/java")
+        getByName("release").java.srcDir("src/direct/java")
+    }
+
     buildTypes {
+        create("play") {
+            isDebuggable = false
+            isMinifyEnabled = false
+            signingConfig = null
+            matchingFallbacks += listOf("release")
+        }
         release {
             isMinifyEnabled = false
             signingConfigs.findByName("releaseFromEnv")?.let { signingConfig = it }
@@ -46,7 +58,16 @@ android {
 }
 
 
+androidComponents {
+    onVariants(selector().withBuildType("play")) { variant ->
+        val code = providers.gradleProperty("playVersionCode").map { it.toInt() }
+        if (code.isPresent) variant.outputs.forEach { it.versionCode.set(code) }
+    }
+}
+
 dependencies {
     implementation("androidx.core:core:1.19.1")
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.31.1")
+    val runtime = "com.microsoft.onnxruntime:onnxruntime-android:1.31.1"
+    add("debugImplementation", runtime)
+    add("releaseImplementation", runtime)
 }

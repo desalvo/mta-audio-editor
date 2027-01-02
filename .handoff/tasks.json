@@ -645,5 +645,19 @@
       "https://github.com/desalvo/mta-audio-editor/actions/runs/53228647549/job/164836205226",
       "tests/test_r210_rc_progress.py"
     ]
+  },
+  {
+    "id": "MTA-58",
+    "status": "in_progress",
+    "title": "Verify Android bundle, secure upload key, license and privacy review, closed test, then apply for Google Play production access.",
+    "evidence": [
+      ".github/workflows/google-play.yml",
+      "docs/GOOGLE_PLAY.md",
+      "mobile/android/play/verify.py",
+      "mobile/android/play/test_verify.py",
+      "mobile/android/play/smoke.sh",
+      "mobile/android/play/check.sh",
+      "mobile/android/app/build.gradle.kts"
+    ]
   }
 ]
