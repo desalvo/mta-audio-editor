@@ -557,7 +557,7 @@ jobs:
           - runner: macos-15-intel
             arch: x64
             python: '3.12'
-          - runner: macos-26
+          - runner: xcode-27
             arch: arm64
             python: '3.14'
     runs-on: ${{ matrix.runner }}
@@ -568,6 +568,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
+      - name: Verify Xcode 27 and macOS SDK on Apple Silicon
+        if: matrix.arch == 'arm64'
+        run: bash .github/scripts/check-xcode-27.sh macosx
       - name: Install application and native build dependencies
         shell: bash
         run: |
@@ -811,10 +814,12 @@ jobs:
   mobile-ios:
     name: iOS / iPadOS archive
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [quality, security]
     steps:
       - uses: actions/checkout@v7
+      - name: Verify Xcode 27 and iOS SDK
+        run: bash .github/scripts/check-xcode-27.sh macosx iphoneos
       - name: Bundle only an independently reviewed default Core ML checkpoint
         shell: bash
         env:

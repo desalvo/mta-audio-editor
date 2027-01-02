@@ -630,5 +630,18 @@
       "docs/PAGES_SIGNED_SERVER_PUBLISHING.md",
       "scripts/server_packages/README.md"
     ]
+  },
+  {
+    "id": "MTA-57",
+    "status": "in_progress",
+    "title": "Verify Xcode 27 on Apple Silicon and preserve existing platform checks.",
+    "evidence": [
+      ".github/workflows/ci-cd.yml",
+      ".github/workflows/ios-model-rights.yml",
+      "tests/test_native_macos_matrix.py",
+      "tests/test_native_single_user.py",
+      ".github/scripts/check-xcode-27.sh",
+      "tests/test_xcode_27.py"
+    ]
   }
 ]

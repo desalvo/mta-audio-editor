@@ -1,10 +1,18 @@
 # mta-audio-editor — portable handoff
 
-**UAHP v1.0 • 2026-12-31**
+**UAHP v1.0 • 2027-01-02**
 
 Repository: [desalvo/mta-audio-editor](https://github.com/desalvo/mta-audio-editor)  
 Authorized development branch: `main`  
-Baseline source commit: [`a0e280457acf8c5770b8ebdc69d6b48ee509b5b9`](https://github.com/desalvo/mta-audio-editor/commit/a0e280457acf8c5770b8ebdc69d6b48ee509b5b9).
+Baseline source commit: [`8beb5432b297fea7350bc9ce3908ed879925f2df`](https://github.com/desalvo/mta-audio-editor/commit/8beb5432b297fea7350bc9ce3908ed879925f2df).
+
+## MTA-57 · Xcode 27 · 2027-01-02
+
+Select Xcode 27 on Apple Silicon for the desktop installer, iPhone and iPad archive and optional model rights checks. Verify the architecture and SDKs before compilation. Keep native Intel and its Python 3.12 dependencies. No release or TestFlight submission.
+
+Xcode 27 su Apple Silicon per installer desktop, archivio iPhone e iPad e prove facoltative dei diritti sui modelli. Il controllo verifica architettura e SDK prima della compilazione. Intel conserva il proprio runner con Python 3.12. Nessuna pubblicazione o richiesta TestFlight.
+
+8beb543 passed the native pipeline and server checks. Verify full CI and the Apple archives on this commit. The optional Apple model rights workflow remains manual.
 
 **[MTA-33–56](docs/MTA_ROADMAP_IT_EN.md)** · **Private RC1 · 40/40 software · Final 40/41 (97.6%)** · [Release gate / Verifiche](docs/R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 

@@ -16,7 +16,7 @@ def test_native_launcher_files_and_workflow_exist():
     assert "native-release:" in workflow
     assert "windows-latest" in workflow
     assert "macos-15-intel" in workflow
-    assert "runs-on: macos-26\n" in workflow
+    assert "runs-on: xcode-27\n" in workflow
     assert "pyinstaller --noconfirm --clean native/mta_audio_editor_native.spec" in workflow
     assert "MTA_NATIVE_SINGLE_USER" in launcher
     assert "127.0.0.1" in launcher

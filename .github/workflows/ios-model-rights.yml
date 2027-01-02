@@ -12,7 +12,7 @@ permissions:
 jobs:
   ios-model-rights:
     if: ${{ inputs.ios_model_rights }}
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Verify Xcode 27 and iOS SDK
+        run: bash .github/scripts/check-xcode-27.sh macosx iphoneos
       - name: Actual Apple SDK rights and iOS compile acceptance
         run: python scripts/run_ios_model_rights_acceptance.py --output ios-rights-ci
       - name: Retain exact native acceptance and compiler diagnostics

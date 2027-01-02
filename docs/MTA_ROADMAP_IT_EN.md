@@ -1,6 +1,12 @@
 # MTA · Roadmap / Piano di sviluppo
 
-**2026-12-31 · main · baseline a0e2804** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
+## MTA-57 · Xcode 27 · 2027-01-02
+
+Select Xcode 27 on Apple Silicon for the desktop installer, iPhone and iPad archive and optional model rights checks. Verify the architecture and SDKs before compilation. Keep native Intel and its Python 3.12 dependencies. No release or TestFlight submission.
+
+Xcode 27 su Apple Silicon per installer desktop, archivio iPhone e iPad e prove facoltative dei diritti sui modelli. Il controllo verifica architettura e SDK prima della compilazione. Intel conserva il proprio runner con Python 3.12. Nessuna pubblicazione o richiesta TestFlight.
+
+**2027-01-02 · main · baseline 8beb543** · [Handoff](../HANDOFF.md) · [Vocal Studio](VOCAL_STUDIO_IT_EN.md) · [RC1 · 40/40 software · 40/41 final](R210_RELEASE_CANDIDATE_GATE_IT_EN.md)
 
 Resume here after verifying the current branch, handoff, tests and open issues. Update this document and .handoff together on each checkpoint. The r210 acceptance score is historical and does not measure feature parity.
 
